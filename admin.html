@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم</title>
+<style>
+:root{--bg1:#f3efff;--bg2:#dcf7f4;--card:rgba(255,255,255,.78);--tx:#1b1530;--mu:#6b6586;--ac:#7c3aed;--ac2:#06b6d4;--acx:#fff;--ok:#16a34a;--bad:#e11d48;--bd:rgba(124,58,237,.2);--glow:rgba(124,58,237,.35);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0b0720;--bg2:#06222b;--card:rgba(255,255,255,.07);--tx:#f4f0ff;--mu:#a9a1c9;--ac:#a78bfa;--ac2:#22d3ee;--acx:#0b0720;--ok:#4ade80;--bad:#fb7185;--bd:rgba(167,139,250,.3);--glow:rgba(167,139,250,.5)}}
+:root[data-theme="dark"]{--bg1:#0b0720;--bg2:#06222b;--card:rgba(255,255,255,.07);--tx:#f4f0ff;--mu:#a9a1c9;--ac:#a78bfa;--ac2:#22d3ee;--acx:#0b0720;--ok:#4ade80;--bad:#fb7185;--bd:rgba(167,139,250,.3);--glow:rgba(167,139,250,.5)}
+html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;background:radial-gradient(520px 380px at 95% -5%,var(--glow),transparent 65%),radial-gradient(480px 380px at -5% 105%,rgba(34,211,238,.28),transparent 65%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed}
+#app{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:6px 0;text-align:center;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px var(--glow))}
+h2{font-size:1rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 30px -12px var(--glow)}
+.mu{color:var(--mu);font-size:.9rem}.c{text-align:center}
+button,select,input{font:inherit;color:inherit}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 6px 22px -6px var(--glow)}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 15px;border:1px solid var(--bd);border-radius:99px;background:transparent;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);border-color:transparent;font-weight:700;box-shadow:0 0 16px -2px var(--glow)}
+select,input{width:100%;box-sizing:border-box;padding:13px;border:1px solid var(--bd);border-radius:14px;background:var(--card);outline:none}
+input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}
+.head{display:flex;justify-content:space-between;align-items:center}
+.pill{padding:4px 12px;border-radius:99px;background:var(--bd);font-size:.85rem;font-weight:700}
+.ring{--p:100;--rc:var(--ac);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--bd) 0);filter:drop-shadow(0 0 8px var(--rc))}
+.ring b{width:42px;height:42px;border-radius:50%;background:var(--bg1);display:grid;place-items:center;font-size:1rem}
+.q{font-size:1.35rem;font-weight:800;margin:14px 0}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd);box-shadow:none;margin-top:8px}
+.game{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.game .gi{font-size:3rem;filter:drop-shadow(0 0 12px var(--glow))}
+.game h3{margin:0;font-size:1.15rem}
+.soon{border-style:dashed;text-align:center;opacity:.6}
+label{display:block;font-weight:700;margin:12px 0 6px}
+.code{display:inline-block;font-size:2rem;font-weight:800;letter-spacing:8px;padding:6px 18px;border-radius:14px;background:var(--bd);margin:6px 0;direction:ltr}
+.qr{width:200px;max-width:100%;image-rendering:pixelated;border-radius:14px;background:#fff;padding:8px;display:block;margin:12px auto 0;box-sizing:border-box}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 0}
+.prow.new{animation:pop .4s}
+.pav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{background:var(--bd);border-radius:99px;padding:3px 10px;font-size:.82rem}
+.lnk{direction:ltr;word-break:break-all;margin-top:8px;font-size:.8rem}
+.status{text-align:center;min-height:1.5em;margin:6px 0;font-weight:700;color:var(--ok);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:1px solid var(--bd);border-radius:16px;background:var(--card);cursor:pointer;transition:.2s}
+.cat .ci{font-size:2.3rem;line-height:1.2}.cat .cn{font-weight:800}.cat .cq{font-size:.75rem;color:var(--mu)}
+.cat.on{border-color:var(--ac);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 28%,transparent),color-mix(in srgb,var(--ac2) 28%,transparent));box-shadow:0 0 18px -2px var(--glow);transform:scale(1.03)}
+.cat.on::after{content:"✓";position:absolute;top:6px;inset-inline-end:10px;color:var(--ok);font-weight:800}
+.cat.lock{opacity:.35}
+.sticky{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(transparent,var(--bg1) 30%)}
+.cnt{text-align:center;font-weight:800;margin-bottom:8px}
+.note{max-height:0;overflow:hidden;opacity:0;text-align:center;background:var(--bad);color:#fff;border-radius:12px;font-weight:700;transition:.25s}
+.note.show{max-height:70px;opacity:1;padding:8px;margin-bottom:8px;animation:shake .4s}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px 4px;border:1px solid var(--bd);border-radius:12px;background:transparent;cursor:pointer;font-weight:700}
+.seg button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);border-color:transparent}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.slots{display:flex;gap:6px;flex:1}
+.slot{flex:1;aspect-ratio:1;max-width:52px;border-radius:12px;border:1px solid #2a2a33;background:#0b0b10;padding:0;display:grid;place-items:center;font-size:1.5rem}
+.slot.fill{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;cursor:pointer;box-shadow:0 0 14px -2px var(--glow)}
+.slot.new{animation:pop .35s}
+.dice{padding:10px 12px;border:0;border-radius:12px;background:var(--bd);color:var(--tx);font-weight:800;cursor:pointer;white-space:nowrap}
+.snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-start:10px;z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:1.2rem;cursor:pointer;backdrop-filter:blur(8px)}
+.pic{font-size:5.5rem;text-align:center;line-height:1.2;margin:10px 0 0;filter:drop-shadow(0 0 16px var(--glow))}
+.fb{min-height:1.6em;margin:8px 0;font-weight:800}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.arena{display:flex;gap:4px;margin:70px 0 6px}
+.pl{position:relative;flex:1;text-align:center}
+.av{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;background:radial-gradient(circle at 30% 30%,#fff3,var(--c));border:3px solid var(--c);box-shadow:0 0 18px var(--c);transition:.3s}
+.av.done{box-shadow:0 0 0 3px var(--ok),0 0 26px var(--ok)}
+.rk{white-space:nowrap;position:absolute;top:-10px;inset-inline-end:-14px;background:var(--ok);color:#fff;font-size:.75rem;font-weight:800;border-radius:99px;padding:1px 8px;animation:pop .4s}
+.nm{font-weight:700;font-size:.9rem;margin-top:6px}.sc{font-size:.78rem;color:var(--mu)}
+.bh{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:10px;width:max-content;max-width:104px;pointer-events:none;z-index:3}
+.bub{position:relative;background:#fff;color:#1b1530;padding:6px 12px;border-radius:16px;font-size:.88rem;font-weight:700;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:pop .35s both,bob 2.4s ease-in-out infinite}
+.bub::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.bub.out{animation:fade .5s forwards}
+.dots{letter-spacing:2px;animation:blink 1s infinite}
+@keyframes pop{0%{transform:scale(.3) translateY(10px);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes bob{50%{translate:0 -4px}}
+@keyframes fade{to{opacity:0;transform:translateY(-16px) scale(.85)}}
+@keyframes blink{50%{opacity:.25}}
+.row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.row .e{font-size:1.5rem}.row .bw{flex:1}
+.row .t{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem}
+.fill{height:9px;border-radius:9px;margin-top:4px;background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 0 10px var(--glow);transition:width .8s}
+.ans{font-size:1.6rem;font-weight:800;text-align:center;color:var(--ok);text-shadow:0 0 18px var(--ok)}
+.win{text-align:center;font-size:1.5rem;font-weight:800;margin:20px 0 6px;text-shadow:0 0 20px var(--glow)}
+.win span{display:block;font-size:4rem;animation:bob 2s ease-in-out infinite}
+
+.arena{flex-wrap:wrap;row-gap:56px}.pl{flex:0 0 calc(25% - 4px)}
+.opts .btn{margin-top:8px}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);inset-inline:16px;margin:auto;max-width:440px;background:var(--bad);color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:700;z-index:20}
+.emo{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.emo button{padding:4px 0;font-size:1.4rem;border:1px solid var(--bd);border-radius:12px;background:transparent;cursor:pointer}.emo button.on{border-color:var(--ac);background:var(--bd)}
+
+#app{max-width:720px}
+.kg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:1.7rem}.kpi span{font-size:.8rem;color:var(--mu)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:8px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.65rem;color:var(--mu)}
+.chart i{display:block;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--ac2),var(--ac));min-height:2px}
+.hb{margin:8px 0}.hb .t{display:flex;justify-content:space-between;font-size:.9rem}.hb .f{height:8px;border-radius:8px;margin-top:3px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--bd)}
+textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font:inherit;color:inherit;min-height:70px}
+.sw{display:flex;align-items:center;gap:10px;margin:8px 0}.sw input{width:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getDatabase,ref,get,set,onValue,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
+const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
+const root=document.getElementById('app');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const show=(...n)=>root.replaceChildren(...n);
+const btn=(t,f,c)=>{const b=el('button',c||'btn',t);b.onclick=f;return b};
+const num=n=>Number(n||0).toLocaleString('en');
+let subs=[];
+const msg=e=>({'auth/popup-blocked':'المتصفح منع النافذة المنبثقة.','auth/unauthorized-domain':'أضف هذا النطاق في Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google في Authentication ← Sign-in method.'}[e&&e.code]||('تعذّر الدخول: '+((e&&(e.code||e.message))||e)));
+function loginView(note){
+  const out=el('div','status');out.style.color='var(--bad)';out.textContent=note||'';
+  show(el('h1',null,'📊 لوحة التحكم'),el('div','card c',null),btn('🔐 الدخول بحساب Google',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=msg(e)}}),out);
+}
+function denied(u){
+  const c=el('div','card');c.append(el('h2',null,'⛔ هذا الحساب ليس مشرفاً'),el('p','mu','لإعطاء نفسك صلاحية: افتح Firebase ← Realtime Database ← Data، أضف عقدة اسمها admins، وتحتها عقدة باسم المعرّف التالي وقيمتها true (من نوع boolean)، ثم أعد تحميل الصفحة.'),el('div','code',u.uid));
+  c.lastChild.style.cssText='font-size:.8rem;letter-spacing:0;word-break:break-all';
+  show(el('h1',null,'📊 لوحة التحكم'),c,btn('تسجيل الخروج',()=>signOut(auth),'btn ghost'));
+}
+const last14=()=>{const a=[];for(let i=13;i>=0;i--){a.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10).replace(/-/g,''))}return a};
+function chart(vals,labels){
+  const mx=Math.max(1,...vals),c=el('div','chart');
+  vals.forEach((v,i)=>{const col=el('div'),b=el('i');b.style.height=(v/mx*85)+'%';col.append(el('span',null,v?String(v):''),b,el('span',null,labels[i]));c.append(col)});
+  return c;
+}
+function dashboard(u){
+  const S={pres:0,tot:{},daily:{},cats:{},games:{}};
+  const stats=el('div'),ctl=el('div','card'),top=el('div','row');
+  top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),btn('خروج',()=>signOut(auth),'btn ghost'));
+  top.lastChild.style.cssText='width:auto;padding:6px 14px;margin:0';
+  // controls (built once)
+  const chk=el('input');chk.type='checkbox';const ta=el('textarea');ta.maxLength=200;ta.placeholder='نص إعلان يظهر للاعبين (اختياري)';
+  const sw=el('label','sw');sw.append(chk,el('span',null,'وضع الصيانة (يمنع اللعب ويعرض الرسالة)'));
+  const st=el('div','status');
+  const save=btn('حفظ الإعدادات',async()=>{st.textContent='';try{await set(ref(db,'config'),{maintenance:chk.checked,announcement:ta.value.trim().slice(0,200)});st.style.color='var(--ok)';st.textContent='تم الحفظ ✓'}catch(e){st.style.color='var(--bad)';st.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
+  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st);
+  const draw=()=>{
+    const days=last14(),g=S.tot.games||0,p=S.tot.players||0,d0=days[13],td=S.daily[d0]||{};
+    const kg=el('div','kg');
+    [['متصل الآن',S.pres],['نشطون اليوم',Object.keys(td.dau||{}).length],['ألعاب اليوم',td.games||0],['إجمالي الألعاب',g],['ملفات شخصية',S.tot.users||0],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']].forEach(([l,v])=>{const k=el('div','kpi');k.append(el('b',null,typeof v==='number'?num(v):v),el('span',null,l));kg.append(k)});
+    const lab=days.map(d=>d.slice(6));
+    const c1=el('div','card');c1.append(el('h2',null,'🎲 الألعاب آخر 14 يوم'),chart(days.map(d=>(S.daily[d]||{}).games||0),lab));
+    const c2=el('div','card');c2.append(el('h2',null,'👥 المستخدمون النشطون يومياً'),chart(days.map(d=>Object.keys((S.daily[d]||{}).dau||{}).length),lab));
+    const c3=el('div','card');c3.append(el('h2',null,'🏷️ الفئات الأكثر ظهوراً'));
+    const cats=Object.entries(S.cats).sort((a,b)=>b[1]-a[1]).slice(0,10),mx=Math.max(1,...cats.map(x=>x[1]));
+    if(!cats.length)c3.append(el('div','mu','لا بيانات بعد'));
+    cats.forEach(([k,v])=>{const h=el('div','hb'),t=el('div','t'),f=el('div','f');t.append(el('span',null,k),el('span',null,num(v)));f.style.width=(v/mx*100)+'%';h.append(t,f);c3.append(h)});
+    const c4=el('div','card');c4.append(el('h2',null,'🕒 آخر الألعاب'));
+    const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0));
+    if(!gl.length)c4.append(el('div','mu','لا بيانات بعد'));
+    gl.forEach(x=>{const r=el('div','tr');r.append(el('span',null,new Date(x.t).toLocaleString('ar')),el('span',null,x.k==='playoff'?'تصفيات':'عادية'),el('span',null,num(x.p)+' لاعب'),el('span',null,num(x.n)+' سؤال'));c4.append(r)});
+    stats.replaceChildren(kg,c1,c2,c3,c4);
+  };
+  subs=[
+    onValue(ref(db,'presence'),s=>{S.pres=Object.keys(s.val()||{}).length;draw()}),
+    onValue(ref(db,'stats/totals'),s=>{S.tot=s.val()||{};draw()}),
+    onValue(query(ref(db,'stats/daily'),limitToLast(14)),s=>{S.daily=s.val()||{};draw()}),
+    onValue(ref(db,'stats/cats'),s=>{S.cats=s.val()||{};draw()}),
+    onValue(query(ref(db,'stats/games'),limitToLast(20)),s=>{S.games=s.val()||{};draw()}),
+    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||''})
+  ];
+  draw();
+  show(el('h1',null,'📊 لوحة التحكم'),top,stats,ctl,el('p','mu c','الإحصائيات تبدأ من لحظة تفعيل هذا التحديث.'));
+}
+onAuthStateChanged(auth,async u=>{
+  subs.forEach(f=>f());subs=[];
+  if(!u||u.isAnonymous){loginView();return}
+  let ok=false;try{ok=(await get(ref(db,'admins/'+u.uid))).val()===true}catch(e){}
+  if(!ok){denied(u);return}
+  dashboard(u);
+});
+
+</script>
+</body>
+</html>

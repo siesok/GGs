@@ -89,6 +89,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .arena{flex-wrap:wrap;row-gap:56px}.pl{flex:0 0 calc(25% - 4px)}
 .opts .btn{margin-top:8px}
 .toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);inset-inline:16px;margin:auto;max-width:440px;background:var(--bad);color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:700;z-index:20}
+.emo{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.emo button{padding:4px 0;font-size:1.4rem;border:1px solid var(--bd);border-radius:12px;background:transparent;cursor:pointer}.emo button.on{border-color:var(--ac);background:var(--bd)}
 </style>
 </head>
 <body>
@@ -97,8 +98,8 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,signInAnonymously} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,linkWithPopup,signOut,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const app=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function norm(s){return String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().replace(/\s+/g,' ').trim().replace(/(^| )ال/g,'$1')}
@@ -151,12 +152,12 @@ const POINTS=[800,650,500,350,300,250,250,150,100],REST=50,ORD=['الأول','ا
 const APPV=3;
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
-let UID=null,OFF=0,ROOM=null,PNAME='';
+let UID=null,OFF=0,ROOM=null,PNAME='',PROFILE=null,CONFIG={};
 const R={subs:[],qsubs:[],timers:[],rd:{}};
 const sNow=()=>Date.now()+OFF;
 const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
-const getName=()=>{try{return localStorage.getItem('gg_name')||''}catch(e){return ''}};
+const getName=()=>{if(PROFILE&&PROFILE.name)return PROFILE.name;try{return localStorage.getItem('gg_name')||''}catch(e){return ''}};
 const setName=n=>{try{localStorage.setItem('gg_name',n)}catch(e){}};
 function btn(t,f,c){const b=el('button',c||'btn',t);b.onclick=f;return b}
 function fail(e){show(el('h1',null,'⚠️'),el('p','mu c','حدث خطأ: '+((e&&(e.code||e.message))||e)),btn('القائمة الرئيسية',()=>home()))}
@@ -178,6 +179,77 @@ function dedupe(pl){
 const playersSorted=()=>Object.entries(R.players||{}).sort((a,b)=>(a[1].j||0)-(b[1].j||0));
 const Qd=(g,i)=>{const o=g.qs[i];return {cat:o.c,q:o.q,a:o.a,img:o.i}};
 
+let presOff=null;
+const dayKey=()=>new Date(sNow()).toISOString().slice(0,10).replace(/-/g,'');
+function track(){
+  if(presOff){presOff();presOff=null}
+  presOff=onValue(ref(db,'.info/connected'),s=>{if(!s.val())return;const p=ref(db,'presence/'+UID);onDisconnect(p).remove();set(p,true).catch(()=>{})});
+  set(ref(db,'stats/daily/'+dayKey()+'/dau/'+UID),true).catch(()=>{});
+}
+async function loadConfig(){try{CONFIG=(await get(ref(db,'config'))).val()||{}}catch(e){CONFIG={}}}
+function maintScreen(){show(el('h1',null,'🛠️'),el('p','mu c',CONFIG.announcement||'اللعبة تحت الصيانة حالياً، عد لاحقاً.'))}
+function logGame(){
+  const g=R.game;if(!g||R.logged===g.gid)return;R.logged=g.gid;
+  const P=part(),d=dayKey(),upd={},cc={};
+  g.qs.forEach(q=>{cc[q.c]=(cc[q.c]||0)+1});
+  const gid=push(ref(db,'stats/games')).key;
+  upd['stats/games/'+gid]={t:serverTimestamp(),n:g.qs.length,p:P.length,k:g.kind||'normal',s:g.secs};
+  upd['stats/daily/'+d+'/games']=increment(1);upd['stats/daily/'+d+'/players']=increment(P.length);
+  upd['stats/totals/games']=increment(1);upd['stats/totals/players']=increment(P.length);
+  Object.entries(cc).forEach(([c,n])=>{upd['stats/cats/'+c]=increment(n)});
+  update(ref(db),upd).catch(()=>{});
+}
+function myEmo(used){const p=PROFILE&&EMO.find(x=>x[0]===PROFILE.e);if(p&&!used.has(p[0]))return p;return EMO.find(x=>!used.has(x[0]))||EMO[0]}
+const authMsg=e=>({'auth/popup-blocked':'المتصفح منع نافذة الدخول، اسمح بالنوافذ المنبثقة وأعد المحاولة.','auth/popup-closed-by-user':'تم إغلاق نافذة الدخول.','auth/cancelled-popup-request':'تم إلغاء الطلب، أعد المحاولة.','auth/unauthorized-domain':'هذا الموقع غير مضاف في Firebase: Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google في Firebase: Authentication ← Sign-in method.','auth/credential-already-in-use':'هذا الحساب مرتبط بلاعب آخر. سجّل الخروج ثم ادخل به مباشرة.','auth/requires-recent-login':'لأمان حسابك: سجّل الخروج ثم ادخل مجدداً وأعد المحاولة.'}[e&&e.code]||('تعذّر تنفيذ العملية: '+((e&&(e.code||e.message))||e)));
+function loginScreen(){
+  clearSubs();tension(false);R.view=null;
+  const out=el('div','status');out.style.color='var(--bad)';
+  const g=btn('🔐 تسجيل الدخول بحساب Google',async()=>{out.textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=authMsg(e)}});
+  const guest=btn('المتابعة كضيف',async()=>{out.textContent='';try{await signInAnonymously(auth)}catch(e){out.textContent=authMsg(e)}},'btn ghost');
+  const c=el('div','card');c.append(el('h2',null,'مرحباً بك 👋'),el('p','mu','سجّل بحساب Google ليبقى ملفك معك على أي جهاز. أو تابع كضيف (يضيع حسابك إذا مسحت بيانات المتصفح).'));
+  show(el('h1',null,'🎯 تحدّي الأسئلة'),c,g,guest,out);
+}
+async function loadProfile(){try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){PROFILE=null;console.error(e)}}
+function route(){
+  const m=location.hash.match(/^#room-([a-z0-9]{6})$/);
+  if(CONFIG.maintenance){maintScreen();return}
+  if(m){joinFlow(m[1]);return}
+  if(!PROFILE&&!getName()){profileScreen(true);return}
+  home();
+}
+function profileScreen(first){
+  clearSubs();R.view=null;
+  const name=el('input'),out=el('div','status'),emo=el('div','emo');
+  name.maxLength=14;name.placeholder='اسمك في اللعبة';
+  name.value=(PROFILE&&PROFILE.name)||getName()||(((auth.currentUser&&auth.currentUser.displayName)||'').slice(0,14));
+  let pick=(PROFILE&&PROFILE.e)||EMO[0][0];
+  const sv=btn('حفظ ✓',async()=>{
+    const n=name.value.trim();if(!n)return;sv.disabled=true;
+    const isNew=!PROFILE;
+    try{await set(ref(db,'users/'+UID+'/public'),{name:n,e:pick});if(isNew)update(ref(db),{'stats/totals/users':increment(1)}).catch(()=>{});PROFILE={name:n,e:pick};setName(n);first?route():home()}
+    catch(e){sv.disabled=false;out.style.color='var(--bad)';out.textContent='تعذّر الحفظ، تأكد من تحديث قواعد Firebase. ('+(e.code||e.message)+')'}
+  });
+  const draw=()=>{emo.replaceChildren();EMO.forEach(([e])=>{const b=el('button',e===pick?'on':null,e);b.type='button';b.onclick=()=>{pick=e;draw()};emo.append(b)})};draw();
+  const c=el('div','card');c.append(el('label',null,'الاسم'),name,el('label',null,'اختر شخصيتك'),emo);
+  show(el('h1',null,first?'👤 أنشئ ملفك':'👤 ملفي الشخصي'),c,sv,out,...(first?[btn('تخطّي الآن',()=>home(),'btn ghost')]:[btn('رجوع',()=>home(),'btn ghost')]));
+}
+function accountCard(){
+  const u=auth.currentUser,guest=!u||u.isAnonymous,c=el('div','card'),row=el('div','prow'),v=el('span','pav',(PROFILE&&PROFILE.e)||'👤');
+  const em=EMO.find(x=>PROFILE&&x[0]===PROFILE.e);v.style.setProperty('--c',em?em[1]:'#888');
+  const info=el('div');info.append(el('b',null,(PROFILE&&PROFILE.name)||'لاعب'),el('div','mu',guest?'ضيف':(u.email||'حساب Google')));
+  row.append(v,info);c.append(row);
+  const out=el('div','status');out.style.color='var(--bad)';
+  const acts=el('div','opts');
+  acts.append(btn(PROFILE?'✏️ تعديل الملف':'✨ إنشاء ملف شخصي',()=>profileScreen(false),'btn ghost'));
+  if(guest)acts.append(btn('🔗 ربط حسابي بـGoogle',async()=>{try{await linkWithPopup(u,new GoogleAuthProvider());home()}catch(e){out.textContent=authMsg(e)}},'btn ghost'));
+  acts.append(btn('🚪 تسجيل الخروج',async()=>{tension(false);try{await remove(ref(db,'presence/'+UID))}catch(e){}await signOut(auth)},'btn ghost'));
+  acts.append(btn('🗑️ حذف حسابي',()=>delAccount(out),'btn ghost'));
+  c.append(acts,out);return c;
+}
+async function delAccount(out){
+  if(!confirm('سيتم حذف حسابك وملفك نهائياً. متابعة؟'))return;
+  try{await remove(ref(db,'users/'+UID));await deleteUser(auth.currentUser)}catch(e){out.textContent=authMsg(e)}
+}
 function home(){
   clearSubs();tension(false);ROOM=null;R.view=null;R.players={};
   try{history.replaceState(null,'',location.pathname)}catch(e){}
@@ -187,7 +259,7 @@ function home(){
   const j=el('div','card'),ji=el('input'),jb=btn('انضمام',()=>{const v=ji.value.trim().toLowerCase();if(/^[a-z0-9]{6}$/.test(v))joinFlow(v)});
   ji.placeholder='رمز الغرفة (6 خانات)';ji.maxLength=6;ji.dir='ltr';jb.style.marginTop='10px';
   j.append(el('h2',null,'الانضمام برمز غرفة'),ji,jb);
-  show(el('h1',null,'🎮 قائمة الألعاب'),c,j,el('div','card soon','✨ ألعاب جديدة قريباً'));
+  show(el('h1',null,'🎮 قائمة الألعاب'),accountCard(),...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]),c,j,el('div','card soon','✨ ألعاب جديدة قريباً'));
 }
 function createRoom(){
   const name=el('input'),me=el('input');name.maxLength=30;me.maxLength=14;name.placeholder='مثلاً: سهرة الشباب';me.placeholder='اسمك في اللعبة';me.value=getName();
@@ -274,7 +346,7 @@ function setup(){
 
 async function makeRoom(cats,n,secs){
   if(R.regame){R.regame=false;launch({cats,n,secs});return}
-  R.id=rnd(6);const e=EMO[0];
+  R.id=rnd(6);const e=myEmo(new Set());
   try{
     await set(rr(),{meta:{name:ROOM.name,host:UID,pv:APPV,state:'lobby',cats,n,secs,createdAt:serverTimestamp()},players:{[UID]:{name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true}}});
     attach();
@@ -292,7 +364,7 @@ async function joinFlow(id){
     const inp=el('input');inp.maxLength=14;inp.placeholder='اسمك في اللعبة';inp.value=getName();
     const go=btn('انضمام ✨',async()=>{
       go.disabled=true;PNAME=inp.value.trim();setName(PNAME);
-      const used=new Set(Object.values(pl).map(p=>p.e)),e=EMO.find(x=>!used.has(x[0]))||EMO[0];
+      const used=new Set(Object.values(pl).map(p=>p.e)),e=myEmo(used);
       try{await set(rr('players/'+UID),{name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true});attach()}catch(err){fail(err)}
     });
     const chk=()=>{go.disabled=!inp.value.trim()};inp.oninput=chk;chk();
@@ -469,7 +541,7 @@ async function endQ(){
 async function nextQ(){
   const g=R.game;if(!g||g.phase!=='result')return;const key=g.gid+'_'+g.qi;if(R.next===key)return;R.next=key;
   try{
-    if(g.qi+1>=g.qs.length)await update(rr(),{'meta/state':'finished'});
+    if(g.qi+1>=g.qs.length){await update(rr(),{'meta/state':'finished'});logGame()}
     else await update(rr(),{'game/qi':g.qi+1,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null});
   }catch(e){R.next=null;console.error(e)}
 }
@@ -519,12 +591,15 @@ function drawFinal(){
   items.push(btn('القائمة الرئيسية',()=>home(),'btn ghost'));
   show(...items);
 }
-(async function boot(){
+(function boot(){
   show(el('p','mu c','جارٍ الاتصال…'));
-  try{await signInAnonymously(auth);UID=auth.currentUser.uid}catch(e){fail(e);return}
   onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
-  const m=location.hash.match(/^#room-([a-z0-9]{6})$/);
-  if(m)joinFlow(m[1]);else home();
+  onAuthStateChanged(auth,async u=>{
+    if(!u){if(presOff){presOff();presOff=null}UID=null;PROFILE=null;
+      if(/^#room-[a-z0-9]{6}$/.test(location.hash)){try{await signInAnonymously(auth)}catch(e){loginScreen()}return}
+      loginScreen();return}
+    UID=u.uid;await loadProfile();track();await loadConfig();route();
+  });
 })();
 
 </script>
