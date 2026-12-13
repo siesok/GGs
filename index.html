@@ -90,6 +90,8 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .opts .btn{margin-top:8px}
 .toast{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);inset-inline:16px;margin:auto;max-width:440px;background:var(--bad);color:#fff;padding:10px;border-radius:12px;text-align:center;font-weight:700;z-index:20}
 .emo{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.emo button{padding:4px 0;font-size:1.4rem;border:1px solid var(--bd);border-radius:12px;background:transparent;cursor:pointer}.emo button.on{border-color:var(--ac);background:var(--bd)}
+.mini{width:auto;padding:6px 12px;margin:0;font-size:.82rem}.ur{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ur .i{flex:1;min-width:0}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#6b7280}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.invbox{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);inset-inline:12px;max-width:460px;margin:auto;z-index:30}.invite{display:flex;align-items:center;gap:8px;background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--ac);border-radius:14px;padding:10px;margin-bottom:8px;box-shadow:0 8px 30px -8px var(--glow)}.invite span{flex:1}
 </style>
 </head>
 <body>
@@ -104,7 +106,7 @@ const app=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function norm(s){return String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().replace(/\s+/g,' ').trim().replace(/(^| )ال/g,'$1')}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(...n){app.replaceChildren(...n)}
+function show(...n){SCR=null;FR.vsubs.forEach(f=>f());FR.vsubs=[];app.replaceChildren(...n)}
 const LIB={
 "ثقافة عامة":[["ما عاصمة الأردن؟",["عمان"]],["ما أكبر كوكب في المجموعة الشمسية؟",["المشتري"]],["كم عدد أيام الأسبوع؟",["7","سبعة"]]],
 "جغرافيا":[["ما أطول نهر في العالم؟",["النيل"]],["ما عاصمة مصر؟",["القاهرة"]],["ما أكبر قارة في العالم؟",["آسيا"]]],
@@ -152,8 +154,9 @@ const POINTS=[800,650,500,350,300,250,250,150,100],REST=50,ORD=['الأول','ا
 const APPV=3;
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
-let UID=null,OFF=0,ROOM=null,PNAME='',PROFILE=null,CONFIG={};
+let UID=null,OFF=0,ROOM=null,PNAME='',PROFILE=null,CONFIG={},BANNED=false,SCR=null;
 const R={subs:[],qsubs:[],timers:[],rd:{}};
+const FR={subs:[],vsubs:[],reqs:{},fr:{},inv:{},fc:null};
 const sNow=()=>Date.now()+OFF;
 const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
@@ -185,7 +188,14 @@ function track(){
   if(presOff){presOff();presOff=null}
   presOff=onValue(ref(db,'.info/connected'),s=>{if(!s.val())return;const p=ref(db,'presence/'+UID);onDisconnect(p).remove();set(p,true).catch(()=>{})});
   set(ref(db,'stats/daily/'+dayKey()+'/dau/'+UID),true).catch(()=>{});
+  const u=auth.currentUser;
+  if(u){
+    update(ref(db,'users/'+UID+'/meta'),{l:serverTimestamp(),g:!!u.isAnonymous,p:((u.providerData&&u.providerData[0]&&u.providerData[0].providerId)||'anonymous')}).catch(()=>{});
+    get(ref(db,'users/'+UID+'/meta/c')).then(x=>{if(!x.exists())set(ref(db,'users/'+UID+'/meta/c'),serverTimestamp())}).catch(()=>{});
+  }
 }
+async function loadBan(){try{BANNED=(await get(ref(db,'bans/'+UID))).val()===true}catch(e){BANNED=false}}
+function bannedScreen(){show(el('h1',null,'⛔'),el('p','mu c','تم تعليق حسابك من قبل الإدارة.'))}
 async function loadConfig(){try{CONFIG=(await get(ref(db,'config'))).val()||{}}catch(e){CONFIG={}}}
 function maintScreen(){show(el('h1',null,'🛠️'),el('p','mu c',CONFIG.announcement||'اللعبة تحت الصيانة حالياً، عد لاحقاً.'))}
 function logGame(){
@@ -198,6 +208,115 @@ function logGame(){
   upd['stats/totals/games']=increment(1);upd['stats/totals/players']=increment(P.length);
   Object.entries(cc).forEach(([c,n])=>{upd['stats/cats/'+c]=increment(n)});
   update(ref(db),upd).catch(()=>{});
+}
+const isReg=()=>!!auth.currentUser&&!auth.currentUser.isAnonymous;
+function frChanged(){if(SCR==='home')home();else if(SCR==='friends')friendsScreen()}
+function stopFriends(){FR.subs.forEach(f=>f());FR.subs=[];FR.reqs={};FR.fr={};FR.inv={};FR.fc=null;showInvites()}
+function startFriends(){
+  stopFriends();if(!isReg())return;
+  FR.subs=[
+    onValue(ref(db,'friendReq/'+UID),s=>{FR.reqs=s.val()||{};frChanged()}),
+    onValue(ref(db,'friends/'+UID),s=>{FR.fr=s.val()||{};frChanged()}),
+    onValue(ref(db,'invites/'+UID),s=>{FR.inv=s.val()||{};showInvites()})
+  ];
+  ensureFC();
+}
+async function ensureFC(){
+  try{
+    let fc=(await get(ref(db,'users/'+UID+'/meta/fc'))).val();
+    for(let i=0;i<8&&!fc;i++){const c=rnd(6);try{await set(ref(db,'friendCodes/'+c),UID)}catch(e){continue}fc=c;await set(ref(db,'users/'+UID+'/meta/fc'),fc)}
+    FR.fc=fc;frChanged();
+  }catch(e){console.error(e)}
+}
+const acceptReq=from=>{const u={};u['friends/'+UID+'/'+from]={t:serverTimestamp()};u['friends/'+from+'/'+UID]={t:serverTimestamp()};u['friendReq/'+UID+'/'+from]=null;return update(ref(db),u)};
+const declineReq=from=>remove(ref(db,'friendReq/'+UID+'/'+from));
+const unfriend=id=>{const u={};u['friends/'+UID+'/'+id]=null;u['friends/'+id+'/'+UID]=null;return update(ref(db),u)};
+const blockUser=id=>{const u={};u['blocks/'+UID+'/'+id]=true;u['friendReq/'+UID+'/'+id]=null;u['friends/'+UID+'/'+id]=null;u['friends/'+id+'/'+UID]=null;return update(ref(db),u)};
+const mbtn=(t,f)=>btn(t,f,'btn ghost mini');
+function friendsScreen(){
+  clearSubs();R.view=null;
+  const back=btn('رجوع',()=>home(),'btn ghost');
+  if(!isReg()){
+    const c=el('div','card'),out=el('div','status');out.style.color='var(--bad)';
+    c.append(el('h2',null,'👥 الأصدقاء'),el('p','mu','ميزة الأصدقاء للمسجلين فقط. سجّل بحساب Google لتضيف أصدقاء وتدعوهم مباشرة لغرفتك، وليبقى ملفك معك على أي جهاز.'));
+    show(el('h1',null,'👥 الأصدقاء'),c,btn('🔗 ربط حسابي بـGoogle',async()=>{try{await linkWithPopup(auth.currentUser,new GoogleAuthProvider());startFriends();home()}catch(e){out.textContent=authMsg(e)}}),out,back);
+    SCR='friends';return;
+  }
+  const cc=el('div','card c'),sst=el('div','status');
+  cc.append(el('h2',null,'🆔 كود الصداقة'),el('div','code',FR.fc||'…'),el('div','mu','شارك كودك ليضيفك أصدقاؤك'));
+  cc.append(btn('مشاركة الكود 📤',async()=>{
+    if(!FR.fc)return;const d={title:'تحدّي الأسئلة',text:'أضفني في تحدّي الأسئلة! كود الصداقة: '+FR.fc,url:location.origin+location.pathname};
+    try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(d.text+'\n'+d.url);sst.textContent='تم النسخ ✓'}catch(e){sst.textContent='كودك: '+FR.fc}
+  }),sst);
+  const ai=el('input'),ar=el('div'),ac=el('div','card');ai.placeholder='كود صديقك (6 خانات)';ai.maxLength=6;ai.dir='ltr';
+  const note=t=>{const d=el('div','status',t);d.style.color='var(--bad)';ar.append(d)};
+  const doFind=async()=>{
+    ar.replaceChildren();const c=ai.value.trim().toLowerCase();
+    if(!/^[a-z0-9]{6}$/.test(c)){note('الكود 6 خانات (أحرف إنجليزية وأرقام).');return}
+    if(!PROFILE){note('أنشئ ملفك الشخصي أولاً من القائمة الرئيسية.');return}
+    try{
+      const uid=(await get(ref(db,'friendCodes/'+c))).val();
+      if(!uid){note('لا يوجد لاعب بهذا الكود.');return}
+      if(uid===UID){note('هذا كودك أنت 😄');return}
+      if(FR.fr[uid]){note('هذا اللاعب صديقك بالفعل ✓');return}
+      const p=(await get(ref(db,'users/'+uid+'/public'))).val()||{name:'لاعب',e:'👤'};
+      const sent=(await get(ref(db,'friendReq/'+uid+'/'+UID))).val();
+      const row=el('div','ur'),i=el('div','i');i.append(el('b',null,(p.e||'')+' '+p.name));
+      let b;
+      if(FR.reqs[uid])b=mbtn('قبول طلبه',()=>acceptReq(uid));
+      else if(sent)b=mbtn('تم إرسال الطلب ✓',()=>{});
+      else b=mbtn('إرسال طلب صداقة',async()=>{try{await set(ref(db,'friendReq/'+uid+'/'+UID),{n:PROFILE.name,e:PROFILE.e,t:serverTimestamp()});b.textContent='تم إرسال الطلب ✓'}catch(e){b.textContent='تعذّر الإرسال'}});
+      row.append(i,b);ar.append(row);
+    }catch(e){note('تعذّر البحث: '+(e.code||e.message))}
+  };
+  ai.onkeydown=e=>{if(e.key==='Enter')doFind()};
+  ac.append(el('h2',null,'➕ إضافة صديق'),ai,btn('بحث',doFind),ar);ac.children[2]&&(ac.children[2].style.marginTop='8px');
+  const items=[el('h1',null,'👥 الأصدقاء'),cc,ac];
+  const rq=Object.entries(FR.reqs);
+  if(rq.length){
+    const c=el('div','card');c.append(el('h2',null,'📩 طلبات الصداقة ('+rq.length+')'));
+    rq.forEach(([from,v])=>{const r=el('div','ur'),i=el('div','i');i.append(el('b',null,(v.e||'')+' '+(v.n||'لاعب')));r.append(i,mbtn('قبول',()=>acceptReq(from)),mbtn('رفض',()=>declineReq(from)),mbtn('حظر',()=>{if(confirm('حظر هذا اللاعب؟'))blockUser(from)}));c.append(r)});
+    items.push(c);
+  }
+  const ids=Object.keys(FR.fr),fl=el('div','card');
+  fl.append(el('h2',null,'🤝 أصدقائي ('+ids.length+')'));
+  if(!ids.length)fl.append(el('div','mu','لا أصدقاء بعد. شارك كودك أو أضف أصدقاءك بكودهم.'));
+  items.push(fl,back);
+  show(...items);SCR='friends';
+  ids.forEach(id=>{
+    const r=el('div','ur'),d=el('span','dot'),i=el('div','i'),nm=el('b',null,'…');i.append(nm);
+    r.append(d,i,mbtn('إزالة',()=>{if(confirm('إزالة هذا الصديق؟'))unfriend(id)}),mbtn('حظر',()=>{if(confirm('حظر هذا اللاعب؟'))blockUser(id)}));fl.append(r);
+    FR.vsubs.push(onValue(ref(db,'users/'+id+'/public'),x=>{const p=x.val()||{};nm.textContent=(p.e||'')+' '+(p.name||'لاعب')}),onValue(ref(db,'presence/'+id),x=>{d.className='dot'+(x.val()?' on':'')}));
+  });
+}
+function inviteCard(){
+  const c=el('div','card');c.append(el('h2',null,'📨 دعوة أصدقاء'));
+  if(!isReg()||!PROFILE){c.append(el('div','mu','سجّل بحساب Google وأضف أصدقاء لتدعوهم مباشرة.'));return c}
+  const list=el('div'),ids=Object.keys(FR.fr);c.append(list);
+  if(!ids.length){list.append(el('div','mu','لا أصدقاء بعد. أضفهم من قائمة الأصدقاء.'));return c}
+  list.append(el('div','mu','جارٍ التحميل…'));
+  Promise.all(ids.map(async id=>({id,on:(await get(ref(db,'presence/'+id))).val()===true,p:(await get(ref(db,'users/'+id+'/public'))).val()||{}}))).then(a=>{
+    list.replaceChildren();const on=a.filter(x=>x.on);
+    if(!on.length)list.append(el('div','mu','لا أصدقاء متصلين الآن.'));
+    on.forEach(x=>{const r=el('div','ur'),i=el('div','i');i.append(el('b',null,(x.p.e||'')+' '+(x.p.name||'لاعب')));
+      const b=mbtn('دعوة',async()=>{b.disabled=true;try{await set(ref(db,'invites/'+x.id+'/'+UID),{r:R.id,n:((R.meta&&R.meta.name)||'').slice(0,30),f:PROFILE.name,t:serverTimestamp()});b.textContent='تمت الدعوة ✓'}catch(e){b.disabled=false;b.textContent='تعذّر'}});
+      r.append(el('span','dot on'),i,b);list.append(r)});
+  }).catch(()=>{list.replaceChildren(el('div','mu','تعذّر تحميل الأصدقاء'))});
+  return c;
+}
+function showInvites(){
+  let box=document.getElementById('inv');
+  if(!box){box=el('div');box.id='inv';box.className='invbox';document.body&&document.body.append(box)}
+  box.replaceChildren();
+  if(R.view&&R.view!=='lobby'&&R.view!=='final')return;
+  Object.entries(FR.inv).forEach(([from,v])=>{
+    if(!v||!v.r)return;
+    if(sNow()-(v.t||0)>6e5){remove(ref(db,'invites/'+UID+'/'+from)).catch(()=>{});return}
+    const b=el('div','invite');b.append(el('span',null,(v.f||'صديق')+' يدعوك إلى «'+(v.n||'غرفة')+'»'),
+      mbtn('انضم',()=>{remove(ref(db,'invites/'+UID+'/'+from)).catch(()=>{});clearSubs();joinFlow(v.r)}),mbtn('✕',()=>remove(ref(db,'invites/'+UID+'/'+from)).catch(()=>{})));
+    box.append(b);
+  });
 }
 function myEmo(used){const p=PROFILE&&EMO.find(x=>x[0]===PROFILE.e);if(p&&!used.has(p[0]))return p;return EMO.find(x=>!used.has(x[0]))||EMO[0]}
 const authMsg=e=>({'auth/popup-blocked':'المتصفح منع نافذة الدخول، اسمح بالنوافذ المنبثقة وأعد المحاولة.','auth/popup-closed-by-user':'تم إغلاق نافذة الدخول.','auth/cancelled-popup-request':'تم إلغاء الطلب، أعد المحاولة.','auth/unauthorized-domain':'هذا الموقع غير مضاف في Firebase: Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google في Firebase: Authentication ← Sign-in method.','auth/credential-already-in-use':'هذا الحساب مرتبط بلاعب آخر. سجّل الخروج ثم ادخل به مباشرة.','auth/requires-recent-login':'لأمان حسابك: سجّل الخروج ثم ادخل مجدداً وأعد المحاولة.'}[e&&e.code]||('تعذّر تنفيذ العملية: '+((e&&(e.code||e.message))||e)));
@@ -212,6 +331,7 @@ function loginScreen(){
 async function loadProfile(){try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){PROFILE=null;console.error(e)}}
 function route(){
   const m=location.hash.match(/^#room-([a-z0-9]{6})$/);
+  if(BANNED){bannedScreen();return}
   if(CONFIG.maintenance){maintScreen();return}
   if(m){joinFlow(m[1]);return}
   if(!PROFILE&&!getName()){profileScreen(true);return}
@@ -240,8 +360,9 @@ function accountCard(){
   row.append(v,info);c.append(row);
   const out=el('div','status');out.style.color='var(--bad)';
   const acts=el('div','opts');
+  acts.append(btn('👥 الأصدقاء'+(isReg()&&Object.keys(FR.reqs).length?' ('+Object.keys(FR.reqs).length+')':''),()=>friendsScreen(),'btn ghost'));
   acts.append(btn(PROFILE?'✏️ تعديل الملف':'✨ إنشاء ملف شخصي',()=>profileScreen(false),'btn ghost'));
-  if(guest)acts.append(btn('🔗 ربط حسابي بـGoogle',async()=>{try{await linkWithPopup(u,new GoogleAuthProvider());home()}catch(e){out.textContent=authMsg(e)}},'btn ghost'));
+  if(guest)acts.append(btn('🔗 ربط حسابي بـGoogle',async()=>{try{await linkWithPopup(u,new GoogleAuthProvider());startFriends();home()}catch(e){out.textContent=authMsg(e)}},'btn ghost'));
   acts.append(btn('🚪 تسجيل الخروج',async()=>{tension(false);try{await remove(ref(db,'presence/'+UID))}catch(e){}await signOut(auth)},'btn ghost'));
   acts.append(btn('🗑️ حذف حسابي',()=>delAccount(out),'btn ghost'));
   c.append(acts,out);return c;
@@ -259,7 +380,7 @@ function home(){
   const j=el('div','card'),ji=el('input'),jb=btn('انضمام',()=>{const v=ji.value.trim().toLowerCase();if(/^[a-z0-9]{6}$/.test(v))joinFlow(v)});
   ji.placeholder='رمز الغرفة (6 خانات)';ji.maxLength=6;ji.dir='ltr';jb.style.marginTop='10px';
   j.append(el('h2',null,'الانضمام برمز غرفة'),ji,jb);
-  show(el('h1',null,'🎮 قائمة الألعاب'),accountCard(),...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]),c,j,el('div','card soon','✨ ألعاب جديدة قريباً'));
+  show(el('h1',null,'🎮 قائمة الألعاب'),accountCard(),...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]),c,j,el('div','card soon','✨ ألعاب جديدة قريباً'));SCR='home';showInvites();
 }
 function createRoom(){
   const name=el('input'),me=el('input');name.maxLength=30;me.maxLength=14;name.placeholder='مثلاً: سهرة الشباب';me.placeholder='اسمك في اللعبة';me.value=getName();
@@ -405,7 +526,7 @@ function drawLobby(){
   R.list=el('div');R.cnt=el('div','cnt');
   const tags=el('div','tags');(m.cats||[]).forEach(k=>tags.append(el('span',null,(ICON[k]||'')+' '+k)));
   const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',m.n+' سؤال · '+m.secs+' ثانية لكل سؤال'));
-  const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,pc];
+  const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,inviteCard(),pc];
   R.startBtn=null;
   if(host){R.startBtn=btn('ابدأ اللعبة ▶️',startGame);R.hint=el('p','mu c','');items.push(R.hint,R.startBtn)}else items.push(el('p','mu c','بانتظار المضيف ليبدأ اللعبة…'));
   items.push(btn(host?'إلغاء الغرفة':'خروج',leaveRoom,'btn ghost'));
@@ -595,10 +716,10 @@ function drawFinal(){
   show(el('p','mu c','جارٍ الاتصال…'));
   onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
   onAuthStateChanged(auth,async u=>{
-    if(!u){if(presOff){presOff();presOff=null}UID=null;PROFILE=null;
+    if(!u){if(presOff){presOff();presOff=null}stopFriends();UID=null;PROFILE=null;
       if(/^#room-[a-z0-9]{6}$/.test(location.hash)){try{await signInAnonymously(auth)}catch(e){loginScreen()}return}
       loginScreen();return}
-    UID=u.uid;await loadProfile();track();await loadConfig();route();
+    UID=u.uid;await loadProfile();track();await loadBan();await loadConfig();startFriends();route();
   });
 })();
 

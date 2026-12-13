@@ -103,6 +103,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--bd)}
 textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font:inherit;color:inherit;min-height:70px}
 .sw{display:flex;align-items:center;gap:10px;margin:8px 0}.sw input{width:auto}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#6b7280;margin-inline-end:6px}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.mini{width:auto;padding:6px 12px;margin:0;font-size:.82rem}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ur{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ur .i{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -110,69 +111,124 @@ textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getDatabase,ref,get,set,onValue,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {getDatabase,ref,get,set,remove,onValue,query,limitToLast,limitToFirst,orderByChild,startAt,endAt} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 const root=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const show=(...n)=>root.replaceChildren(...n);
 const btn=(t,f,c)=>{const b=el('button',c||'btn',t);b.onclick=f;return b};
+const mini=(t,f)=>{const b=btn(t,f,'btn ghost mini');return b};
 const num=n=>Number(n||0).toLocaleString('en');
+const ago=t=>{if(!t)return '—';const m=Math.floor((Date.now()-t)/6e4);if(m<1)return 'الآن';if(m<60)return m+' د';const h=Math.floor(m/60);return h<24?h+' س':Math.floor(h/24)+' يوم'};
 let subs=[];
 const msg=e=>({'auth/popup-blocked':'المتصفح منع النافذة المنبثقة.','auth/unauthorized-domain':'أضف هذا النطاق في Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google في Authentication ← Sign-in method.'}[e&&e.code]||('تعذّر الدخول: '+((e&&(e.code||e.message))||e)));
-function loginView(note){
-  const out=el('div','status');out.style.color='var(--bad)';out.textContent=note||'';
-  show(el('h1',null,'📊 لوحة التحكم'),el('div','card c',null),btn('🔐 الدخول بحساب Google',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=msg(e)}}),out);
+function loginView(){
+  const out=el('div','status');out.style.color='var(--bad)';
+  show(el('h1',null,'📊 لوحة التحكم'),btn('🔐 الدخول بحساب Google',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=msg(e)}}),out);
 }
 function denied(u){
-  const c=el('div','card');c.append(el('h2',null,'⛔ هذا الحساب ليس مشرفاً'),el('p','mu','لإعطاء نفسك صلاحية: افتح Firebase ← Realtime Database ← Data، أضف عقدة اسمها admins، وتحتها عقدة باسم المعرّف التالي وقيمتها true (من نوع boolean)، ثم أعد تحميل الصفحة.'),el('div','code',u.uid));
-  c.lastChild.style.cssText='font-size:.8rem;letter-spacing:0;word-break:break-all';
+  const c=el('div','card'),id=el('div','code',u.uid);id.style.cssText='font-size:.8rem;letter-spacing:0;word-break:break-all';
+  c.append(el('h2',null,'⛔ هذا الحساب ليس مشرفاً'),el('p','mu','أضف في Realtime Database ← Data عقدة admins وتحتها عقدة باسم المعرّف التالي وقيمتها true (boolean)، ثم أعد تحميل الصفحة.'),id);
   show(el('h1',null,'📊 لوحة التحكم'),c,btn('تسجيل الخروج',()=>signOut(auth),'btn ghost'));
 }
-const last14=()=>{const a=[];for(let i=13;i>=0;i--){a.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10).replace(/-/g,''))}return a};
+const last14=()=>{const a=[];for(let i=13;i>=0;i--)a.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10).replace(/-/g,''));return a};
 function chart(vals,labels){
   const mx=Math.max(1,...vals),c=el('div','chart');
   vals.forEach((v,i)=>{const col=el('div'),b=el('i');b.style.height=(v/mx*85)+'%';col.append(el('span',null,v?String(v):''),b,el('span',null,labels[i]));c.append(col)});
   return c;
 }
+const kpis=a=>{const g=el('div','kg');a.forEach(([l,v])=>{const k=el('div','kpi');k.append(el('b',null,typeof v==='number'?num(v):v),el('span',null,l));g.append(k)});return g};
+const ST={lobby:'في اللوبي',playing:'جارية',finished:'منتهية'};
+async function cleanup(out){
+  out.textContent='جارٍ الحذف…';
+  try{const s=await get(query(ref(db,'rooms'),orderByChild('meta/createdAt'),endAt(Date.now()-3*864e5),limitToFirst(200)));const ids=Object.keys(s.val()||{});await Promise.all(ids.map(id=>remove(ref(db,'rooms/'+id))));out.textContent='تم حذف '+ids.length+' غرفة قديمة ✓'}
+  catch(e){out.textContent='تعذّر: '+(e.code||e.message)}
+}
 function dashboard(u){
-  const S={pres:0,tot:{},daily:{},cats:{},games:{}};
-  const stats=el('div'),ctl=el('div','card'),top=el('div','row');
-  top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),btn('خروج',()=>signOut(auth),'btn ghost'));
-  top.lastChild.style.cssText='width:auto;padding:6px 14px;margin:0';
+  const S={tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null};
+  const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['ct','⚙️ تحكم']];
+  const nav=el('div','seg'),body=el('div'),top=el('div','row'),qin=el('input');
+  top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
+  qin.placeholder='🔎 بحث بالاسم…';qin.oninput=()=>draw();
   // controls (built once)
   const chk=el('input');chk.type='checkbox';const ta=el('textarea');ta.maxLength=200;ta.placeholder='نص إعلان يظهر للاعبين (اختياري)';
   const sw=el('label','sw');sw.append(chk,el('span',null,'وضع الصيانة (يمنع اللعب ويعرض الرسالة)'));
-  const st=el('div','status');
+  const st=el('div','status'),ctl=el('div','card'),co=el('div','status');
   const save=btn('حفظ الإعدادات',async()=>{st.textContent='';try{await set(ref(db,'config'),{maintenance:chk.checked,announcement:ta.value.trim().slice(0,200)});st.style.color='var(--ok)';st.textContent='تم الحفظ ✓'}catch(e){st.style.color='var(--bad)';st.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
-  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st);
-  const draw=()=>{
-    const days=last14(),g=S.tot.games||0,p=S.tot.players||0,d0=days[13],td=S.daily[d0]||{};
-    const kg=el('div','kg');
-    [['متصل الآن',S.pres],['نشطون اليوم',Object.keys(td.dau||{}).length],['ألعاب اليوم',td.games||0],['إجمالي الألعاب',g],['ملفات شخصية',S.tot.users||0],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']].forEach(([l,v])=>{const k=el('div','kpi');k.append(el('b',null,typeof v==='number'?num(v):v),el('span',null,l));kg.append(k)});
+  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
+  const info=(id,r)=>{const m=r.meta||{},pl=r.players||{},ps=Object.entries(pl);return {id,m,ps,g:r.game,state:m.state,host:(pl[m.host]||{}).name||'؟',online:ps.filter(x=>x[1].on===true).length,t:m.createdAt||0}};
+  const ban=(uid,yes)=>{const r=ref(db,'bans/'+uid);return yes?set(r,true):remove(r)};
+  const viewOv=()=>{
+    const days=last14(),g=S.tot.games||0,p=S.tot.players||0,td=S.daily[days[13]]||{},rl=Object.values(S.rooms).filter(x=>x&&x.meta);
+    const v=el('div');
+    v.append(kpis([['متصل الآن',Object.keys(S.pres).length],['ألعاب جارية',rl.filter(x=>x.meta.state==='playing').length],['غرف في اللوبي',rl.filter(x=>x.meta.state==='lobby').length],['نشطون اليوم',Object.keys(td.dau||{}).length],['ألعاب اليوم',td.games||0],['إجمالي الألعاب',g],['إجمالي الحسابات',Object.keys(S.users).length],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']]));
     const lab=days.map(d=>d.slice(6));
     const c1=el('div','card');c1.append(el('h2',null,'🎲 الألعاب آخر 14 يوم'),chart(days.map(d=>(S.daily[d]||{}).games||0),lab));
     const c2=el('div','card');c2.append(el('h2',null,'👥 المستخدمون النشطون يومياً'),chart(days.map(d=>Object.keys((S.daily[d]||{}).dau||{}).length),lab));
     const c3=el('div','card');c3.append(el('h2',null,'🏷️ الفئات الأكثر ظهوراً'));
     const cats=Object.entries(S.cats).sort((a,b)=>b[1]-a[1]).slice(0,10),mx=Math.max(1,...cats.map(x=>x[1]));
     if(!cats.length)c3.append(el('div','mu','لا بيانات بعد'));
-    cats.forEach(([k,v])=>{const h=el('div','hb'),t=el('div','t'),f=el('div','f');t.append(el('span',null,k),el('span',null,num(v)));f.style.width=(v/mx*100)+'%';h.append(t,f);c3.append(h)});
+    cats.forEach(([k,n])=>{const h=el('div','hb'),t=el('div','t'),f=el('div','f');t.append(el('span',null,k),el('span',null,num(n)));f.style.width=(n/mx*100)+'%';h.append(t,f);c3.append(h)});
     const c4=el('div','card');c4.append(el('h2',null,'🕒 آخر الألعاب'));
     const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0));
     if(!gl.length)c4.append(el('div','mu','لا بيانات بعد'));
     gl.forEach(x=>{const r=el('div','tr');r.append(el('span',null,new Date(x.t).toLocaleString('ar')),el('span',null,x.k==='playoff'?'تصفيات':'عادية'),el('span',null,num(x.p)+' لاعب'),el('span',null,num(x.n)+' سؤال'));c4.append(r)});
-    stats.replaceChildren(kg,c1,c2,c3,c4);
+    v.append(c1,c2,c3,c4);return v;
   };
+  const viewRm=()=>{
+    const list=Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta).map(x=>info(x[0],x[1])).sort((a,b)=>((b.state!=='finished')-(a.state!=='finished'))||b.t-a.t);
+    const v=el('div'),live=list.filter(x=>x.state!=='finished');
+    v.append(kpis([['جارية الآن',list.filter(x=>x.state==='playing').length],['في اللوبي',list.filter(x=>x.state==='lobby').length],['لاعبون في غرف حيّة',live.reduce((a,x)=>a+x.online,0)],['غرف (آخر 3 أيام)',list.length]]));
+    if(!list.length)v.append(el('p','mu c','لا غرف بالفترة الأخيرة.'));
+    list.forEach(x=>{
+      const c=el('div','card'),h=el('div','row');h.style.justifyContent='space-between';
+      h.append(el('b',null,'🚪 '+(x.m.name||'—')+' · '+x.id),el('span','pill',ST[x.state]||x.state||'—'));
+      c.append(h,el('div','mu','المضيف: '+x.host+' · اللاعبون: '+x.ps.length+' ('+x.online+' متصل) · '+(x.g&&x.g.qs?('السؤال '+(x.g.qi+1)+'/'+x.g.qs.length):'—')+' · منذ '+ago(x.t)));
+      const a=el('div','acts');
+      a.append(mini(S.open===x.id?'إخفاء اللاعبين':'👥 اللاعبون',()=>{S.open=S.open===x.id?null:x.id;draw()}),mini('🗑️ إنهاء الغرفة',()=>{if(confirm('حذف هذه الغرفة وإخراج جميع اللاعبين؟'))remove(ref(db,'rooms/'+x.id))}));
+      c.append(a);
+      if(S.open===x.id)x.ps.sort((p,q)=>(q[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{
+        const r=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
+        i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',(p.score||0)+' نقطة'+(uid===x.m.host?' · المضيف':'')));
+        r.append(d,i,mini('طرد',()=>remove(ref(db,'rooms/'+x.id+'/players/'+uid))),mini(S.bans[uid]?'رفع الحظر':'حظر',()=>ban(uid,!S.bans[uid])));
+        c.append(r);
+      });
+      v.append(c);
+    });
+    return v;
+  };
+  const viewUs=()=>{
+    const q=qin.value.trim().toLowerCase();
+    const all=Object.entries(S.users).map(([uid,x])=>({uid,name:(x.public||{}).name,e:(x.public||{}).e,m:x.meta||{}}));
+    const fl=all.filter(x=>!q||(x.name||'').toLowerCase().includes(q)).sort((a,b)=>(b.m.l||0)-(a.m.l||0)).slice(0,100);
+    const v=el('div');
+    v.append(kpis([['إجمالي الحسابات',all.length],['حسابات Google',all.filter(x=>x.m.g===false).length],['ضيوف',all.filter(x=>x.m.g===true).length],['بملف شخصي',all.filter(x=>x.name).length],['محظورون',Object.keys(S.bans).length],['متصلون الآن',Object.keys(S.pres).length]]),qin);
+    const c=el('div','card');
+    if(!fl.length)c.append(el('div','mu','لا نتائج'));
+    fl.forEach(x=>{
+      const r=el('div','ur'),d=el('span','dot'+(S.pres[x.uid]?' on':'')),i=el('div','i');
+      i.append(el('b',null,(x.e||'👤')+' '+(x.name||'بدون اسم')),el('div','mu',(x.m.g===false?'Google':x.m.g===true?'ضيف':'—')+' · آخر ظهور: '+ago(x.m.l)+' · انضم منذ '+ago(x.m.c)));
+      r.append(d,i,mini(S.bans[x.uid]?'رفع الحظر':'حظر',()=>{if(S.bans[x.uid]||confirm('حظر هذا الحساب؟'))ban(x.uid,!S.bans[x.uid])}));
+      c.append(r);
+    });
+    v.append(c);return v;
+  };
+  const draw=()=>{
+    nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{S.tab=k;draw()};return b}));
+    body.replaceChildren(S.tab==='ov'?viewOv():S.tab==='rm'?viewRm():S.tab==='us'?viewUs():ctl);
+  };
+  const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()});
   subs=[
-    onValue(ref(db,'presence'),s=>{S.pres=Object.keys(s.val()||{}).length;draw()}),
-    onValue(ref(db,'stats/totals'),s=>{S.tot=s.val()||{};draw()}),
-    onValue(query(ref(db,'stats/daily'),limitToLast(14)),s=>{S.daily=s.val()||{};draw()}),
-    onValue(ref(db,'stats/cats'),s=>{S.cats=s.val()||{};draw()}),
-    onValue(query(ref(db,'stats/games'),limitToLast(20)),s=>{S.games=s.val()||{};draw()}),
+    on(ref(db,'presence'),v=>S.pres=v),on(ref(db,'stats/totals'),v=>S.tot=v),
+    on(query(ref(db,'stats/daily'),limitToLast(14)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
+    on(query(ref(db,'stats/games'),limitToLast(20)),v=>S.games=v),
+    on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
+    on(ref(db,'users'),v=>S.users=v),on(ref(db,'bans'),v=>S.bans=v),
     onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||''})
   ];
   draw();
-  show(el('h1',null,'📊 لوحة التحكم'),top,stats,ctl,el('p','mu c','الإحصائيات تبدأ من لحظة تفعيل هذا التحديث.'));
+  show(el('h1',null,'📊 لوحة التحكم'),top,nav,body);
 }
 onAuthStateChanged(auth,async u=>{
   subs.forEach(f=>f());subs=[];
