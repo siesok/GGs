@@ -267,7 +267,7 @@ function dashboard(u){
     on(query(ref(db,'stats/daily'),limitToLast(14)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
     on(query(ref(db,'stats/games'),limitToLast(20)),v=>S.games=v),
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
-    on(ref(db,'users'),v=>S.users=v),on(ref(db,'bans'),v=>S.bans=v),
+    on(query(ref(db,'users'),limitToLast(200)),v=>S.users=v),on(ref(db,'bans'),v=>S.bans=v),
     onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||''})
   ];
   draw();
