@@ -99,21 +99,375 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .acard.sel{box-shadow:0 0 0 3px var(--cc),0 0 26px var(--cc);transform:scale(1.03)}.acard.used{opacity:.4;filter:grayscale(1)}
 .fxb{--cc:#8b5cf6;border:1px solid var(--cc);background:color-mix(in srgb,var(--cc) 20%,transparent);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-weight:700;text-align:center;animation:pop .4s}
 .hide .q,.hide .pic{filter:blur(14px);user-select:none}
+.orb{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite alternate}
+.o1{top:-18vmax;inset-inline-start:-14vmax;background:radial-gradient(circle,var(--ac),transparent 65%)}
+.o2{bottom:-20vmax;inset-inline-end:-16vmax;background:radial-gradient(circle,var(--ac2),transparent 65%);animation-delay:-9s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+#app{position:relative;z-index:1}
+#app>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+#app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.1s}#app>*:nth-child(4){animation-delay:.15s}#app>*:nth-child(5){animation-delay:.2s}#app>*:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(700px 500px at 50% 40%,rgba(124,58,237,.35),transparent 70%),linear-gradient(160deg,#0b0720,#06222b);transition:opacity .5s,transform .5s}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.logo{width:min(78vw,340px)}
+.lt{font:900 124px/1 system-ui,'Arial Black',sans-serif;fill:url(#gg);fill-opacity:0;stroke:url(#gg);stroke-width:3;stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.3s .1s ease forwards,fillin .7s 1.1s ease forwards;filter:drop-shadow(0 0 18px #a78bfa)}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1}}
+.lsub{color:#c4b5fd;letter-spacing:.5em;font-size:.85rem;opacity:0;animation:fadeup .8s 1.2s forwards;text-transform:uppercase}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:.9;transform:none}}
+.lbar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}.lbar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#a78bfa,#22d3ee);animation:slide 1s linear infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.snd.lg{inset-inline-start:58px;font-size:.85rem;font-weight:800}
+.brand{font:900 2.2rem/1 system-ui,'Arial Black',sans-serif;text-align:center;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px var(--glow));animation:glowp 3s ease-in-out infinite;margin:6px 0}
+@keyframes glowp{50%{filter:drop-shadow(0 0 26px var(--glow))}}
+.hhead{display:flex;align-items:center;gap:12px;cursor:pointer;margin:8px 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{--tc:#8b5cf6;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:118px;padding:14px 8px;border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);border-radius:20px;background:linear-gradient(155deg,color-mix(in srgb,var(--tc) 34%,transparent),color-mix(in srgb,var(--tc) 6%,transparent));color:var(--tx);cursor:pointer;overflow:hidden;box-shadow:0 10px 28px -14px var(--tc);transition:transform .15s,box-shadow .2s}
+.tile::after{content:"";position:absolute;top:-40%;left:-60%;width:50%;height:200%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:140%}}
+.tile:active{transform:scale(.96)}.tile .ti{font-size:2.5rem;line-height:1.1;filter:drop-shadow(0 0 12px var(--tc))}.tile b{font-size:1.05rem}.tile .ts{font-size:.76rem;color:var(--mu)}
+.tile.wide{grid-column:1/-1;min-height:132px}.tile .tb{position:absolute;top:8px;inset-inline-end:10px;background:var(--bad);color:#fff;border-radius:99px;padding:1px 8px;font-size:.78rem;font-weight:800;animation:pop .4s}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:10px 4px;border:1px solid var(--bd);border-radius:14px;background:var(--card);font-size:.8rem}
+.badge .bi{font-size:1.9rem;filter:drop-shadow(0 0 8px var(--glow))}.badge.lock{opacity:.35;filter:grayscale(1)}.badge .mu{font-size:.68rem}
+.coins{display:flex;align-items:center;gap:8px;justify-content:center;font-size:1.3rem;padding:10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);margin-bottom:10px}
+.shop{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.sitem{--rc:#9ca3af;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:2px solid var(--rc);border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%);box-shadow:0 0 18px -8px var(--rc);overflow:hidden}
+.sitem .se{font-size:2.6rem;filter:drop-shadow(0 0 10px var(--rc))}.sitem .sp{font-weight:800}.sitem .ribbon{position:absolute;top:10px;right:-28px;transform:rotate(35deg);background:var(--rc);color:#fff;font-size:.65rem;font-weight:800;padding:2px 30px}
+.srow2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;flex-wrap:wrap}.srow2>span{font-weight:700}.srow2 .seg{flex:1;min-width:190px}
+.more{margin-top:14px;border:1px dashed var(--bd);border-radius:14px;padding:8px 12px}.more summary{cursor:pointer;color:var(--mu);font-weight:700}.more .btn{margin-top:10px}
+.or{text-align:center;color:var(--mu);margin:10px 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
+.ring.low{animation:beat .5s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.14)}}
+.btn{background-size:200% 100%;transition:background-position .4s,transform .1s}.btn:hover{background-position:100% 0}
 </style>
 </head>
 <body>
-<button id="snd" class="snd" aria-label="الصوت">🔊</button>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div id="splash"><svg viewBox="0 0 320 150" class="logo"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><text x="160" y="118" text-anchor="middle" class="lt">GG</text></svg><div class="lsub">Gathering Games</div><div class="lbar"><i></i></div></div>
+<button id="snd" class="snd" aria-label="Sound">🔊</button><button id="lgb" class="snd lg" aria-label="Language">EN</button>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,linkWithPopup,signOut,deleteUser} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,linkWithPopup,signOut,deleteUser,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const app=document.getElementById('app');
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=(LANG==='en'&&typeof x==='string'&&!(c&&/(^| )(q|ans|nm|code|raw)( |$)/.test(c)))?tr(x):x;return e}
 function norm(s){return String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().replace(/\s+/g,' ').trim().replace(/(^| )ال/g,'$1')}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function show(...n){SCR=null;FR.vsubs.forEach(f=>f());FR.vsubs=[];app.replaceChildren(...n)}
+let LANG='ar';
+const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحساب Google لتضيف أصدقاء وتدعوهم مباشرة لغرفتك، وليبقى ملفك معك على أي جهاز.|Friends is for registered players only. Sign in to add friends, invite them to your room, and keep your profile on any device.
+أوقف لاعباً واحداً عن سؤال واحد، يتفرج فقط بدون إجابة. ما تقدر توقف نفسك ولا لاعباً أُوقف من قبل.|Stop one player for one question — they can only watch. You can't stop yourself or someone already stopped.
+هذه الغرفة تعمل بنسخة مختلفة من اللعبة. أنشئ غرفة جديدة، أو حدّث الصفحة إذا كانت نسختك قديمة.|This room runs a different version of the game. Create a new room, or refresh the page if yours is outdated.
+هذا الموقع غير مضاف في Firebase: Authentication ← Settings ← Authorized domains.|This site is not authorized in Firebase: Authentication → Settings → Authorized domains.
+اسرق 300 نقطة من أحد أول 4 لاعبين. الكل بيعرف إنك سرقت، بس ما بيعرفوا من مين!|Steal 300 points from one of the top 4 players. Everyone knows you stole — but not from whom!
+يظهر لك السؤال التالي قبل الجميع بـ3 ثوانٍ، والكل بيعرف إنك بدأت قبلهم!|See the next question 3 seconds before everyone else — and everyone will know you started first!
+المتصفح منع نافذة الدخول، اسمح بالنوافذ المنبثقة وأعد المحاولة.|Your browser blocked the sign-in window. Allow pop-ups and try again.
+اختر مجالك والسؤال التالي منه، والجميع بيعرف إنه سؤال اختصاصك.|Pick your specialty — the next question comes from it, and everyone will know it's yours.
+أسئلة مكتوبة وعدّاد، والأسرع بالإجابة الصحيحة بياخد نقاط أكثر. بطاقات خاصة وتصفيات!|Typed answers against the clock — the fastest correct answer earns more points. Special cards and playoffs!
+أسئلة مكتوبة وعدّاد، والأسرع بالإجابة الصحيحة بياخد نقاط أكثر|Typed answers against the clock — the fastest correct answer earns more points
+هذا الحساب مرتبط بلاعب آخر. سجّل الخروج ثم ادخل به مباشرة.|This account is linked to another player. Sign out, then sign in with it directly.
+فعّل Google في Firebase: Authentication ← Sign-in method.|Enable Google in Firebase: Authentication → Sign-in method.
+فعّل Email/Password في Firebase: Authentication ← Sign-in method.|Enable Email/Password in Firebase: Authentication → Sign-in method.
+⚡ تم التفعيل! ستبدأ السؤال التالي قبل الجميع بـ3 ثوانٍ|⚡ Activated! You'll start the next question 3 seconds ahead of everyone
+لأمان حسابك: سجّل الخروج ثم ادخل مجدداً وأعد المحاولة.|For your security: sign out, sign in again, and retry.
+لا أصدقاء بعد. شارك كودك أو أضف أصدقاءك بكودهم.|No friends yet. Share your code or add friends by theirs.
+سجّل بحساب وأضف أصدقاء لتدعوهم مباشرة.|Sign in and add friends to invite them directly.
+سجّل بحساب Google وأضف أصدقاء لتدعوهم مباشرة.|Sign in with Google and add friends to invite them directly.
+تعذّر الحفظ، تأكد من تحديث قواعد Firebase. (|Couldn't save — make sure Firebase rules are updated. (
+أنشئ ملفك الشخصي أولاً من القائمة الرئيسية.|Create your profile first from the main menu.
+لا يوجد لاعب مناسب لاستخدام البطاقة الآن|No suitable player to use the card on right now
+يلزم لاعب واحد آخر على الأقل لبدء اللعبة|At least one more player is needed to start
+ بقلك «ريح معلم» — تفرّج على هذا السؤال| used “Rest Up” on you — just watch this question
+لا أصدقاء بعد. أضفهم من قائمة الأصدقاء.|No friends yet. Add them from the Friends menu.
+اختر من أول 4 لاعبين لتسرق منه 300 نقطة|Pick one of the top 4 players to steal 300 points from
+اللعبة تحت الصيانة حالياً، عد لاحقاً.|The game is under maintenance. Please come back later.
+سيتم حذف حسابك وملفك نهائياً. متابعة؟|Your account and profile will be permanently deleted. Continue?
+أضفني في تحدّي الأسئلة! كود الصداقة: |Add me on GG! Friend code: 
+الكود 6 خانات (أحرف إنجليزية وأرقام).|The code has 6 characters (letters and numbers).
+الرمز 6 خانات (أحرف إنجليزية وأرقام).|The code has 6 characters (letters and numbers).
+اختر لاعباً لإيقافه عن السؤال القادم|Pick a player to stop for the next question
+الإنجازات للمسجلين بحساب Google فقط.|Achievements are for registered players only.
+😴 لا يمكنك الإجابة على هذا السؤال|😴 You can't answer this question
+ مجالات. ألغِ مجالاً لتختار غيره.| categories. Remove one to pick another.
+اللعبة بدأت بالفعل في هذه الغرفة.|The game has already started in this room.
+⚠️ المتاح في المجالات المختارة |⚠️ Available in the selected categories: 
+هذه الغرفة غير موجودة أو انتهت.|This room doesn't exist or has ended.
+✓ تم الاختيار! ننتظر بدء السؤال|✓ Chosen! Waiting for the question to start
+تم تعليق حسابك من قبل الإدارة.|Your account has been suspended by the admins.
+تم إلغاء الطلب، أعد المحاولة.|Request cancelled, try again.
+بانتظار المضيف ليبدأ اللعبة…|Waiting for the host to start the game…
+ بدأ قبلكم! يظهر السؤال بعد | started before you! The question appears in 
+يلزم لاعب واحد آخر على الأقل|At least one more player is needed
+بانتظار المضيف لبدء النهائي…|Waiting for the host to start the final…
+تجهيز اللعبة وإنشاء الرابط ✨|Prepare game & create link ✨
+⌛ انتهى الوقت وخسرت البطاقة|⌛ Time's up — you lost the card
+انتهى وقت استخدام البطاقات|Card time is over
+هذا اللاعب صديقك بالفعل ✓|This player is already your friend ✓
+🃏 اختر بطاقتك (واحدة فقط)|🃏 Choose your card (one only)
+لا يوجد لاعب بهذا الكود.|No player has this code.
+السؤال التالي بعد لحظات…|Next question in a moment…
+شارك كودك ليضيفك أصدقاؤك|Share your code so friends can add you
+التالي: اختيار الفئات ←|Next: choose categories →
+اختر مجال السؤال القادم|Pick the category for the next question
+استخدمتها في هذه اللعبة|Used in this game
+⚡ أنت بدأت قبل الجميع!|⚡ You started before everyone!
+👀 أنت تشاهد هذه الجولة|👀 You're watching this round
+لا أصدقاء متصلين الآن.|No friends online right now.
+تم إغلاق نافذة الدخول.|The sign-in window was closed.
+⚠️ وصلت للحد الأقصى: |⚠️ Limit reached: 
+✗ غلط، جرّب مرة ثانية|✗ Wrong, try again
+اختر 6 مجالات لغرفة «|Choose 6 categories for room “
+🏆 تصفيات: أعلى 4 ثم 2|🏆 Playoffs: top 4 then top 2
+تعذّر تنفيذ العملية: |Couldn't complete the action: 
+بانتظار قرار المضيف…|Waiting for the host's decision…
+تعذّر تحميل الأصدقاء|Couldn't load friends
+✨ ألعاب جديدة قريباً|✨ New games coming soon
+انسخ الرابط يدوياً: |Copy the link manually: 
+رمز الغرفة (6 خانات)|Room code (6 characters)
+🔗 ربط حسابي بـGoogle|🔗 Link my account with Google
+🎯 سؤال الاختصاص لـ |🎯 Specialty question for 
+🎲 إعادة بفئات جديدة|🎲 Replay with new categories
+ فعّل بطاقة «سرقة»!| activated the “Steal” card!
+تعذّر تفعيل البطاقة|Couldn't activate the card
+🏅 المتأهلون للنهائي|🏅 Finalists
+🔁 إعادة بنفس الفئات|🔁 Replay with the same categories
+انتهى وقت الاستخدام|Time to use is over
+كود صديقك (6 خانات)|Your friend's code (6 characters)
+✓ أجبت إجابة صحيحة|✓ You answered correctly
+مثلاً: سهرة الشباب|e.g. Friends night
+الانضمام برمز غرفة|Join with a room code
+إزالة هذا الصديق؟|Remove this friend?
+📩 طلبات الصداقة (|📩 Friend requests (
+القائمة الرئيسية|Main menu
+تم إرسال الطلب ✓|Request sent ✓
+✨ إنشاء ملف شخصي|✨ Create a profile
+تم إلغاء الغرفة.|The room was cancelled.
+ · أيام النشاط: | · Active days: 
+إرسال طلب صداقة|Send friend request
+حظر هذا اللاعب؟|Block this player?
+🎯 تحدّي الأسئلة|🎯 GG Questions
+🥉 المركز الثالث|🥉 3rd place
+🎮 قائمة الألعاب|🎮 Games
+تم نسخ الرابط ✓|Link copied ✓
+🥈 المركز الثاني|🥈 2nd place
+الإجابة الصحيحة|Correct answer
+ ثانية لكل سؤال| seconds per question
+ابدأ النهائي ▶️|Start the final ▶️
+ماذا تريد الآن؟|What now?
+مشاركة الرابط 📤|Share link 📤
+تعذّر الاختيار|Couldn't choose
+اسمك في اللعبة|Your in-game name
+ابدأ اللعبة ▶️|Start game ▶️
+🥇 المركز الأول|🥇 1st place
+§NL§رمز الغرفة: |§NL§Room code: 
+🚪 تسجيل الخروج|🚪 Sign out
+✏️ تعديل الملف|✏️ Edit profile
+✓ إجابة صحيحة!|✓ Correct!
+مشاركة الكود 📤|Share code 📤
+تعذّر تحميل QR|Couldn't load QR
+🔥 أيام متتالية|🔥 Day streak
+هذا كودك أنت 😄|That's your own code 😄
+📨 دعوة أصدقاء|📨 Invite friends
+صراع الإجابات|Answer Clash
+🆔 كود الصداقة|🆔 Friend code
+المتابعة كضيف|Continue as guest
+تحدّي الأسئلة|GG Questions
+👤 ملفي الشخصي|👤 My profile
+تعذّر التحميل|Couldn't load
+استخدم الآن ⚡|Use now ⚡
+تعذّر الإرسال|Couldn't send
+جارٍ الاتصال…|Connecting…
+جارٍ التحميل…|Loading…
+تعذّر البحث: |Search failed: 
+🚪 إنشاء غرفة|🚪 Create room
+🗑️ حذف حسابي|🗑️ Delete my account
+إنشاء غرفة ←|Create room →
+إلغاء الغرفة|Cancel room
+تمت الدعوة ✓|Invited ✓
+ يدعوك إلى «| invites you to “
+اكتب إجابتك…|Type your answer…
+أفضل سلسلة: |Best streak: 
+➕ إضافة صديق|➕ Add a friend
+مدة كل سؤال|Time per question
+🤝 أصدقائي (|🤝 My friends (
+اختر شخصيتك|Choose your character
+مجالات أخرى|Other categories
+عدد الأسئلة|Number of questions
+ — المجال: | — Category: 
+👤 أنشئ ملفك|👤 Create your profile
+حساب Google|Google account
+ بدأ قبلكم!| started before you!
+مرحباً بك 👋|Welcome 👋
+اللاعبون: |Players: 
+تخطّي الآن|Skip for now
+النهائي · |Final · 
+👥 اللاعبون|👥 Players
+رمز الغرفة|Room code
+مرحباً بك!|Welcome!
+تم النسخ ✓|Copied ✓
+اسم الغرفة|Room name
+👥 الأصدقاء|👥 Friends
+🏆 إنجازاتي|🏆 My achievements
+حدث خطأ: |An error occurred: 
+قبول طلبه|Accept request
+ سؤال فقط| questions only
+تصفيات · |Playoffs · 
+🎲 عشوائي|🎲 Random
+⏳ اللوبي|⏳ Lobby
+الفائز: |Winner: 
+انضمام ✨|Join ✨
+الاختصاص|Specialty
+ريح معلم|Rest Up
+🃏 بطاقتك|🃏 Your card
+ سؤال · | questions · 
+قبل الكل|First Mover
+المحدد: |Selected: 
+ من 6| of 6
+الألعاب|Games
+تعادل: |Tie: 
+السادس|6th
+الخامس|5th
+التاسع|9th
+كودك: |Your code: 
+السابع|7th
+انضمام|Join
+الرابع|4th
+الثالث|3rd
+العاشر|10th
+النقاط|Points
+الثامن|8th
+الثاني|2nd
+ (أنت)| (you)
+تعذّر|Failed
+الاسم|Name
+ثانية|seconds
+إرسال|Send
+ سؤال| questions
+إزالة|Remove
+ نقطة| pts
+الأول|1st
+حفظ ✓|Save ✓
+انضم|Join
+لاعب|Player
+دعوة|Invite
+غرفة|Room
+خروج|Exit
+رجوع|Back
+صديق|Friend
+اسمك|Your name
+قبول|Accept
+سرقة|Steal
+رفض|Decline
+بحث|Search
+ و | & 
+حظر|Block
+ضيف|Guest
+ ث| s
+، |, 
+؟|?
+ابدأ اللعب مع أصدقائك|Play with your friends
+انضم بكود|Join by code
+اكتب رمز الغرفة اللي أرسله لك صديقك|Enter the room code your friend sent you
+الانضمام لغرفة|Join a room
+الأصدقاء|Friends
+الملف الشخصي|Profile
+الإنجازات|Achievements
+المتجر|Store
+قريباً|Soon
+أهلاً بك في GG|Welcome to GG
+تسجيل الدخول|Sign in
+إنشاء حساب|Create account
+إنشاء الحساب|Create account
+البريد الإلكتروني|Email
+كلمة المرور|Password
+نسيت كلمة المرور؟|Forgot password?
+الدخول بحساب Google|Continue with Google
+خيارات دخول أخرى|Other sign-in options
+الضيف ما بيحفظ إنجازاته ولا بيقدر يضيف أصدقاء.|Guests can't save achievements or add friends.
+اكتب البريد وكلمة المرور.|Enter your email and password.
+اكتب بريدك أولاً.|Enter your email first.
+أرسلنا لك رابط إعادة التعيين على بريدك.|We sent a reset link to your email.
+البريد الإلكتروني غير صالح.|Invalid email address.
+هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول.|This email is already registered — try signing in.
+كلمة المرور ضعيفة (6 أحرف على الأقل).|Weak password (at least 6 characters).
+البريد أو كلمة المرور غير صحيحة.|Incorrect email or password.
+محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.|Too many attempts — wait a bit and retry.
+تعذّر الاتصال بالإنترنت.|Network error.
+متصل|Online
+🎖️ الأوسمة|🎖️ Badges
+أول لعبة|First game
+العب لعبة واحدة|Play one game
+أول فوز|First win
+احصل على المركز الأول|Reach 1st place
+لاعب منتظم|Regular
+العب 10 ألعاب|Play 10 games
+بطل|Champion
+10 انتصارات|10 wins
+ألف نقطة|1,000 points
+اجمع 1000 نقطة|Collect 1,000 points
+عشرة آلاف|10,000 points
+اجمع 10000 نقطة|Collect 10,000 points
+ثلاثة أيام|3-day streak
+3 أيام متتالية|3 days in a row
+أسبوع كامل|Full week
+7 أيام متتالية|7 days in a row
+اجتماعي|Social
+أضف صديقاً|Add a friend
+سجّل بحساب لتجمع الأوسمة.|Sign in to collect badges.
+عملاتك|Your coins
+🧑 الشخصيات|🧑 Characters
+🖼️ الإطارات|🖼️ Frames
+🎨 الثيمات|🎨 Themes
+🔊 الأصوات|🔊 Sounds
+عادي|Common
+نادر|Rare
+ملحمي|Epic
+أسطوري|Legendary
+ديناصور|Dino
+تنين|Dragon
+ساحر|Wizard
+روبوت|Robot
+فضائي|Alien
+نينجا|Ninja
+مصاص|Vampire
+محارب|Warrior
+المتجر قيد التجهيز، قريباً تقدر تكسب عملات وتشتري شخصيات وإطارات وثيمات!|The store is under construction — soon you'll earn coins and buy characters, frames and themes!
+⚙️ الإعدادات|⚙️ Settings
+🎨 المظهر|🎨 Appearance
+☀️ فاتح|☀️ Light
+🌙 داكن|🌙 Dark
+🔄 تلقائي|🔄 Auto
+🌐 اللغة|🌐 Language
+🟢 حالتي|🟢 My status
+أظهر كغير متصل|Appear offline
+🔊 الصوت|🔊 Sound
+تشغيل|On
+كتم|Mute
+🔑 الانضمام لغرفة|🔑 Join a room
+🏆 الإنجازات|🏆 Achievements
+🛒 المتجر|🛒 Store
+🎮 الألعاب|🎮 Games
+المركز الأول|1st place
+المركز الثاني|2nd place
+المركز الثالث|3rd place`.split('\n').map(l=>{const i=l.lastIndexOf('|');return [l.slice(0,i).replace(/§NL§/g,'\n'),l.slice(i+1).replace(/§NL§/g,'\n')]}).sort((a,b)=>b[0].length-a[0].length);
+function tr(s){if(LANG!=='en'||typeof s!=='string')return s;for(const [a,e] of DICT){if(s.includes(a))s=s.split(a).join(e)}return s}
+let PREFS={th:'auto',lg:'ar',inv:false};
+function loadLocalPrefs(){try{Object.assign(PREFS,JSON.parse(localStorage.getItem('gg_prefs')||'{}'));LANG=PREFS.lg||'ar'}catch(e){}}
+function savePrefs(){try{localStorage.setItem('gg_prefs',JSON.stringify(PREFS))}catch(e){}if(UID)set(ref(db,'users/'+UID+'/prefs'),{th:PREFS.th,lg:PREFS.lg,inv:!!PREFS.inv}).catch(()=>{})}
+async function loadPrefs(){try{const p=(await get(ref(db,'users/'+UID+'/prefs'))).val();if(p){Object.assign(PREFS,p);LANG=PREFS.lg||LANG;applyTheme();applyLang();try{localStorage.setItem('gg_prefs',JSON.stringify(PREFS))}catch(e){}}}catch(e){}}
+function applyTheme(){const r=document.documentElement;if(!r)return;if(PREFS.th==='light'||PREFS.th==='dark')r.setAttribute('data-theme',PREFS.th);else r.removeAttribute('data-theme')}
+function applyLang(){const r=document.documentElement;if(r){r.lang=LANG;r.dir=LANG==='en'?'ltr':'rtl'}const b=document.getElementById('lgb');if(b)b.textContent=LANG==='en'?'ع':'EN'}
+function setLang(l){LANG=l;PREFS.lg=l;applyLang();savePrefs();if(R.id&&R.view){R.view=null;render()}else if(SCR==='friends')friendsScreen();else home()}
+function confetti(n){
+  if(!document.body)return;const box=document.createElement('div');box.className='confetti';
+  for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=(Math.random()*100)+'%';p.style.background='hsl('+Math.floor(Math.random()*360)+',90%,60%)';p.style.animationDelay=(Math.random()*.6)+'s';p.style.setProperty('--dx',((Math.random()-.5)*40)+'vw');p.style.setProperty('--r',Math.floor(Math.random()*720)+'deg');box.append(p)}
+  document.body.append(box);setTimeout(()=>box.remove(),3600);
+}
+function countUp(elm,from,to,suffix){
+  if(typeof requestAnimationFrame!=='function')return;
+  const t0=performance.now(),d=700,step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));elm.textContent=tr(v+' نقطة'+suffix);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+}
 const LIB={
 "ثقافة عامة":[["ما عاصمة الأردن؟",["عمان"]],["ما أكبر كوكب في المجموعة الشمسية؟",["المشتري"]],["كم عدد أيام الأسبوع؟",["7","سبعة"]]],
 "جغرافيا":[["ما أطول نهر في العالم؟",["النيل"]],["ما عاصمة مصر؟",["القاهرة"]],["ما أكبر قارة في العالم؟",["آسيا"]]],
@@ -126,7 +480,7 @@ const LIB={
 };
 const FL=[["🇯🇴","الأردن"],["🇸🇦","السعودية","المملكة العربية السعودية"],["🇪🇬","مصر"],["🇵🇸","فلسطين"],["🇱🇧","لبنان"],["🇸🇾","سوريا","سورية"],["🇮🇶","العراق"],["🇰🇼","الكويت"],["🇶🇦","قطر"],["🇦🇪","الإمارات","الإمارات العربية المتحدة"],["🇴🇲","عمان","سلطنة عمان"],["🇲🇦","المغرب"],["🇩🇿","الجزائر"],["🇹🇳","تونس"],["🇱🇾","ليبيا"],["🇸🇩","السودان"],["🇹🇷","تركيا"],["🇫🇷","فرنسا"],["🇩🇪","ألمانيا"],["🇮🇹","إيطاليا"],["🇪🇸","إسبانيا"],["🇬🇧","بريطانيا","إنجلترا","المملكة المتحدة"],["🇺🇸","أمريكا","الولايات المتحدة","الولايات المتحدة الأمريكية"],["🇧🇷","البرازيل"],["🇦🇷","الأرجنتين"],["🇯🇵","اليابان"],["🇨🇳","الصين"],["🇮🇳","الهند"],["🇷🇺","روسيا"],["🇨🇦","كندا"]];
 LIB["أعلام الدول"]=FL.map(f=>["ما اسم هذه الدولة؟",f.slice(1),f[0]]);
-const mk=(t,a,b)=>t.split('؛').map(s=>{const p=s.split('|');return [a+p[0]+b,p.slice(1)]});
+const mk=(t,a,b)=>t.split('؛').map(s=>{const z=s.split('^'),p=z[0].split('|'),o=[a+p[0]+b,p.slice(1)];if(z[1]){const e=z[1].split('|');o[3]=e[0];o[4]=e.slice(1)}return o});
 const mp=(t,q)=>t.split('؛').map(s=>{const p=s.split('|');return [q,p.slice(1),p[0]]});
 LIB["عواصم"]=mk(`السعودية|الرياض؛مصر|القاهرة؛فلسطين|القدس|رام الله؛لبنان|بيروت؛سوريا|دمشق؛العراق|بغداد؛الكويت|الكويت|مدينة الكويت؛قطر|الدوحة؛الإمارات|أبوظبي|أبو ظبي؛عمان|مسقط؛المغرب|الرباط؛الجزائر|الجزائر|مدينة الجزائر؛تونس|تونس؛ليبيا|طرابلس؛السودان|الخرطوم؛اليمن|صنعاء؛تركيا|أنقرة؛فرنسا|باريس؛ألمانيا|برلين؛إيطاليا|روما؛إسبانيا|مدريد؛بريطانيا|لندن؛أمريكا|واشنطن|واشنطن العاصمة؛اليابان|طوكيو؛الصين|بكين؛الهند|نيودلهي|دلهي؛روسيا|موسكو؛كندا|أوتاوا؛البرازيل|برازيليا؛الأرجنتين|بوينس آيرس|بوينس ايرس|بيونس آيرس`,"ما عاصمة ","؟");
 LIB["حيوانات"]=mp(`🦁|أسد؛🐘|فيل؛🐪|جمل؛🐎|حصان؛🐄|بقرة؛🐑|خروف|غنم|كبش؛🐐|ماعز|عنزة؛🐓|ديك؛🐕|كلب؛🐈|قطة|قط؛🐇|أرنب؛🐒|قرد؛🦒|زرافة؛🐊|تمساح؛🐍|ثعبان|أفعى|حية؛🐢|سلحفاة|سلحفاه؛🐬|دلفين؛🦈|قرش؛🐙|أخطبوط؛🐧|بطريق؛🦅|نسر|عقاب؛🦉|بومة؛🦇|خفاش|وطواط؛🐺|ذئب؛🦊|ثعلب؛🐻|دب؛🐼|باندا؛🦓|حمار وحشي|زيبرا؛🦍|غوريلا|غوريلا؛🦘|كنغر`,"ما هذا الحيوان؟");
@@ -156,6 +510,9 @@ LIB["التمريض"]=mk(`ما الجهاز الذي يقيس ضغط الدم؟|
 LIB["أنواع اللحوم"]=mk(`ما اسم لحم الخروف الصغير؟|الحمل|حمل؛ما اسم لحم البقر الصغير؟|العجل|عجل|لحم العجل؛ما اسم لحم الماعز؟|الماعز|ماعز|لحم الماعز|الجدي؛ما اسم اللحم المأخوذ من الإبل؟|الجمل|لحم الجمل|لحم الإبل|الإبل|إبل؛ما اسم أنعم قطعة في لحم البقر؟|الفيليه|فيليه|الفيلية|فيليه البقر؛ما اسم شريحة اللحم المشهورة التي فيها عظمة على شكل حرف T؟|تي بون|t bone|تيبون|ستيك تي بون؛ما اسم اللحم المفروم المتبل المشوي على الأسياخ؟|الكباب|كباب|الكفتة|كفتة؛ما اسم اللحم المقطع مكعبات ويشوى على سيخ؟|الشيش كباب|شيش كباب|الشيش|شيش|التكة|تكة|الشقف|شقف؛ما اسم اللحم المجفف المتبل بالثوم والحلبة؟|البسطرمة|بسطرمة|الباستورما|باستورما؛ما اسم عضو الذبيحة الغني بالحديد والمعروف بالكبدة؟|الكبد|كبدة|الكبدة؛ما اسم الجزء الدهني من ذيل الخروف؟|الألية|ألية|اللية|لية|الالية؛ما اسم الطائر الذي يؤكل عادة في عيد الشكر الأمريكي؟|الديك الرومي|ديك رومي|الرومي|رومي؛ما اسم الأكلة اليمنية والسعودية التي يُطبخ فيها اللحم والأرز في حفرة تحت الأرض؟|المندي|مندي|المضبي|مضبي|المظبي|مظبي؛ما نوع اللحم الذي يُسمى اللحم الأبيض؟|الدجاج|السمك|الديك الرومي|الدواجن|لحم الدجاج|لحم السمك؛ما الحيوان الذي نحصل منه على لحم الضأن؟|الخروف|الغنم|الضأن|النعجة|الحمل؛ما الحيوان الذي نحصل منه على لحم البقر؟|البقر|البقرة|الثور|العجل؛ما اسم قطعة لحم الغنم المأخوذة من الأضلاع؟|الريش|ريش|الأضلاع|ريش الغنم|الريب؛ما اسم اللحم المطحون بالمفرمة؟|المفروم|مفروم|اللحم المفروم|لحم مفروم|الفرمة|فرمة؛ما اسم اللحم الذي يؤخذ من أحشاء الذبيحة الداخلية؟|الأحشاء|أحشاء|اللحوم العضوية|الأعضاء|الكبد|الكلاوي؛ما اسم قطعة الدجاج الأقل دهوناً؟|الصدر|صدر الدجاج|صدر|الصدور؛ما اسم أجنحة الدجاج بالإنجليزية الشائعة في المطاعم؟|وينغز|wings|ونغز|الأجنحة|أجنحة؛ما اسم السندويتش المصنوع من قطعة لحم مفروم مستديرة بين خبزتين؟|البرغر|برغر|همبرغر|هامبرغر|برجر|همبرجر؛ما اسم اللحم الأكثر ذبحاً في عيد الأضحى؟|الخروف|الغنم|الضأن|الأضحية|الماعز|البقر؛ما اسم السمك الأحمر الغني بالأوميغا 3 الذي يؤكل مدخناً؟|السلمون|سلمون|سالمون|السالمون؛ما اسم القشريات الوردية الصغيرة التي تؤكل مقلية أو مشوية؟|الروبيان|الجمبري|ربيان|روبيان|جمبري|القريدس؛ما اسم الدجاجة الصغيرة المشوية الشهيرة في الأكل الشامي؟|فروج|الفروج|فاروج|الفاروج|فروج مشوي؛ما اسم الطائر المائي الذي يُشوى في بكين ويؤكل مع الفطائر؟|البط|بط|بط بكين|البط المشوي؛ما اسم قطعة الستيك المشهورة التي تؤخذ من ضلع البقر؟|ريب آي|ribeye|ريب اي|الريب آي؛ما اسم لحم البقر الياباني الفاخر ذي الدهن المتغلغل والأغلى ثمناً؟|واغيو|wagyu|الواغيو|واجيو؛ما اسم اللحوم المأخوذة من البحر؟|الأسماك|السمك|المأكولات البحرية|اللحوم البحرية|مأكولات بحرية`,"","");
 LIB["أنواع السيارات"]=mk(`ما اسم السيارة العائلية ذات الأربعة أبواب وصندوق خلفي منفصل؟|السيدان|سيدان|sedan؛ما اسم السيارة الرياضية ذات البابين؟|الكوبيه|كوبيه|coupe|كوبي؛ما اسم السيارة الكبيرة ذات الدفع الرباعي؟|الجيب|جيب|الدفع الرباعي|suv|دفع رباعي؛ما اسم السيارة التي يمكن فتح سقفها كاملاً؟|المكشوفة|مكشوفة|كابريو|كونفرتبل|convertible|سيارة مكشوفة؛ما اسم السيارة الصغيرة التي يفتح بابها الخلفي من الأعلى؟|الهاتشباك|هاتشباك|hatchback|هاتش باك؛ما اسم السيارة المخصصة لنقل البضائع ولها صندوق خلفي مفتوح؟|البيك أب|بيك أب|بيكاب|pickup|بيك اب؛ما اسم السيارة العائلية الكبيرة التي تتسع لسبعة ركاب؟|الميني فان|ميني فان|مينيفان|minivan|فان؛ما اسم السيارة التي تعمل بالكهرباء فقط؟|الكهربائية|سيارة كهربائية|ev|السيارة الكهربائية|كهربائية؛ما اسم السيارة التي تجمع بين محرك البنزين والكهرباء؟|الهجينة|هجينة|هايبرد|hybrid|سيارة هجينة؛ما اسم السيارات المصممة للطرق الوعرة؟|الدفع الرباعي|4x4|الجيب|جيب|الأوف رود|اوف رود|off road؛ما اسم القطعة التي يمسكها السائق لتوجيه السيارة؟|المقود|الدركسيون|دركسيون|الدريكسيون|الستيرنغ|ستيرنغ|عجلة القيادة؛ما اسم القطع التي تخفف صدمات الطريق في السيارة؟|المساعدات|مساعدات|ممتص الصدمات|ممتصات الصدمات|الممتصات|الشوكات؛ما اسم الوسادة التي تنتفخ في السيارة عند الحوادث؟|الوسادة الهوائية|الايرباق|الأيرباق|الإيرباق|airbag|وسادة هوائية|ايرباق؛ما اسم الحزام الذي يربط السائق بالمقعد للأمان؟|حزام الأمان|الحزام|حزام|حزام السلامة؛ما نوع الوقود الذي تعمل به أغلب السيارات الصغيرة؟|البنزين|بنزين؛ما اسم الوقود الأثقل الذي تعمل به الشاحنات؟|الديزل|السولار|ديزل|سولار؛ما اسم عداد السرعة في السيارة بالإنجليزية؟|سبيدوميتر|speedometer|عداد السرعة؛ما اسم الإطار الاحتياطي في السيارة بالعامية؟|الاستبن|استبن|الستبني|ستبني|العجلة الاحتياطية|الإطار الاحتياطي؛ما اسم قطعة الحماية الأمامية الصلبة التي تمتص الاصطدام؟|الصدام|صدام|الدعامة|البمبر|بمبر؛ما اسم الزجاجة التي نملؤها بالماء لتنظيف الزجاج الأمامي؟|ماء الزجاج|ماء المساحات|مياه المساحات|ماء الواقي|الماء؛ما اسم الشركة التي تصنع سيارة موستنج الأمريكية؟|فورد|ford؛ما اسم الشركة التي تنتج سيارة كورولا وكامري؟|تويوتا|toyota؛ما اسم الشركة التي تنتج سيارة سيفيك وأكورد؟|هوندا|honda؛ما اسم الشركة الألمانية التي تنتج سيارة غولف وباسات؟|فولكس فاجن|فولكسفاجن|فولكسفاغن|فولكس واجن|فولكس|volkswagen|vw؛ما اسم الشركة الكورية التي تنتج سيارة النترا وسوناتا؟|هيونداي|هيوندي|هونداي|hyundai؛ما اسم الشركة الكورية التي تنتج سيارة سبورتاج وبيكانتو؟|كيا|kia؛ما اسم الشركة الأمريكية التي تنتج سيارة ماليبو وسيلفرادو؟|شيفروليه|شيفرولية|شفروليه|شيفرولت|chevrolet؛ما اسم الشركة اليابانية التي تنتج سيارة باترول وسنترا وقشقاي؟|نيسان|nissan؛ما اسم الشركة اليابانية التي تنتج سيارة مازدا 3؟|مازدا|mazda؛ما اسم الشركة الفرنسية التي تنتج سيارة ميغان وكليو؟|رينو|renault`,"","");
 LIB["القانون"]=mk(`ما اسم الشخص الذي يترافع عن موكله أمام المحكمة؟|المحامي|محامي؛ما اسم الشخص الذي يصدر الحكم في القضية؟|القاضي|قاضي؛ما اسم المكان الذي تُنظر فيه القضايا؟|المحكمة|محكمة؛ما اسم الشخص الذي يرفع الدعوى؟|المدعي|مدعي؛ما اسم الشخص الذي تُرفع عليه الدعوى المدنية؟|المدعى عليه|مدعى عليه|المدعي عليه؛ما اسم الشخص الذي يشهد بما رآه أو سمعه في القضية؟|الشاهد|شاهد؛ما اسم الوثيقة المكتوبة بين طرفين لتنظيم التزاماتهما؟|العقد|عقد؛ما اسم أعلى قانون في الدولة؟|الدستور|دستور؛ما اسم السلطة التي تضع القوانين؟|السلطة التشريعية|التشريعية|البرلمان|المجلس التشريعي|مجلس الأمة؛ما اسم السلطة التي تنفذ القوانين؟|السلطة التنفيذية|التنفيذية|الحكومة؛ما اسم السلطة التي تفصل في النزاعات؟|السلطة القضائية|القضائية|القضاء؛ما اسم الحكم الذي لا يقبل الطعن؟|القطعي|الحكم القطعي|حكم قطعي|النهائي|حكم نهائي|المبرم|مبرم؛ما اسم الورقة التي يوكل بها شخص غيره للتصرف باسمه؟|الوكالة|وكالة|التوكيل|توكيل؛ما اسم الشخص المخول بتوثيق العقود الرسمية؟|كاتب العدل|الكاتب العدل|موثق|الموثق؛ما اسم الحكم الذي يصدر حين لا يحضر المتهم؟|الحكم الغيابي|غيابي|حكم غيابي|الغيابي؛ما اسم الإجراء الذي يُعترض به على الحكم أمام محكمة أعلى؟|الاستئناف|استئناف|الطعن|طعن؛ما اسم الجريمة التي يأخذ فيها شخص مال غيره خفية؟|السرقة|سرقة؛ما اسم أخذ مال الغير بالتهديد أو القوة المسلحة؟|السطو|سطو|السطو المسلح|السلب|النهب؛ما اسم الخداع للحصول على مال أو منفعة؟|الاحتيال|احتيال|النصب|نصب؛ما اسم الشهادة الكاذبة أمام المحكمة؟|شهادة الزور|الزور|شهادة زور|زور؛ما اسم المدة التي يسقط بعدها الحق في رفع الدعوى؟|التقادم|تقادم|مرور الزمن|مدة التقادم؛ما اسم المحكمة التي تنظر في الطلاق والنفقة والحضانة؟|محكمة الأحوال الشخصية|الأحوال الشخصية|المحكمة الشرعية|الشرعية|محكمة الأسرة|الأسرة؛ما اسم الورقة التي تُرسل للشخص لإعلامه بموعد الجلسة؟|التبليغ|تبليغ|مذكرة تبليغ|مذكرة حضور|التبليغات؛ما اسم الأمر الذي يصدره القاضي لتوقيف شخص مطلوب؟|مذكرة توقيف|مذكرة قبض|مذكرة|مذكرة القبض|توقيف؛ما اسم العقوبة المالية التي تُفرض على المخالف؟|الغرامة|غرامة؛ما اسم العقوبة التي يُحرم فيها المحكوم من حريته لمدة محددة؟|السجن|سجن|الحبس|حبس؛ما الأصل في المتهم حتى تثبت إدانته؟|البراءة|براءة|بريء|الأصل البراءة؛ما اسم المبلغ الذي يدفعه المتسبب في الضرر للمتضرر؟|التعويض|تعويض|الضمان؛ما اسم حل النزاع خارج المحكمة بحكم شخص محايد يتفق عليه الطرفان؟|التحكيم|تحكيم|الوساطة|وساطة|الصلح|صلح؛ما اسم الوثيقة التي تثبت ملكية الأرض أو العقار؟|سند التسجيل|سند الملكية|الطابو|طابو|سند الطابو|صك الملكية|الصك|صك|سند|وثيقة الملكية`,"","");
+LIB["أعلام الدول"]=[["ما اسم هذه الدولة؟",["الأردن"],"🇯🇴","Which country does this flag belong to?",["Jordan"]],["ما اسم هذه الدولة؟",["السعودية","المملكة العربية السعودية"],"🇸🇦","Which country does this flag belong to?",["Saudi Arabia","KSA"]],["ما اسم هذه الدولة؟",["مصر"],"🇪🇬","Which country does this flag belong to?",["Egypt"]],["ما اسم هذه الدولة؟",["فلسطين"],"🇵🇸","Which country does this flag belong to?",["Palestine"]],["ما اسم هذه الدولة؟",["لبنان"],"🇱🇧","Which country does this flag belong to?",["Lebanon"]],["ما اسم هذه الدولة؟",["سوريا","سورية"],"🇸🇾","Which country does this flag belong to?",["Syria"]],["ما اسم هذه الدولة؟",["العراق"],"🇮🇶","Which country does this flag belong to?",["Iraq"]],["ما اسم هذه الدولة؟",["الكويت"],"🇰🇼","Which country does this flag belong to?",["Kuwait"]],["ما اسم هذه الدولة؟",["قطر"],"🇶🇦","Which country does this flag belong to?",["Qatar"]],["ما اسم هذه الدولة؟",["الإمارات","الإمارات العربية المتحدة"],"🇦🇪","Which country does this flag belong to?",["UAE","United Arab Emirates","Emirates"]],["ما اسم هذه الدولة؟",["عمان","سلطنة عمان"],"🇴🇲","Which country does this flag belong to?",["Oman"]],["ما اسم هذه الدولة؟",["البحرين"],"🇧🇭","Which country does this flag belong to?",["Bahrain"]],["ما اسم هذه الدولة؟",["اليمن"],"🇾🇪","Which country does this flag belong to?",["Yemen"]],["ما اسم هذه الدولة؟",["المغرب"],"🇲🇦","Which country does this flag belong to?",["Morocco"]],["ما اسم هذه الدولة؟",["الجزائر"],"🇩🇿","Which country does this flag belong to?",["Algeria"]],["ما اسم هذه الدولة؟",["تونس"],"🇹🇳","Which country does this flag belong to?",["Tunisia"]],["ما اسم هذه الدولة؟",["ليبيا"],"🇱🇾","Which country does this flag belong to?",["Libya"]],["ما اسم هذه الدولة؟",["السودان"],"🇸🇩","Which country does this flag belong to?",["Sudan"]],["ما اسم هذه الدولة؟",["موريتانيا"],"🇲🇷","Which country does this flag belong to?",["Mauritania"]],["ما اسم هذه الدولة؟",["الصومال"],"🇸🇴","Which country does this flag belong to?",["Somalia"]],["ما اسم هذه الدولة؟",["جيبوتي"],"🇩🇯","Which country does this flag belong to?",["Djibouti"]],["ما اسم هذه الدولة؟",["جزر القمر"],"🇰🇲","Which country does this flag belong to?",["Comoros"]],["ما اسم هذه الدولة؟",["فرنسا"],"🇫🇷","Which country does this flag belong to?",["France"]],["ما اسم هذه الدولة؟",["ألمانيا"],"🇩🇪","Which country does this flag belong to?",["Germany"]],["ما اسم هذه الدولة؟",["إيطاليا"],"🇮🇹","Which country does this flag belong to?",["Italy"]],["ما اسم هذه الدولة؟",["إسبانيا"],"🇪🇸","Which country does this flag belong to?",["Spain"]],["ما اسم هذه الدولة؟",["بريطانيا","المملكة المتحدة","إنجلترا"],"🇬🇧","Which country does this flag belong to?",["United Kingdom","UK","Britain","England","Great Britain"]],["ما اسم هذه الدولة؟",["البرتغال"],"🇵🇹","Which country does this flag belong to?",["Portugal"]],["ما اسم هذه الدولة؟",["هولندا"],"🇳🇱","Which country does this flag belong to?",["Netherlands","Holland"]],["ما اسم هذه الدولة؟",["بلجيكا"],"🇧🇪","Which country does this flag belong to?",["Belgium"]],["ما اسم هذه الدولة؟",["سويسرا"],"🇨🇭","Which country does this flag belong to?",["Switzerland"]],["ما اسم هذه الدولة؟",["النمسا"],"🇦🇹","Which country does this flag belong to?",["Austria"]],["ما اسم هذه الدولة؟",["السويد"],"🇸🇪","Which country does this flag belong to?",["Sweden"]],["ما اسم هذه الدولة؟",["النرويج"],"🇳🇴","Which country does this flag belong to?",["Norway"]],["ما اسم هذه الدولة؟",["الدنمارك"],"🇩🇰","Which country does this flag belong to?",["Denmark"]],["ما اسم هذه الدولة؟",["فنلندا"],"🇫🇮","Which country does this flag belong to?",["Finland"]],["ما اسم هذه الدولة؟",["أيرلندا","إيرلندا"],"🇮🇪","Which country does this flag belong to?",["Ireland"]],["ما اسم هذه الدولة؟",["آيسلندا","أيسلندا"],"🇮🇸","Which country does this flag belong to?",["Iceland"]],["ما اسم هذه الدولة؟",["بولندا"],"🇵🇱","Which country does this flag belong to?",["Poland"]],["ما اسم هذه الدولة؟",["التشيك"],"🇨🇿","Which country does this flag belong to?",["Czechia","Czech Republic"]],["ما اسم هذه الدولة؟",["سلوفاكيا"],"🇸🇰","Which country does this flag belong to?",["Slovakia"]],["ما اسم هذه الدولة؟",["المجر","هنغاريا"],"🇭🇺","Which country does this flag belong to?",["Hungary"]],["ما اسم هذه الدولة؟",["رومانيا"],"🇷🇴","Which country does this flag belong to?",["Romania"]],["ما اسم هذه الدولة؟",["بلغاريا"],"🇧🇬","Which country does this flag belong to?",["Bulgaria"]],["ما اسم هذه الدولة؟",["اليونان"],"🇬🇷","Which country does this flag belong to?",["Greece"]],["ما اسم هذه الدولة؟",["تركيا"],"🇹🇷","Which country does this flag belong to?",["Turkey","Turkiye"]],["ما اسم هذه الدولة؟",["روسيا"],"🇷🇺","Which country does this flag belong to?",["Russia"]],["ما اسم هذه الدولة؟",["أوكرانيا"],"🇺🇦","Which country does this flag belong to?",["Ukraine"]],["ما اسم هذه الدولة؟",["بيلاروسيا"],"🇧🇾","Which country does this flag belong to?",["Belarus"]],["ما اسم هذه الدولة؟",["صربيا"],"🇷🇸","Which country does this flag belong to?",["Serbia"]],["ما اسم هذه الدولة؟",["كرواتيا"],"🇭🇷","Which country does this flag belong to?",["Croatia"]],["ما اسم هذه الدولة؟",["البوسنة والهرسك","البوسنة"],"🇧🇦","Which country does this flag belong to?",["Bosnia and Herzegovina","Bosnia"]],["ما اسم هذه الدولة؟",["ألبانيا"],"🇦🇱","Which country does this flag belong to?",["Albania"]],["ما اسم هذه الدولة؟",["مقدونيا الشمالية","مقدونيا"],"🇲🇰","Which country does this flag belong to?",["North Macedonia","Macedonia"]],["ما اسم هذه الدولة؟",["سلوفينيا"],"🇸🇮","Which country does this flag belong to?",["Slovenia"]],["ما اسم هذه الدولة؟",["ليتوانيا"],"🇱🇹","Which country does this flag belong to?",["Lithuania"]],["ما اسم هذه الدولة؟",["لاتفيا"],"🇱🇻","Which country does this flag belong to?",["Latvia"]],["ما اسم هذه الدولة؟",["إستونيا"],"🇪🇪","Which country does this flag belong to?",["Estonia"]],["ما اسم هذه الدولة؟",["مالطا"],"🇲🇹","Which country does this flag belong to?",["Malta"]],["ما اسم هذه الدولة؟",["قبرص"],"🇨🇾","Which country does this flag belong to?",["Cyprus"]],["ما اسم هذه الدولة؟",["لوكسمبورغ"],"🇱🇺","Which country does this flag belong to?",["Luxembourg"]],["ما اسم هذه الدولة؟",["الصين"],"🇨🇳","Which country does this flag belong to?",["China"]],["ما اسم هذه الدولة؟",["اليابان"],"🇯🇵","Which country does this flag belong to?",["Japan"]],["ما اسم هذه الدولة؟",["كوريا الجنوبية"],"🇰🇷","Which country does this flag belong to?",["South Korea","Korea"]],["ما اسم هذه الدولة؟",["كوريا الشمالية"],"🇰🇵","Which country does this flag belong to?",["North Korea"]],["ما اسم هذه الدولة؟",["الهند"],"🇮🇳","Which country does this flag belong to?",["India"]],["ما اسم هذه الدولة؟",["باكستان"],"🇵🇰","Which country does this flag belong to?",["Pakistan"]],["ما اسم هذه الدولة؟",["بنغلاديش"],"🇧🇩","Which country does this flag belong to?",["Bangladesh"]],["ما اسم هذه الدولة؟",["أفغانستان"],"🇦🇫","Which country does this flag belong to?",["Afghanistan"]],["ما اسم هذه الدولة؟",["إيران"],"🇮🇷","Which country does this flag belong to?",["Iran"]],["ما اسم هذه الدولة؟",["إندونيسيا"],"🇮🇩","Which country does this flag belong to?",["Indonesia"]],["ما اسم هذه الدولة؟",["ماليزيا"],"🇲🇾","Which country does this flag belong to?",["Malaysia"]],["ما اسم هذه الدولة؟",["سنغافورة"],"🇸🇬","Which country does this flag belong to?",["Singapore"]],["ما اسم هذه الدولة؟",["تايلاند"],"🇹🇭","Which country does this flag belong to?",["Thailand"]],["ما اسم هذه الدولة؟",["فيتنام"],"🇻🇳","Which country does this flag belong to?",["Vietnam"]],["ما اسم هذه الدولة؟",["الفلبين"],"🇵🇭","Which country does this flag belong to?",["Philippines"]],["ما اسم هذه الدولة؟",["كمبوديا"],"🇰🇭","Which country does this flag belong to?",["Cambodia"]],["ما اسم هذه الدولة؟",["لاوس"],"🇱🇦","Which country does this flag belong to?",["Laos"]],["ما اسم هذه الدولة؟",["ميانمار"],"🇲🇲","Which country does this flag belong to?",["Myanmar","Burma"]],["ما اسم هذه الدولة؟",["نيبال"],"🇳🇵","Which country does this flag belong to?",["Nepal"]],["ما اسم هذه الدولة؟",["سريلانكا"],"🇱🇰","Which country does this flag belong to?",["Sri Lanka"]],["ما اسم هذه الدولة؟",["منغوليا"],"🇲🇳","Which country does this flag belong to?",["Mongolia"]],["ما اسم هذه الدولة؟",["كازاخستان"],"🇰🇿","Which country does this flag belong to?",["Kazakhstan"]],["ما اسم هذه الدولة؟",["أوزبكستان"],"🇺🇿","Which country does this flag belong to?",["Uzbekistan"]],["ما اسم هذه الدولة؟",["أذربيجان"],"🇦🇿","Which country does this flag belong to?",["Azerbaijan"]],["ما اسم هذه الدولة؟",["أرمينيا"],"🇦🇲","Which country does this flag belong to?",["Armenia"]],["ما اسم هذه الدولة؟",["جورجيا"],"🇬🇪","Which country does this flag belong to?",["Georgia"]],["ما اسم هذه الدولة؟",["بروناي"],"🇧🇳","Which country does this flag belong to?",["Brunei"]],["ما اسم هذه الدولة؟",["المالديف"],"🇲🇻","Which country does this flag belong to?",["Maldives"]],["ما اسم هذه الدولة؟",["بوتان"],"🇧🇹","Which country does this flag belong to?",["Bhutan"]],["ما اسم هذه الدولة؟",["طاجيكستان"],"🇹🇯","Which country does this flag belong to?",["Tajikistan"]],["ما اسم هذه الدولة؟",["قيرغيزستان"],"🇰🇬","Which country does this flag belong to?",["Kyrgyzstan"]],["ما اسم هذه الدولة؟",["تركمانستان"],"🇹🇲","Which country does this flag belong to?",["Turkmenistan"]],["ما اسم هذه الدولة؟",["جنوب أفريقيا"],"🇿🇦","Which country does this flag belong to?",["South Africa"]],["ما اسم هذه الدولة؟",["نيجيريا"],"🇳🇬","Which country does this flag belong to?",["Nigeria"]],["ما اسم هذه الدولة؟",["كينيا"],"🇰🇪","Which country does this flag belong to?",["Kenya"]],["ما اسم هذه الدولة؟",["إثيوبيا"],"🇪🇹","Which country does this flag belong to?",["Ethiopia"]],["ما اسم هذه الدولة؟",["غانا"],"🇬🇭","Which country does this flag belong to?",["Ghana"]],["ما اسم هذه الدولة؟",["السنغال"],"🇸🇳","Which country does this flag belong to?",["Senegal"]],["ما اسم هذه الدولة؟",["ساحل العاج"],"🇨🇮","Which country does this flag belong to?",["Ivory Coast","Cote d'Ivoire"]],["ما اسم هذه الدولة؟",["الكاميرون"],"🇨🇲","Which country does this flag belong to?",["Cameroon"]],["ما اسم هذه الدولة؟",["تنزانيا"],"🇹🇿","Which country does this flag belong to?",["Tanzania"]],["ما اسم هذه الدولة؟",["أوغندا"],"🇺🇬","Which country does this flag belong to?",["Uganda"]],["ما اسم هذه الدولة؟",["زيمبابوي"],"🇿🇼","Which country does this flag belong to?",["Zimbabwe"]],["ما اسم هذه الدولة؟",["زامبيا"],"🇿🇲","Which country does this flag belong to?",["Zambia"]],["ما اسم هذه الدولة؟",["أنغولا"],"🇦🇴","Which country does this flag belong to?",["Angola"]],["ما اسم هذه الدولة؟",["موزمبيق"],"🇲🇿","Which country does this flag belong to?",["Mozambique"]],["ما اسم هذه الدولة؟",["مدغشقر"],"🇲🇬","Which country does this flag belong to?",["Madagascar"]],["ما اسم هذه الدولة؟",["مالي"],"🇲🇱","Which country does this flag belong to?",["Mali"]],["ما اسم هذه الدولة؟",["النيجر"],"🇳🇪","Which country does this flag belong to?",["Niger"]],["ما اسم هذه الدولة؟",["تشاد"],"🇹🇩","Which country does this flag belong to?",["Chad"]],["ما اسم هذه الدولة؟",["إريتريا"],"🇪🇷","Which country does this flag belong to?",["Eritrea"]],["ما اسم هذه الدولة؟",["رواندا"],"🇷🇼","Which country does this flag belong to?",["Rwanda"]],["ما اسم هذه الدولة؟",["الكونغو الديمقراطية","الكونغو"],"🇨🇩","Which country does this flag belong to?",["DR Congo","Democratic Republic of the Congo","Congo"]],["ما اسم هذه الدولة؟",["ناميبيا"],"🇳🇦","Which country does this flag belong to?",["Namibia"]],["ما اسم هذه الدولة؟",["بوتسوانا"],"🇧🇼","Which country does this flag belong to?",["Botswana"]],["ما اسم هذه الدولة؟",["موريشيوس"],"🇲🇺","Which country does this flag belong to?",["Mauritius"]],["ما اسم هذه الدولة؟",["ليبيريا"],"🇱🇷","Which country does this flag belong to?",["Liberia"]],["ما اسم هذه الدولة؟",["سيراليون"],"🇸🇱","Which country does this flag belong to?",["Sierra Leone"]],["ما اسم هذه الدولة؟",["سيشل"],"🇸🇨","Which country does this flag belong to?",["Seychelles"]],["ما اسم هذه الدولة؟",["الغابون"],"🇬🇦","Which country does this flag belong to?",["Gabon"]],["ما اسم هذه الدولة؟",["بوركينا فاسو"],"🇧🇫","Which country does this flag belong to?",["Burkina Faso"]],["ما اسم هذه الدولة؟",["مالاوي"],"🇲🇼","Which country does this flag belong to?",["Malawi"]],["ما اسم هذه الدولة؟",["أمريكا","الولايات المتحدة","الولايات المتحدة الأمريكية"],"🇺🇸","Which country does this flag belong to?",["United States","USA","US","America","United States of America"]],["ما اسم هذه الدولة؟",["كندا"],"🇨🇦","Which country does this flag belong to?",["Canada"]],["ما اسم هذه الدولة؟",["المكسيك"],"🇲🇽","Which country does this flag belong to?",["Mexico"]],["ما اسم هذه الدولة؟",["البرازيل"],"🇧🇷","Which country does this flag belong to?",["Brazil"]],["ما اسم هذه الدولة؟",["الأرجنتين"],"🇦🇷","Which country does this flag belong to?",["Argentina"]],["ما اسم هذه الدولة؟",["تشيلي"],"🇨🇱","Which country does this flag belong to?",["Chile"]],["ما اسم هذه الدولة؟",["كولومبيا"],"🇨🇴","Which country does this flag belong to?",["Colombia"]],["ما اسم هذه الدولة؟",["بيرو"],"🇵🇪","Which country does this flag belong to?",["Peru"]],["ما اسم هذه الدولة؟",["فنزويلا"],"🇻🇪","Which country does this flag belong to?",["Venezuela"]],["ما اسم هذه الدولة؟",["الإكوادور"],"🇪🇨","Which country does this flag belong to?",["Ecuador"]],["ما اسم هذه الدولة؟",["بوليفيا"],"🇧🇴","Which country does this flag belong to?",["Bolivia"]],["ما اسم هذه الدولة؟",["أوروغواي"],"🇺🇾","Which country does this flag belong to?",["Uruguay"]],["ما اسم هذه الدولة؟",["باراغواي"],"🇵🇾","Which country does this flag belong to?",["Paraguay"]],["ما اسم هذه الدولة؟",["كوبا"],"🇨🇺","Which country does this flag belong to?",["Cuba"]],["ما اسم هذه الدولة؟",["جامايكا"],"🇯🇲","Which country does this flag belong to?",["Jamaica"]],["ما اسم هذه الدولة؟",["بنما"],"🇵🇦","Which country does this flag belong to?",["Panama"]],["ما اسم هذه الدولة؟",["كوستاريكا"],"🇨🇷","Which country does this flag belong to?",["Costa Rica"]],["ما اسم هذه الدولة؟",["جمهورية الدومينيكان","الدومينيكان"],"🇩🇴","Which country does this flag belong to?",["Dominican Republic"]],["ما اسم هذه الدولة؟",["هايتي"],"🇭🇹","Which country does this flag belong to?",["Haiti"]],["ما اسم هذه الدولة؟",["غواتيمالا"],"🇬🇹","Which country does this flag belong to?",["Guatemala"]],["ما اسم هذه الدولة؟",["هندوراس"],"🇭🇳","Which country does this flag belong to?",["Honduras"]],["ما اسم هذه الدولة؟",["السلفادور"],"🇸🇻","Which country does this flag belong to?",["El Salvador"]],["ما اسم هذه الدولة؟",["نيكاراغوا"],"🇳🇮","Which country does this flag belong to?",["Nicaragua"]],["ما اسم هذه الدولة؟",["أستراليا"],"🇦🇺","Which country does this flag belong to?",["Australia"]],["ما اسم هذه الدولة؟",["نيوزيلندا"],"🇳🇿","Which country does this flag belong to?",["New Zealand"]],["ما اسم هذه الدولة؟",["فيجي"],"🇫🇯","Which country does this flag belong to?",["Fiji"]],["ما اسم هذه الدولة؟",["بابوا غينيا الجديدة"],"🇵🇬","Which country does this flag belong to?",["Papua New Guinea"]]];
+LIB["عواصم"]=[["ما عاصمة الأردن؟",["عمان"],null,"What is the capital of Jordan?",["Amman"]],["ما عاصمة السعودية؟",["الرياض"],null,"What is the capital of Saudi Arabia?",["Riyadh"]],["ما عاصمة مصر؟",["القاهرة"],null,"What is the capital of Egypt?",["Cairo"]],["ما عاصمة فلسطين؟",["القدس","رام الله"],null,"What is the capital of Palestine?",["Jerusalem","Ramallah","East Jerusalem"]],["ما عاصمة لبنان؟",["بيروت"],null,"What is the capital of Lebanon?",["Beirut"]],["ما عاصمة سوريا؟",["دمشق"],null,"What is the capital of Syria?",["Damascus"]],["ما عاصمة العراق؟",["بغداد"],null,"What is the capital of Iraq?",["Baghdad"]],["ما عاصمة الكويت؟",["الكويت","مدينة الكويت"],null,"What is the capital of Kuwait?",["Kuwait City","Kuwait"]],["ما عاصمة قطر؟",["الدوحة"],null,"What is the capital of Qatar?",["Doha"]],["ما عاصمة الإمارات؟",["أبوظبي","أبو ظبي"],null,"What is the capital of the UAE?",["Abu Dhabi"]],["ما عاصمة عمان؟",["مسقط"],null,"What is the capital of Oman?",["Muscat"]],["ما عاصمة البحرين؟",["المنامة"],null,"What is the capital of Bahrain?",["Manama"]],["ما عاصمة اليمن؟",["صنعاء"],null,"What is the capital of Yemen?",["Sanaa","Sana'a"]],["ما عاصمة المغرب؟",["الرباط"],null,"What is the capital of Morocco?",["Rabat"]],["ما عاصمة الجزائر؟",["الجزائر","مدينة الجزائر"],null,"What is the capital of Algeria?",["Algiers"]],["ما عاصمة تونس؟",["تونس"],null,"What is the capital of Tunisia?",["Tunis"]],["ما عاصمة ليبيا؟",["طرابلس"],null,"What is the capital of Libya?",["Tripoli"]],["ما عاصمة السودان؟",["الخرطوم"],null,"What is the capital of Sudan?",["Khartoum"]],["ما عاصمة موريتانيا؟",["نواكشوط"],null,"What is the capital of Mauritania?",["Nouakchott"]],["ما عاصمة الصومال؟",["مقديشو"],null,"What is the capital of Somalia?",["Mogadishu"]],["ما عاصمة فرنسا؟",["باريس"],null,"What is the capital of France?",["Paris"]],["ما عاصمة ألمانيا؟",["برلين"],null,"What is the capital of Germany?",["Berlin"]],["ما عاصمة إيطاليا؟",["روما"],null,"What is the capital of Italy?",["Rome"]],["ما عاصمة إسبانيا؟",["مدريد"],null,"What is the capital of Spain?",["Madrid"]],["ما عاصمة بريطانيا؟",["لندن"],null,"What is the capital of the United Kingdom?",["London"]],["ما عاصمة البرتغال؟",["لشبونة"],null,"What is the capital of Portugal?",["Lisbon"]],["ما عاصمة هولندا؟",["أمستردام"],null,"What is the capital of the Netherlands?",["Amsterdam"]],["ما عاصمة بلجيكا؟",["بروكسل"],null,"What is the capital of Belgium?",["Brussels"]],["ما عاصمة سويسرا؟",["برن"],null,"What is the capital of Switzerland?",["Bern","Berne"]],["ما عاصمة النمسا؟",["فيينا"],null,"What is the capital of Austria?",["Vienna"]],["ما عاصمة السويد؟",["ستوكهولم"],null,"What is the capital of Sweden?",["Stockholm"]],["ما عاصمة النرويج؟",["أوسلو"],null,"What is the capital of Norway?",["Oslo"]],["ما عاصمة الدنمارك؟",["كوبنهاغن"],null,"What is the capital of Denmark?",["Copenhagen"]],["ما عاصمة فنلندا؟",["هلسنكي"],null,"What is the capital of Finland?",["Helsinki"]],["ما عاصمة أيرلندا؟",["دبلن"],null,"What is the capital of Ireland?",["Dublin"]],["ما عاصمة آيسلندا؟",["ريكيافيك"],null,"What is the capital of Iceland?",["Reykjavik"]],["ما عاصمة بولندا؟",["وارسو"],null,"What is the capital of Poland?",["Warsaw"]],["ما عاصمة التشيك؟",["براغ"],null,"What is the capital of Czechia?",["Prague"]],["ما عاصمة سلوفاكيا؟",["براتيسلافا"],null,"What is the capital of Slovakia?",["Bratislava"]],["ما عاصمة المجر؟",["بودابست"],null,"What is the capital of Hungary?",["Budapest"]],["ما عاصمة رومانيا؟",["بوخارست"],null,"What is the capital of Romania?",["Bucharest"]],["ما عاصمة بلغاريا؟",["صوفيا"],null,"What is the capital of Bulgaria?",["Sofia"]],["ما عاصمة اليونان؟",["أثينا"],null,"What is the capital of Greece?",["Athens"]],["ما عاصمة تركيا؟",["أنقرة"],null,"What is the capital of Turkey?",["Ankara"]],["ما عاصمة روسيا؟",["موسكو"],null,"What is the capital of Russia?",["Moscow"]],["ما عاصمة أوكرانيا؟",["كييف"],null,"What is the capital of Ukraine?",["Kyiv","Kiev"]],["ما عاصمة بيلاروسيا؟",["مينسك"],null,"What is the capital of Belarus?",["Minsk"]],["ما عاصمة صربيا؟",["بلغراد"],null,"What is the capital of Serbia?",["Belgrade"]],["ما عاصمة كرواتيا؟",["زغرب"],null,"What is the capital of Croatia?",["Zagreb"]],["ما عاصمة البوسنة والهرسك؟",["سراييفو"],null,"What is the capital of Bosnia and Herzegovina?",["Sarajevo"]],["ما عاصمة ألبانيا؟",["تيرانا"],null,"What is the capital of Albania?",["Tirana"]],["ما عاصمة الصين؟",["بكين"],null,"What is the capital of China?",["Beijing","Peking"]],["ما عاصمة اليابان؟",["طوكيو"],null,"What is the capital of Japan?",["Tokyo"]],["ما عاصمة كوريا الجنوبية؟",["سيول"],null,"What is the capital of South Korea?",["Seoul"]],["ما عاصمة كوريا الشمالية؟",["بيونغ يانغ"],null,"What is the capital of North Korea?",["Pyongyang"]],["ما عاصمة الهند؟",["نيودلهي","دلهي"],null,"What is the capital of India?",["New Delhi","Delhi"]],["ما عاصمة باكستان؟",["إسلام آباد"],null,"What is the capital of Pakistan?",["Islamabad"]],["ما عاصمة بنغلاديش؟",["دكا"],null,"What is the capital of Bangladesh?",["Dhaka"]],["ما عاصمة أفغانستان؟",["كابول"],null,"What is the capital of Afghanistan?",["Kabul"]],["ما عاصمة إيران؟",["طهران"],null,"What is the capital of Iran?",["Tehran"]],["ما عاصمة إندونيسيا؟",["جاكرتا"],null,"What is the capital of Indonesia?",["Jakarta"]],["ما عاصمة ماليزيا؟",["كوالالمبور"],null,"What is the capital of Malaysia?",["Kuala Lumpur"]],["ما عاصمة تايلاند؟",["بانكوك"],null,"What is the capital of Thailand?",["Bangkok"]],["ما عاصمة فيتنام؟",["هانوي"],null,"What is the capital of Vietnam?",["Hanoi"]],["ما عاصمة الفلبين؟",["مانيلا"],null,"What is the capital of the Philippines?",["Manila"]],["ما عاصمة كمبوديا؟",["بنوم بنه"],null,"What is the capital of Cambodia?",["Phnom Penh"]],["ما عاصمة نيبال؟",["كاتماندو"],null,"What is the capital of Nepal?",["Kathmandu"]],["ما عاصمة منغوليا؟",["أولان باتور"],null,"What is the capital of Mongolia?",["Ulaanbaatar","Ulan Bator"]],["ما عاصمة كازاخستان؟",["أستانا"],null,"What is the capital of Kazakhstan?",["Astana"]],["ما عاصمة أوزبكستان؟",["طشقند"],null,"What is the capital of Uzbekistan?",["Tashkent"]],["ما عاصمة أذربيجان؟",["باكو"],null,"What is the capital of Azerbaijan?",["Baku"]],["ما عاصمة أرمينيا؟",["يريفان"],null,"What is the capital of Armenia?",["Yerevan"]],["ما عاصمة جورجيا؟",["تبليسي"],null,"What is the capital of Georgia?",["Tbilisi"]],["ما عاصمة نيجيريا؟",["أبوجا"],null,"What is the capital of Nigeria?",["Abuja"]],["ما عاصمة كينيا؟",["نيروبي"],null,"What is the capital of Kenya?",["Nairobi"]],["ما عاصمة إثيوبيا؟",["أديس أبابا"],null,"What is the capital of Ethiopia?",["Addis Ababa"]],["ما عاصمة غانا؟",["أكرا"],null,"What is the capital of Ghana?",["Accra"]],["ما عاصمة السنغال؟",["داكار"],null,"What is the capital of Senegal?",["Dakar"]],["ما عاصمة أوغندا؟",["كمبالا"],null,"What is the capital of Uganda?",["Kampala"]],["ما عاصمة زيمبابوي؟",["هراري"],null,"What is the capital of Zimbabwe?",["Harare"]],["ما عاصمة أنغولا؟",["لواندا"],null,"What is the capital of Angola?",["Luanda"]],["ما عاصمة موزمبيق؟",["مابوتو"],null,"What is the capital of Mozambique?",["Maputo"]],["ما عاصمة مالي؟",["باماكو"],null,"What is the capital of Mali?",["Bamako"]],["ما عاصمة رواندا؟",["كيجالي"],null,"What is the capital of Rwanda?",["Kigali"]],["ما عاصمة الكونغو الديمقراطية؟",["كينشاسا"],null,"What is the capital of the DR Congo?",["Kinshasa"]],["ما عاصمة الكاميرون؟",["ياوندي"],null,"What is the capital of Cameroon?",["Yaounde","Yaoundé"]],["ما عاصمة أمريكا؟",["واشنطن","واشنطن العاصمة"],null,"What is the capital of the United States?",["Washington","Washington DC","Washington D.C."]],["ما عاصمة كندا؟",["أوتاوا"],null,"What is the capital of Canada?",["Ottawa"]],["ما عاصمة المكسيك؟",["مكسيكو سيتي","مدينة المكسيك"],null,"What is the capital of Mexico?",["Mexico City"]],["ما عاصمة البرازيل؟",["برازيليا"],null,"What is the capital of Brazil?",["Brasilia","Brasília"]],["ما عاصمة الأرجنتين؟",["بوينس آيرس","بيونس آيرس"],null,"What is the capital of Argentina?",["Buenos Aires"]],["ما عاصمة تشيلي؟",["سانتياغو"],null,"What is the capital of Chile?",["Santiago"]],["ما عاصمة كولومبيا؟",["بوغوتا"],null,"What is the capital of Colombia?",["Bogota","Bogotá"]],["ما عاصمة بيرو؟",["ليما"],null,"What is the capital of Peru?",["Lima"]],["ما عاصمة فنزويلا؟",["كاراكاس"],null,"What is the capital of Venezuela?",["Caracas"]],["ما عاصمة الإكوادور؟",["كيتو"],null,"What is the capital of Ecuador?",["Quito"]],["ما عاصمة أوروغواي؟",["مونتيفيديو"],null,"What is the capital of Uruguay?",["Montevideo"]],["ما عاصمة كوبا؟",["هافانا"],null,"What is the capital of Cuba?",["Havana"]],["ما عاصمة أستراليا؟",["كانبرا"],null,"What is the capital of Australia?",["Canberra"]],["ما عاصمة نيوزيلندا؟",["ويلينغتون"],null,"What is the capital of New Zealand?",["Wellington"]]];
+LIB["ثقافة عامة"]=[["ما اسم أعلى جبل في العالم؟",["إيفرست","جبل إيفرست","افرست"],null,"What is the highest mountain in the world?",["Everest","Mount Everest"]],["ما أكبر قارة في العالم؟",["آسيا"],null,"What is the largest continent in the world?",["Asia"]],["ما أسرع طائر في العالم؟",["الصقر الشاهين","الشاهين","صقر"],null,"What is the fastest bird in the world?",["Peregrine falcon","Falcon"]],["ما أكبر محيط في العالم؟",["الهادئ","المحيط الهادئ"],null,"What is the largest ocean in the world?",["Pacific","Pacific Ocean"]],["ما أطول نهر في العالم؟",["النيل","نهر النيل"],null,"What is the longest river in the world?",["Nile","The Nile"]],["ما أكبر دولة في العالم مساحةً؟",["روسيا"],null,"Which country is the largest by area?",["Russia"]],["ما أصغر دولة في العالم؟",["الفاتيكان","دولة الفاتيكان"],null,"What is the smallest country in the world?",["Vatican","Vatican City"]],["ما أكبر حيوان في العالم؟",["الحوت الأزرق","الحوت"],null,"What is the largest animal in the world?",["Blue whale","Whale"]],["ما أسرع حيوان بري؟",["الفهد","الشيتا"],null,"What is the fastest land animal?",["Cheetah"]],["ما أطول حيوان في العالم؟",["الزرافة"],null,"What is the tallest animal in the world?",["Giraffe"]],["ما أكبر كوكب في المجموعة الشمسية؟",["المشتري"],null,"What is the largest planet in the solar system?",["Jupiter"]],["ما أقرب كوكب إلى الشمس؟",["عطارد"],null,"What is the closest planet to the Sun?",["Mercury"]],["ما الكوكب الذي يُسمى الكوكب الأحمر؟",["المريخ"],null,"Which planet is known as the Red Planet?",["Mars"]],["ما أكبر صحراء حارة في العالم؟",["الصحراء الكبرى","الكبرى"],null,"What is the largest hot desert in the world?",["Sahara","The Sahara","Sahara Desert"]],["ما أكبر جزيرة في العالم؟",["غرينلاند"],null,"What is the largest island in the world?",["Greenland"]],["كم عدد قارات العالم؟",["7","سبع","سبعة"],null,"How many continents are there?",["7","seven"]],["كم عدد كواكب المجموعة الشمسية؟",["8","ثمانية"],null,"How many planets are in the solar system?",["8","eight"]],["كم عدد أيام السنة الكبيسة؟",["366"],null,"How many days are in a leap year?",["366"]],["كم عدد ألوان قوس قزح؟",["7","سبعة"],null,"How many colors are in a rainbow?",["7","seven"]],["كم دقيقة في الساعة؟",["60","ستون"],null,"How many minutes are in an hour?",["60","sixty"]],["كم ثانية في الدقيقة؟",["60","ستون"],null,"How many seconds are in a minute?",["60","sixty"]],["كم عدد حروف اللغة الإنجليزية؟",["26"],null,"How many letters are in the English alphabet?",["26","twenty-six"]],["كم عدد حروف اللغة العربية؟",["28"],null,"How many letters are in the Arabic alphabet?",["28"]],["من أول إنسان مشى على سطح القمر؟",["نيل أرمسترونغ","أرمسترونغ"],null,"Who was the first person to walk on the Moon?",["Neil Armstrong","Armstrong"]],["من رسم لوحة الموناليزا؟",["ليوناردو دافنشي","دافنشي"],null,"Who painted the Mona Lisa?",["Leonardo da Vinci","Da Vinci"]],["من اخترع المصباح الكهربائي؟",["إديسون","توماس إديسون"],null,"Who invented the light bulb?",["Edison","Thomas Edison"]],["من كتب مسرحية روميو وجولييت؟",["شكسبير","وليام شكسبير"],null,"Who wrote Romeo and Juliet?",["Shakespeare","William Shakespeare"]],["ما أكبر عضو في جسم الإنسان؟",["الجلد"],null,"What is the largest organ in the human body?",["Skin","The skin"]],["كم عدد عظام جسم الإنسان البالغ؟",["206"],null,"How many bones are in an adult human body?",["206"]],["ما أسرع شيء في الكون؟",["الضوء","سرعة الضوء"],null,"What is the fastest thing in the universe?",["Light","The speed of light"]],["ما الغاز الذي نتنفسه لنعيش؟",["الأكسجين"],null,"Which gas do we breathe to stay alive?",["Oxygen"]],["ما الغاز الذي تمتصه النباتات من الهواء؟",["ثاني أكسيد الكربون","co2"],null,"Which gas do plants absorb from the air?",["Carbon dioxide","CO2"]],["عند أي درجة مئوية يغلي الماء؟",["100","مئة"],null,"At what temperature in Celsius does water boil?",["100","one hundred"]],["عند أي درجة مئوية يتجمد الماء؟",["0","صفر"],null,"At what temperature in Celsius does water freeze?",["0","zero"]],["ما الصيغة الكيميائية للماء؟",["h2o"],null,"What is the chemical formula of water?",["H2O"]],["ما الرمز الكيميائي للذهب؟",["au"],null,"What is the chemical symbol for gold?",["Au"]],["ما اللغة الرسمية في البرازيل؟",["البرتغالية"],null,"What is the official language of Brazil?",["Portuguese"]],["ما اللغة الرسمية في إيران؟",["الفارسية"],null,"What is the official language of Iran?",["Persian","Farsi"]],["ما عملة اليابان؟",["الين","الين الياباني"],null,"What is the currency of Japan?",["Yen","Japanese yen"]],["ما عملة بريطانيا؟",["الجنيه الإسترليني","الجنيه"],null,"What is the currency of the United Kingdom?",["Pound","Pound sterling","GBP"]],["ما العملة المشتركة لدول منطقة اليورو؟",["اليورو"],null,"What is the common currency of the Eurozone?",["Euro","The euro"]],["ما عملة الإمارات؟",["الدرهم","درهم"],null,"What is the currency of the UAE?",["Dirham","AED"]],["ما عملة الأردن؟",["الدينار","الدينار الأردني"],null,"What is the currency of Jordan?",["Dinar","Jordanian dinar"]],["ما اسم البرج الشهير في باريس؟",["برج إيفل","إيفل"],null,"What is the famous tower in Paris called?",["Eiffel Tower","Eiffel"]],["في أي مدينة يقع برج بيزا المائل؟",["بيزا"],null,"In which city is the Leaning Tower located?",["Pisa"]],["ما أطول سور في العالم؟",["سور الصين العظيم","سور الصين"],null,"What is the longest wall in the world?",["Great Wall of China","Great Wall"]],["ما أعلى شلال في العالم؟",["شلال الملاك","أنخل"],null,"What is the tallest waterfall in the world?",["Angel Falls"]],["ما أكبر دولة عربية مساحةً؟",["الجزائر"],null,"What is the largest Arab country by area?",["Algeria"]],["ما أكثر دولة سكاناً في العالم؟",["الهند"],null,"Which country has the largest population in the world?",["India"]],["أي حيوان يُلقب بسفينة الصحراء؟",["الجمل"],null,"Which animal is called the ship of the desert?",["Camel"]],["ما أكبر الطيور الحية؟",["النعامة"],null,"What is the largest living bird?",["Ostrich"]],["أي حيوان ينام وهو واقف؟",["الحصان","الفرس"],null,"Which animal can sleep standing up?",["Horse"]],["كم قلباً لدى الأخطبوط؟",["3","ثلاثة"],null,"How many hearts does an octopus have?",["3","three"]],["ما الحيوان الثديي الوحيد الذي يطير؟",["الخفاش"],null,"What is the only mammal that can truly fly?",["Bat"]],["ما اسم صغير الكلب؟",["الجرو","جرو"],null,"What is a baby dog called?",["Puppy"]],["ما اسم صغير البقرة؟",["العجل","عجل"],null,"What is a baby cow called?",["Calf"]],["أي حشرة تصنع العسل؟",["النحلة","النحل"],null,"Which insect makes honey?",["Bee","Honeybee"]],["أي فيتامين نحصل عليه من الشمس؟",["فيتامين د","د"],null,"Which vitamin do we get from sunlight?",["Vitamin D","D"]],["أي فيتامين يكثر في البرتقال؟",["فيتامين سي","سي"],null,"Which vitamin is abundant in oranges?",["Vitamin C","C"]],["أي رياضة تُلعب بمضربين وكرة صغيرة على طاولة؟",["تنس الطاولة","كرة الطاولة","بينغ بونغ"],null,"Which sport is played with paddles and a small ball on a table?",["Table tennis","Ping pong"]],["كم عدد حلقات شعار الأولمبياد؟",["5","خمس","خمسة"],null,"How many rings are in the Olympic logo?",["5","five"]],["في أي دولة أقيمت أول دورة أولمبية حديثة عام 1896؟",["اليونان"],null,"In which country were the first modern Olympics held in 1896?",["Greece"]],["ما الدولة التي اشتهرت باختراع البيتزا؟",["إيطاليا"],null,"Which country is famous for pizza?",["Italy"]],["ما الدولة التي تشتهر بالسوشي؟",["اليابان"],null,"Which country is famous for sushi?",["Japan"]],["ما نوع المعكرونة الطويلة الرفيعة المشهورة في إيطاليا؟",["السباغيتي","سباغيتي"],null,"What is the long thin Italian pasta called?",["Spaghetti"]],["من أي ثمرة يُستخرج زيت الزيتون؟",["الزيتون"],null,"Olive oil is extracted from which fruit?",["Olive","Olives"]],["ما الفاكهة الصفراء المقوّسة التي يحبها القرد؟",["الموز","موزة"],null,"Which yellow curved fruit do monkeys love?",["Banana"]],["ما المشروب الأكثر استهلاكاً في العالم بعد الماء؟",["الشاي"],null,"What is the most consumed drink in the world after water?",["Tea"]],["ما اسم أشهر محرك بحث في العالم؟",["جوجل","قوقل"],null,"What is the most popular search engine in the world?",["Google"]],["من مؤسس شركة مايكروسوفت؟",["بيل غيتس"],null,"Who founded Microsoft?",["Bill Gates","Gates"]],["ما الشركة التي صنعت جهاز الآيفون؟",["آبل","أبل"],null,"Which company makes the iPhone?",["Apple"]],["من اخترع الهاتف؟",["غراهام بيل","بيل"],null,"Who invented the telephone?",["Alexander Graham Bell","Graham Bell","Bell"]],["ما اسم أول حيوان تم استنساخه؟",["النعجة دولي","دولي"],null,"What was the first cloned mammal called?",["Dolly","Dolly the sheep"]],["كم عدد أيام الأسبوع؟",["7","سبعة"],null,"How many days are in a week?",["7","seven"]],["ما الشهر الإسلامي الذي يلي رمضان؟",["شوال"],null,"Which Islamic month comes after Ramadan?",["Shawwal"]],["في أي قارة تقع مصر؟",["أفريقيا","إفريقيا"],null,"On which continent is Egypt located?",["Africa"]],["في أي قارة تقع البرازيل؟",["أمريكا الجنوبية"],null,"On which continent is Brazil located?",["South America"]],["ما المحيط الذي يقع بين أفريقيا وأستراليا؟",["الهندي","المحيط الهندي"],null,"Which ocean lies between Africa and Australia?",["Indian","Indian Ocean"]],["ما اسم الخط الوهمي الذي يقسم الأرض إلى نصفين شمالي وجنوبي؟",["خط الاستواء","الاستواء"],null,"What is the imaginary line dividing Earth into northern and southern halves?",["Equator","The Equator"]],["من أي جهة تشرق الشمس؟",["الشرق"],null,"From which direction does the Sun rise?",["East","The east"]],["ما اسم المركبة التي هبط بها أول البشر على القمر عام 1969؟",["أبولو 11","أبولو"],null,"Which mission landed the first humans on the Moon in 1969?",["Apollo 11","Apollo"]],["ما اسم المجرة التي تقع فيها الأرض؟",["درب التبانة"],null,"Which galaxy is Earth in?",["Milky Way","The Milky Way"]],["ما أقرب نجم إلى الأرض؟",["الشمس"],null,"What is the closest star to Earth?",["Sun","The Sun"]],["ما الظاهرة التي تظهر فيها ألوان على شكل قوس بعد المطر؟",["قوس قزح"],null,"What is the colorful arc that appears after rain called?",["Rainbow"]],["أي حشرة تنتج الحرير؟",["دودة القز","دودة الحرير"],null,"Which insect produces silk?",["Silkworm","Silk moth"]],["من صاحب النظرية النسبية؟",["أينشتاين","ألبرت أينشتاين"],null,"Who developed the theory of relativity?",["Einstein","Albert Einstein"]],["من اكتشف الجاذبية بحسب قصة التفاحة؟",["نيوتن","إسحاق نيوتن"],null,"Who discovered gravity according to the apple story?",["Newton","Isaac Newton"]],["ما أشهر متحف في باريس؟",["اللوفر","متحف اللوفر"],null,"What is the most famous museum in Paris?",["Louvre","The Louvre"]],["كم عدد أشهر السنة؟",["12","اثنا عشر"],null,"How many months are in a year?",["12","twelve"]],["ما أطول سلسلة جبال في العالم؟",["الأنديز","جبال الأنديز"],null,"What is the longest mountain range in the world?",["Andes","The Andes"]],["ما أكبر غابة مطيرة في العالم؟",["الأمازون","غابات الأمازون"],null,"What is the largest rainforest in the world?",["Amazon","Amazon rainforest"]],["ما أعمق نقطة في المحيطات؟",["خندق ماريانا","ماريانا"],null,"What is the deepest point in the oceans?",["Mariana Trench","Challenger Deep"]],["كم عدد أيام شهر فبراير في السنة الكبيسة؟",["29"],null,"How many days does February have in a leap year?",["29"]],["أي حيوان يُلقب بملك الغابة؟",["الأسد"],null,"Which animal is called the king of the jungle?",["Lion"]],["ما الدولة التي تشتهر بالأهرامات؟",["مصر"],null,"Which country is famous for the pyramids?",["Egypt"]],["ما الدولة التي يوجد فيها تمثال الحرية؟",["أمريكا","الولايات المتحدة","الولايات المتحدة الأمريكية"],null,"In which country is the Statue of Liberty?",["United States","USA","America"]],["ما اسم البطولة التي تقام للمنتخبات في كرة القدم كل أربع سنوات؟",["كأس العالم"],null,"What is the football tournament for national teams held every four years?",["World Cup","The World Cup","FIFA World Cup"]],["ما الشهر الأول في التقويم الميلادي؟",["يناير","كانون الثاني"],null,"What is the first month of the Gregorian calendar?",["January"]],["ما ثاني أكبر كوكب في المجموعة الشمسية؟",["زحل"],null,"What is the second-largest planet in the solar system?",["Saturn"]],["ما اسم برج الساعة الشهير في لندن؟",["بيغ بن","بج بن"],null,"What is the famous clock tower in London called?",["Big Ben"]]];
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const POINTS=[800,650,500,350,300,250,250,150,100],REST=50,ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
 const APPV=3;
@@ -175,7 +532,7 @@ function qrImg(t){if(typeof qrcode==='undefined')return null;try{const q=qrcode(
 async function shareRoom(name,code,link,out){
   const d={title:name,text:name+'\nرمز الغرفة: '+code,url:link};
   try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(d.text+'\n'+d.url);out.textContent='تم نسخ الرابط ✓'}catch(e){out.textContent='انسخ الرابط يدوياً: '+d.url}
+  try{await navigator.clipboard.writeText(d.text+'\n'+d.url);out.textContent=tr('تم نسخ الرابط ✓')}catch(e){out.textContent=tr('انسخ الرابط يدوياً: ')+d.url}
 }
 function clearView(){clearInterval(R.tick);R.curQ=null;R.qsubs.forEach(f=>f());R.qsubs=[];R.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});R.timers=[]}
 function clearSubs(){clearInterval(R.sup);if(R.cardSub){R.cardSub();R.cardSub=null}if(R.actSub){R.actSub();R.actSub=null}R.actKey=null;clearView();R.subs.forEach(f=>f());R.subs=[];R.id=null}
@@ -187,13 +544,16 @@ function dedupe(pl){
   return out;
 }
 const playersSorted=()=>Object.entries(R.players||{}).sort((a,b)=>(a[1].j||0)-(b[1].j||0));
-const Qd=(g,i)=>{const o=g.qs[i];return {cat:o.c,q:o.q,a:o.a,img:o.i}};
+const Qd=(g,i)=>{const o=g.qs[i];return {cat:o.c,q:o.q,a:o.a,img:o.i,qe:o.qe,ae:o.ae}};
+const qText=q=>LANG==='en'&&q.qe?q.qe:q.q;
+const qAns=q=>(q.a||[]).concat(q.ae||[]);
+const ansShow=q=>LANG==='en'&&q.ae&&q.ae[0]?q.ae[0]:q.a[0];
 
 let presOff=null;
 const dayKey=()=>new Date(sNow()).toISOString().slice(0,10).replace(/-/g,'');
 function track(){
   if(presOff){presOff();presOff=null}
-  presOff=onValue(ref(db,'.info/connected'),s=>{if(!s.val())return;const p=ref(db,'presence/'+UID);onDisconnect(p).remove();set(p,true).catch(()=>{})});
+  presOff=onValue(ref(db,'.info/connected'),s=>{if(!s.val())return;const p=ref(db,'presence/'+UID);if(PREFS.inv){remove(p).catch(()=>{});return}onDisconnect(p).remove();set(p,true).catch(()=>{})});
   set(ref(db,'stats/daily/'+dayKey()+'/dau/'+UID),true).catch(()=>{});
   const u=auth.currentUser;
   if(u){
@@ -254,11 +614,11 @@ function friendsScreen(){
   const cc=el('div','card c'),sst=el('div','status');
   cc.append(el('h2',null,'🆔 كود الصداقة'),el('div','code',FR.fc||'…'),el('div','mu','شارك كودك ليضيفك أصدقاؤك'));
   cc.append(btn('مشاركة الكود 📤',async()=>{
-    if(!FR.fc)return;const d={title:'تحدّي الأسئلة',text:'أضفني في تحدّي الأسئلة! كود الصداقة: '+FR.fc,url:location.origin+location.pathname};
+    if(!FR.fc)return;const d={title:'تحدّي الأسئلة',text:tr('أضفني في تحدّي الأسئلة! كود الصداقة: ')+FR.fc,url:location.origin+location.pathname};
     try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==='AbortError')return}
-    try{await navigator.clipboard.writeText(d.text+'\n'+d.url);sst.textContent='تم النسخ ✓'}catch(e){sst.textContent='كودك: '+FR.fc}
+    try{await navigator.clipboard.writeText(d.text+'\n'+d.url);sst.textContent=tr('تم النسخ ✓')}catch(e){sst.textContent=tr('كودك: ')+FR.fc}
   }),sst);
-  const ai=el('input'),ar=el('div'),ac=el('div','card');ai.placeholder='كود صديقك (6 خانات)';ai.maxLength=6;ai.dir='ltr';
+  const ai=el('input'),ar=el('div'),ac=el('div','card');ai.placeholder=tr('كود صديقك (6 خانات)');ai.maxLength=6;ai.dir='ltr';
   const note=t=>{const d=el('div','status',t);d.style.color='var(--bad)';ar.append(d)};
   const doFind=async()=>{
     ar.replaceChildren();const c=ai.value.trim().toLowerCase();
@@ -275,7 +635,7 @@ function friendsScreen(){
       let b;
       if(FR.reqs[uid])b=mbtn('قبول طلبه',()=>acceptReq(uid));
       else if(sent)b=mbtn('تم إرسال الطلب ✓',()=>{});
-      else b=mbtn('إرسال طلب صداقة',async()=>{try{await set(ref(db,'friendReq/'+uid+'/'+UID),{n:PROFILE.name,e:PROFILE.e,t:serverTimestamp()});b.textContent='تم إرسال الطلب ✓'}catch(e){b.textContent='تعذّر الإرسال'}});
+      else b=mbtn('إرسال طلب صداقة',async()=>{try{await set(ref(db,'friendReq/'+uid+'/'+UID),{n:PROFILE.name,e:PROFILE.e,t:serverTimestamp()});b.textContent=tr('تم إرسال الطلب ✓')}catch(e){b.textContent=tr('تعذّر الإرسال')}});
       row.append(i,b);ar.append(row);
     }catch(e){note('تعذّر البحث: '+(e.code||e.message))}
   };
@@ -285,7 +645,7 @@ function friendsScreen(){
   const rq=Object.entries(FR.reqs);
   if(rq.length){
     const c=el('div','card');c.append(el('h2',null,'📩 طلبات الصداقة ('+rq.length+')'));
-    rq.forEach(([from,v])=>{const r=el('div','ur'),i=el('div','i');i.append(el('b',null,(v.e||'')+' '+(v.n||'لاعب')));r.append(i,mbtn('قبول',()=>acceptReq(from)),mbtn('رفض',()=>declineReq(from)),mbtn('حظر',()=>{if(confirm('حظر هذا اللاعب؟'))blockUser(from)}));c.append(r)});
+    rq.forEach(([from,v])=>{const r=el('div','ur'),i=el('div','i');i.append(el('b',null,(v.e||'')+' '+(v.n||'لاعب')));r.append(i,mbtn('قبول',()=>acceptReq(from)),mbtn('رفض',()=>declineReq(from)),mbtn('حظر',()=>{if(confirm(tr('حظر هذا اللاعب؟')))blockUser(from)}));c.append(r)});
     items.push(c);
   }
   const ids=Object.keys(FR.fr),fl=el('div','card');
@@ -295,7 +655,7 @@ function friendsScreen(){
   show(...items);SCR='friends';
   ids.forEach(id=>{
     const r=el('div','ur'),d=el('span','dot'),i=el('div','i'),nm=el('b',null,'…'),sub=el('div','mu');i.append(nm,sub);
-    r.append(d,i,mbtn('إزالة',()=>{if(confirm('إزالة هذا الصديق؟'))unfriend(id)}),mbtn('حظر',()=>{if(confirm('حظر هذا اللاعب؟'))blockUser(id)}));fl.append(r);
+    r.append(d,i,mbtn('إزالة',()=>{if(confirm(tr('إزالة هذا الصديق؟')))unfriend(id)}),mbtn('حظر',()=>{if(confirm(tr('حظر هذا اللاعب؟')))blockUser(id)}));fl.append(r);
     FR.vsubs.push(onValue(ref(db,'users/'+id+'/public'),x=>{const p=x.val()||{};nm.textContent=(p.e||'')+' '+(p.name||'لاعب')}),onValue(ref(db,'presence/'+id),x=>{d.className='dot'+(x.val()?' on':'')}),onValue(ref(db,'users/'+id+'/st'),x=>{const v=x.val()||{};sub.textContent='🥇 '+(v.w1||0)+' · 🎮 '+(v.g||0)+' · ⭐ '+(v.pts||0)+' · 🔥 '+(v.sk||0)}));
   });
 }
@@ -309,7 +669,7 @@ function inviteCard(){
     list.replaceChildren();const on=a.filter(x=>x.on);
     if(!on.length)list.append(el('div','mu','لا أصدقاء متصلين الآن.'));
     on.forEach(x=>{const r=el('div','ur'),i=el('div','i');i.append(el('b',null,(x.p.e||'')+' '+(x.p.name||'لاعب')));
-      const b=mbtn('دعوة',async()=>{b.disabled=true;try{await set(ref(db,'invites/'+x.id+'/'+UID),{r:R.id,n:((R.meta&&R.meta.name)||'').slice(0,30),f:PROFILE.name,t:serverTimestamp()});b.textContent='تمت الدعوة ✓'}catch(e){b.disabled=false;b.textContent='تعذّر'}});
+      const b=mbtn('دعوة',async()=>{b.disabled=true;try{await set(ref(db,'invites/'+x.id+'/'+UID),{r:R.id,n:((R.meta&&R.meta.name)||'').slice(0,30),f:PROFILE.name,t:serverTimestamp()});b.textContent=tr('تمت الدعوة ✓')}catch(e){b.disabled=false;b.textContent=tr('تعذّر')}});
       r.append(el('span','dot on'),i,b);list.append(r)});
   }).catch(()=>{list.replaceChildren(el('div','mu','تعذّر تحميل الأصدقاء'))});
   return c;
@@ -328,14 +688,35 @@ function showInvites(){
   });
 }
 function myEmo(used){const p=PROFILE&&EMO.find(x=>x[0]===PROFILE.e);if(p&&!used.has(p[0]))return p;return EMO.find(x=>!used.has(x[0]))||EMO[0]}
-const authMsg=e=>({'auth/popup-blocked':'المتصفح منع نافذة الدخول، اسمح بالنوافذ المنبثقة وأعد المحاولة.','auth/popup-closed-by-user':'تم إغلاق نافذة الدخول.','auth/cancelled-popup-request':'تم إلغاء الطلب، أعد المحاولة.','auth/unauthorized-domain':'هذا الموقع غير مضاف في Firebase: Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google في Firebase: Authentication ← Sign-in method.','auth/credential-already-in-use':'هذا الحساب مرتبط بلاعب آخر. سجّل الخروج ثم ادخل به مباشرة.','auth/requires-recent-login':'لأمان حسابك: سجّل الخروج ثم ادخل مجدداً وأعد المحاولة.'}[e&&e.code]||('تعذّر تنفيذ العملية: '+((e&&(e.code||e.message))||e)));
+const authMsg0=e=>({'auth/invalid-email':'البريد الإلكتروني غير صالح.','auth/email-already-in-use':'هذا البريد مسجّل مسبقاً، جرّب تسجيل الدخول.','auth/weak-password':'كلمة المرور ضعيفة (6 أحرف على الأقل).','auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/wrong-password':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'البريد أو كلمة المرور غير صحيحة.','auth/too-many-requests':'محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.','auth/network-request-failed':'تعذّر الاتصال بالإنترنت.','auth/popup-blocked':'المتصفح منع نافذة الدخول، اسمح بالنوافذ المنبثقة وأعد المحاولة.','auth/popup-closed-by-user':'تم إغلاق نافذة الدخول.','auth/cancelled-popup-request':'تم إلغاء الطلب، أعد المحاولة.','auth/unauthorized-domain':'هذا الموقع غير مضاف في Firebase: Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google أو Email/Password في Firebase: Authentication ← Sign-in method.','auth/credential-already-in-use':'هذا الحساب مرتبط بلاعب آخر. سجّل الخروج ثم ادخل به مباشرة.','auth/requires-recent-login':'لأمان حسابك: سجّل الخروج ثم ادخل مجدداً وأعد المحاولة.'}[e&&e.code]||('تعذّر تنفيذ العملية: '+((e&&(e.code||e.message))||e)));
+const authMsg=e=>tr(authMsg0(e));
 function loginScreen(){
   clearSubs();tension(false);R.view=null;
   const out=el('div','status');out.style.color='var(--bad)';
-  const g=btn('🔐 تسجيل الدخول بحساب Google',async()=>{out.textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=authMsg(e)}});
-  const guest=btn('المتابعة كضيف',async()=>{out.textContent='';try{await signInAnonymously(auth)}catch(e){out.textContent=authMsg(e)}},'btn ghost');
-  const c=el('div','card');c.append(el('h2',null,'مرحباً بك 👋'),el('p','mu','سجّل بحساب Google ليبقى ملفك معك على أي جهاز. أو تابع كضيف (يضيع حسابك إذا مسحت بيانات المتصفح).'));
-  show(el('h1',null,'🎯 تحدّي الأسئلة'),c,g,guest,out);
+  const em=el('input'),pw=el('input');
+  em.type='email';em.placeholder=tr('البريد الإلكتروني');em.dir='ltr';em.autocomplete='email';
+  pw.type='password';pw.placeholder=tr('كلمة المرور');pw.dir='ltr';pw.autocomplete='current-password';
+  let mode='in';
+  const tabs=el('div','seg'),submit=el('button','btn','تسجيل الدخول');
+  const setMode=m=>{mode=m;[...tabs.children].forEach((b,i)=>b.classList.toggle('on',(i===0)===(m==='in')));submit.textContent=tr(m==='in'?'تسجيل الدخول':'إنشاء الحساب');pw.autocomplete=m==='in'?'current-password':'new-password'};
+  ['تسجيل الدخول','إنشاء حساب'].forEach((t,i)=>{const b=el('button',i===0?'on':null,t);b.type='button';b.onclick=()=>setMode(i===0?'in':'up');tabs.append(b)});
+  const doEmail=async()=>{
+    out.style.color='var(--bad)';out.textContent='';const e=em.value.trim(),p=pw.value;
+    if(!e||!p){out.textContent=tr('اكتب البريد وكلمة المرور.');return}
+    submit.disabled=true;
+    try{mode==='in'?await signInWithEmailAndPassword(auth,e,p):await createUserWithEmailAndPassword(auth,e,p)}catch(x){out.textContent=authMsg(x);submit.disabled=false}
+  };
+  const form=el('form');form.onsubmit=ev=>{ev.preventDefault();doEmail()};
+  const forgot=btn('نسيت كلمة المرور؟',async()=>{
+    out.style.color='var(--bad)';const e=em.value.trim();if(!e){out.textContent=tr('اكتب بريدك أولاً.');return}
+    try{await sendPasswordResetEmail(auth,e);out.style.color='var(--ok)';out.textContent=tr('أرسلنا لك رابط إعادة التعيين على بريدك.')}catch(x){out.textContent=authMsg(x)}
+  },'btn ghost mini');forgot.type='button';
+  form.append(em,pw,submit,forgot);
+  const c=el('div','card');c.append(tabs,form);
+  const g=btn('الدخول بحساب Google',async()=>{out.style.color='var(--bad)';out.textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=authMsg(e)}},'btn ghost');
+  const more=el('details','more');
+  more.append(el('summary',null,'خيارات دخول أخرى'),btn('المتابعة كضيف',async()=>{out.textContent='';try{await signInAnonymously(auth)}catch(e){out.textContent=authMsg(e)}},'btn ghost'),el('div','mu','الضيف ما بيحفظ إنجازاته ولا بيقدر يضيف أصدقاء.'));
+  show(el('div','brand','GG'),el('h2','c','أهلاً بك في GG'),c,el('div','or',LANG==='en'?'or':'أو'),g,more,out);
 }
 async function loadProfile(){try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){PROFILE=null;console.error(e)}}
 function route(){
@@ -349,18 +730,18 @@ function route(){
 function profileScreen(first){
   clearSubs();R.view=null;
   const name=el('input'),out=el('div','status'),emo=el('div','emo');
-  name.maxLength=14;name.placeholder='اسمك في اللعبة';
+  name.maxLength=14;name.placeholder=tr('اسمك في اللعبة');
   name.value=(PROFILE&&PROFILE.name)||getName()||(((auth.currentUser&&auth.currentUser.displayName)||'').slice(0,14));
   let pick=(PROFILE&&PROFILE.e)||EMO[0][0];
   const sv=btn('حفظ ✓',async()=>{
     const n=name.value.trim();if(!n)return;sv.disabled=true;
     const isNew=!PROFILE;
     try{await set(ref(db,'users/'+UID+'/public'),{name:n,e:pick});if(isNew)update(ref(db),{'stats/totals/users':increment(1)}).catch(()=>{});PROFILE={name:n,e:pick};setName(n);first?route():home()}
-    catch(e){sv.disabled=false;out.style.color='var(--bad)';out.textContent='تعذّر الحفظ، تأكد من تحديث قواعد Firebase. ('+(e.code||e.message)+')'}
+    catch(e){sv.disabled=false;out.style.color='var(--bad)';out.textContent=tr('تعذّر الحفظ، تأكد من تحديث قواعد Firebase. (')+(e.code||e.message)+')'}
   });
   const draw=()=>{emo.replaceChildren();EMO.forEach(([e])=>{const b=el('button',e===pick?'on':null,e);b.type='button';b.onclick=()=>{pick=e;draw()};emo.append(b)})};draw();
   const c=el('div','card');c.append(el('label',null,'الاسم'),name,el('label',null,'اختر شخصيتك'),emo);
-  show(el('h1',null,first?'👤 أنشئ ملفك':'👤 ملفي الشخصي'),c,sv,out,...(first?[]:[myStats()]),...(first?[btn('تخطّي الآن',()=>home(),'btn ghost')]:[btn('رجوع',()=>home(),'btn ghost')]));
+  show(el('h1',null,first?'👤 أنشئ ملفك':'👤 ملفي الشخصي'),c,sv,out,...(first?[]:[myStats(),settingsCard()]),...(first?[btn('تخطّي الآن',()=>home(),'btn ghost')]:[btn('رجوع',()=>home(),'btn ghost')]));
 }
 function accountCard(){
   const u=auth.currentUser,guest=!u||u.isAnonymous,c=el('div','card'),row=el('div','prow'),v=el('span','pav',(PROFILE&&PROFILE.e)||'👤');
@@ -377,22 +758,74 @@ function accountCard(){
   c.append(acts,out);return c;
 }
 async function delAccount(out){
-  if(!confirm('سيتم حذف حسابك وملفك نهائياً. متابعة؟'))return;
+  if(!confirm(tr('سيتم حذف حسابك وملفك نهائياً. متابعة؟')))return;
   try{await remove(ref(db,'users/'+UID));await deleteUser(auth.currentUser)}catch(e){out.textContent=authMsg(e)}
 }
+const TILE=(ic,t,sub,c,f,badge)=>{const b=el('button','tile');b.style.setProperty('--tc',c);b.onclick=()=>f();b.append(el('span','ti',ic),el('b',null,t));if(sub)b.append(el('span','ts',sub));if(badge)b.append(el('span','tb',String(badge)));return b};
 function home(){
   clearSubs();tension(false);ROOM=null;R.view=null;R.players={};
   try{history.replaceState(null,'',location.pathname)}catch(e){}
+  const em=EMO.find(x=>PROFILE&&x[0]===PROFILE.e),u=auth.currentUser,guest=!u||u.isAnonymous;
+  const head=el('div','hhead'),av=el('span','pav',(PROFILE&&PROFILE.e)||'👤'),who=el('div','i'),br=el('div','brand','GG');
+  av.style.setProperty('--c',em?em[1]:'#888');br.style.marginInlineStart='auto';br.style.fontSize='1.6rem';
+  who.append(el('b',null,(PROFILE&&PROFILE.name)||getName()||'لاعب'),el('div','mu',guest?'ضيف':'متصل'));
+  head.append(av,who,br);head.onclick=()=>profileScreen(false);
+  const nreq=isReg()?Object.keys(FR.reqs).length:0,g=el('div','tiles');
+  const big=TILE('🎮','الألعاب','ابدأ اللعب مع أصدقائك','#8b5cf6',gamesScreen);big.classList.add('wide');
+  g.append(big,TILE('🔑','انضم بكود','','#06b6d4',joinScreen),TILE('👥','الأصدقاء','','#22c55e',friendsScreen,nreq),TILE('👤','الملف الشخصي','','#ec4899',()=>profileScreen(false)),TILE('🏆','الإنجازات','','#f59e0b',achScreen),TILE('🛒','المتجر','قريباً','#ef4444',storeScreen));
+  show(head,g,...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]));
+  SCR='home';showInvites();
+}
+function gamesScreen(){
+  clearSubs();
   const c=el('div','card'),row=el('div','game'),inf=el('div');
-  inf.append(el('h3',null,'صراع الإجابات'),el('div','mu','أسئلة مكتوبة وعدّاد، والأسرع بالإجابة الصحيحة بياخد نقاط أكثر'));
-  row.append(el('div','gi','⚔️'),inf);c.append(row,btn('إنشاء غرفة ←',createRoom));
-  const j=el('div','card'),ji=el('input'),jb=btn('انضمام',()=>{const v=ji.value.trim().toLowerCase();if(/^[a-z0-9]{6}$/.test(v))joinFlow(v)});
-  ji.placeholder='رمز الغرفة (6 خانات)';ji.maxLength=6;ji.dir='ltr';jb.style.marginTop='10px';
-  j.append(el('h2',null,'الانضمام برمز غرفة'),ji,jb);
-  show(el('h1',null,'🎮 قائمة الألعاب'),accountCard(),...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]),c,j,el('div','card soon','✨ ألعاب جديدة قريباً'));SCR='home';showInvites();
+  inf.append(el('h3',null,'صراع الإجابات'),el('div','mu','أسئلة مكتوبة وعدّاد، والأسرع بالإجابة الصحيحة بياخد نقاط أكثر. بطاقات خاصة وتصفيات!'));
+  row.append(el('div','gi','⚔️'),inf);c.append(row,btn('إنشاء غرفة ←',createRoom),btn('انضم بكود',joinScreen,'btn ghost'));
+  show(el('h1',null,'🎮 الألعاب'),c,el('div','card soon','✨ ألعاب جديدة قريباً'),btn('رجوع',()=>home(),'btn ghost'));
+}
+function joinScreen(){
+  clearSubs();
+  const ji=el('input'),out=el('div','status');out.style.color='var(--bad)';
+  ji.placeholder=tr('رمز الغرفة (6 خانات)');ji.maxLength=6;ji.dir='ltr';ji.setAttribute('autocapitalize','off');
+  const go=btn('انضمام',()=>{const v=ji.value.trim().toLowerCase();if(!/^[a-z0-9]{6}$/.test(v)){out.textContent=tr('الرمز 6 خانات (أحرف إنجليزية وأرقام).');return}joinFlow(v)});
+  ji.onkeydown=e=>{if(e.key==='Enter')go.onclick()};
+  const c=el('div','card c');c.append(el('h2',null,'🔑 انضم بكود'),el('p','mu','اكتب رمز الغرفة اللي أرسله لك صديقك'),ji,go,out);go.style.marginTop='10px';
+  show(el('h1',null,'🔑 الانضمام لغرفة'),c,btn('رجوع',()=>home(),'btn ghost'));ji.focus();
+}
+const BADGES=[{e:'🎮',n:'أول لعبة',d:'العب لعبة واحدة',f:t=>(t.g||0)>=1},{e:'🥇',n:'أول فوز',d:'احصل على المركز الأول',f:t=>(t.w1||0)>=1},{e:'🏅',n:'لاعب منتظم',d:'العب 10 ألعاب',f:t=>(t.g||0)>=10},{e:'👑',n:'بطل',d:'10 انتصارات',f:t=>(t.w1||0)>=10},{e:'⭐',n:'ألف نقطة',d:'اجمع 1000 نقطة',f:t=>(t.pts||0)>=1000},{e:'💎',n:'عشرة آلاف',d:'اجمع 10000 نقطة',f:t=>(t.pts||0)>=10000},{e:'🔥',n:'ثلاثة أيام',d:'3 أيام متتالية',f:t=>(t.skm||0)>=3},{e:'📅',n:'أسبوع كامل',d:'7 أيام متتالية',f:t=>(t.skm||0)>=7},{e:'🤝',n:'اجتماعي',d:'أضف صديقاً',f:(t,f)=>f>=1}];
+function achScreen(){
+  clearSubs();
+  const bc=el('div','card'),grid=el('div','badges');bc.append(el('h2',null,'🎖️ الأوسمة'),grid);
+  show(el('h1',null,'🏆 الإنجازات'),myStats(),bc,btn('رجوع',()=>home(),'btn ghost'));
+  if(!isReg()){grid.append(el('div','mu','سجّل بحساب لتجمع الأوسمة.'));return}
+  get(ref(db,'users/'+UID+'/st')).then(x=>{const t=x.val()||{},fr=Object.keys(FR.fr).length;
+    BADGES.forEach(b=>{const ok=b.f(t,fr),d=el('div','badge'+(ok?'':' lock'));d.append(el('span','bi',b.e),el('b',null,b.n),el('span','mu',b.d));grid.append(d)})}).catch(()=>{});
+}
+function storeScreen(){
+  clearSubs();
+  const top=el('div','coins');top.append(el('span',null,'🪙'),el('b',null,'0'),el('span','mu','عملاتك'));
+  const tabs=el('div','seg');
+  ['🧑 الشخصيات','🖼️ الإطارات','🎨 الثيمات','🔊 الأصوات'].forEach((t,i)=>{const b=el('button',i===0?'on':null,t);b.onclick=()=>{[...tabs.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};tabs.append(b)});
+  const grid=el('div','shop'),RAR=[['#9ca3af','عادي'],['#3b82f6','نادر'],['#a855f7','ملحمي'],['#f59e0b','أسطوري']];
+  [['🦖','ديناصور',250],['🐉','تنين',900],['🧙','ساحر',500],['🤖','روبوت',300],['👽','فضائي',600],['🥷','نينجا',750],['🧛','مصاص',1200],['🦸','محارب',1500]].forEach(([e,n,p],i)=>{
+    const r=RAR[i%4],c=el('div','sitem');c.style.setProperty('--rc',r[0]);c.append(el('span','se',e),el('b',null,n),el('span','mu',r[1]),el('span','sp','🪙 '+p),el('span','ribbon','قريباً'));grid.append(c)});
+  show(el('h1',null,'🛒 المتجر'),top,tabs,grid,el('p','mu c','المتجر قيد التجهيز، قريباً تقدر تكسب عملات وتشتري شخصيات وإطارات وثيمات!'),btn('رجوع',()=>home(),'btn ghost'));
+}
+function settingsCard(){
+  const c=el('div','card');c.append(el('h2',null,'⚙️ الإعدادات'));
+  const row=(label,node)=>{const r=el('div','srow2');r.append(el('span',null,label),node);return r};
+  const segm=(opts,cur,cb)=>{const d=el('div','seg');opts.forEach(([v,t])=>{const b=el('button',v===cur?'on':null,t);b.type='button';b.onclick=()=>{[...d.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(v)};d.append(b)});return d};
+  c.append(row('🎨 المظهر',segm([['light','☀️ فاتح'],['dark','🌙 داكن'],['auto','🔄 تلقائي']],PREFS.th,v=>{PREFS.th=v;applyTheme();savePrefs()})));
+  c.append(row('🌐 اللغة',segm([['ar','العربية'],['en','English']],LANG,v=>setLang(v))));
+  c.append(row('🟢 حالتي',segm([['on','متصل'],['off','أظهر كغير متصل']],PREFS.inv?'off':'on',v=>{PREFS.inv=v==='off';savePrefs();track()})));
+  c.append(row('🔊 الصوت',segm([['on','تشغيل'],['off','كتم']],MUTED?'off':'on',v=>setMute(v==='off'))));
+  const out=el('div','status'),u=auth.currentUser;out.style.color='var(--bad)';
+  if(!u||u.isAnonymous)c.append(btn('🔗 ربط حسابي بـGoogle',async()=>{try{await linkWithPopup(u,new GoogleAuthProvider());startFriends();profileScreen(false)}catch(e){out.textContent=authMsg(e)}},'btn ghost'));
+  c.append(btn('🚪 تسجيل الخروج',async()=>{tension(false);try{await remove(ref(db,'presence/'+UID))}catch(e){}await signOut(auth)},'btn ghost'),btn('🗑️ حذف حسابي',()=>delAccount(out),'btn ghost'),out);
+  return c;
 }
 function createRoom(){
-  PICK=null;const name=el('input'),me=el('input');name.maxLength=30;me.maxLength=14;name.placeholder='مثلاً: سهرة الشباب';me.placeholder='اسمك في اللعبة';me.value=getName();
+  PICK=null;const name=el('input'),me=el('input');name.maxLength=30;me.maxLength=14;name.placeholder=tr('مثلاً: سهرة الشباب');me.placeholder=tr('اسمك في اللعبة');me.value=getName();
   const go=btn('التالي: اختيار الفئات ←',()=>{ROOM={name:name.value.trim(),card:PICK};PNAME=me.value.trim();setName(PNAME);setup()});
   const chk=()=>{go.disabled=!name.value.trim()||!me.value.trim()||!PICK};name.oninput=me.oninput=chk;chk();
   const c=el('div','card');c.append(el('label',null,'اسم الغرفة'),name,el('label',null,'اسمك'),me);
@@ -411,6 +844,16 @@ function sfx(k){
   else if(k==='tick')tone(1100,0,.06,'square',.1);
   else if(k==='tick2')tone(1500,0,.09,'square',.14);
   else if(k==='end')tone(300,0,.5,'sawtooth',.2,110);
+  else if(k==='click')tone(900,0,.05,'sine',.06);
+  else if(k==='whoosh')tone(250,0,.18,'sawtooth',.05,900);
+  else if(k==='go'){tone(660,0,.12,'triangle',.12);tone(990,.1,.22,'triangle',.12)}
+  else if(k==='count')tone(740,0,.1,'square',.07);
+  else if(k==='ping'){tone(1318,0,.1,'sine',.1);tone(1760,.09,.18,'sine',.09)}
+  else if(k==='win'){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.12,.5,'triangle',.15));tone(1047,.6,.9,'sine',.13)}
+  else if(k==='lose'){[392,349,311,262].forEach((f,i)=>tone(f,i*.18,.35,'sine',.12))}
+  else if(k==='card'){[1200,1500,1800,2200].forEach((f,i)=>tone(f,i*.05,.2,'sine',.09))}
+  else if(k==='steal'){tone(180,0,.3,'sawtooth',.1,90);tone(1400,.28,.12,'square',.06)}
+  else if(k==='rest')tone(500,0,.6,'triangle',.12,140);
 }
 function tension(on){
   if(TEN){TEN();TEN=null}
@@ -440,8 +883,14 @@ function tension(on){
 const snd=document.getElementById('snd');
 snd.onclick=()=>{MUTED=!MUTED;snd.textContent=MUTED?'🔇':'🔊';if(MUTED)tension(false);else{ac();if(R.view&&R.view[0]==='q'&&!R.mySolved)tension(true)}};
 document.addEventListener('pointerdown',()=>ac(),{once:true});
+function setMute(b){if(MUTED!==b)snd.onclick()}
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b&&b.id!=='snd'&&b.id!=='lgb')sfx('click')},true);
+const lgb=document.getElementById('lgb');if(lgb)lgb.onclick=()=>setLang(LANG==='ar'?'en':'ar');
 const GROUPS=[["🌍","جغرافيا وعالم",["أعلام الدول","عواصم","جغرافيا"]],["🔬","علوم ومعرفة",["علوم","هندسة","حيوانات","ثقافة عامة"]],["📜","ثقافة وتراث",["تاريخ","لغة عربية","أكل عربي","أنواع اللحوم"]],["🎬","ترفيه ورياضة",["كرة قدم","رياضة","أفلام ومسلسلات","فن وثقافة"]],["🧮","رياضيات وقياس",["الرياضيات","قياس وهندسة"]],["🕌","ديني",["القرآن الكريم","السنة والعبادات","السيرة النبوية"]],["📱","تقنية وماركات",["التطبيقات","البراندات العالمية","أنواع السيارات"]],["🛠️","مهن وتخصصات",["الكهرباء","طب الأسنان","التمريض","القانون"]]];
 const ICON={"أعلام الدول":"🚩","عواصم":"🏛️","جغرافيا":"🗺️","علوم":"🧪","هندسة":"🏗️","حيوانات":"🦁","ثقافة عامة":"💡","تاريخ":"📜","لغة عربية":"📖","أكل عربي":"🍽️","كرة قدم":"⚽","رياضة":"🏅","أفلام ومسلسلات":"🎬","فن وثقافة":"🎨","الرياضيات":"🧮","قياس وهندسة":"📐","القرآن الكريم":"🌙","السنة والعبادات":"🕋","السيرة النبوية":"🕌","التطبيقات":"📱","البراندات العالمية":"🏷️","الكهرباء":"⚡","طب الأسنان":"🦷","التمريض":"🩺","أنواع اللحوم":"🥩","أنواع السيارات":"🚗","القانون":"⚖️"};
+const CATEN={"ثقافة عامة": "General Knowledge", "جغرافيا": "Geography", "علوم": "Science", "تاريخ": "History", "رياضة": "Sports", "هندسة": "Engineering", "فن وثقافة": "Art & Culture", "لغة عربية": "Arabic Language", "أعلام الدول": "Flags", "عواصم": "Capitals", "حيوانات": "Animals", "أكل عربي": "Arab Food", "كرة قدم": "Football", "أفلام ومسلسلات": "Movies & Series", "الرياضيات": "Math", "قياس وهندسة": "Measurement & Geometry", "القرآن الكريم": "Quran", "السنة والعبادات": "Sunnah & Worship", "السيرة النبوية": "Prophetic Biography", "التطبيقات": "Apps", "البراندات العالمية": "Global Brands", "الكهرباء": "Electricity", "طب الأسنان": "Dentistry", "التمريض": "Nursing", "أنواع اللحوم": "Meat Types", "أنواع السيارات": "Car Types", "القانون": "Law"};
+const catName=k=>LANG==='en'?(CATEN[k]||k):k;
+const hasEN=k=>!!LIB[k]&&LIB[k].length>0&&LIB[k].every(q=>q[3]);
 function setup(){
   const sel=[],MAX=6,keys=Object.keys(LIB),cards=[];
   let num=10,secs=20,last=-1,nt;
@@ -452,18 +901,18 @@ function setup(){
   const upd=()=>{
     slots.replaceChildren();
     for(let i=0;i<MAX;i++){const k=sel[i],s=el('button','slot'+(k?' fill':'')+(k&&i===last?' new':''),k?(ICON[k]||'❓'):'');if(k)s.onclick=()=>{sel.splice(i,1);last=-1;upd()};slots.append(s)}
-    cnt.textContent='المحدد: '+sel.length+' من '+MAX;btn.disabled=sel.length!==MAX;
+    cnt.textContent=tr('المحدد: ')+sel.length+' من '+MAX;btn.disabled=sel.length!==MAX;
     cards.forEach(c=>{const on=sel.includes(c.dataset.k);c.classList.toggle('on',on);c.classList.toggle('lock',sel.length>=MAX&&!on)});
     const tot=sel.reduce((a,k)=>a+LIB[k].length,0);
     hint.textContent=sel.length&&tot<num?'⚠️ المتاح في المجالات المختارة '+tot+' سؤال فقط':'';
   };
-  const warn=()=>{note.textContent='⚠️ وصلت للحد الأقصى: '+MAX+' مجالات. ألغِ مجالاً لتختار غيره.';note.classList.add('show');clearTimeout(nt);nt=setTimeout(()=>note.classList.remove('show'),2600)};
+  const warn=()=>{note.textContent=tr('⚠️ وصلت للحد الأقصى: ')+MAX+' مجالات. ألغِ مجالاً لتختار غيره.';note.classList.add('show');clearTimeout(nt);nt=setTimeout(()=>note.classList.remove('show'),2600)};
   rb.onclick=()=>{sel.length=0;sel.push(...shuffle(keys).slice(0,MAX));last=-1;upd()};
   const body=el('div');
   groups.forEach(g=>{
     const sec=el('div','card'),grid=el('div','grid');sec.append(el('h2',null,g[0]+' '+g[1]),grid);
-    g[2].filter(k=>LIB[k]).forEach(k=>{const c=el('button','cat');c.dataset.k=k;
-      c.append(el('span','ci',ICON[k]||'❓'),el('span','cn',k),el('span','cq',LIB[k].length+' سؤال'));
+    g[2].filter(k=>LIB[k]&&(LANG!=='en'||hasEN(k))).forEach(k=>{const c=el('button','cat');c.dataset.k=k;
+      c.append(el('span','ci',ICON[k]||'❓'),el('span','cn',catName(k)),el('span','cq',LIB[k].length+' سؤال'));
       c.onclick=()=>{if(sel.includes(k)){sel.splice(sel.indexOf(k),1);last=-1}else if(sel.length>=MAX){warn();return}else{sel.push(k);last=sel.length-1}upd()};
       cards.push(c);grid.append(c)});
     body.append(sec)});
@@ -492,7 +941,7 @@ async function joinFlow(id){
     const pl=(await get(rr('players'))).val()||{};
     if(pl[UID]){attach();return}
     if(m.state!=='lobby'){show(el('h1',null,'🚫'),el('p','mu c','اللعبة بدأت بالفعل في هذه الغرفة.'),btn('القائمة الرئيسية',()=>home()));return}
-    PICK=null;const inp=el('input');inp.maxLength=14;inp.placeholder='اسمك في اللعبة';inp.value=getName();
+    PICK=null;const inp=el('input');inp.maxLength=14;inp.placeholder=tr('اسمك في اللعبة');inp.value=getName();
     const go=btn('انضمام ✨',async()=>{
       go.disabled=true;PNAME=inp.value.trim();setName(PNAME);
       const used=new Set(Object.values(pl).map(p=>p.e)),e=myEmo(used);
@@ -536,7 +985,7 @@ function drawLobby(){
   const card=el('div','card c');card.append(el('h2',null,'🚪 '+m.name),el('div','mu','رمز الغرفة'),el('div','code',R.id),qrImg(link)||el('div','mu','تعذّر تحميل QR'),el('div','mu lnk',link));
   const st=el('div','status'),sh=btn('مشاركة الرابط 📤',()=>shareRoom(m.name,R.id,link,st));
   R.list=el('div');R.cnt=el('div','cnt');
-  const tags=el('div','tags');(m.cats||[]).forEach(k=>tags.append(el('span',null,(ICON[k]||'')+' '+k)));
+  const tags=el('div','tags');(m.cats||[]).forEach(k=>tags.append(el('span',null,(ICON[k]||'')+' '+catName(k))));
   const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',m.n+' سؤال · '+m.secs+' ثانية لكل سؤال'));
   const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,inviteCard(),pc];
   R.startBtn=null;
@@ -549,7 +998,7 @@ function updLobby(){
   const ps=playersSorted();
   ps.forEach(([u,p])=>{const r=el('div','prow'),v=el('span','pav',p.e);v.style.setProperty('--c',p.c);if(p.on===false)r.style.opacity='.45';
     r.append(v,el('b',null,p.name+(u===R.meta.host?' 👑':'')+(u===UID?' (أنت)':'')));R.list.append(r)});
-  R.cnt.textContent='اللاعبون: '+ps.length;
+  R.cnt.textContent=tr('اللاعبون: ')+ps.length;
   if(R.startBtn){const a=ps.filter(x=>x[1].on!==false).length;R.startBtn.disabled=a<2;R.hint.textContent=a<2?'يلزم لاعب واحد آخر على الأقل لبدء اللعبة':''}
 }
 async function leaveRoom(){
@@ -563,7 +1012,7 @@ function pickQs(cats,n){
   const pool=[];cats.forEach(k=>LIB[k].forEach((q,i)=>pool.push([k,i])));
   const by=cats.map(k=>shuffle(pool.filter(x=>x[0]===k))),qs=[];
   for(let r=0;qs.length<n&&by.some(a=>a.length>r);r++)shuffle(by).forEach(a=>{if(a[r]&&qs.length<n)qs.push(a[r])});
-  return shuffle(qs).map(([k,i])=>{const q=LIB[k][i];return Object.assign({c:k,q:q[0],a:q[1]},q[2]?{i:q[2]}:{})});
+  return shuffle(qs).map(([k,i])=>{const q=LIB[k][i];return Object.assign({c:k,q:q[0],a:q[1]},q[2]?{i:q[2]}:{},q[3]?{qe:q[3],ae:q[4]||[]}:{})});
 }
 async function launch(o){
   if(!o.part&&activeCount()<2){toast('يلزم لاعب واحد آخر على الأقل');return}
@@ -609,17 +1058,17 @@ function eligible(k,g){
   return Object.keys(LIB);
 }
 async function useCard(k,box,head){
-  const g=R.game,key=g.gid+'_'+g.qi,opts=eligible(k,g);
+  const g=R.game,key=g.gid+'_'+g.qi,opts=eligible(k,g).filter(x=>k!=='spec'||LANG!=='en'||hasEN(x));
   if(!opts.length){toast('لا يوجد لاعب مناسب لاستخدام البطاقة الآن');return}
   if(typeof g.resAt==='number'&&sNow()>g.resAt+6500){toast('انتهى وقت استخدام البطاقات');return}
-  try{await set(rr('act/'+key+'/'+UID),{c:k,t:serverTimestamp()})}catch(e){toast('تعذّر تفعيل البطاقة');return}
+  try{await set(rr('act/'+key+'/'+UID),{c:k,t:serverTimestamp()})}catch(e){toast('تعذّر تفعيل البطاقة');return}sfx('card');
   if(k==='first'){box.replaceChildren(head,el('p','mu c','⚡ تم التفعيل! ستبدأ السؤال التالي قبل الجميع بـ3 ثوانٍ'));return}
   const end=sNow()+5000,cd=el('div','cnt');let done=false,iv=null;
   const fin=m=>{done=true;clearInterval(iv);box.replaceChildren(head,el('p','c',m))};
   iv=setInterval(()=>{const l=Math.ceil((end-sNow())/1000);cd.textContent='⏱ '+Math.max(0,l)+' ث';if(l<=0&&!done)fin('⌛ انتهى الوقت وخسرت البطاقة')},200);R.timers.push(iv);
   const pick=async v=>{if(done)return;done=true;clearInterval(iv);try{await set(rr('act/'+key+'/'+UID+'/tg'),v);fin('✓ تم الاختيار! ننتظر بدء السؤال')}catch(e){fin('تعذّر الاختيار')}};
   const list=el('div','opts');
-  if(k==='spec'){list.className='grid';opts.forEach(cat=>{const b=el('button','cat');b.append(el('span','ci',ICON[cat]||'❓'),el('span','cn',cat));b.onclick=()=>pick(cat);list.append(b)})}
+  if(k==='spec'){list.className='grid';opts.forEach(cat=>{const b=el('button','cat');b.append(el('span','ci',ICON[cat]||'❓'),el('span','cn',catName(cat)));b.onclick=()=>pick(cat);list.append(b)})}
   else opts.forEach((u,i)=>{const p=R.players[u]||{};list.append(btn((k==='steal'?'#'+(i+1)+' ':'')+(p.e||'')+' '+(p.name||'لاعب')+(k==='steal'?' — '+(p.score||0)+' نقطة':''),()=>pick(u),'btn ghost'))});
   box.replaceChildren(head,el('div','mu c',k==='rest'?'اختر لاعباً لإيقافه عن السؤال القادم':k==='steal'?'اختر من أول 4 لاعبين لتسرق منه 300 نقطة':'اختر مجال السؤال القادم'),cd,list);
 }
@@ -630,11 +1079,11 @@ function cardPanel(g){
   if(mc.u){box.append(head,cardView(mc.c,{used:true}),el('div','mu','استخدمتها في هذه اللعبة'));return box}
   const b=btn('استخدم الآن ⚡',()=>useCard(mc.c,box,head));
   box.append(head,cardView(mc.c),b);
-  const iv=setInterval(()=>{if(typeof g.resAt==='number'&&sNow()>g.resAt+6500){b.disabled=true;b.textContent='انتهى وقت الاستخدام';clearInterval(iv)}},300);R.timers.push(iv);
+  const iv=setInterval(()=>{if(typeof g.resAt==='number'&&sNow()>g.resAt+6500){b.disabled=true;b.textContent=tr('انتهى وقت الاستخدام');clearInterval(iv)}},300);R.timers.push(iv);
   return box;
 }
 function pickSpecial(cat,g){
-  const used=new Set(g.qs.map(q=>q.q)),L=LIB[cat].map(q=>Object.assign({c:cat,q:q[0],a:q[1]},q[2]?{i:q[2]}:{}));
+  const used=new Set(g.qs.map(q=>q.q)),L=LIB[cat].map(q=>Object.assign({c:cat,q:q[0],a:q[1]},q[2]?{i:q[2]}:{},q[3]?{qe:q[3],ae:q[4]||[]}:{}));
   const free=L.filter(x=>!used.has(x.q)),pool=free.length?free:L;return pool[Math.floor(Math.random()*pool.length)];
 }
 function resolveCards(g){
@@ -669,7 +1118,7 @@ async function judge(id,v,g,q,qk,P){
   if(R.vd[id]!==undefined||R.jd[id])return;R.jd[id]=1;
   const fx=g.fx||{},num=typeof g.startAt==='number'&&typeof v.t==='number';
   const late=num&&v.t>qEnd(g)+600,soon=num&&v.t<showAtFor(g,v.u)-400;
-  const ok=!late&&!soon&&!(fx.rest&&fx.rest[v.u])&&P.includes(v.u)&&q.a.some(a=>norm(a)===norm(v.x));
+  const ok=!late&&!soon&&!(fx.rest&&fx.rest[v.u])&&P.includes(v.u)&&qAns(q).some(a=>norm(a)===norm(v.x));
   try{
     await set(rr('verdict/'+qk+'/'+id),ok);
     if(ok&&!R.sv[v.u])await set(rr('solved/'+qk+'/'+v.u),v.t);
@@ -713,7 +1162,7 @@ function drawQ(){
   playersSorted().filter(x=>P.includes(x[0])).forEach(([u,p])=>{const w=el('div','pl'),bh=el('div','bh'),av=el('div','av',p.e);av.style.setProperty('--c',p.c);
     w.append(bh,av,el('div','nm',p.name+(u===UID?' (أنت)':'')));arena.append(w);R.av[u]={bh,av}});
   const fb=el('div','fb'),inp=el('input'),go=el('button','btn','إرسال'),tb=el('b'),ring=el('div','ring');
-  ring.append(tb);inp.placeholder='اكتب إجابتك…';inp.autocomplete='off';inp.setAttribute('enterkeyhint','send');inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.spellcheck=false;
+  ring.append(tb);inp.placeholder=tr('اكتب إجابتك…');inp.autocomplete='off';inp.setAttribute('enterkeyhint','send');inp.setAttribute('autocapitalize','off');inp.setAttribute('autocorrect','off');inp.spellcheck=false;
   inp.onfocus=()=>setTimeout(()=>{try{inp.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},350);
   const bn=(t,c)=>{const d=el('div','fxb',t);d.style.setProperty('--cc',c);return d};
   const ban=[];let cdEl=null;
@@ -723,12 +1172,12 @@ function drawQ(){
   const enames=early?Object.values(early).join('، '):'';
   if(early){if(early[UID])ban.push(bn('⚡ أنت بدأت قبل الجميع!','#f59e0b'));else{cdEl=bn('','#f59e0b');ban.push(cdEl)}}
   const lbl=g.kind==='playoff'?(g.stage===2?'النهائي · ':'تصفيات · '):'';
-  const head=el('div','head');head.append(el('span','pill',lbl+(qi+1)+' / '+g.qs.length+' · '+q.cat),ring);
+  const head=el('div','head');head.append(el('span','pill',lbl+(qi+1)+' / '+g.qs.length+' · '+catName(q.cat)),ring);
   const card=el('div','card');
-  card.append(...ban,head,...(q.img?[el('div','pic',q.img)]:[]),el('div','q',q.q),...(spec?[el('div','status',rested?'😴 لا يمكنك الإجابة على هذا السؤال':'👀 أنت تشاهد هذه الجولة')]:[(()=>{const f=el('form');f.append(inp,fb,go);f.onsubmit=e=>{e.preventDefault();submit()};return f})()]));
+  card.append(...ban,head,...(q.img?[el('div','pic',q.img)]:[]),el('div','q',qText(q)),...(spec?[el('div','status',rested?'😴 لا يمكنك الإجابة على هذا السؤال':'👀 أنت تشاهد هذه الجولة')]:[(()=>{const f=el('form');f.append(inp,fb,go);f.onsubmit=e=>{e.preventDefault();submit()};return f})()]));
   let revealed=!waiting();
   if(!revealed){card.classList.add('hide');inp.disabled=true}
-  show(arena,card);if(!spec&&revealed)inp.focus();tension(true);
+  show(arena,card);if(!spec&&revealed)inp.focus();tension(true);sfx('go');if(rested)sfx('rest');if((fx.steal||[]).length)sfx('steal');if(early&&!early[UID])sfx('count');
   let lock=false;
   const submit=()=>{
     const v=inp.value.trim();if(R.mySolved||lock||R.left<=0||!R.svReady||waiting()||!v)return;
@@ -739,15 +1188,15 @@ function drawQ(){
     onValue(rr('solved/'+qk),s=>{
       const o=Object.entries(s.val()||{}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).filter(u=>P.includes(u));
       R.sv={};o.forEach(u=>R.sv[u]=1);R.svReady=true;
-      if(R.sv[UID]&&!R.mySolved){R.mySolved=true;fb.className='fb ok';fb.textContent='✓ أجبت إجابة صحيحة';inp.disabled=go.disabled=true;tension(false)}
+      if(R.sv[UID]&&!R.mySolved){R.mySolved=true;fb.className='fb ok';fb.textContent=tr('✓ أجبت إجابة صحيحة');inp.disabled=go.disabled=true;tension(false)}
       o.forEach((u,k)=>{const a=R.av[u];if(!a)return;a.av.classList.add('done');a.bh.replaceChildren();if(!a.rk){a.rk=el('span','rk');a.av.append(a.rk)}a.rk.textContent=ORD[k]||('#'+(k+1))});
     }),
     onChildAdded(rr('guess/'+qk),s=>{const v=s.val();if(!v)return;gs[s.key]=v;if(isHost())judge(s.key,v,g,q,qk,P)}),
     onChildAdded(rr('verdict/'+qk),s=>{
       const ok=s.val(),v=gs[s.key];R.vd[s.key]=ok;
       if(mine.has(s.key)){
-        if(ok){R.mySolved=true;fb.className='fb ok';fb.textContent='✓ إجابة صحيحة!';inp.disabled=go.disabled=true;sfx('ok');tension(false)}
-        else{fb.className='fb bad';fb.textContent='✗ غلط، جرّب مرة ثانية';sfx('bad')}
+        if(ok){R.mySolved=true;fb.className='fb ok';fb.textContent=tr('✓ إجابة صحيحة!');inp.disabled=go.disabled=true;sfx('ok');confetti(14);tension(false)}
+        else{fb.className='fb bad';fb.textContent=tr('✗ غلط، جرّب مرة ثانية');sfx('bad')}
       }
       if(!ok&&v)think(v.u,v.x);
     })
@@ -756,7 +1205,7 @@ function drawQ(){
     const g2=R.game;if(!g2||g2.gid!==g.gid||g2.qi!==qi||g2.phase!=='question'||typeof g2.startAt!=='number')return;
     const D=qEnd(g2),tot=D-g2.startAt,l=Math.max(0,D-sNow());R.left=l;
     if(!revealed){const w=Math.ceil((showAtFor(g2,UID)-sNow())/1000);if(w>0){if(cdEl)cdEl.textContent='⚡ '+enames+' بدأ قبلكم! يظهر السؤال بعد '+w+' ث'}else{revealed=true;card.classList.remove('hide');if(cdEl)cdEl.textContent='⚡ '+enames+' بدأ قبلكم!';if(!spec&&!R.mySolved){inp.disabled=false;inp.focus()}}}
-    const sc=Math.ceil(l/1000);tb.textContent=sc;ring.style.setProperty('--p',l/tot*100);ring.style.setProperty('--rc',l<5000?'var(--bad)':'var(--ac)');
+    const sc=Math.ceil(l/1000);tb.textContent=sc;ring.style.setProperty('--p',l/tot*100);ring.style.setProperty('--rc',l<5000?'var(--bad)':'var(--ac)');ring.classList.toggle('low',l<5000&&!R.mySolved);
     if(sc!==R.ls){R.ls=sc;if(sc>0&&sc<=5&&!R.mySolved)sfx(sc<=2?'tick2':'tick')}
   },200);
 }
@@ -785,7 +1234,8 @@ function boardRows(useLast){
   const P=part(),ps=Object.entries(R.players).filter(x=>P.includes(x[0])).sort((a,b)=>(b[1].score||0)-(a[1].score||0)),mx=Math.max(1,...ps.map(x=>x[1].score||0)),last=(useLast&&R.game&&R.game.last)||{};
   const c=el('div','card');
   ps.forEach(([u,p])=>{const r=el('div','row'),bw=el('div','bw'),t=el('div','t'),f=el('div','fill');
-    t.append(el('span',null,p.name+(u===UID?' (أنت)':'')),el('span',null,(p.score||0)+' نقطة'+(last[u]?'  +'+last[u]:'')));
+    const sp=el('span',null,(p.score||0)+' نقطة'+(last[u]?'  +'+last[u]:''));if(useLast&&last[u])countUp(sp,(p.score||0)-last[u],p.score||0,'  +'+last[u]);
+    t.append(el('span',null,p.name+(u===UID?' (أنت)':'')),sp);
     f.style.width=((p.score||0)/mx*100)+'%';bw.append(t,f);r.append(el('span','e',p.e),bw);c.append(r)});
   return c;
 }
@@ -793,8 +1243,8 @@ function updBoard(){if(R.boardEl){const n=boardRows(true);R.boardEl.replaceChild
 function drawResult(){
   clearView();tension(false);
   const g=R.game,q=Qd(g,g.qi),host=R.meta.host===UID;
-  if(!R.mySolved)sfx('end');
-  const c1=el('div','card');c1.append(el('div','mu c','الإجابة الصحيحة'),el('div','ans',q.a[0]));
+  if(!R.mySolved)sfx('end');else sfx('ping');
+  const c1=el('div','card');c1.append(el('div','mu c','الإجابة الصحيحة'),el('div','ans',ansShow(q)));
   R.boardEl=boardRows(true);
   const items=[c1,R.boardEl],cp=cardPanel(g);if(cp)items.push(cp);
   items.push(el('p','mu c','السؤال التالي بعد لحظات…'));
@@ -814,10 +1264,10 @@ function logMyStats(){
 }
 function myStats(){
   const c=el('div','card'),b=el('div','mu','…');c.append(el('h2',null,'🏆 إنجازاتي'),b);
-  if(!isReg()){b.textContent='الإنجازات للمسجلين بحساب Google فقط.';return c}
+  if(!isReg()){b.textContent=tr('الإنجازات للمسجلين بحساب Google فقط.');return c}
   get(ref(db,'users/'+UID+'/st')).then(x=>{const t=x.val()||{};b.replaceChildren();const g=el('div','kg');
     [['الألعاب',t.g||0],['النقاط',t.pts||0],['🥇 المركز الأول',t.w1||0],['🥈 المركز الثاني',t.w2||0],['🥉 المركز الثالث',t.w3||0],['🔥 أيام متتالية',t.sk||0]].forEach(([l,v])=>{const k=el('div','kpi');k.append(el('b',null,Number(v).toLocaleString('en')),el('span',null,l));g.append(k)});
-    b.append(g,el('div','mu','أفضل سلسلة: '+(t.skm||0)+' · أيام النشاط: '+(t.d||0)))}).catch(()=>{b.textContent='تعذّر التحميل'});
+    b.append(g,el('div','mu','أفضل سلسلة: '+(t.skm||0)+' · أيام النشاط: '+(t.d||0)))}).catch(()=>{b.textContent=tr('تعذّر التحميل')});
   return c;
 }
 function drawFinal(){
@@ -833,7 +1283,7 @@ function drawFinal(){
   }else{
     const top=ps.filter(x=>(x[1].score||0)===(ps[0][1].score||0));
     const w=el('div','win');w.append(el('span',null,'🏆'),document.createTextNode((top.length>1?'تعادل: ':'الفائز: ')+top.map(x=>x[1].name).join(' و ')));
-    items.push(w,boardRows(false));
+    items.push(w,boardRows(false));if(top.some(x=>x[0]===UID)){sfx('win');confetti(90)}else sfx('lose');
     if(host){
       const o=el('div','card opts');o.append(el('h2',null,'ماذا تريد الآن؟'),btn('🔁 إعادة بنفس الفئات',()=>launch({})),btn('🎲 إعادة بفئات جديدة',()=>{R.regame=true;ROOM={name:R.meta.name};setup()}));
       if(g.kind!=='playoff'&&Object.values(R.players).filter(p=>p.on!==false).length>=3)o.append(btn('🏆 تصفيات: أعلى 4 ثم 2',playoffs));
@@ -844,13 +1294,18 @@ function drawFinal(){
   show(...items);
 }
 (function boot(){
-  show(el('p','mu c','جارٍ الاتصال…'));
+  loadLocalPrefs();applyTheme();applyLang();
+  const t0=Date.now(),wait=()=>new Promise(r=>setTimeout(r,Math.max(0,2000-(Date.now()-t0))));
+  const hideSplash=()=>{const sp=document.getElementById('splash');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove(),600)}};
   onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
   onAuthStateChanged(auth,async u=>{
-    if(!u){if(presOff){presOff();presOff=null}stopFriends();UID=null;PROFILE=null;
+    if(!u){
+      if(presOff){presOff();presOff=null}stopFriends();UID=null;PROFILE=null;
+      await wait();hideSplash();
       if(/^#room-[a-z0-9]{6}$/.test(location.hash)){try{await signInAnonymously(auth)}catch(e){loginScreen()}return}
-      loginScreen();return}
-    UID=u.uid;await loadProfile();track();await loadBan();await loadConfig();startFriends();route();
+      loginScreen();return
+    }
+    UID=u.uid;await loadProfile();await loadPrefs();track();await loadBan();await loadConfig();startFriends();await wait();hideSplash();route();
   });
 })();
 
