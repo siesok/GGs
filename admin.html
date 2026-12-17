@@ -300,8 +300,11 @@ function dashboard(u){
   const QS={base:null,bk:{},cat:'',q:'',edit:null,msg:''};
   const qh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
 const qk=(t,i)=>qh(i?t+'|'+i:t);
+const EDITS=()=>S.bk.edits||{};
+const effB=q=>{const e=EDITS()[qk(q[0],q[2])],o={q:q[0],a:q[1]||[],qe:q[3]||null,ae:q[4]||[],d:q[5]==='m'||q[5]==='h'?q[5]:'e',edited:false};if(!e)return o;o.edited=true;if(e.q)o.q=e.q;if(e.a)o.a=Object.values(e.a);if(e.qe!==undefined)o.qe=e.qe||null;if(e.ae)o.ae=Object.values(e.ae);if(e.d==='e'||e.d==='m'||e.d==='h')o.d=e.d;return o};
+const isAr=t=>/[\u0600-\u06FF]/.test(t);
 const DL={e:'😊 سهل',m:'🙂 وسط',h:'🔥 صعب'},DN={e:'e',m:'m',h:'h','سهل':'e','وسط':'m','متوسط':'m','صعب':'h','easy':'e','medium':'m','hard':'h'};
-const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','تاريخ':'HIS','رياضة':'SPO','هندسة':'ENG','فن وثقافة':'ART','لغة عربية':'LNG','أعلام الدول':'FLG','عواصم':'CAP','حيوانات':'ANI','أكل عربي':'FOD','كرة قدم':'FBL','أفلام ومسلسلات':'MOV','الرياضيات':'MTH','قياس وهندسة':'MSR','القرآن الكريم':'QUR','السنة والعبادات':'SUN','السيرة النبوية':'SIR','التطبيقات':'APP','البراندات العالمية':'BRD','الكهرباء':'ELC','طب الأسنان':'DEN','التمريض':'NUR','أنواع اللحوم':'MET','أنواع السيارات':'CAR','القانون':'LAW','الأنبياء':'PRO','الجدول الدوري':'PTB','حضارات':'CIV','معالم سياحية':'LMK','ألغاز':'RDL'};
+const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','تاريخ':'HIS','رياضة':'SPO','هندسة':'ENG','فن وثقافة':'ART','لغة عربية':'LNG','أعلام الدول':'FLG','عواصم':'CAP','حيوانات':'ANI','أكل عربي':'FOD','كرة قدم':'FBL','أفلام ومسلسلات':'MOV','الرياضيات':'MTH','قياس وهندسة':'MSR','القرآن الكريم':'QUR','السنة والعبادات':'SUN','السيرة النبوية':'SIR','التطبيقات':'APP','البراندات العالمية':'BRD','الكهرباء':'ELC','طب الأسنان':'DEN','التمريض':'NUR','أنواع اللحوم':'MET','أنواع السيارات':'CAR','القانون':'LAW','الأنبياء':'PRO','الجدول الدوري':'PTB','حضارات':'CIV','معالم سياحية':'LMK','ألغاز':'RDL','أعلام وشخصيات':'FIG','جسم الإنسان':'BDY','أبناء وبيوت الحيوان':'ABH','موضة وتجميل':'FSH'};
   const splitA=t=>String(t||'').split(/[،,؛;\n]/).map(x=>x.trim()).filter(Boolean).slice(0,12);
   const qv=el('div'),qstat=el('div','card'),qform=el('div','card'),qimp=el('div','card'),qlist=el('div','card'),qmsg=el('div','status');
   const fld=(ph,ta)=>{const i=el(ta?'textarea':'input');i.placeholder=ph;if(ta)i.style.minHeight='54px';return i};
@@ -313,10 +316,19 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   const fillSel=()=>{const cur=fSel.value;fSel.replaceChildren();catList().forEach(k=>{const o=el('option',null,k);o.value=k;fSel.append(o)});const n=el('option',null,'➕ مجال جديد');n.value='__new';fSel.append(n);if(cur&&[...fSel.options].some(o=>o.value===cur))fSel.value=cur;showNew()};
   const showNew=()=>{const nw=fSel.value==='__new';[fNewC,fIco,fCEn].forEach(x=>x.style.display=nw?'':'none')};
   fSel.onchange=showNew;
-  const clearForm=()=>{[fQ,fA,fQe,fAe,fI].forEach(x=>x.value='');fD.value='e';fS.value='a';QS.edit=null;saveQ.textContent='➕ إضافة السؤال';cancelQ.style.display='none'};
+  const clearForm=()=>{[fQ,fA,fQe,fAe,fI].forEach(x=>x.value='');fD.value='e';fS.value='a';QS.edit=null;QS.editBase=null;saveQ.textContent='➕ إضافة السؤال';cancelQ.style.display='none'};
   const cleanKey=t=>String(t||'').replace(/[.#$\[\]\/]/g,'').trim().slice(0,40);
   const saveQ=btn('➕ إضافة السؤال',async()=>{
     qmsg.textContent='';
+    if(QS.editBase){
+      const q0=fQ.value.trim(),a0=splitA(fA.value),qe0=fQe.value.trim(),ae0=splitA(fAe.value);
+      if(!q0||q0.length>200)return qmsg.textContent='السؤال مطلوب (حتى 200 حرف)';
+      if(!a0.length)return qmsg.textContent='اكتب إجابة مقبولة واحدة على الأقل';
+      if(a0.some(x=>x.length>60)||ae0.some(x=>x.length>60))return qmsg.textContent='الإجابة الواحدة حتى 60 حرفاً';
+      if(qe0&&!ae0.length)return qmsg.textContent='أضف إجابة إنجليزية لسؤالك الإنجليزي';
+      try{const o={q:q0.slice(0,200),a:a0,qe:qe0.slice(0,200),d:fD.value,t:Date.now()};if(ae0.length)o.ae=ae0;await set(ref(db,'bank/edits/'+QS.editBase),o);L_('تعديل سؤال أساسي: '+q0.slice(0,50));qmsg.textContent='✅ تم حفظ التعديل (بيظهر باللعب للاعبين الجدد)';clearForm()}catch(e){qmsg.textContent='تعذّر الحفظ: '+(e.code||e.message)}
+      return;
+    }
     let c=fSel.value;const nw=c==='__new';if(nw)c=cleanKey(fNewC.value);
     const q=fQ.value.trim(),a=splitA(fA.value),qe=fQe.value.trim(),ae=splitA(fAe.value);
     if(!c)return qmsg.textContent='اختر المجال أو اكتب اسماً جديداً';
@@ -359,7 +371,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   const exBtn=btn('📦 تصدير bank.json المحدّث',()=>{
     if(!QS.base)return exMsg.textContent='لسا ما تحمّل الملف الأساسي';
     const hide=S.bk.hide||{},cats={};
-    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qk(q[0],q[2])])});
+    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qk(q[0],q[2])]).map(q=>{const E=effB(q);return [E.q,E.a,q[2]||null,E.qe||null,E.qe?E.ae:null,E.d]})});
     Object.values(S.bk.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;if(x.s==='p')return;(cats[x.c]=cats[x.c]||[]).push([x.q,Object.values(x.a),x.i||null,x.qe||null,x.qe?Object.values(x.ae||[]):null,x.d==='m'||x.d==='h'?x.d:'e'])});
     const blob=new Blob([JSON.stringify({v:(QS.base.v||1)+1,fmt:2,cats})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank.json';a.click();
     exMsg.textContent='نزل الملف. ارفعه على GitHub بدل القديم، وبعدها فرّغ المضاف أدناه.';
@@ -369,14 +381,14 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     const hide=S.bk.hide||{},out=[],cn={},DF={e:'easy',m:'medium',h:'hard'};
     const xp={};let xi=0;const push1=(c,q,a,i,qe,ae,d,st)=>{const k=PFX[c]||xp[c]||(xp[c]='X'+(++xi));cn[k]=(cn[k]||0)+1;
       out.push({id:k+'-'+String(cn[k]).padStart(4,'0'),category:c,difficulty:DF[d]||'easy',question:{ar:q,en:qe||''},answers:{ar:a,en:ae||[]},type:i?'emoji':'text',image:i||null,status:st})};
-    Object.entries(QS.base.cats).forEach(([c,v])=>v.forEach(q=>{if(hide[qk(q[0],q[2])])return;push1(c,q[0],q[1],q[2],q[3],q[4],q[5],'approved')}));
+    Object.entries(QS.base.cats).forEach(([c,v])=>v.forEach(q=>{if(hide[qk(q[0],q[2])])return;{const E=effB(q);push1(c,E.q,E.a,q[2],E.qe,E.ae,E.d,'approved')}}));
     Object.values(S.bk.extra||{}).forEach(x=>{if(x&&x.c&&x.q&&x.a)push1(x.c,x.q,Object.values(x.a),x.i,x.qe,x.qe?Object.values(x.ae||[]):[],x.d,x.s==='p'?'pending':'approved')});
     const blob=new Blob([JSON.stringify(out)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank_master.json';a.click();
     exMsg.textContent='نزل الملف الرئيسي ('+out.length+' سؤال). بتحتفظ فيه كنسخة للتحرير.';
   },'btn ghost');
-  const clrBtn=btn('🧹 تفريغ المضاف والمخفي (بعد رفع bank.json الجديد)',async()=>{
-    if(!confirm('بتحذف كل الأسئلة المضافة وقائمة المخفي من Firebase. متأكد إنك رفعت bank.json الجديد؟'))return;
-    try{await remove(ref(db,'bank/extra'));await remove(ref(db,'bank/hide'));exMsg.textContent='تم التفريغ'}catch(e){exMsg.textContent='تعذّر: '+(e.code||e.message)}
+  const clrBtn=btn('🧹 تفريغ المضاف والمخفي والمعدّل (بعد رفع bank.json الجديد)',async()=>{
+    if(!confirm('بتحذف كل الأسئلة المضافة وقائمة المخفي والتعديلات من Firebase. متأكد إنك رفعت bank.json الجديد؟'))return;
+    try{await remove(ref(db,'bank/extra'));await remove(ref(db,'bank/hide'));await remove(ref(db,'bank/edits'));exMsg.textContent='تم التفريغ'}catch(e){exMsg.textContent='تعذّر: '+(e.code||e.message)}
   },'btn ghost');
   const qexp=el('div','card');qexp.append(el('h2',null,'📦 النسخة الدائمة'),el('p','mu','الأسئلة المضافة بتنحفظ بـFirebase وبتنضم للأساسية وقت اللعب. لما تكثر، صدّرها كملف واحد وارفعه مكان bank.json لتخف حمل التحميل.'),exBtn,mxBtn,clrBtn,exMsg);
   const refreshQs=()=>{
@@ -384,29 +396,45 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     const base=(QS.base&&QS.base.cats)||{},ex=Object.entries(S.bk.extra||{}),hide=S.bk.hide||{};
     const names=catList();
     const cnt=k=>[(base[k]||[]).length,ex.filter(([,x])=>x&&x.c===k).length];
-    const lvc=k=>{const r={e:0,m:0,h:0};(base[k]||[]).forEach(q=>r[q[5]==='m'||q[5]==='h'?q[5]:'e']++);ex.forEach(([,x])=>{if(x&&x.c===k&&x.s!=='p')r[x.d==='m'||x.d==='h'?x.d:'e']++});return r};
+    const lvc=k=>{const r={e:0,m:0,h:0};(base[k]||[]).forEach(q=>r[effB(q).d]++);ex.forEach(([,x])=>{if(x&&x.c===k&&x.s!=='p')r[x.d==='m'||x.d==='h'?x.d:'e']++});return r};
     const LV={e:0,m:0,h:0};names.forEach(k=>{const r=lvc(k);LV.e+=r.e;LV.m+=r.m;LV.h+=r.h});
     const tb=Object.values(base).reduce((a,v)=>a+v.length,0);
-    qstat.replaceChildren(el('h2',null,'📊 بنك الأسئلة'),kpis([['الأساسية',tb],['المضافة',ex.length],['المخفية',Object.keys(hide).length],['المجالات',names.length],['😊 سهل',LV.e,()=>{QS.lv='e';refreshQs()}],['🙂 وسط',LV.m,()=>{QS.lv='m';refreshQs()}],['🔥 صعب',LV.h,()=>{QS.lv='h';refreshQs()}]]));
+    qstat.replaceChildren(el('h2',null,'📊 بنك الأسئلة'),kpis([['الأساسية',tb],['المضافة',ex.length],['المخفية',Object.keys(hide).length],['المعدّلة',Object.keys(EDITS()).length],['المجالات',names.length],['😊 سهل',LV.e,()=>{QS.lv='e';refreshQs()}],['🙂 وسط',LV.m,()=>{QS.lv='m';refreshQs()}],['🔥 صعب',LV.h,()=>{QS.lv='h';refreshQs()}]]));
     const g=el('div','mu');g.textContent=names.map(k=>{const [b,e]=cnt(k);const r=lvc(k);return ((S.bk.cats&&S.bk.cats[k]&&S.bk.cats[k].i)||'')+k+' '+(b+e)+' ('+r.e+'/'+r.m+'/'+r.h+')'}).join(' · ');qstat.append(el('div','mu','الأرقام بين الأقواس: سهل / وسط / صعب'),g);
     const cur=sCat.value;sCat.replaceChildren();const all=el('option',null,'كل المجالات');all.value='';sCat.append(all);names.forEach(k=>{const o=el('option',null,k);o.value=k;sCat.append(o)});sCat.value=[...sCat.options].some(o=>o.value===QS.cat)?QS.cat:'';
     const term=QS.q.trim().toLowerCase(),rows=[];
     const hit=(q,a,qe,ae)=>!term||[q,qe||'',...(a||[]),...(ae||[])].join(' ').toLowerCase().includes(term);
     sLv.value=QS.lv||'';const lvOk=(d,pend)=>!QS.lv||(QS.lv==='p'?pend:(d||'e')===QS.lv&&!pend);
     ex.forEach(([id,x])=>{if(x&&(!QS.cat||x.c===QS.cat)&&lvOk(x.d==='m'||x.d==='h'?x.d:'e',x.s==='p')&&hit(x.q,Object.values(x.a||[]),x.qe,Object.values(x.ae||[])))rows.push({src:'x',id,c:x.c,q:x.q,a:Object.values(x.a||[]),qe:x.qe,ae:Object.values(x.ae||[]),i:x.i,d:x.d==='m'||x.d==='h'?x.d:'e',x})});
-    Object.entries(base).forEach(([k,v])=>{if(QS.cat&&k!==QS.cat)return;v.forEach(q=>{if(lvOk(q[5]==='m'||q[5]==='h'?q[5]:'e',false)&&hit(q[0],q[1],q[3],q[4]))rows.push({src:'b',h:qk(q[0],q[2]),c:k,q:q[0],a:q[1],qe:q[3],ae:q[4]||[],i:q[2]&&String(q[2]).length<=8?q[2]:null,d:q[5]==='m'||q[5]==='h'?q[5]:'e'})})});
+    Object.entries(base).forEach(([k,v])=>{if(QS.cat&&k!==QS.cat)return;v.forEach(q=>{const E=effB(q);if(lvOk(E.d,false)&&hit(E.q,E.a,E.qe,E.ae))rows.push({src:'b',h:qk(q[0],q[2]),c:k,q:E.q,a:E.a,qe:E.qe,ae:E.ae,i:q[2]&&String(q[2]).length<=8?q[2]:null,d:E.d,ed:E.edited,orig:q})})});
     listBox.replaceChildren();
     listBox.append(el('div','mu','النتائج: '+rows.length+(rows.length>40?' (أول 40، حدّد البحث)':'')));
     rows.slice(0,40).forEach(r=>{
       const c=el('div','card');c.style.margin='8px 0';
       const hid=r.src==='b'&&hide[r.h];if(hid)c.style.opacity='.5';
-      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c+' · '+DL[r.d||'e']+(r.x&&r.x.s==='p'?' · ⏳ قيد المراجعة':'')),el('b',null,(r.i?r.i+' ':'')+r.q),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
+      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c+' · '+DL[r.d||'e']+(r.ed?' · ✏️ معدّل':'')+(r.x&&r.x.s==='p'?' · ⏳ قيد المراجعة':'')),el('b',null,(r.i?r.i+' ':'')+r.q),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
       const row=el('div','seg');
+      const dsel=el('select');['e','m','h'].forEach(v=>{const o=el('option',null,DL[v]);o.value=v;dsel.append(o)});dsel.value=r.d||'e';dsel.style.width='auto';
+      dsel.onchange=async()=>{try{if(r.src==='x')await set(ref(db,'bank/extra/'+r.id+'/d'),dsel.value);else await set(ref(db,'bank/edits/'+r.h+'/d'),dsel.value);L_('صعوبة سؤال → '+dsel.value+': '+String(r.q).slice(0,50))}catch(e){alert(e.code||e.message);dsel.value=r.d||'e'}};
+      const addA=mini('➕ إجابة',async()=>{
+        const t=prompt('أضف إجابة مقبولة (أو أكثر، افصل بفاصلة). العربي بيُضاف للإجابات العربية، والإنجليزي للإنجليزية:');if(!t)return;
+        const list=splitA(t);if(!list.length||list.some(x=>x.length>60))return alert('الإجابة حتى 60 حرفاً');
+        const ar=list.filter(isAr),en=list.filter(x=>!isAr(x));
+        try{
+          if(en.length&&!r.qe)return alert('هذا السؤال ما له نسخة إنجليزية. عدّله وأضف النص الإنجليزي أولاً.');
+          const na=[...new Set([...(r.a||[]),...ar])],nae=[...new Set([...(r.ae||[]),...en])];
+          if(r.src==='x'){const up={};if(ar.length)up['bank/extra/'+r.id+'/a']=na;if(en.length)up['bank/extra/'+r.id+'/ae']=nae;await update(ref(db),up)}
+          else{const up={};if(ar.length)up['bank/edits/'+r.h+'/a']=na;if(en.length)up['bank/edits/'+r.h+'/ae']=nae;await update(ref(db),up)}
+          L_('إضافة إجابة: '+String(r.q).slice(0,40)+' ← '+list.join('، ').slice(0,60))
+        }catch(e){alert(e.code||e.message)}
+      });
       if(r.src==='x'){
-        row.append(mini('✏️ تعديل',()=>{QS.edit=r.id;fSel.value=r.c;if(![...fSel.options].some(o=>o.value===r.c))fSel.value='__new';showNew();fQ.value=r.q;fA.value=r.a.join('، ');fQe.value=r.qe||'';fAe.value=(r.ae||[]).join(', ');fI.value=r.i||'';fD.value=r.d||'e';fS.value=r.x&&r.x.s==='p'?'p':'a';saveQ.textContent='💾 حفظ التعديل';cancelQ.style.display='';qform.scrollIntoView({behavior:'smooth'})}),
+        row.append(dsel,addA,mini('✏️ تعديل',()=>{QS.edit=r.id;QS.editBase=null;fSel.value=r.c;if(![...fSel.options].some(o=>o.value===r.c))fSel.value='__new';showNew();fQ.value=r.q;fA.value=r.a.join('، ');fQe.value=r.qe||'';fAe.value=(r.ae||[]).join(', ');fI.value=r.i||'';fD.value=r.d||'e';fS.value=r.x&&r.x.s==='p'?'p':'a';saveQ.textContent='💾 حفظ التعديل';cancelQ.style.display='';qform.scrollIntoView({behavior:'smooth'})}),
           mini('🗑️ حذف',async()=>{if(confirm('حذف هذا السؤال؟'))try{await remove(ref(db,'bank/extra/'+r.id))}catch(e){alert(e.code||e.message)}}));
       }else{
-        row.append(mini(hid?'👁️ إظهار':'🙈 إخفاء',async()=>{try{if(hid)await remove(ref(db,'bank/hide/'+r.h));else await set(ref(db,'bank/hide/'+r.h),true)}catch(e){alert(e.code||e.message)}}));
+        row.append(dsel,addA,mini('✏️ تعديل',()=>{QS.edit=null;QS.editBase=r.h;fSel.value=r.c;showNew();fQ.value=r.q;fA.value=r.a.join('، ');fQe.value=r.qe||'';fAe.value=(r.ae||[]).join(', ');fI.value=r.i||'';fD.value=r.d||'e';fS.value='a';saveQ.textContent='💾 حفظ تعديل السؤال الأساسي';cancelQ.style.display='';qmsg.textContent='تعدّل سؤالاً أساسياً: التعديل بينحفظ فوق الأصل ويمكن التراجع عنه. المجال ما بيتغيّر.';qform.scrollIntoView({behavior:'smooth'})}),
+          ...(r.ed?[mini('↩️ استرجاع الأصل',async()=>{if(confirm('إلغاء كل تعديلاتك على هذا السؤال؟'))try{await remove(ref(db,'bank/edits/'+r.h));L_('استرجاع سؤال أصلي: '+String(r.q).slice(0,40))}catch(e){alert(e.code||e.message)}})]:[]),
+          mini(hid?'👁️ إظهار':'🙈 إخفاء',async()=>{try{if(hid)await remove(ref(db,'bank/hide/'+r.h));else await set(ref(db,'bank/hide/'+r.h),true)}catch(e){alert(e.code||e.message)}}));
       }
       c.append(row);listBox.append(c);
     });

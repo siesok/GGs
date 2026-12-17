@@ -691,6 +691,7 @@ async function loadExtra(){
      Object.entries(m.add||{}).forEach(([g,cs])=>{const G=GROUPS.find(x=>x[1]===g);if(G)cs.forEach(c=>{if(!G[2].includes(c))G[2].push(c)})})}
     const v=(await get(ref(db,'bank'))).val()||{},hide=v.hide||{};
     if(Object.keys(hide).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].filter(q=>!hide[qk(q[0],q[2])])});
+    const edt=v.edits||{};if(Object.keys(edt).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].map(q=>{const e=edt[qk(q[0],q[2])];if(!e)return q;const a=e.a?Object.values(e.a):q[1],qe=e.qe!==undefined?(e.qe||null):q[3],ae=e.ae?Object.values(e.ae):(q[4]||[]);return [e.q||q[0],a,q[2],qe,qe?ae:null,e.d==='e'||e.d==='m'||e.d==='h'?e.d:q[5]]})});
     Object.entries(v.cats||{}).forEach(([k,c])=>{if(c&&c.i)ICON[k]=c.i;if(c&&c.en)CATEN[k]=c.en});
     Object.values(v.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a||x.s==='p')return;const a=Object.values(x.a);if(!a.length)return;(LIB[x.c]=LIB[x.c]||[]).push([x.q,a,x.i||null,x.qe||null,x.qe?Object.values(x.ae||{}):null,x.d==='m'||x.d==='h'?x.d:'e'])});
   }catch(e){console.error(e)}
