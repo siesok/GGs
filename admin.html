@@ -273,7 +273,7 @@ function dashboard(u){
         const W=x.w||{},bal=Math.max(0,(W.e||0)+(W.a||0)-(W.s||0));
         L('🪙 رصيد العملات',bal+' (مكتسبة '+(W.e||0)+' · تعديل الإدارة '+(W.a||0)+' · مصروفة '+(W.s||0)+')');
         if(x.m.g===false){const bw=el('div','ur');
-          const adj=sign=>{const t=prompt(sign>0?'كم عملة تمنح؟':'كم عملة تخصم؟','100');if(t===null)return;const n=Math.floor(Number(t));if(!(n>0)||n>100000)return alert('رقم غير صحيح');
+          const adj=sign=>{const t=prompt(sign>0?'كم عملة تمنح؟':'كم عملة تخصم؟','100');if(t===null)return;const n=Math.floor(Number(String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،\s]/g,'')));if(!(n>0)||n>1000000)return alert('رقم غير صحيح (من 1 إلى 1,000,000)');
             const cur=W.a||0,nv=cur+sign*n;if(!confirm((sign>0?'منح ':'خصم ')+n+' عملة للاعب '+(x.name||x.uid)+'؟'))return;
             set(ref(db,'users/'+x.uid+'/w/a'),nv).then(()=>{x.w=Object.assign({},W,{a:nv});alert('تم ✓')}).catch(e=>alert('فشل: '+e.code))};
           bw.append(mini('➕ منح عملات',()=>adj(1)),mini('➖ خصم عملات',()=>adj(-1)));b.append(bw)}
