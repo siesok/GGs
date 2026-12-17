@@ -243,7 +243,7 @@ function dashboard(u){
   const viewUs=()=>{
     const q=qin.value.trim().toLowerCase();
     if(q.length>=6&&!S.looking&&!S.extra[q]){S.looking=q;lookup(qin.value.trim())}
-    const all=Object.entries(S.users).map(([uid,x])=>({uid,name:(x.public||{}).name,e:(x.public||{}).e,m:x.meta||{},st:x.st||{}}));
+    const all=Object.entries(S.users).map(([uid,x])=>({uid,name:(x.public||{}).name,e:(x.public||{}).e,m:x.meta||{},st:x.st||{},w:x.w}));
     const fl=all.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.m.em||'').toLowerCase().includes(q)).sort((a,b)=>(b.m.l||0)-(a.m.l||0)).slice(0,100);
     const v=el('div'),reg=all.filter(x=>x.m.g===false);
     v.append(kpis([['إجمالي الحسابات',all.length],['حسابات Google',reg.length],['ضيوف',all.filter(x=>x.m.g===true).length],['بملف شخصي',all.filter(x=>x.name).length],['محظورون/مجمّدون',Object.values(S.bans).filter(banned).length],['متصلون الآن',Object.keys(S.pres).length]]),qin);
@@ -260,6 +260,13 @@ function dashboard(u){
         b.style.margin='6px 0';
         L('البريد',x.m.em||'—');L('كود الصداقة',x.m.fc||'—');L('المعرّف',x.uid);L('عدد الأصدقاء',S.fcnt[x.uid]===undefined?'…':S.fcnt[x.uid]);
         L('الألعاب',x.st.g||0);L('مجموع النقاط',num(x.st.pts));L('المراكز',('🥇 '+(x.st.w1||0))+' / '+('🥈 '+(x.st.w2||0))+' / '+('🥉 '+(x.st.w3||0)));
+        const W=x.w||{},bal=Math.max(0,(W.e||0)+(W.a||0)-(W.s||0));
+        L('🪙 رصيد العملات',bal+' (مكتسبة '+(W.e||0)+' · تعديل الإدارة '+(W.a||0)+' · مصروفة '+(W.s||0)+')');
+        if(x.m.g===false){const bw=el('div','ur');
+          const adj=sign=>{const t=prompt(sign>0?'كم عملة تمنح؟':'كم عملة تخصم؟','100');if(t===null)return;const n=Math.floor(Number(t));if(!(n>0)||n>100000)return alert('رقم غير صحيح');
+            const cur=W.a||0,nv=cur+sign*n;if(!confirm((sign>0?'منح ':'خصم ')+n+' عملة للاعب '+(x.name||x.uid)+'؟'))return;
+            set(ref(db,'users/'+x.uid+'/w/a'),nv).then(()=>{x.w=Object.assign({},W,{a:nv});alert('تم ✓')}).catch(e=>alert('فشل: '+e.code))};
+          bw.append(mini('➕ منح عملات',()=>adj(1)),mini('➖ خصم عملات',()=>adj(-1)));b.append(bw)}
         L('سلسلة الأيام الحالية',x.st.sk||0);L('أفضل سلسلة',x.st.skm||0);L('أيام النشاط',x.st.d||0);L('انضم',x.m.c?new Date(x.m.c).toLocaleDateString('ar'):'—');
         c.append(b);
       }
