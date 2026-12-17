@@ -111,7 +111,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getDatabase,ref,get,set,remove,onValue,query,limitToLast,limitToFirst,orderByChild,startAt,endAt} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {getDatabase,ref,get,set,remove,update,push,onValue,query,limitToLast,limitToFirst,orderByChild,startAt,endAt} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 const root=document.getElementById('app');
@@ -146,8 +146,8 @@ async function cleanup(out){
   catch(e){out.textContent='تعذّر: '+(e.code||e.message)}
 }
 function dashboard(u){
-  const S={extra:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
-  const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['ct','⚙️ تحكم']];
+  const S={extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
+  const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['qs','📚 الأسئلة'],['ct','⚙️ تحكم']];
   const nav=el('div','seg'),body=el('div'),top=el('div','row'),qin=el('input');
   top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
   qin.placeholder='🔎 بحث بالاسم…';qin.oninput=()=>draw();
@@ -283,8 +283,110 @@ function dashboard(u){
     });
     v.append(c);return v;
   };
+
+  // ===== Questions tab (built once) =====
+  const QS={base:null,bk:{},cat:'',q:'',edit:null,msg:''};
+  const qh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
+  const splitA=t=>String(t||'').split(/[،,؛;\n]/).map(x=>x.trim()).filter(Boolean).slice(0,12);
+  const qv=el('div'),qstat=el('div','card'),qform=el('div','card'),qimp=el('div','card'),qlist=el('div','card'),qmsg=el('div','status');
+  const fld=(ph,ta)=>{const i=el(ta?'textarea':'input');i.placeholder=ph;if(ta)i.style.minHeight='54px';return i};
+  const fSel=el('select'),fNewC=fld('اسم المجال الجديد'),fIco=fld('أيقونة المجال (إيموجي)'),fCEn=fld('اسم المجال بالإنجليزي (اختياري)'),
+    fQ=fld('السؤال بالعربي',1),fA=fld('الإجابات المقبولة بالعربي، افصل بينها بفاصلة',1),fQe=fld('Question in English (optional)',1),fAe=fld('Accepted answers in English, comma separated',1),fI=fld('رمز يظهر مع السؤال (إيموجي أو علم) — اختياري');
+  [fNewC,fIco,fCEn,fQe,fAe].forEach(x=>x.style.direction='auto');fQe.style.direction=fAe.style.direction='ltr';
+  const catList=()=>{const set1=new Set([...Object.keys((QS.base&&QS.base.cats)||{}),...Object.keys((S.bk.cats)||{}),...Object.values(S.bk.extra||{}).map(x=>x&&x.c).filter(Boolean)]);return [...set1]};
+  const fillSel=()=>{const cur=fSel.value;fSel.replaceChildren();catList().forEach(k=>{const o=el('option',null,k);o.value=k;fSel.append(o)});const n=el('option',null,'➕ مجال جديد');n.value='__new';fSel.append(n);if(cur&&[...fSel.options].some(o=>o.value===cur))fSel.value=cur;showNew()};
+  const showNew=()=>{const nw=fSel.value==='__new';[fNewC,fIco,fCEn].forEach(x=>x.style.display=nw?'':'none')};
+  fSel.onchange=showNew;
+  const clearForm=()=>{[fQ,fA,fQe,fAe,fI].forEach(x=>x.value='');QS.edit=null;saveQ.textContent='➕ إضافة السؤال';cancelQ.style.display='none'};
+  const cleanKey=t=>String(t||'').replace(/[.#$\[\]\/]/g,'').trim().slice(0,40);
+  const saveQ=btn('➕ إضافة السؤال',async()=>{
+    qmsg.textContent='';
+    let c=fSel.value;const nw=c==='__new';if(nw)c=cleanKey(fNewC.value);
+    const q=fQ.value.trim(),a=splitA(fA.value),qe=fQe.value.trim(),ae=splitA(fAe.value);
+    if(!c)return qmsg.textContent='اختر المجال أو اكتب اسماً جديداً';
+    if(!q||q.length>200)return qmsg.textContent='السؤال مطلوب (حتى 200 حرف)';
+    if(!a.length)return qmsg.textContent='اكتب إجابة مقبولة واحدة على الأقل';
+    if(a.some(x=>x.length>60)||ae.some(x=>x.length>60))return qmsg.textContent='الإجابة الواحدة حتى 60 حرفاً';
+    if(qe&&!ae.length)return qmsg.textContent='أضف إجابة إنجليزية لسؤالك الإنجليزي';
+    const o={c,q,a,t:Date.now()};if(qe){o.qe=qe.slice(0,200);o.ae=ae}if(fI.value.trim())o.i=fI.value.trim().slice(0,8);
+    try{
+      if(nw){const m={};if(fIco.value.trim())m.i=fIco.value.trim().slice(0,8);if(fCEn.value.trim())m.en=fCEn.value.trim().slice(0,40);if(Object.keys(m).length)await set(ref(db,'bank/cats/'+c),m)}
+      const id=QS.edit||push(ref(db,'bank/extra')).key;await set(ref(db,'bank/extra/'+id),o);
+      qmsg.textContent=QS.edit?'✅ تم التعديل':'✅ تمت الإضافة (بتظهر باللعب خلال لحظات للاعبين الجدد)';clearForm();if(nw)fSel.value=c;
+    }catch(e){qmsg.textContent='تعذّر الحفظ: '+(e.code||e.message)}
+  });
+  const cancelQ=btn('إلغاء التعديل',clearForm,'btn ghost');cancelQ.style.display='none';
+  qform.append(el('h2',null,'➕ إضافة / تعديل سؤال'),fSel,fNewC,fIco,fCEn,fQ,fA,fQe,fAe,fI,saveQ,cancelQ,qmsg);
+  // import
+  const impTa=el('textarea');impTa.style.minHeight='120px';impTa.placeholder='المجال | السؤال | إجابة1، إجابة2 | English question | answer1, answer2 | رمز\n(الحقول الثلاثة الأخيرة اختيارية، سطر لكل سؤال)';
+  const impMsg=el('div','status');
+  const impBtn=btn('📥 استيراد الدفعة',async()=>{
+    impMsg.textContent='';const lines=impTa.value.split('\n').map(x=>x.trim()).filter(Boolean);
+    if(!lines.length)return impMsg.textContent='ألصق الأسئلة أولاً';if(lines.length>500)return impMsg.textContent='الحد 500 سؤال بالمرة';
+    const up={},bad=[];
+    lines.forEach((ln,i)=>{
+      const p=ln.split('|').map(x=>x.trim());const c=cleanKey(p[0]),q=p[1],a=splitA(p[2]);
+      if(!c||!q||q.length>200||!a.length||a.some(x=>x.length>60)){bad.push(i+1);return}
+      const o={c,q,a,t:Date.now()};if(p[3]){const ae=splitA(p[4]);if(!ae.length){bad.push(i+1);return}o.qe=p[3].slice(0,200);o.ae=ae}if(p[5])o.i=p[5].slice(0,8);
+      up[push(ref(db,'bank/extra')).key]=o;
+    });
+    if(bad.length&&!confirm('أسطر فيها خطأ وستُتجاهل: '+bad.slice(0,15).join('، ')+(bad.length>15?'…':'')+'\nنكمل باقي الأسطر ('+Object.keys(up).length+')؟'))return;
+    if(!Object.keys(up).length)return impMsg.textContent='ما في أسطر صالحة';
+    try{await update(ref(db,'bank/extra'),up);impMsg.textContent='✅ تم استيراد '+Object.keys(up).length+' سؤال'+(bad.length?' وتجاهل '+bad.length:'');impTa.value=''}catch(e){impMsg.textContent='تعذّر: '+(e.code||e.message)}
+  });
+  qimp.append(el('h2',null,'📥 استيراد دفعة أسئلة'),el('p','mu','سطر لكل سؤال، والفاصل |'),impTa,impBtn,impMsg);
+  // list controls
+  const sCat=el('select'),sQ=fld('🔎 ابحث بنص السؤال أو الإجابة…');sQ.oninput=()=>{QS.q=sQ.value;refreshQs()};sCat.onchange=()=>{QS.cat=sCat.value;refreshQs()};
+  const listBox=el('div');qlist.append(el('h2',null,'🗂️ إدارة الأسئلة'),sCat,sQ,listBox);
+  const exMsg=el('div','status');
+  const exBtn=btn('📦 تصدير bank.json المحدّث',()=>{
+    if(!QS.base)return exMsg.textContent='لسا ما تحمّل الملف الأساسي';
+    const hide=S.bk.hide||{},cats={};
+    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qh(q[0])])});
+    Object.values(S.bk.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;(cats[x.c]=cats[x.c]||[]).push(x.qe?[x.q,Object.values(x.a),x.i||null,x.qe,Object.values(x.ae||[])]:[x.q,Object.values(x.a),x.i||null])});
+    const blob=new Blob([JSON.stringify({v:(QS.base.v||1)+1,cats})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank.json';a.click();
+    exMsg.textContent='نزل الملف. ارفعه على GitHub بدل القديم، وبعدها فرّغ المضاف أدناه.';
+  });
+  const clrBtn=btn('🧹 تفريغ المضاف والمخفي (بعد رفع bank.json الجديد)',async()=>{
+    if(!confirm('بتحذف كل الأسئلة المضافة وقائمة المخفي من Firebase. متأكد إنك رفعت bank.json الجديد؟'))return;
+    try{await remove(ref(db,'bank/extra'));await remove(ref(db,'bank/hide'));exMsg.textContent='تم التفريغ'}catch(e){exMsg.textContent='تعذّر: '+(e.code||e.message)}
+  },'btn ghost');
+  const qexp=el('div','card');qexp.append(el('h2',null,'📦 النسخة الدائمة'),el('p','mu','الأسئلة المضافة بتنحفظ بـFirebase وبتنضم للأساسية وقت اللعب. لما تكثر، صدّرها كملف واحد وارفعه مكان bank.json لتخف حمل التحميل.'),exBtn,clrBtn,exMsg);
+  const refreshQs=()=>{
+    fillSel();
+    const base=(QS.base&&QS.base.cats)||{},ex=Object.entries(S.bk.extra||{}),hide=S.bk.hide||{};
+    const names=catList();
+    const cnt=k=>[(base[k]||[]).length,ex.filter(([,x])=>x&&x.c===k).length];
+    const tb=Object.values(base).reduce((a,v)=>a+v.length,0);
+    qstat.replaceChildren(el('h2',null,'📊 بنك الأسئلة'),kpis([['الأساسية',tb],['المضافة',ex.length],['المخفية',Object.keys(hide).length],['المجالات',names.length]]));
+    const g=el('div','mu');g.textContent=names.map(k=>{const [b,e]=cnt(k);return ((S.bk.cats&&S.bk.cats[k]&&S.bk.cats[k].i)||'')+k+' '+b+(e?'+'+e:'')}).join(' · ');qstat.append(g);
+    const cur=sCat.value;sCat.replaceChildren();const all=el('option',null,'كل المجالات');all.value='';sCat.append(all);names.forEach(k=>{const o=el('option',null,k);o.value=k;sCat.append(o)});sCat.value=[...sCat.options].some(o=>o.value===QS.cat)?QS.cat:'';
+    const term=QS.q.trim().toLowerCase(),rows=[];
+    const hit=(q,a,qe,ae)=>!term||[q,qe||'',...(a||[]),...(ae||[])].join(' ').toLowerCase().includes(term);
+    ex.forEach(([id,x])=>{if(x&&(!QS.cat||x.c===QS.cat)&&hit(x.q,Object.values(x.a||[]),x.qe,Object.values(x.ae||[])))rows.push({src:'x',id,c:x.c,q:x.q,a:Object.values(x.a||[]),qe:x.qe,ae:Object.values(x.ae||[]),i:x.i,x})});
+    Object.entries(base).forEach(([k,v])=>{if(QS.cat&&k!==QS.cat)return;v.forEach(q=>{if(hit(q[0],q[1],q[3],q[4]))rows.push({src:'b',h:qh(q[0]),c:k,q:q[0],a:q[1],qe:q[3],ae:q[4]||[]})})});
+    listBox.replaceChildren();
+    listBox.append(el('div','mu','النتائج: '+rows.length+(rows.length>40?' (أول 40، حدّد البحث)':'')));
+    rows.slice(0,40).forEach(r=>{
+      const c=el('div','card');c.style.margin='8px 0';
+      const hid=r.src==='b'&&hide[r.h];if(hid)c.style.opacity='.5';
+      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c),el('b',null,(r.i?r.i+' ':'')+r.q),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
+      const row=el('div','seg');
+      if(r.src==='x'){
+        row.append(mini('✏️ تعديل',()=>{QS.edit=r.id;fSel.value=r.c;if(![...fSel.options].some(o=>o.value===r.c))fSel.value='__new';showNew();fQ.value=r.q;fA.value=r.a.join('، ');fQe.value=r.qe||'';fAe.value=(r.ae||[]).join(', ');fI.value=r.i||'';saveQ.textContent='💾 حفظ التعديل';cancelQ.style.display='';qform.scrollIntoView({behavior:'smooth'})}),
+          mini('🗑️ حذف',async()=>{if(confirm('حذف هذا السؤال؟'))try{await remove(ref(db,'bank/extra/'+r.id))}catch(e){alert(e.code||e.message)}}));
+      }else{
+        row.append(mini(hid?'👁️ إظهار':'🙈 إخفاء',async()=>{try{if(hid)await remove(ref(db,'bank/hide/'+r.h));else await set(ref(db,'bank/hide/'+r.h),true)}catch(e){alert(e.code||e.message)}}));
+      }
+      c.append(row);listBox.append(c);
+    });
+  };
+  qv.append(qstat,qform,qimp,qlist,qexp);
+  fetch('bank.json?t='+Date.now()).then(r=>r.json()).then(d=>{QS.base=d;refreshQs()}).catch(()=>{qmsg.textContent='تعذّر تحميل bank.json (تأكد إنه بنفس مجلد admin.html)'});
+
   const draw=()=>{
     nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;draw()};return b}));
+    if(S.tab==='qs'){if(body.firstChild!==qv)body.replaceChildren(qv);refreshQs();return}
     body.replaceChildren(S.tab==='ov'?viewOv():S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():ctl);
   };
   const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()});
@@ -293,6 +395,7 @@ function dashboard(u){
     on(query(ref(db,'stats/daily'),limitToLast(14)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
     on(query(ref(db,'stats/games'),limitToLast(20)),v=>S.games=v),
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
+    on(ref(db,'bank'),v=>S.bk=v),
     on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
     onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||''})
   ];
