@@ -409,6 +409,8 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 بحث|Search
  و | & 
 حظر|Block
+تعذّر استلام العملات|Couldn't claim coins
+تعذّر تسجيل نتيجة اللعبة|Couldn't save the game result
 مستوى الأسئلة|Question level
 سهل|Easy
 وسط|Medium
@@ -790,7 +792,7 @@ function logGame(){
     const rid=push(ref(db,'results')).key,id=R.id,w={};
     w['results/'+rid]={t:serverTimestamp(),r:id,k:g.kind||'normal',n:g.qs.length,rg:regN,ok:ok,cn:cok,p:p};
     w['rooms/'+id+'/game/resId']=rid;
-    update(ref(db),w).catch(e=>console.error(e));
+    update(ref(db),w).catch(e=>{console.error(e);toast('['+(e.code||e.message)+'] '+tr('تعذّر تسجيل نتيجة اللعبة'))});
   }catch(e){console.error(e)}
 }
 const isReg=()=>!!auth.currentUser&&!auth.currentUser.isAnonymous;
@@ -831,7 +833,7 @@ async function tryClaim(g){
     }
     await update(ref(db),upd);
     if(c>0){toast('🪙 +'+c);confetti(30);sfx('win')}
-  }catch(e){console.error(e);R.claimed=null;return false}
+  }catch(e){console.error(e);R.claimed=null;if(!R.claimErr){R.claimErr=1;toast('['+(e.code||e.message)+'] '+tr('تعذّر استلام العملات'))}return false}
   return true;
 }
 function lbCard(){
