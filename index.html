@@ -632,6 +632,18 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 الاستبعاد جاي بعد السؤال القادم!|Elimination comes after the next question!
 إنت بالخطر! ركّز 🔥|You are in danger! Focus 🔥
 المهددون: |At risk: 
+⚔️ حرب|⚔️ War
+فريقان أحمر وأزرق. بكل سؤال الفريق اللي مجموع نقاط لاعبيه أعلى بياخد نقطة، والفريق الأكثر نقاطاً بيفوز.|Two teams, red and blue. Each question the team with the higher total points scores a point, and the team with the most points wins.
+⚔️ اختر فريقك|⚔️ Choose your team
+الأحمر|Red
+الأزرق|Blue
+لازم يكون بكل فريق لاعب واحد على الأقل|Each team needs at least one player
+الفريق |Team 
+كسب نقطة!|scores a point!
+تعادل بين الفريقين|The teams are tied
+نقاط الفرق: |Team points: 
+هو الفائز!|wins!
+مجموع النقاط: |Total points: 
 `.split('\n').map(l=>{const i=l.lastIndexOf('|');return [l.slice(0,i).replace(/§NL§/g,'\n'),l.slice(i+1).replace(/§NL§/g,'\n')]}).sort((a,b)=>b[0].length-a[0].length);
 function tr(s){if(LANG!=='en'||typeof s!=='string')return s;for(const [a,e] of DICT){if(s.includes(a))s=s.split(a).join(e)}return s}
 let PREFS={th:'auto',lg:'ar',inv:false,fun:true};
@@ -1235,8 +1247,9 @@ function setup(){
   let mode=(R.regame&&R.meta&&R.meta.mode)||'classic';
   btn.onclick=()=>makeRoom([...sel],num,secs,mode);
   const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),seg([5,10,15,20],10,'سؤال',v=>num=v),hint,el('h2',null,'مدة كل سؤال'),seg([10,15,20],20,'ثانية',v=>secs=v));
-  {const md=el('div','seg');[['classic','🎯 كلاسيكي'],['elim','💥 استبعاد']].forEach(([k,t])=>{const b=el('button',k===mode?'on':null,t);b.type='button';b.onclick=()=>{[...md.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=k;mh.textContent=k==='elim'?tr('كل 20% من الأسئلة بيطلع 20% من اللاعبين (لاعب على الأقل)، لحد ما يضل واحد. بدون تصفيات.'):tr('الأعلى نقاطاً بنهاية الأسئلة هو الفائز.')};md.append(b)});
-    const mh=el('div','mu',mode==='elim'?tr('كل 20% من الأسئلة بيطلع 20% من اللاعبين (لاعب على الأقل)، لحد ما يضل واحد. بدون تصفيات.'):tr('الأعلى نقاطاً بنهاية الأسئلة هو الفائز.'));
+  {const MH={classic:tr('الأعلى نقاطاً بنهاية الأسئلة هو الفائز.'),elim:tr('كل 20% من الأسئلة بيطلع 20% من اللاعبين (لاعب على الأقل)، لحد ما يضل واحد. بدون تصفيات.'),war:tr('فريقان أحمر وأزرق. بكل سؤال الفريق اللي مجموع نقاط لاعبيه أعلى بياخد نقطة، والفريق الأكثر نقاطاً بيفوز.')};
+    const md=el('div','seg');[['classic','🎯 كلاسيكي'],['elim','💥 استبعاد'],['war','⚔️ حرب']].forEach(([k,t])=>{const b=el('button',k===mode?'on':null,t);b.type='button';b.onclick=()=>{[...md.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=k;mh.textContent=MH[k]};md.append(b)});
+    const mh=el('div','mu',MH[mode]);
     c1.append(el('h2',null,'نمط اللعب'),md,mh)}
   const row=el('div','srow');row.append(slots,rb);
   const bar=el('div','sticky');bar.append(note,row,cnt,btn);
@@ -1248,7 +1261,7 @@ async function makeRoom(cats,n,secs,mode){
   if(R.regame){R.regame=false;launch({cats,n,secs,mode});return}
   R.id=rnd(6);const e=myEmo(new Set());
   try{
-    await set(rr(),{meta:{name:ROOM.name,host:UID,owner:UID,cl:todayCards().join(','),pv:APPV,state:'lobby',cats,n,secs,mode:mode||'classic',createdAt:serverTimestamp()},players:{[UID]:{name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,fr:EQ.f||''}},cards:{[UID]:{c:ROOM.card||'rest',u:false}},...(ROOM.card2&&INV[ROOM.card2]?{cards2:{[UID]:{c:ROOM.card2,u:false,l:INV[ROOM.card2]}}}:{})});
+    await set(rr(),{meta:{name:ROOM.name,host:UID,owner:UID,cl:todayCards().join(','),pv:APPV,state:'lobby',cats,n,secs,mode:mode||'classic',createdAt:serverTimestamp()},players:{[UID]:Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,fr:EQ.f||''},mode==='war'?{tm:'r'}:{})},cards:{[UID]:{c:ROOM.card||'rest',u:false}},...(ROOM.card2&&INV[ROOM.card2]?{cards2:{[UID]:{c:ROOM.card2,u:false,l:INV[ROOM.card2]}}}:{})});
     attach();
   }catch(err){fail(err)}
 }
@@ -1266,7 +1279,7 @@ async function joinFlow(id){
     const go=btn('انضمام ✨',async()=>{
       go.disabled=true;PNAME=inp.value.trim();setName(PNAME);
       const used=new Set(Object.values(pl).map(p=>p.e)),e=myEmo(used);
-      try{await set(rr('players/'+UID),{name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,fr:EQ.f||''});await set(rr('cards/'+UID),{c:PICK,u:false});if(PICK2&&INV[PICK2])await set(rr('cards2/'+UID),{c:PICK2,u:false,l:INV[PICK2]});attach()}catch(err){fail(err)}
+      try{{const nr=Object.values(pl).filter(p=>p.tm==='r').length,nb=Object.values(pl).filter(p=>p.tm==='b').length;await set(rr('players/'+UID),Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,fr:EQ.f||''},m.mode==='war'?{tm:nr>nb?'b':'r'}:{}))}await set(rr('cards/'+UID),{c:PICK,u:false});if(PICK2&&INV[PICK2])await set(rr('cards2/'+UID),{c:PICK2,u:false,l:INV[PICK2]});attach()}catch(err){fail(err)}
     });
     const chk=()=>{go.disabled=!inp.value.trim()||!PICK};inp.oninput=chk;chk();
     const c=el('div','card c');c.append(el('h2',null,'🚪 '+m.name),el('label',null,'اسمك'),inp);
@@ -1338,7 +1351,9 @@ function drawLobby(){
   R.list=el('div');R.cnt=el('div','cnt');
   const tags=el('div','tags');(m.cats||[]).forEach(k=>tags.append(el('span',null,(ICON[k]||'')+' '+catName(k))));
   const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',LANG==='en'?m.n+' Q · '+m.secs+' s':m.n+' سؤال · '+m.secs+' ثانية لكل سؤال'));
-  const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,inviteCard(),pc,chatCard()];
+  const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,inviteCard()];
+  if(m.mode==='war'){R.teamEl=el('div','card');items.push(R.teamEl)}else R.teamEl=null;
+  items.push(pc,chatCard());
   R.startBtn=null;
   if(host){R.startBtn=btn('ابدأ اللعبة ▶️',startGame);R.hint=el('p','mu c','');items.push(R.hint,R.startBtn)}else items.push(el('p','mu c','بانتظار المضيف ليبدأ اللعبة…'));
   items.push(btn(host?'إلغاء الغرفة':'خروج',leaveRoom,'btn ghost'));
@@ -1348,9 +1363,15 @@ function updLobby(){
   if(!R.list)return;R.list.replaceChildren();
   const ps=playersSorted();
   ps.forEach(([u,p])=>{const r=el('div','prow'),v=el('span','pav'+avCls(p),p.e);v.style.setProperty('--c',p.c);if(p.on===false)r.style.opacity='.45';
-    r.append(v,el('b',null,p.name+(u===R.meta.host?' 👑':'')+(u===UID?' (أنت)':'')));R.list.append(r)});
+    r.append(v,el('b',null,(p.tm&&R.meta.mode==='war'?TEAM[p.tm][0]+' ':'')+p.name+(u===R.meta.host?' 👑':'')+(u===UID?' (أنت)':'')));if(p.tm&&R.meta.mode==='war')r.style.borderInlineStart='4px solid '+TEAM[p.tm][2];R.list.append(r)});
   R.cnt.textContent=tr('اللاعبون: ')+ps.length;
-  if(R.startBtn){const a=ps.filter(x=>x[1].on!==false).length;R.startBtn.disabled=a<2;R.hint.textContent=a<2?'يلزم لاعب واحد آخر على الأقل لبدء اللعبة':''}
+  if(R.teamEl&&R.meta.mode==='war'){
+    R.teamEl.replaceChildren(el('h2',null,'⚔️ اختر فريقك'));
+    const row=el('div','seg');['r','b'].forEach(t=>{const n=ps.filter(x=>x[1].tm===t&&x[1].on!==false).length,b=el('button',(R.players[UID]&&R.players[UID].tm===t)?'on':null,TEAM[t][0]+' '+tr(TEAM[t][1])+' ('+n+')');b.type='button';b.onclick=()=>setTeam(t);row.append(b)});
+    R.teamEl.append(row);
+    ps.forEach(([u,p])=>{});
+  }
+  if(R.startBtn){const a=ps.filter(x=>x[1].on!==false).length;const war=R.meta.mode==='war',tn=t=>ps.filter(x=>x[1].on!==false&&x[1].tm===t).length,bad=war&&(tn('r')<1||tn('b')<1);R.startBtn.disabled=a<2||bad;R.hint.textContent=a<2?'يلزم لاعب واحد آخر على الأقل لبدء اللعبة':(bad?tr('لازم يكون بكل فريق لاعب واحد على الأقل'):'')}
 }
 async function leaveRoom(){
   const m=R.meta,host=m&&m.host===UID,id=R.id;
@@ -1359,6 +1380,10 @@ async function leaveRoom(){
   home();
 }
 const part=()=>{const g=R.game;if(g&&g.part)return g.part;if(g&&g.elim&&g.elim.act&&R.meta&&R.meta.state==='playing')return g.elim.act;return Object.keys(R.players||{})};
+const TEAM={r:['🔴','الأحمر','#ef4444'],b:['🔵','الأزرق','#3b82f6']};
+const teamOf=(g,u)=>(g&&g.war&&g.war.tm&&g.war.tm[u])||(R.players[u]&&R.players[u].tm)||'';
+const teamTag=(g,u)=>{const t=teamOf(g,u);return t?TEAM[t][0]+' ':''};
+function setTeam(t){set(rr('players/'+UID+'/tm'),t).catch(e=>toast('تعذّر تغيير الفريق ['+((e&&e.code)||'خطأ')+']'))}
 const elimOuts=g=>{const E=g&&g.elim;if(!E)return null;const o=(E.out||[]).slice();((E.ann&&E.ann.u)||[]).forEach(u=>{if(!o.includes(u))o.push(u)});return o};
 function ordU(g,uids){const o=elimOuts(g),pos=u=>o&&o.includes(u)?o.length-o.indexOf(u):0,sc=u=>(R.players[u]&&R.players[u].score)||0;return uids.slice().sort((a,b)=>pos(a)-pos(b)||sc(b)-sc(a))}
 function elimPick(g,sc,fa){
@@ -1388,6 +1413,12 @@ async function launch(o){
   if(reset)upd['qmem']=mem;else Object.keys(mem).forEach(h=>upd['qmem/'+h]=true);
   const mode=o.part?'classic':(o.mode||m.mode||'classic');if(o.mode)upd['meta/mode']=o.mode;
   upd.game=Object.assign({gid:Date.now().toString(36),qi:0,phase:'question',startAt:sNow()+5200,cd:true,secs:o.secs||m.secs,qs,kind:o.kind||'normal',stage:o.stage||0},o.part?{part:o.part}:{});
+  if(mode==='war'){
+    const act=Object.keys(R.players).filter(u=>R.players[u].on!==false),tm={};let nr=0,nb=0;
+    act.forEach(u=>{const t=R.players[u].tm;if(t==='r'){tm[u]='r';nr++}else if(t==='b'){tm[u]='b';nb++}});
+    act.forEach(u=>{if(!tm[u]){const t=nr<=nb?'r':'b';tm[u]=t;t==='r'?nr++:nb++}});
+    upd.game.war={r:0,b:0,tm};
+  }
   if(mode==='elim'){
     const act=Object.keys(R.players).filter(u=>R.players[u].on!==false),S=act.length,e=Math.max(1,Math.floor(S*0.2+1e-9)),k=Math.max(1,Math.round(qs.length*0.2));
     upd.game.elim={k,e,act,out:null,ann:null};
@@ -1807,6 +1838,11 @@ async function endQ(){
     upd['game/phase']='result';upd['game/last']=last;upd['game/resAt']=serverTimestamp();upd['game/rs']=rs;
     const isDud=(o.length===0&&(g.duds||0)<4);
     upd['game/dud']=isDud?true:null;
+    if(g.war&&!isDud){
+      let sr=0,sb=0;Object.entries(last).forEach(([u,p])=>{const t=g.war.tm[u];if(t==='r')sr+=p;else if(t==='b')sb+=p});
+      const w=sr>sb?'r':sb>sr?'b':'';
+      upd['game/war/q']={r:sr,b:sb,w};if(w)upd['game/war/'+w]=((g.war[w])||0)+1;
+    }else if(g.war)upd['game/war/q']=null;
     if(g.elim){
       if(!isDud&&(g.qi+1)%g.elim.k===0){
         const sc=u=>upd['players/'+u+'/score']!==undefined?upd['players/'+u+'/score']:((R.players[u]&&R.players[u].score)||0);
@@ -1834,7 +1870,7 @@ async function nextQ(){
       if(nq){await update(rr(),Object.assign({['game/qs/'+idx]:nq,['qmem/'+qh(nq.q)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null},eu));return}
       await update(rr(),{'meta/state':'finished'});logGame();return}
     if(!E&&!dud&&g.qi+1>=g.qs.length){
-      const tg=tieNext(g);
+      const tg=g.war?null:tieNext(g);
       if(tg){
         const nq=freshQ(g),idx=g.qs.length;
         if(nq){await update(rr(),{['game/qs/'+idx]:nq,['qmem/'+qh(nq.q)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null,'game/tb':{m:tg,f:0}});return}
@@ -1853,7 +1889,7 @@ function boardRows(useLast){
   const c=el('div','card');
   ps.forEach(([u,p])=>{const r=el('div','row'),bw=el('div','bw'),t=el('div','t'),f=el('div','fill');
     const sp=el('span',null,(p.score||0)+' نقطة'+(last[u]?'  +'+last[u]:''));if(useLast&&last[u])countUp(sp,(p.score||0)-last[u],p.score||0,'  +'+last[u]);
-    t.append(el('span',null,p.name+(u===UID?' (أنت)':'')),sp);
+    t.append(el('span',null,teamTag(R.game,u)+p.name+(u===UID?' (أنت)':'')),sp);
     f.style.width=((p.score||0)/mx*100)+'%';bw.append(t,f);r.append(el('span','e',p.e),bw);c.append(r)});
   return c;
 }
@@ -1893,6 +1929,12 @@ function drawResult(){
   if(g.bonus&&R.players[g.bonus]){
     const bc=el('div','card msg fast bonus');bc.append(el('div','mt','🔥 '+R.players[g.bonus].name+' '+tr('حقق ثلاث مراكز أولى متتالية! +100 نقطة')));items.push(bc);
     setTimeout(()=>{confetti(60);sfx('win')},120);
+  }
+  if(g.war){
+    const q=g.war.q,wc=el('div','card msg '+(q&&q.w&&q.w===teamOf(g,UID)?'up':q&&q.w?'down':'same'));
+    if(q)wc.append(el('div','mt','⚔️ '+TEAM.r[0]+' '+q.r+'  —  '+q.b+' '+TEAM.b[0]),el('div','mt',q.w?(TEAM[q.w][0]+' '+tr('الفريق')+' '+tr(TEAM[q.w][1])+' '+tr('كسب نقطة!')):tr('تعادل بين الفريقين')));
+    wc.append(el('div','mu c',tr('نقاط الفرق: ')+TEAM.r[0]+' '+(g.war.r||0)+' · '+TEAM.b[0]+' '+(g.war.b||0)));items.push(wc);
+    if(q&&q.w&&q.w===teamOf(g,UID)){setTimeout(()=>{confetti(20);sfx('ping')},200)}
   }
   if(g.elim){
     const ann=(g.elim.ann&&g.elim.ann.u)||[];
@@ -1959,6 +2001,13 @@ function drawFinal(){
     const q2=ps.slice(0,2);
     items.push(el('h1',null,'🏅 المتأهلون للنهائي'),el('p','c',q2.map(x=>x[1].name).join(' و ')),boardRows(false));
     items.push(host?btn('ابدأ النهائي ▶️',()=>launch({part:q2.map(x=>x[0]),kind:'playoff',stage:2,n:5})):el('p','mu c','بانتظار المضيف لبدء النهائي…'));
+  }else if(g.war){
+    const W=g.war;let sr=0,sb=0;ps.forEach(([u,p])=>{const t=teamOf(g,u);if(t==='r')sr+=p.score||0;else if(t==='b')sb+=p.score||0});
+    const wt=(W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':'';
+    const w=el('div','win');w.append(el('span',null,'🏆'),document.createTextNode(wt?(tr('الفريق ')+tr(TEAM[wt][1])+' '+TEAM[wt][0]+' '+tr('هو الفائز!')):tr('تعادل بين الفريقين')));
+    const sc=el('div','card c');sc.append(el('h2',null,TEAM.r[0]+' '+(W.r||0)+'  —  '+(W.b||0)+' '+TEAM.b[0]),el('div','mu',tr('مجموع النقاط: ')+TEAM.r[0]+' '+sr+' · '+TEAM.b[0]+' '+sb));
+    items.push(w,sc,boardRows(false));if(wt&&wt===teamOf(g,UID)){sfx('win');confetti(90)}else sfx('lose');
+    if(host){const o=el('div','card opts');o.append(el('h2',null,'ماذا تريد الآن؟'),btn('🔁 إعادة بنفس الفئات',()=>launch({})),btn('🎲 إعادة بفئات جديدة',()=>{R.regame=true;ROOM={name:R.meta.name};setup()}));items.push(o)}else items.push(el('p','mu c','بانتظار قرار المضيف…'));
   }else{
     const top=g.elim?ps.slice(0,1):ps.filter(x=>(x[1].score||0)===(ps[0][1].score||0));
     const w=el('div','win');w.append(el('span',null,'🏆'),document.createTextNode((top.length>1?'تعادل: ':'الفائز: ')+top.map(x=>x[1].name).join(' و ')));
