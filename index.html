@@ -157,14 +157,24 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .coinb.pop{animation:cpop .8s ease-out}@keyframes cpop{30%{transform:scale(1.35);box-shadow:0 0 30px 6px #f59e0b}}
 .lrow{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd)}.lrow.me{background:color-mix(in srgb,var(--ac) 18%,transparent);border-radius:10px}.lrow .ln{flex:1}.lrow .lv{font-weight:900}
 .wrapseg{flex-wrap:wrap}
-.av.f_green,.pav.f_green{outline:4px solid #22c55e;outline-offset:2px;box-shadow:0 0 18px #22c55e}
-.av.f_gold,.pav.f_gold{outline:4px solid #facc15;outline-offset:2px;box-shadow:0 0 22px #facc15}
-.av.f_neon,.pav.f_neon{outline:4px solid #22d3ee;outline-offset:2px;box-shadow:0 0 26px #22d3ee,0 0 8px #e879f9;animation:neonp 1.6s ease-in-out infinite alternate}
-.av.f_fire,.pav.f_fire{outline:4px solid #f97316;outline-offset:2px;box-shadow:0 0 26px #ef4444,0 -6px 18px #facc15;animation:firep .6s ease-in-out infinite alternate}
-.av.f_ice,.pav.f_ice{outline:4px solid #bae6fd;outline-offset:2px;box-shadow:0 0 26px #38bdf8,inset 0 0 14px #e0f2fe}
-.av.f_galaxy,.pav.f_galaxy{outline:4px double #a78bfa;outline-offset:3px;box-shadow:0 0 28px #7c3aed,0 0 10px #ec4899;animation:neonp 2s ease-in-out infinite alternate}
-.av.f_rainbow,.pav.f_rainbow{outline:5px solid transparent;outline-offset:2px;border-image:none;animation:rainb 2.2s linear infinite}
-.av.f_royal,.pav.f_royal{outline:5px double #facc15;outline-offset:3px;box-shadow:0 0 30px #facc15,0 0 12px #a855f7;animation:neonp 1.4s ease-in-out infinite alternate}
+
+/* frames v2: separate rotating ring, never covers the rank badge */
+.fr{isolation:isolate}
+.fr::before{content:"";position:absolute;inset:-8px;border-radius:50%;z-index:-1;pointer-events:none;background:var(--fb,#22c55e);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));filter:drop-shadow(0 0 7px var(--fg,#22c55e));animation:frspin var(--fs,6s) linear infinite}
+.pav.fr{position:relative}.pav.fr::before{inset:-5px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
+.av.fr .rk{z-index:6;top:-16px;inset-inline-end:-22px}
+.av.fr.done{box-shadow:0 0 0 3px var(--ok),0 0 22px var(--ok)}
+.f_green{--fb:conic-gradient(#16a34a,#86efac,#22c55e,#16a34a);--fg:#22c55e}
+.f_gold{--fb:conic-gradient(#f59e0b,#fff7c2,#facc15,#b45309,#fde047,#f59e0b);--fg:#facc15;--fs:4s}
+.f_neon{--fb:conic-gradient(#22d3ee,#e879f9,#22d3ee,#a78bfa,#22d3ee);--fg:#22d3ee;--fs:2.4s}
+.f_fire{--fb:conic-gradient(#ef4444,#f97316,#facc15,#f97316,#ef4444);--fg:#f97316;--fs:1.4s}
+.f_ice{--fb:conic-gradient(#e0f2fe,#38bdf8,#bae6fd,#0ea5e9,#e0f2fe);--fg:#38bdf8;--fs:5s}
+.f_galaxy{--fb:conic-gradient(#7c3aed,#ec4899,#38bdf8,#7c3aed,#312e81,#7c3aed);--fg:#a78bfa;--fs:4s}
+.f_rainbow{--fb:conic-gradient(#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#3b82f6,#a855f7,#ef4444);--fg:#fff;--fs:2.2s}
+.f_royal{--fb:conic-gradient(#facc15,#a855f7,#fff7c2,#a855f7,#facc15);--fg:#facc15;--fs:3s}
+.av.f_royal::before,.av.f_rainbow::before,.av.f_fire::before{inset:-10px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+@keyframes frspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fr::before{animation:none}}
 @keyframes neonp{to{filter:brightness(1.35)}}@keyframes firep{to{box-shadow:0 0 34px #f97316,0 -10px 24px #facc15}}
 @keyframes rainb{0%{outline-color:#ef4444;box-shadow:0 0 22px #ef4444}20%{outline-color:#f59e0b;box-shadow:0 0 22px #f59e0b}40%{outline-color:#22c55e;box-shadow:0 0 22px #22c55e}60%{outline-color:#06b6d4;box-shadow:0 0 22px #06b6d4}80%{outline-color:#a855f7;box-shadow:0 0 22px #a855f7}100%{outline-color:#ef4444;box-shadow:0 0 22px #ef4444}}
 .ini{font-weight:900;letter-spacing:.5px;text-shadow:0 2px 6px rgba(0,0,0,.4),0 0 12px rgba(255,255,255,.35);font-family:'Cairo','Segoe UI',system-ui,sans-serif}
@@ -817,12 +827,12 @@ async function tryClaim(g){
   if(!g.resId)return false;
   const rid=g.resId;if(R.claimed===rid)return true;R.claimed=rid;
   try{
-    const [pr,cl]=await Promise.all([get(ref(db,'results/'+rid)),get(ref(db,'users/'+UID+'/claims/'+rid))]);
-    const r=pr.val();if(!r||!r.p||!r.p[UID]||cl.exists())return true;
-    const me=r.p[UID],c=me.c||0,upd={};
+    const [pr,ko,cl]=await Promise.all([get(ref(db,'results/'+rid+'/p/'+UID)),get(ref(db,'results/'+rid+'/ok')),get(ref(db,'users/'+UID+'/claims/'+rid))]);
+    const me=pr.val();if(!me||cl.exists())return true;
+    const c=me.c||0,rok=ko.val()===true,upd={};
     upd['users/'+UID+'/claims/'+rid]=c;
     if(c>0)upd['users/'+UID+'/w/e']=increment(c);
-    if(r.ok&&!PREFS.hid){
+    if(rok&&!PREFS.hid){
       const pl=R.players[UID]||{},nm=String(pl.name||(PROFILE&&PROFILE.name)||'لاعب').slice(0,14),em=String(pl.e||'').slice(0,8);
       for(const key of [weekId(),'all']){
         const base='lb/'+key+'/'+UID,cur=(await get(ref(db,base))).val()||{};
@@ -1564,7 +1574,7 @@ function msgBtn(){
   if(FL.msgs===false||!isReg()||!myPacks().length||!document.body)return;
   const b=el('button','msgb','💬');b.id='msgb';b.onclick=openMsgPanel;document.body.append(b);
 }
-const frCls=f=>f&&/^f_[a-z]+$/.test(f)?' '+f:'';
+const frCls=f=>f&&/^f_[a-z]+$/.test(f)?' fr '+f:'';
 let INV={},PICK2=null;
 const ALLC=['rest','first','spec','steal','dbl','peek','half','bon','late','shield'];
 function todayCards(){
