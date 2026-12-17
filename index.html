@@ -718,7 +718,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=4;
+const APPV=5;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -822,7 +822,7 @@ function updCoins(){
 function watchWallet(){
   if(WOFF){WOFF();WOFF=null}
   if(!UID||!isReg()){WAL={};INV={};OWN={};EQ={};VB=0;updCoins();return}
-  const o3=onValue(ref(db,'users/'+UID+'/own'),x=>{OWN=x.val()||{}},()=>{}),o4=onValue(ref(db,'users/'+UID+'/eq'),x=>{EQ=x.val()||{}},()=>{}),o5=onValue(ref(db,'users/'+UID+'/st/w1'),x=>{VB=vetMs(x.val())},()=>{});
+  const o3=onValue(ref(db,'users/'+UID+'/own'),x=>{OWN=x.val()||{}},()=>{}),o4=onValue(ref(db,'users/'+UID+'/eq'),x=>{EQ=x.val()||{};EQOK=true;syncFr()},()=>{}),o5=onValue(ref(db,'users/'+UID+'/st/w1'),x=>{VB=vetMs(x.val())},()=>{});
   const o1=onValue(ref(db,'users/'+UID+'/w'),x=>{WAL=x.val()||{};updCoins()},()=>{}),o2=onValue(ref(db,'users/'+UID+'/inv'),x=>{INV=x.val()||{}},()=>{});
   WOFF=()=>{o1();o2();o3();o4();o5()};
 }
@@ -1112,7 +1112,7 @@ async function buyItem(id,p,name){
 }
 async function equipItem(kind,it){
   try{
-    if(kind==='f'){const v=EQ.f===it.id?'':it.id;await set(ref(db,'users/'+UID+'/eq/f'),v);EQ.f=v;toast(v?'✓ تم تفعيل الإطار':'تم إلغاء الإطار')}
+    if(kind==='f'){const v=EQ.f===it.id?'':it.id;await set(ref(db,'users/'+UID+'/eq/f'),v);EQ.f=v;syncFr();toast(v?'✓ تم تفعيل الإطار':'تم إلغاء الإطار')}
     else{await set(ref(db,'users/'+UID+'/public/e'),it.e);PROFILE=Object.assign({},PROFILE,{e:it.e});toast('✓ تم تغيير صورتك')}
     storeScreen(STAB);
   }catch(e){console.error(e);toast('تعذّر التطبيق ['+((e&&e.code)||'خطأ')+']')}
@@ -1337,6 +1337,7 @@ function render(){
   const m=R.meta;
   if(!m){clearSubs();show(el('h1',null,'😕'),el('p','mu c','تم إلغاء الغرفة.'),btn('القائمة الرئيسية',()=>home()));return}
   if(m.pv!==APPV){clearSubs();show(el('h1',null,'🔄'),el('p','mu c','هذه الغرفة تعمل بنسخة مختلفة من اللعبة. أنشئ غرفة جديدة، أو حدّث الصفحة إذا كانت نسختك قديمة.'),btn('القائمة الرئيسية',()=>home()));return}
+  syncFr();
   if(R.hostSeen!==m.host){R.hostSeen=m.host;if(R.view==='lobby'||R.view==='final')R.view=null}
   if(m.state==='lobby'){if(R.view!=='lobby'){R.view='lobby';drawLobby()}updLobby();return}
   const g=R.game;if(!g)return;
@@ -1579,6 +1580,8 @@ function msgBtn(){
   if(FL.msgs===false||!isReg()||!myPacks().length||!document.body)return;
   const b=el('button','msgb','💬');b.id='msgb';b.onclick=openMsgPanel;document.body.append(b);
 }
+let EQOK=false;
+function syncFr(){try{if(!EQOK||!R||!R.id||!R.players||!R.players[UID])return;const want=EQ.f||'';if((R.players[UID].fr||'')===want||R.frBusy===want)return;R.frBusy=want;set(rr('players/'+UID+'/fr'),want).then(()=>{R.frBusy=null}).catch(()=>{R.frBusy=null})}catch(e){}}
 const frCls=f=>f&&/^f_[a-z]+$/.test(f)?' fr '+f:'';
 let INV={},PICK2=null;
 const ALLC=['rest','first','spec','steal','dbl','peek','half','bon','late','shield'];
