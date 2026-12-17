@@ -155,8 +155,18 @@ function dashboard(u){
   const chk=el('input');chk.type='checkbox';const ta=el('textarea');ta.maxLength=200;ta.placeholder='نص إعلان يظهر للاعبين (اختياري)';
   const sw=el('label','sw');sw.append(chk,el('span',null,'وضع الصيانة (يمنع اللعب ويعرض الرسالة)'));
   const st=el('div','status'),ctl=el('div','card'),co=el('div','status');
-  const save=btn('حفظ الإعدادات',async()=>{st.textContent='';try{await set(ref(db,'config'),{maintenance:chk.checked,announcement:ta.value.trim().slice(0,200)});st.style.color='var(--ok)';st.textContent='تم الحفظ ✓'}catch(e){st.style.color='var(--bad)';st.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
-  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
+  const save=btn('حفظ الإعدادات',async()=>{st.textContent='';try{await set(ref(db,'config/maintenance'),chk.checked);await set(ref(db,'config/announcement'),ta.value.trim().slice(0,200));st.style.color='var(--ok)';st.textContent='تم الحفظ ✓'}catch(e){st.style.color='var(--bad)';st.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
+  const CARDS=[['rest','😴 ريح معلم'],['first','⚡ قبل الكل'],['spec','🎯 الاختصاص'],['steal','🕵️ سرقة'],['dbl','💰 دبلها'],['peek','👁️ غششني'],['half','⏳ بكفيكم نص'],['bon','🎁 مكافأة'],['late','🐢 ريمونتادا'],['shield','🛡️ درع']];
+  const cbox=el('div','card'),cst=el('div','status'),cmode=el('input');cmode.type='checkbox';
+  const csw=el('label','sw');csw.append(cmode,el('span',null,'اختيار يدوي (بدل العشوائي اليومي)'));
+  const cks=CARDS.map(([id,t])=>{const l=el('label','sw'),c=el('input');c.type='checkbox';c.dataset.id=id;l.append(c,el('span',null,t));return [l,c]});
+  const csave=btn('حفظ بطاقات اليوم',async()=>{
+    const ids=cks.filter(x=>x[1].checked).map(x=>x[1].dataset.id);cst.textContent='';
+    if(cmode.checked&&(ids.length<1||ids.length>4)){cst.style.color='var(--bad)';cst.textContent='اختر من 1 إلى 4 بطاقات';return}
+    try{await set(ref(db,'config/cards'),{mode:cmode.checked?'manual':'auto',list:ids.join(',')});cst.style.color='var(--ok)';cst.textContent='تم الحفظ ✓ (يطبَّق على الغرف الجديدة)'}catch(e){cst.style.color='var(--bad)';cst.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
+  cbox.append(el('h2',null,'🃏 بطاقات الأساسية اليوم'),el('p','mu','بالوضع العشوائي تظهر 4 بطاقات من العشر كل يوم (بتوقيت الأردن) بنفس الاختيار لكل اللاعبين. وبالوضع اليدوي تختار 1 إلى 4.'),csw,...cks.map(x=>x[0]),csave,cst);
+  get(ref(db,'config/cards')).then(x=>{const v=x.val();if(v){cmode.checked=v.mode==='manual';const l=String(v.list||'').split(',');cks.forEach(([_,c])=>c.checked=l.includes(c.dataset.id))}}).catch(()=>{});
+  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,cbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
   const cls=x=>x.state==='finished'?'fin':(x.online>0?(x.state==='playing'?'live':'lob'):'dead');
   const CL={live:'🟢 جارية',lob:'🟡 في اللوبي',fin:'🏁 منتهية',dead:'⚪ متروكة'},ORDER={live:0,lob:1,fin:2,dead:3};
   const info=(id,r)=>{
