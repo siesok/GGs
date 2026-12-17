@@ -409,6 +409,13 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 بحث|Search
  و | & 
 حظر|Block
+مستوى الأسئلة|Question level
+سهل|Easy
+وسط|Medium
+صعب|Hard
+أسئلة سهلة ومعروفة فقط.|Easy, well-known questions only.
+أسئلة سهلة ومتوسطة.|Easy and medium questions.
+كل المستويات، وفيها أسئلة صعبة.|All levels, including hard questions.
 ضيف|Guest
  ث| s
 ، |, 
@@ -683,9 +690,9 @@ async function loadExtra(){
     {const m=BANKMETA||{};Object.entries(m.icons||{}).forEach(([k,i])=>{ICON[k]=i});Object.entries(m.en||{}).forEach(([k,n])=>{CATEN[k]=n});
      Object.entries(m.add||{}).forEach(([g,cs])=>{const G=GROUPS.find(x=>x[1]===g);if(G)cs.forEach(c=>{if(!G[2].includes(c))G[2].push(c)})})}
     const v=(await get(ref(db,'bank'))).val()||{},hide=v.hide||{};
-    if(Object.keys(hide).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].filter(q=>!hide[qh(q[0])])});
+    if(Object.keys(hide).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].filter(q=>!hide[qk(q[0],q[2])])});
     Object.entries(v.cats||{}).forEach(([k,c])=>{if(c&&c.i)ICON[k]=c.i;if(c&&c.en)CATEN[k]=c.en});
-    Object.values(v.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;const a=Object.values(x.a);if(!a.length)return;(LIB[x.c]=LIB[x.c]||[]).push(x.qe?[x.q,a,x.i||null,x.qe,Object.values(x.ae||{})]:[x.q,a,x.i||null])});
+    Object.values(v.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a||x.s==='p')return;const a=Object.values(x.a);if(!a.length)return;(LIB[x.c]=LIB[x.c]||[]).push([x.q,a,x.i||null,x.qe||null,x.qe?Object.values(x.ae||{}):null,x.d==='m'||x.d==='h'?x.d:'e'])});
   }catch(e){console.error(e)}
 }
 function bankErr(){
@@ -1244,9 +1251,12 @@ function setup(){
       c.onclick=()=>{if(sel.includes(k)){sel.splice(sel.indexOf(k),1);last=-1}else if(sel.length>=MAX){warn();return}else{sel.push(k);last=sel.length-1}upd()};
       cards.push(c);grid.append(c)});
     body.append(sec)});
-  let mode=(R.regame&&R.meta&&R.meta.mode)||'classic';
-  btn.onclick=()=>makeRoom([...sel],num,secs,mode);
+  let mode=(R.regame&&R.meta&&R.meta.mode)||'classic',lvl=(R.regame&&R.meta&&R.meta.lv)||1;
+  btn.onclick=()=>makeRoom([...sel],num,secs,mode,lvl);
   const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),seg([5,10,15,20],10,'سؤال',v=>num=v),hint,el('h2',null,'مدة كل سؤال'),seg([10,15,20],20,'ثانية',v=>secs=v));
+  {const LH={1:tr('أسئلة سهلة ومعروفة فقط.'),2:tr('أسئلة سهلة ومتوسطة.'),3:tr('كل المستويات، وفيها أسئلة صعبة.')},lh=el('div','mu',LH[lvl]),ld=el('div','seg');
+    [[1,'😊 '+tr('سهل')],[2,'🙂 '+tr('وسط')],[3,'🔥 '+tr('صعب')]].forEach(([k,t])=>{const b=el('button',k===lvl?'on':null,t);b.type='button';b.onclick=()=>{[...ld.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');lvl=k;lh.textContent=LH[k]};ld.append(b)});
+    c1.append(el('h2',null,'مستوى الأسئلة'),ld,lh)}
   {const MH={classic:tr('الأعلى نقاطاً بنهاية الأسئلة هو الفائز.'),elim:tr('كل 20% من الأسئلة بيطلع 20% من اللاعبين (لاعب على الأقل)، لحد ما يضل واحد. بدون تصفيات.'),war:tr('فريقان أحمر وأزرق. بكل سؤال الفريق اللي مجموع نقاط لاعبيه أعلى بياخد نقطة، والفريق الأكثر نقاطاً بيفوز.')};
     const md=el('div','seg');[['classic','🎯 كلاسيكي'],['elim','💥 استبعاد'],['war','⚔️ حرب']].filter(x=>!(x[0]==='elim'&&FL.elim===false)&&!(x[0]==='war'&&FL.war===false)).forEach(([k,t])=>{const b=el('button',k===mode?'on':null,t);b.type='button';b.onclick=()=>{[...md.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=k;mh.textContent=MH[k]};md.append(b)});
     const mh=el('div','mu',MH[mode]);
@@ -1257,11 +1267,11 @@ function setup(){
   upd();
 }
 
-async function makeRoom(cats,n,secs,mode){
-  if(R.regame){R.regame=false;launch({cats,n,secs,mode});return}
+async function makeRoom(cats,n,secs,mode,lv){
+  if(R.regame){R.regame=false;launch({cats,n,secs,mode,lv});return}
   R.id=rnd(6);const e=myEmo(new Set());
   try{
-    await set(rr(),{meta:{name:ROOM.name,host:UID,owner:UID,cl:todayCards().join(','),pv:APPV,state:'lobby',cats,n,secs,mode:mode||'classic',createdAt:serverTimestamp()},players:{[UID]:Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,fr:EQ.f||''},mode==='war'?{tm:'r'}:{})},cards:{[UID]:{c:ROOM.card||'rest',u:false}},...(ROOM.card2&&INV[ROOM.card2]?{cards2:{[UID]:{c:ROOM.card2,u:false,l:INV[ROOM.card2]}}}:{})});
+    await set(rr(),{meta:{name:ROOM.name,host:UID,owner:UID,cl:todayCards().join(','),pv:APPV,state:'lobby',cats,n,secs,mode:mode||'classic',lv:lv||1,createdAt:serverTimestamp()},players:{[UID]:Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,fr:EQ.f||''},mode==='war'?{tm:'r'}:{})},cards:{[UID]:{c:ROOM.card||'rest',u:false}},...(ROOM.card2&&INV[ROOM.card2]?{cards2:{[UID]:{c:ROOM.card2,u:false,l:INV[ROOM.card2]}}}:{})});
     attach();
   }catch(err){fail(err)}
 }
@@ -1394,22 +1404,28 @@ function elimPick(g,sc,fa){
 }
 const qpart=g=>(g&&g.tb&&g.tb.m)?g.tb.m:part();
 const qh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
-function pickQs(cats,n,used){
-  used=used||new Set();const pool=[];cats.forEach(k=>LIB[k].forEach((q,i)=>{if(LANG==='en'&&!q[3])return;if(!used.has(qh(q[0])))pool.push([k,i])}));
-  const by=cats.map(k=>shuffle(pool.filter(x=>x[0]===k))),qs=[];
-  for(let r=0;qs.length<n&&by.some(a=>a.length>r);r++)shuffle(by).forEach(a=>{if(a[r]&&qs.length<n)qs.push(a[r])});
+const qk=(t,i)=>qh(i?t+'|'+i:t);
+const DIFF={e:1,m:2,h:3},curLv=()=>{const l=R&&R.meta&&R.meta.lv;return l>=1&&l<=3?l:3};
+function pickQs(cats,n,used,lv0,strict){
+  used=used||new Set();const lv=lv0||curLv();
+  const build=L=>{const pool=[],seenT=new Set();cats.forEach(k=>LIB[k].forEach((q,i)=>{if(LANG==='en'&&!q[3])return;if((DIFF[q[5]]||1)>L)return;if(!used.has(qk(q[0],q[2]))&&!seenT.has(q[0]+'|'+(q[2]||''))){seenT.add(q[0]+'|'+(q[2]||''));pool.push([k,i])}}));
+    const by=cats.map(k=>shuffle(pool.filter(x=>x[0]===k))),qs=[];
+    for(let r=0;qs.length<n&&by.some(a=>a.length>r);r++)shuffle(by).forEach(a=>{if(a[r]&&qs.length<n)qs.push(a[r])});return qs};
+  let qs=build(lv);if(!strict)for(let L=lv+1;qs.length<n&&L<=3;L++)qs=build(L);
   return shuffle(qs).map(([k,i])=>{const q=LIB[k][i];return Object.assign({c:k,q:q[0],a:q[1]},q[2]?{i:q[2]}:{},q[3]?{qe:q[3],ae:q[4]||[]}:{})});
 }
 async function launch(o){
   if(!o.part&&activeCount()<2){toast('يلزم لاعب واحد آخر على الأقل');return}
   const m=R.meta,upd={'meta/state':'playing'};
   if(o.cats){upd['meta/cats']=o.cats;upd['meta/n']=o.n;upd['meta/secs']=o.secs}
+  if(o.lv)upd['meta/lv']=o.lv;
   Object.keys(R.players).forEach(u=>{if(!o.part||o.part.includes(u))upd['players/'+u+'/score']=0});
   Object.keys(R.cardsData||{}).forEach(u=>{if(!o.part||o.part.includes(u))upd['cards/'+u+'/u']=false});
   Object.keys(R.cd2||{}).forEach(u=>{if(!o.part||o.part.includes(u))upd['cards2/'+u+'/u']=false});
-  const cats=o.cats||m.cats,n=o.n||m.n;let qs=pickQs(cats,n,new Set(Object.keys(R.qmem||{}))),reset=false;
-  if(qs.length<n){qs=pickQs(cats,n);reset=true}
-  const mem={};qs.forEach(q=>mem[qh(q.q)]=true);
+  const cats=o.cats||m.cats,n=o.n||m.n,lvl=o.lv||(m.lv>=1&&m.lv<=3?m.lv:3);let qs=pickQs(cats,n,new Set(Object.keys(R.qmem||{})),lvl,true),reset=false;
+  if(qs.length<n){qs=pickQs(cats,n,null,lvl,true);reset=true}
+  if(qs.length<n){qs=pickQs(cats,n,null,lvl,false)}
+  const mem={};qs.forEach(q=>mem[qk(q.q,q.i)]=true);
   if(reset)upd['qmem']=mem;else Object.keys(mem).forEach(h=>upd['qmem/'+h]=true);
   const mode=o.part?'classic':(o.mode||m.mode||'classic');if(o.mode)upd['meta/mode']=o.mode;
   upd.game=Object.assign({gid:Date.now().toString(36),qi:0,phase:'question',startAt:sNow()+5200,cd:true,secs:o.secs||m.secs,qs,kind:o.kind||'normal',stage:o.stage||0},o.part?{part:o.part}:{});
@@ -1628,7 +1644,7 @@ function cardPanel(g){
 }
 function pickSpecial(cat,g){
   const used=new Set(g.qs.map(q=>q.q)),L=LIB[cat].map(q=>Object.assign({c:cat,q:q[0],a:q[1]},q[2]?{i:q[2]}:{},q[3]?{qe:q[3],ae:q[4]||[]}:{}));
-  const free=L.filter(x=>!used.has(x.q)),pool=free.length?free:L;return pool[Math.floor(Math.random()*pool.length)];
+  const lvx=curLv(),LL=LIB[cat].map((q,i)=>(DIFF[q[5]]||1)<=lvx?L[i]:null).filter(Boolean),base=LL.length?LL:L,free=base.filter(x=>!used.has(x.q)),pool=free.length?free:base;return pool[Math.floor(Math.random()*pool.length)];
 }
 function resolveCards(g){
   const acts=R.acts||{},cd=R.cardsData||{},P=part(),fx={},upd={},rested=(g.rested||[]).slice(),sh=Object.assign({},g.sh||{});let specQ=null,specDone=false;
@@ -1812,9 +1828,9 @@ async function lockIt(k){
   catch(e){console.error(e);return false}
 }
 function freshQ(g){
-  const cats=(R.meta&&R.meta.cats)||Object.keys(LIB),used=new Set(Object.keys(R.qmem||{}));g.qs.forEach(q=>used.add(qh(q.q)));
+  const cats=(R.meta&&R.meta.cats)||Object.keys(LIB),used=new Set(Object.keys(R.qmem||{}));g.qs.forEach(q=>used.add(qk(q.q,q.i)));
   const l=pickQs(cats,1,used);if(l.length)return l[0];
-  const l2=pickQs(cats,1,new Set(g.qs.map(q=>qh(q.q))));return l2[0]||null;
+  const l2=pickQs(cats,1,new Set(g.qs.map(q=>qk(q.q,q.i))));return l2[0]||null;
 }
 async function endQ(){
   const g=R.game;if(!g||g.phase!=='question')return;const key=g.gid+'_'+g.qi;if(R.ended===key)return;R.ended=key;
@@ -1872,20 +1888,20 @@ async function nextQ(){
     }
     if(E&&!dud&&g.qi+1>=g.qs.length){
       const nq=freshQ(g),idx=g.qs.length;
-      if(nq){await update(rr(),Object.assign({['game/qs/'+idx]:nq,['qmem/'+qh(nq.q)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null},eu));return}
+      if(nq){await update(rr(),Object.assign({['game/qs/'+idx]:nq,['qmem/'+qk(nq.q,nq.i)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null},eu));return}
       await update(rr(),{'meta/state':'finished'});logGame();return}
     if(!E&&!dud&&g.qi+1>=g.qs.length){
       const tg=g.war?null:tieNext(g);
       if(tg){
         const nq=freshQ(g),idx=g.qs.length;
-        if(nq){await update(rr(),{['game/qs/'+idx]:nq,['qmem/'+qh(nq.q)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null,'game/tb':{m:tg,f:0}});return}
+        if(nq){await update(rr(),{['game/qs/'+idx]:nq,['qmem/'+qk(nq.q,nq.i)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null,'game/tb':{m:tg,f:0}});return}
       }
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
     const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/rested':r.rested.length?r.rested:null},r.upd);
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
-    if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qh(nq.q)]=true}
+    if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qk(nq.q,nq.i)]=true}
     await update(rr(),u);
   }catch(e){R.next=null;console.error(e);toast('خطأ بالانتقال للسؤال التالي ['+((e&&e.code)||'خطأ')+']')}
 }
