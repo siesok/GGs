@@ -146,7 +146,7 @@ async function cleanup(out){
   catch(e){out.textContent='تعذّر: '+(e.code||e.message)}
 }
 function dashboard(u){
-  const S={tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
+  const S={extra:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
   const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['ct','⚙️ تحكم']];
   const nav=el('div','seg'),body=el('div'),top=el('div','row'),qin=el('input');
   top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
@@ -165,7 +165,15 @@ function dashboard(u){
     const x={id,m,ps,g,r,state:m.state,host:(pl[m.host]||{}).name||'؟',online:ps.filter(y=>y[1].on===true).length,t:m.createdAt||0,win:top.length?top[0][1].name:'—'};
     x.c=cls(x);return x;
   };
-  const ban=(uid,yes)=>{const r=ref(db,'bans/'+uid);return yes?set(r,true):remove(r)};
+  const lookup=async raw=>{
+    try{let uid=raw;if(raw.length<=8){const c=await get(ref(db,'friendCodes/'+raw.toUpperCase()));uid=c.val()}
+      if(uid){const u=await get(ref(db,'users/'+uid));if(u.val()){S.extra[uid]=u.val();S.users=Object.assign({},S.extra,S.users);draw()}}}catch(e){}
+    S.looking=null};
+  const ban=(uid,yes)=>{const r=ref(db,'bans/'+uid);if(!yes)return remove(r);
+    const h=prompt('مدة التجميد بالساعات (اكتب 0 لحظر دائم):','24');if(h===null)return;const n=parseFloat(h);if(isNaN(n)||n<0)return alert('رقم غير صحيح');
+    return set(r,n===0?true:Date.now()+Math.round(n*3600e3))};
+  const bst=v=>v===undefined?'':(v===true?'محظور دائماً':(v>Date.now()?'مجمّد حتى '+new Date(v).toLocaleString('ar'):'انتهى التجميد'));
+  const banned=v=>v===true||(typeof v==='number'&&v>Date.now());
   const viewOv=()=>{
     const days=last14(),g=S.tot.games||0,p=S.tot.players||0,td=S.daily[days[13]]||{},rl=Object.values(S.rooms).filter(x=>x&&x.meta);
     const v=el('div');
@@ -223,7 +231,7 @@ function dashboard(u){
       if(S.open===x.id)x.ps.sort((p,q)=>(q[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{
         const r=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
         i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',(p.score||0)+' نقطة'+(uid===x.m.host?' · المضيف':'')));
-        r.append(d,i,mini('طرد',()=>remove(ref(db,'rooms/'+x.id+'/players/'+uid))),mini(S.bans[uid]?'رفع الحظر':'حظر',()=>ban(uid,!S.bans[uid])));
+        r.append(d,i,mini('طرد',()=>remove(ref(db,'rooms/'+x.id+'/players/'+uid))),mini(banned(S.bans[uid])?'رفع الحظر':'حظر/تجميد',()=>ban(uid,!banned(S.bans[uid]))));
         c.append(r);
       });
       v.append(c);
@@ -234,17 +242,18 @@ function dashboard(u){
   const openUser=uid=>{S.openU=S.openU===uid?null:uid;if(S.openU&&S.fcnt[uid]===undefined)get(ref(db,'friends/'+uid)).then(x=>{S.fcnt[uid]=Object.keys(x.val()||{}).length;draw()}).catch(()=>{S.fcnt[uid]='—';draw()});draw()};
   const viewUs=()=>{
     const q=qin.value.trim().toLowerCase();
+    if(q.length>=6&&!S.looking&&!S.extra[q]){S.looking=q;lookup(qin.value.trim())}
     const all=Object.entries(S.users).map(([uid,x])=>({uid,name:(x.public||{}).name,e:(x.public||{}).e,m:x.meta||{},st:x.st||{}}));
     const fl=all.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.m.em||'').toLowerCase().includes(q)).sort((a,b)=>(b.m.l||0)-(a.m.l||0)).slice(0,100);
     const v=el('div'),reg=all.filter(x=>x.m.g===false);
-    v.append(kpis([['إجمالي الحسابات',all.length],['حسابات Google',reg.length],['ضيوف',all.filter(x=>x.m.g===true).length],['بملف شخصي',all.filter(x=>x.name).length],['محظورون',Object.keys(S.bans).length],['متصلون الآن',Object.keys(S.pres).length]]),qin);
+    v.append(kpis([['إجمالي الحسابات',all.length],['حسابات Google',reg.length],['ضيوف',all.filter(x=>x.m.g===true).length],['بملف شخصي',all.filter(x=>x.name).length],['محظورون/مجمّدون',Object.values(S.bans).filter(banned).length],['متصلون الآن',Object.keys(S.pres).length]]),qin);
     const c=el('div','card');
     if(!fl.length)c.append(el('div','mu','لا نتائج'));
     fl.forEach(x=>{
       const r=el('div','ur'),d=el('span','dot'+(S.pres[x.uid]?' on':'')),i=el('div','i');
-      i.append(el('b',null,(x.e||'👤')+' '+(x.name||'بدون اسم')),el('div','mu',(x.m.g===false?'Google':x.m.g===true?'ضيف':'—')+' · آخر ظهور: '+ago(x.m.l)+' · انضم منذ '+ago(x.m.c)),el('div','mu',sts(x.st)));
+      i.append(el('b',null,(x.e||'👤')+' '+(x.name||'بدون اسم')),el('div','mu',(x.m.g===false?'Google':x.m.g===true?'ضيف':'—')+' · آخر ظهور: '+ago(x.m.l)+' · انضم منذ '+ago(x.m.c)),el('div','mu',sts(x.st)),...(S.bans[x.uid]!==undefined?[el('div','mu','⛔ '+bst(S.bans[x.uid]))]:[]));
       i.onclick=()=>openUser(x.uid);i.style.cursor='pointer';
-      r.append(d,i,mini(S.bans[x.uid]?'رفع الحظر':'حظر',()=>{if(S.bans[x.uid]||confirm('حظر هذا الحساب؟'))ban(x.uid,!S.bans[x.uid])}));
+      r.append(d,i,mini(banned(S.bans[x.uid])?'رفع الحظر':'حظر/تجميد',()=>ban(x.uid,!banned(S.bans[x.uid]))));
       c.append(r);
       if(S.openU===x.uid){
         const b=el('div','card'),L=(k,t)=>b.append(el('div','tr',k+': '+t));
@@ -267,7 +276,7 @@ function dashboard(u){
     on(query(ref(db,'stats/daily'),limitToLast(14)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
     on(query(ref(db,'stats/games'),limitToLast(20)),v=>S.games=v),
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
-    on(ref(db,'users'),v=>S.users=v),on(ref(db,'bans'),v=>S.bans=v),
+    on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
     onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||''})
   ];
   draw();
