@@ -55,7 +55,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .note.show{max-height:70px;opacity:1;padding:8px;margin-bottom:8px;animation:shake .4s}
 @keyframes shake{25%{translate:-6px}75%{translate:6px}}
 .seg{display:flex;gap:6px}.seg button{flex:1;padding:9px 4px;border:1px solid var(--bd);border-radius:12px;background:transparent;cursor:pointer;font-weight:700}
-.seg button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);border-color:transparent}
+.seg.nav8{flex-wrap:wrap}.seg.nav8 button{flex:1 1 28%}.kpi.click{cursor:pointer;border-color:var(--ac)}.seg button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);border-color:transparent}
 .srow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.slots{display:flex;gap:6px;flex:1}
 .slot{flex:1;aspect-ratio:1;max-width:52px;border-radius:12px;border:1px solid #2a2a33;background:#0b0b10;padding:0;display:grid;place-items:center;font-size:1.5rem}
 .slot.fill{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;cursor:pointer;box-shadow:0 0 14px -2px var(--glow)}
@@ -138,7 +138,7 @@ function chart(vals,labels){
   vals.forEach((v,i)=>{const col=el('div'),b=el('i');b.style.height=(v/mx*85)+'%';col.append(el('span',null,v?String(v):''),b,el('span',null,labels[i]));c.append(col)});
   return c;
 }
-const kpis=a=>{const g=el('div','kg');a.forEach(([l,v])=>{const k=el('div','kpi');k.append(el('b',null,typeof v==='number'?num(v):v),el('span',null,l));g.append(k)});return g};
+const kpis=a=>{const g=el('div','kg');a.forEach(([l,v,f])=>{const k=el('div','kpi'+(f?' click':''));k.append(el('b',null,typeof v==='number'?num(v):v),el('span',null,l));if(f)k.onclick=f;g.append(k)});return g};
 const ST={lobby:'في اللوبي',playing:'جارية',finished:'منتهية'};
 async function cleanup(out){
   out.textContent='جارٍ الحذف…';
@@ -146,16 +146,16 @@ async function cleanup(out){
   catch(e){out.textContent='تعذّر: '+(e.code||e.message)}
 }
 function dashboard(u){
-  const S={extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
-  const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['qs','📚 الأسئلة'],['ct','⚙️ تحكم']];
-  const nav=el('div','seg'),body=el('div'),top=el('div','row'),qin=el('input');
+  const S={rf:'all',uf:'all',dr:null,cfg:{},log:{},cs:'few',cneed:false,lk:{},extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
+  const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['cat','🏷️ المجالات'],['qs','📚 الأسئلة'],['st','🛒 المتجر'],['ct','⚙️ تحكم'],['lg','📜 السجل']];
+  const nav=el('div','seg nav8'),body=el('div'),top=el('div','row'),qin=el('input');
   top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
   qin.placeholder='🔎 بحث بالاسم…';qin.oninput=()=>draw();
   // controls (built once)
   const chk=el('input');chk.type='checkbox';const ta=el('textarea');ta.maxLength=200;ta.placeholder='نص إعلان يظهر للاعبين (اختياري)';
   const sw=el('label','sw');sw.append(chk,el('span',null,'وضع الصيانة (يمنع اللعب ويعرض الرسالة)'));
   const st=el('div','status'),ctl=el('div','card'),co=el('div','status');
-  const save=btn('حفظ الإعدادات',async()=>{st.textContent='';try{await set(ref(db,'config/maintenance'),chk.checked);await set(ref(db,'config/announcement'),ta.value.trim().slice(0,200));st.style.color='var(--ok)';st.textContent='تم الحفظ ✓'}catch(e){st.style.color='var(--bad)';st.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
+  const save=btn('حفظ الإعدادات',async()=>{st.textContent='';try{await set(ref(db,'config/maintenance'),chk.checked);await set(ref(db,'config/announcement'),ta.value.trim().slice(0,200));L_('حفظ الصيانة/الإعلان (صيانة: '+(chk.checked?'مفعّلة':'متوقفة')+')');st.style.color='var(--ok)';st.textContent='تم الحفظ ✓'}catch(e){st.style.color='var(--bad)';st.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
   const CARDS=[['rest','😴 ريح معلم'],['first','⚡ قبل الكل'],['spec','🎯 الاختصاص'],['steal','🕵️ سرقة'],['dbl','💰 دبلها'],['peek','👁️ غششني'],['half','⏳ بكفيكم نص'],['bon','🎁 مكافأة'],['late','🐢 ريمونتادا'],['shield','🛡️ درع']];
   const cbox=el('div','card'),cst=el('div','status'),cmode=el('input');cmode.type='checkbox';
   const csw=el('label','sw');csw.append(cmode,el('span',null,'اختيار يدوي (بدل العشوائي اليومي)'));
@@ -163,10 +163,19 @@ function dashboard(u){
   const csave=btn('حفظ بطاقات اليوم',async()=>{
     const ids=cks.filter(x=>x[1].checked).map(x=>x[1].dataset.id);cst.textContent='';
     if(cmode.checked&&(ids.length<1||ids.length>4)){cst.style.color='var(--bad)';cst.textContent='اختر من 1 إلى 4 بطاقات';return}
-    try{await set(ref(db,'config/cards'),{mode:cmode.checked?'manual':'auto',list:ids.join(',')});cst.style.color='var(--ok)';cst.textContent='تم الحفظ ✓ (يطبَّق على الغرف الجديدة)'}catch(e){cst.style.color='var(--bad)';cst.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
+    try{await set(ref(db,'config/cards'),{mode:cmode.checked?'manual':'auto',list:ids.join(',')});L_('بطاقات اليوم: '+(cmode.checked?ids.join(','):'عشوائي'));cst.style.color='var(--ok)';cst.textContent='تم الحفظ ✓ (يطبَّق على الغرف الجديدة)'}catch(e){cst.style.color='var(--bad)';cst.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
   cbox.append(el('h2',null,'🃏 بطاقات الأساسية اليوم'),el('p','mu','بالوضع العشوائي تظهر 4 بطاقات من العشر كل يوم (بتوقيت الأردن) بنفس الاختيار لكل اللاعبين. وبالوضع اليدوي تختار 1 إلى 4.'),csw,...cks.map(x=>x[0]),csave,cst);
   get(ref(db,'config/cards')).then(x=>{const v=x.val();if(v){cmode.checked=v.mode==='manual';const l=String(v.list||'').split(',');cks.forEach(([_,c])=>c.checked=l.includes(c.dataset.id))}}).catch(()=>{});
-  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,cbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
+  const FLG=[['guest','👤 السماح بالدخول كضيف'],['chat','💬 دردشة اللوبي'],['store','🛒 المتجر'],['elim','💥 نمط الاستبعاد'],['war','⚔️ نمط الحرب'],['special','🃏 البطاقات الخاصة'],['msgs','🗨️ باقات الرسائل'],['vet','🏅 أفضلية المخضرم']];
+  const fbox=el('div','card'),fst=el('div','status'),fin={},cm=el('input');
+  cm.type='number';cm.min=0;cm.max=10;cm.step=0.1;cm.value=1;
+  fbox.append(el('h2',null,'🎛️ مفاتيح التطبيق'),el('p','mu','إيقاف أي ميزة بيطبَّق عند فتح اللاعبين التطبيق من جديد. الدخول كضيف: بيمنع الضيف بعد دخوله (الزر يضل ظاهراً بشاشة الدخول).'));
+  FLG.forEach(([k,t])=>{const l=el('label','sw'),c=el('input');c.type='checkbox';c.checked=true;fin[k]=c;l.append(c,el('span',null,t));fbox.append(l)});
+  const cml=el('div');cml.append(el('div','mu','🪙 مضاعف عملات الفوز (1 = عادي، 0 = إيقاف، 2 = الضعف، الحد 10)'),cm);fbox.append(cml);
+  const fillFlags=f=>{FLG.forEach(([k])=>{fin[k].checked=f[k]!==false});if(document.activeElement!==cm)cm.value=typeof f.coinMul==='number'?f.coinMul:1};
+  fbox.append(btn('حفظ المفاتيح',async()=>{fst.textContent='';const o={};FLG.forEach(([k])=>o[k]=fin[k].checked);const mv=cm.value===''?1:Number(cm.value);o.coinMul=Math.max(0,Math.min(10,isNaN(mv)?1:mv));
+    try{await set(ref(db,'config/flags'),o);L_('حفظ مفاتيح التطبيق: '+JSON.stringify(o));fst.style.color='var(--ok)';fst.textContent='تم الحفظ ✓'}catch(e){fst.style.color='var(--bad)';fst.textContent='تعذّر: '+(e.code||e.message)}}),fst);
+  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,fbox,cbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
   const cls=x=>x.state==='finished'?'fin':(x.online>0?(x.state==='playing'?'live':'lob'):'dead');
   const CL={live:'🟢 جارية',lob:'🟡 في اللوبي',fin:'🏁 منتهية',dead:'⚪ متروكة'},ORDER={live:0,lob:1,fin:2,dead:3};
   const info=(id,r)=>{
@@ -179,15 +188,16 @@ function dashboard(u){
     try{let uid=raw;if(raw.length<=8){const c=await get(ref(db,'friendCodes/'+raw.toUpperCase()));uid=c.val()}
       if(uid){const u=await get(ref(db,'users/'+uid));if(u.val()){S.extra[uid]=u.val();S.users=Object.assign({},S.extra,S.users);draw()}}}catch(e){}
     S.looking=null};
-  const ban=(uid,yes)=>{const r=ref(db,'bans/'+uid);if(!yes)return remove(r);
+  const ban=(uid,yes)=>{const r=ref(db,'bans/'+uid);if(!yes){L_('رفع حظر '+uid);return remove(r)}
     const h=prompt('مدة التجميد بالساعات (اكتب 0 لحظر دائم):','24');if(h===null)return;const n=parseFloat(h);if(isNaN(n)||n<0)return alert('رقم غير صحيح');
-    return set(r,n===0?true:Date.now()+Math.round(n*3600e3))};
+    L_('حظر/تجميد '+uid+' ('+(n===0?'دائم':n+' س')+')');return set(r,n===0?true:Date.now()+Math.round(n*3600e3))};
   const bst=v=>v===undefined?'':(v===true?'محظور دائماً':(v>Date.now()?'مجمّد حتى '+new Date(v).toLocaleString('ar'):'انتهى التجميد'));
   const banned=v=>v===true||(typeof v==='number'&&v>Date.now());
   const viewOv=()=>{
     const days=last14(),g=S.tot.games||0,p=S.tot.players||0,td=S.daily[days[13]]||{},rl=Object.values(S.rooms).filter(x=>x&&x.meta);
     const v=el('div');
-    v.append(kpis([['متصل الآن',Object.keys(S.pres).length],['ألعاب جارية',Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta&&cls(info(x[0],x[1]))==='live').length],['غرف في اللوبي',Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta&&cls(info(x[0],x[1]))==='lob').length],['نشطون اليوم',Object.keys(td.dau||{}).length],['ألعاب اليوم',td.games||0],['إجمالي الألعاب',g],['إجمالي الحسابات',Object.keys(S.users).length],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']]));
+    const cnt=k=>Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta&&cls(info(x[0],x[1]))===k).length;
+    v.append(kpis([['متصل الآن',Object.keys(S.pres).length,()=>{S.dr={k:'online',f:'all'};draw()}],['ألعاب جارية',cnt('live'),()=>{S.tab='rm';S.rf='live';draw()}],['غرف في اللوبي',cnt('lob'),()=>{S.tab='rm';S.rf='lob';draw()}],['نشطون اليوم',Object.keys(td.dau||{}).length,()=>{S.dr={k:'dau',f:'all'};draw()}],['ألعاب اليوم',td.games||0,()=>{S.dr={k:'games'};draw()}],['إجمالي الألعاب',g,()=>{S.dr={k:'games'};draw()}],['إجمالي الحسابات',Object.keys(S.users).length,()=>{S.tab='us';S.uf='all';draw()}],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']]));
     const lab=days.map(d=>d.slice(6));
     const c1=el('div','card');c1.append(el('h2',null,'🎲 الألعاب آخر 14 يوم'),chart(days.map(d=>(S.daily[d]||{}).games||0),lab));
     const c2=el('div','card');c2.append(el('h2',null,'👥 المستخدمون النشطون يومياً'),chart(days.map(d=>Object.keys((S.daily[d]||{}).dau||{}).length),lab));
@@ -226,9 +236,11 @@ function dashboard(u){
     return v;
   };
   const viewRm=()=>{
-    const list=Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta).map(x=>info(x[0],x[1])).sort((a,b)=>(ORDER[a.c]-ORDER[b.c])||b.t-a.t);
-    const v=el('div'),n=k=>list.filter(x=>x.c===k).length;
-    v.append(kpis([['🟢 جارية الآن',n('live')],['🟡 في اللوبي',n('lob')],['🏁 منتهية',n('fin')],['⚪ متروكة',n('dead')]]));
+    const all=Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta).map(x=>info(x[0],x[1])).sort((a,b)=>(ORDER[a.c]-ORDER[b.c])||b.t-a.t);
+    const list=all.filter(x=>S.rf==='all'||x.c===S.rf);
+    const v=el('div'),n=k=>all.filter(x=>x.c===k).length,F=k=>()=>{S.rf=S.rf===k?'all':k;draw()};
+    v.append(kpis([['🟢 جارية الآن',n('live'),F('live')],['🟡 في اللوبي',n('lob'),F('lob')],['🏁 منتهية',n('fin'),F('fin')],['⚪ متروكة',n('dead'),F('dead')]]));
+    if(S.rf!=='all')v.append(el('div','mu','التصفية: '+CL[S.rf]+' (اضغط الكرت نفسه لإلغائها)'));
     if(!list.length)v.append(el('p','mu c','لا غرف بالفترة الأخيرة.'));
     list.forEach(x=>{
       const c=el('div','card'),h=el('div','row');h.style.justifyContent='space-between';
@@ -236,7 +248,7 @@ function dashboard(u){
       c.append(h,el('div','mu','المضيف: '+x.host+' · اللاعبون: '+x.ps.length+' ('+x.online+' متصل) · '+(x.g&&x.g.qs?('السؤال '+(x.g.qi+1)+'/'+x.g.qs.length):'—')+' · منذ '+ago(x.t)+(x.c==='fin'?' · 🏆 الفائز: '+x.win:'')));
       const a=el('div','acts');
       if(x.c==='live'||x.c==='lob')a.append(mini('👁️ مراقبة',()=>watch(x.id)));
-      a.append(mini(S.open===x.id?'إخفاء اللاعبين':'👥 اللاعبون',()=>{S.open=S.open===x.id?null:x.id;draw()}),mini('🗑️ إنهاء الغرفة',()=>{if(confirm('حذف هذه الغرفة وإخراج جميع اللاعبين؟'))remove(ref(db,'rooms/'+x.id))}));
+      a.append(mini(S.open===x.id?'إخفاء اللاعبين':'👥 اللاعبون',()=>{S.open=S.open===x.id?null:x.id;draw()}),mini('🗑️ إنهاء الغرفة',()=>{if(confirm('حذف هذه الغرفة وإخراج جميع اللاعبين؟')){L_('حذف غرفة '+x.id);remove(ref(db,'rooms/'+x.id))}}));
       c.append(a);
       if(S.open===x.id)x.ps.sort((p,q)=>(q[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{
         const r=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
@@ -254,9 +266,9 @@ function dashboard(u){
     const q=qin.value.trim().toLowerCase();
     if(q.length>=6&&!S.looking&&!S.extra[q]){S.looking=q;lookup(qin.value.trim())}
     const all=Object.entries(S.users).map(([uid,x])=>({uid,name:(x.public||{}).name,e:(x.public||{}).e,m:x.meta||{},st:x.st||{},w:x.w}));
-    const fl=all.filter(x=>!q||(x.name||'').toLowerCase().includes(q)||(x.m.em||'').toLowerCase().includes(q)).sort((a,b)=>(b.m.l||0)-(a.m.l||0)).slice(0,100);
+    const uf=S.uf,fl=all.filter(x=>(uf==='all'||(uf==='g'&&x.m.g===false)||(uf==='guest'&&x.m.g===true)||(uf==='profile'&&x.name)||(uf==='banned'&&banned(S.bans[x.uid]))||(uf==='online'&&S.pres[x.uid]))&&(!q||(x.name||'').toLowerCase().includes(q)||(x.m.em||'').toLowerCase().includes(q)||x.uid.toLowerCase().startsWith(q))).sort((a,b)=>(b.m.l||0)-(a.m.l||0)).slice(0,100);
     const v=el('div'),reg=all.filter(x=>x.m.g===false);
-    v.append(kpis([['إجمالي الحسابات',all.length],['حسابات Google',reg.length],['ضيوف',all.filter(x=>x.m.g===true).length],['بملف شخصي',all.filter(x=>x.name).length],['محظورون/مجمّدون',Object.values(S.bans).filter(banned).length],['متصلون الآن',Object.keys(S.pres).length]]),qin);
+    const UF=k=>()=>{S.uf=S.uf===k?'all':k;draw()};v.append(kpis([['إجمالي الحسابات',all.length,UF('all')],['حسابات Google',reg.length,UF('g')],['ضيوف',all.filter(x=>x.m.g===true).length,UF('guest')],['بملف شخصي',all.filter(x=>x.name).length,UF('profile')],['محظورون/مجمّدون',Object.values(S.bans).filter(banned).length,UF('banned')],['متصلون الآن',Object.keys(S.pres).length,UF('online')]]),qin);if(uf!=='all')v.append(el('div','mu','التصفية: '+UFN[uf]+' · '+fl.length+' نتيجة (اضغط الكرت نفسه لإلغائها)'));
     const c=el('div','card');
     if(!fl.length)c.append(el('div','mu','لا نتائج'));
     fl.forEach(x=>{
@@ -275,8 +287,8 @@ function dashboard(u){
         if(x.m.g===false){const bw=el('div','ur');
           const adj=sign=>{const t=prompt(sign>0?'كم عملة تمنح؟':'كم عملة تخصم؟','100');if(t===null)return;const n=Math.floor(Number(String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،\s]/g,'')));if(!(n>0)||n>1000000)return alert('رقم غير صحيح (من 1 إلى 1,000,000)');
             const cur=W.a||0,nv=cur+sign*n;if(!confirm((sign>0?'منح ':'خصم ')+n+' عملة للاعب '+(x.name||x.uid)+'؟'))return;
-            set(ref(db,'users/'+x.uid+'/w/a'),nv).then(()=>{x.w=Object.assign({},W,{a:nv});alert('تم ✓')}).catch(e=>alert('فشل: '+e.code))};
-          bw.append(mini('➕ منح عملات',()=>adj(1)),mini('➖ خصم عملات',()=>adj(-1)));b.append(bw)}
+            set(ref(db,'users/'+x.uid+'/w/a'),nv).then(()=>{x.w=Object.assign({},W,{a:nv});L_((sign>0?'منح ':'خصم ')+n+' عملة: '+(x.name||x.uid));alert('تم ✓')}).catch(e=>alert('فشل: '+e.code))};
+          bw.append(mini('➕ منح عملات',()=>adj(1)),mini('➖ خصم عملات',()=>adj(-1)));b.append(bw);b.append(userTools(x))}
         L('سلسلة الأيام الحالية',x.st.sk||0);L('أفضل سلسلة',x.st.skm||0);L('أيام النشاط',x.st.d||0);L('انضم',x.m.c?new Date(x.m.c).toLocaleDateString('ar'):'—');
         c.append(b);
       }
@@ -384,10 +396,136 @@ function dashboard(u){
   qv.append(qstat,qform,qimp,qlist,qexp);
   fetch('bank.json?t='+Date.now()).then(r=>r.json()).then(d=>{QS.base=d;refreshQs()}).catch(()=>{qmsg.textContent='تعذّر تحميل bank.json (تأكد إنه بنفس مجلد admin.html)'});
 
+  // ===== v2 additions: log, catalogs, drill-down, store editor, flags, categories =====
+  const L_=a=>{try{push(ref(db,'adminlog'),{u:String(u.email||u.uid).slice(0,60),a:String(a).slice(0,190),t:Date.now()}).catch(()=>{})}catch(e){}};
+  const T3=[['rare','نادرة'],['epic','ملحمية'],['leg','أسطورية']];
+  const D_SPEC=[['gift','🎁 تبرع سخي','rare',400],['grab','🦹 السرقة الكبرى','epic',800],['quake','🌋 زلزال','epic',800],['match','🤝 راس براس','epic',800],['split','⚖️ قسمة بالعدل','leg',1500],['zero','🔄 على الصفر','leg',1500]];
+  const D_FR=[['f_green','زمردي','rare',300],['f_gold','ذهبي','rare',500],['f_neon','نيون','rare',600],['f_fire','ناري','epic',800],['f_ice','جليدي','epic',800],['f_galaxy','مجرّة','epic',1000],['f_rainbow','قوس قزح','leg',1500],['f_royal','ملكي','leg',1500]];
+  const D_AV=[['a_dino','🦖 ديناصور','rare',250],['a_robot','🤖 روبوت','rare',300],['a_wiz','🧙 ساحر','rare',500],['a_alien','👽 فضائي','epic',600],['a_ninja','🥷 نينجا','epic',750],['a_dragon','🐉 تنين','epic',900],['a_vamp','🧛 مصاص دماء','leg',1200],['a_hero','⚔️ محارب','leg',1500]];
+  const D_PK=[['anger','😡 غضب',150],['praise','👏 إعجاب',150],['laugh','😂 ضحك',150],['mock','😏 تهكم',150],['dare','💪 تحدي',150]];
+  const chips=(opts,cur,cb)=>{const d=el('div','seg');d.style.margin='8px 0';d.style.flexWrap='wrap';opts.forEach(([k,t])=>{const b=el('button',k===cur?'on':null,t);b.onclick=()=>cb(k);d.append(b)});return d};
+  const UFN={all:'الكل',g:'حسابات Google',guest:'ضيوف',profile:'بملف شخصي',banned:'محظورون/مجمّدون',online:'متصلون الآن'};
+  const usr=uid=>{const x=S.users[uid]||S.extra[uid];return x?{known:true,name:(x.public||{}).name,e:(x.public||{}).e,g:(x.meta||{}).g}:{known:false}};
+  const roomOf=uid=>{for(const [id,r] of Object.entries(S.rooms)){if(r&&r.meta&&r.players&&r.players[uid]&&r.players[uid].on===true&&r.meta.state!=='finished')return [id,r]}return null};
+  const goUser=uid=>{S.tab='us';S.uf='all';qin.value=uid;S.openU=uid;S.dr=null;unwatch();if(S.fcnt[uid]===undefined)get(ref(db,'friends/'+uid)).then(x=>{S.fcnt[uid]=Object.keys(x.val()||{}).length;draw()}).catch(()=>{});draw()};
+  const viewDrill=()=>{
+    const d=S.dr,v=el('div');
+    v.append(mini('← رجوع للعام',()=>{S.dr=null;draw()}));
+    if(d.k==='games'){
+      const c=el('div','card');c.append(el('h2',null,'🎲 آخر الألعاب'));
+      const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0));
+      if(!gl.length)c.append(el('div','mu','لا بيانات بعد'));
+      gl.forEach(x=>{const r=el('div','tr');r.append(el('span',null,new Date(x.t).toLocaleString('ar')),el('span',null,x.k==='playoff'?'تصفيات':'عادية'),el('span',null,num(x.p)+' لاعب'),el('span',null,num(x.n)+' سؤال'));c.append(r)});
+      v.append(c);return v;
+    }
+    const day=last14()[13],uids=d.k==='online'?Object.keys(S.pres):Object.keys((S.daily[day]||{}).dau||{});
+    let miss=0;uids.forEach(uid=>{if(!usr(uid).known&&!S.lk[uid]&&miss<30){S.lk[uid]=1;miss++;lookup(uid)}});
+    const rows=uids.map(uid=>Object.assign({uid},usr(uid)));
+    const nReg=rows.filter(x=>x.known&&x.g===false).length,nG=rows.filter(x=>x.known&&x.g===true).length,nU=rows.length-nReg-nG;
+    v.append(el('h2',null,(d.k==='online'?'🟢 المتصلون الآن':'📅 نشطون اليوم')+' · '+rows.length),kpis([['مسجّلون (Google)',nReg],['ضيوف',nG],['غير محمّل بعد',nU]]));
+    v.append(chips([['all','الكل'],['reg','المسجلون'],['guest','الضيوف']],d.f,k=>{S.dr.f=k;draw()}));
+    const c=el('div','card'),sh=rows.filter(x=>d.f==='all'||(d.f==='reg'&&x.g===false)||(d.f==='guest'&&x.g===true)).sort((a,b)=>String(a.name||'').localeCompare(String(b.name||'')));
+    if(!sh.length)c.append(el('div','mu','لا أحد'));
+    sh.forEach(x=>{
+      const rm=roomOf(x.uid),r=el('div','ur'),dt=el('span','dot'+(S.pres[x.uid]?' on':'')),i=el('div','i');
+      i.append(el('b',null,(x.e||'👤')+' '+(x.known?(x.name||'بدون اسم'):'…جارٍ التحميل')),el('div','mu',(x.g===false?'Google':x.g===true?'ضيف':'—')+' · '+(rm?'🎮 في غرفة «'+((rm[1].meta||{}).name||rm[0])+'» ('+(ST[(rm[1].meta||{}).state]||'')+')':'في القائمة الرئيسية')));
+      r.append(dt,i,mini('👤 فتح',()=>goUser(x.uid)));
+      if(rm&&rm[1].meta.state==='playing')r.append(mini('👁️',()=>{S.tab='rm';S.dr=null;watch(rm[0])}));
+      c.append(r);
+    });
+    v.append(c);return v;
+  };
+  const userTools=x=>{
+    const d=el('div','card');d.style.margin='6px 0';d.append(el('h2',null,'🧰 أدوات الحساب'));
+    const sel=el('select'),lv=el('select'),mg=el('div','status');
+    [['🃏 بطاقات خاصة',D_SPEC.map(y=>['spec:'+y[0],y[1]])],['🖼️ إطارات',D_FR.map(y=>['own:f_'+y[0].slice(2),y[1]])],['🧑 صور مميزة',D_AV.map(y=>['own:'+y[0],y[1]])],['💬 باقات رسائل',D_PK.map(y=>['own:p_'+y[0],y[1]])]].forEach(([g,its])=>{const og=document.createElement('optgroup');og.label=g;its.forEach(([k,t])=>{const o=el('option',null,t);o.value=k;og.append(o)});sel.append(og)});
+    [1,2,3].forEach(n=>{const o=el('option',null,'مستوى '+n+' (للبطاقات)');o.value=n;lv.append(o)});
+    const path=()=>{const [t,id]=sel.value.split(':');return t==='spec'?'users/'+x.uid+'/inv/'+id:'users/'+x.uid+'/own/'+id};
+    const ok=m=>{mg.style.color='var(--ok)';mg.textContent=m},bad=e=>{mg.style.color='var(--bad)';mg.textContent='فشل: '+(e.code||e.message)};
+    const acts=el('div','acts');
+    acts.append(mini('🎁 منح',async()=>{try{const sp=sel.value.startsWith('spec:');await set(ref(db,path()),sp?Number(lv.value):true);L_('منح '+sel.value+(sp?' م'+lv.value:'')+' للاعب '+(x.name||x.uid));ok('تم المنح ✓')}catch(e){bad(e)}}),
+      mini('↩️ سحب',async()=>{try{await remove(ref(db,path()));L_('سحب '+sel.value+' من '+(x.name||x.uid));ok('تم السحب ✓')}catch(e){bad(e)}}),
+      mini('♻️ تصفير الإحصائيات',async()=>{if(!confirm('تصفير ألعاب ونقاط ومراكز '+(x.name||x.uid)+'؟ لا يمكن التراجع.'))return;try{await remove(ref(db,'users/'+x.uid+'/st'));L_('تصفير إحصائيات '+(x.name||x.uid));ok('تم التصفير ✓ (يظهر بعد التحديث)')}catch(e){bad(e)}}));
+    d.append(sel,lv,acts,mg);return d;
+  };
+  // ---- store editor (built once)
+  const stv=el('div'),stMsg=el('div','status'),stIn={},spOn=el('input');let stLoaded=false;spOn.type='checkbox';spOn.checked=true;
+  const mkRow=(grp,id,label,tier,price)=>{
+    const r=el('div','ur');r.style.flexWrap='wrap';
+    const nm=el('div','i');nm.append(el('b',null,label));
+    const ts=el('select'),pi=el('input'),on=el('input'),ol=el('label','sw');
+    ts.style.width='auto';pi.type='number';pi.min=0;pi.max=100000;pi.style.width='96px';on.type='checkbox';
+    if(tier)T3.forEach(([k,t])=>{const o=el('option',null,t);o.value=k;ts.append(o)});
+    ol.append(on,el('span',null,'متاح'));
+    r.append(nm);if(tier)r.append(ts);if(price!==null)r.append(pi);r.append(ol);
+    const set_=o=>{o=o||{};if(tier)ts.value=T3.some(y=>y[0]===o.t)?o.t:tier;if(price!==null)pi.value=typeof o.p==='number'?o.p:price;on.checked=o.on!==false};
+    const get_=()=>{const o={on:on.checked};if(tier)o.t=ts.value;if(price!==null)o.p=Math.max(0,Math.min(100000,Math.round(Number(pi.value)||0)));return o};
+    set_();stIn[grp+'/'+id]={set:set_,get:get_};return r;
+  };
+  const sec=(title,note,rows)=>{const c=el('div','card');c.append(el('h2',null,title));if(note)c.append(el('p','mu',note));rows.forEach(r=>c.append(r));stv.append(c)};
+  const spl=el('label','sw');spl.append(spOn,el('span',null,'تفعيل البطاقات الخاصة بالمتجر (إيقاف الكل دفعة وحدة)'));
+  const mstr=el('div','card');mstr.append(el('h2',null,'🛒 التحكم بالمتجر'),el('p','mu','التغييرات تظهر للاعبين عند فتحهم التطبيق من جديد. من اشترى عنصراً يحتفظ به حتى لو أُوقف. السعر الجديد ما بيرجع لمن اشترى بالسعر القديم.'),spl);stv.append(mstr);
+  sec('🃏 البطاقات الخاصة (النوع والسعر)','السعر = سعر المستوى 1. المستوى 2 بنصف السعر، والمستوى 3 بالسعر الكامل.',D_SPEC.map(y=>mkRow('spec',y[0],y[1],y[2],y[3])));
+  sec('🃏 البطاقات الأساسية (مجانية)','إيقاف بطاقة بيشيلها من الدوران اليومي والاختيار اليدوي للغرف الجديدة.',CARDS.map(y=>mkRow('basic',y[0],y[1],null,null)));
+  sec('🖼️ الإطارات',null,D_FR.map(y=>mkRow('fr',y[0],y[1],y[2],y[3])));
+  sec('🧑 الصور المميزة',null,D_AV.map(y=>mkRow('av',y[0],y[1],y[2],y[3])));
+  sec('🐾 صور الحيوانات','سعر موحّد لكل الحيوانات الأربعين.',[mkRow('an','all','🐾 كل الحيوانات',null,100)]);
+  sec('💬 باقات الرسائل',null,D_PK.map(y=>mkRow('pk',y[0],y[1],null,y[2])));
+  const collect=()=>{const o={spec:{},basic:{},fr:{},av:{},pk:{}};Object.entries(stIn).forEach(([k,h])=>{const [g,id]=k.split('/');if(g==='an')o.an=h.get();else o[g][id]=h.get()});o.sp=spOn.checked;return o};
+  const fillStore=(str,force)=>{
+    if(stLoaded&&!force)return;stLoaded=true;let p={};try{p=JSON.parse(str||'{}')||{}}catch(e){p={}}
+    Object.entries(stIn).forEach(([k,h])=>{const [g,id]=k.split('/');h.set(g==='an'?p.an:(p[g]||{})[id])});spOn.checked=p.sp!==false;
+  };
+  const stAct=el('div','card');
+  stAct.append(btn('💾 حفظ المتجر',async()=>{stMsg.textContent='';try{const j=JSON.stringify(collect());await set(ref(db,'config/store'),j);L_('حفظ إعدادات المتجر');stMsg.style.color='var(--ok)';stMsg.textContent='تم الحفظ ✓ (بيظهر للاعبين عند فتح التطبيق)'}catch(e){stMsg.style.color='var(--bad)';stMsg.textContent='تعذّر: '+(e.code||e.message)}}),
+    btn('↺ إعادة تحميل المحفوظ',()=>{fillStore(S.cfg.store,true);stMsg.textContent='تم'},'btn ghost'),
+    btn('🧼 إرجاع الأسعار الافتراضية (ثم احفظ)',()=>{fillStore('{}',true);stMsg.textContent='رجعت القيم الافتراضية بالشاشة، اضغط حفظ لتطبيقها.'},'btn ghost'),stMsg);
+  stv.append(stAct);
+  // ---- categories view
+  let CSIG='',CST={};
+  const catStats=()=>{
+    const base=(QS.base&&QS.base.cats)||{},hide=S.bk.hide||{},ex=Object.values(S.bk.extra||{}).filter(y=>y&&y.c&&y.q);
+    const sig=(QS.base?QS.base.v:0)+'|'+Object.keys(hide).length+'|'+ex.length+'|'+Object.keys(base).length;
+    if(sig===CSIG)return CST;
+    const m={};
+    Object.entries(base).forEach(([k,v])=>{let n=0,en=0;v.forEach(q=>{if(hide[qh(q[0])])return;n++;if(q[3])en++});m[k]={b:n,x:0,en,hid:v.length-n}});
+    ex.forEach(y=>{const o=m[y.c]=m[y.c]||{b:0,x:0,en:0,hid:0};o.x++;if(y.qe)o.en++});
+    CSIG=sig;CST=m;return m;
+  };
+  const offSet=()=>new Set(String(S.cfg.catsOff||'').split('|').filter(Boolean));
+  const toggleCat=async k=>{const s=offSet();if(s.has(k))s.delete(k);else s.add(k);try{await set(ref(db,'config/catsOff'),[...s].join('|'));L_((s.has(k)?'إيقاف':'تفعيل')+' مجال '+k)}catch(e){alert(e.code||e.message)}};
+  const viewCat=()=>{
+    const v=el('div');
+    if(!QS.base){v.append(el('p','mu c','جارٍ تحميل بنك الأسئلة…'));return v}
+    const m=catStats(),off=offSet(),names=Object.keys(m),tot=k=>m[k].b+m[k].x;
+    const all=names.reduce((a,k)=>a+tot(k),0),need=names.filter(k=>tot(k)<100);
+    v.append(kpis([['المجالات',names.length],['إجمالي الأسئلة',all],['ناقصة عن 100 ›',need.length,()=>{S.cneed=!S.cneed;draw()}],['موقوفة عن اللعب',off.size]]));
+    v.append(chips([['few','الأقل أسئلة'],['many','الأكثر أسئلة'],['played','الأكثر لعباً'],['name','أبجدي']],S.cs,k=>{S.cs=k;draw()}));
+    if(S.cneed)v.append(el('div','mu','التصفية: المجالات الناقصة عن 100 فقط (اضغط الكرت لإلغائها)'));
+    let ks=names.filter(k=>!S.cneed||tot(k)<100);
+    ks.sort((a,b)=>S.cs==='many'?tot(b)-tot(a):S.cs==='played'?(S.cats[b]||0)-(S.cats[a]||0):S.cs==='name'?a.localeCompare(b,'ar'):tot(a)-tot(b));
+    const ic=k=>(S.bk.cats&&S.bk.cats[k]&&S.bk.cats[k].i)||(QS.base.meta&&QS.base.meta.icons&&QS.base.meta.icons[k])||'🏷️';
+    ks.forEach(k=>{
+      const c=el('div','card'),n=tot(k),o=off.has(k);c.style.margin='8px 0';if(o)c.style.opacity='.6';
+      const h=el('div','row');h.style.justifyContent='space-between';h.append(el('b',null,ic(k)+' '+k),el('span','pill',n+' سؤال'));
+      const bar=el('div','hb'),f=el('div','f');f.style.width=Math.min(100,n)+'%';if(n<100)f.style.background='linear-gradient(90deg,#f59e0b,#ef4444)';bar.append(f);
+      c.append(h,bar,el('div','mu','أساسية '+m[k].b+' · مضافة '+m[k].x+' · مخفية '+m[k].hid+' · بالإنجليزي '+m[k].en+' · لُعب '+num(S.cats[k]||0)+' مرة'+(n<100?' · ينقصه '+(100-n):'')+(o?' · ⏸️ موقوف':'')));
+      const a=el('div','acts');a.append(mini('📚 الأسئلة',()=>{S.tab='qs';QS.cat=k;draw()}),mini(o?'▶️ تفعيل':'⏸️ إيقاف عن اللعب',()=>toggleCat(k)));c.append(a);v.append(c);
+    });
+    return v;
+  };
+  const viewLog=()=>{
+    const v=el('div'),c=el('div','card');c.append(el('h2',null,'📜 سجل عمليات الإدارة (آخر 80)'));
+    const l=Object.values(S.log).sort((a,b)=>(b.t||0)-(a.t||0));
+    if(!l.length)c.append(el('div','mu','لا عمليات مسجّلة بعد'));
+    l.forEach(x=>{const r=el('div','card');r.style.margin='6px 0';r.append(el('div','mu',new Date(x.t).toLocaleString('ar')+' · '+x.u),el('div',null,x.a));c.append(r)});
+    v.append(c);return v;
+  };
   const draw=()=>{
-    nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;draw()};return b}));
+    nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;S.dr=null;draw()};return b}));
     if(S.tab==='qs'){if(body.firstChild!==qv)body.replaceChildren(qv);refreshQs();return}
-    body.replaceChildren(S.tab==='ov'?viewOv():S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():ctl);
+    if(S.tab==='st'){if(body.firstChild!==stv)body.replaceChildren(stv);return}
+    body.replaceChildren(S.tab==='ov'?(S.dr?viewDrill():viewOv()):S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():S.tab==='cat'?viewCat():S.tab==='lg'?viewLog():ctl);
   };
   const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()});
   subs=[
@@ -395,9 +533,9 @@ function dashboard(u){
     on(query(ref(db,'stats/daily'),limitToLast(14)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
     on(query(ref(db,'stats/games'),limitToLast(20)),v=>S.games=v),
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
-    on(ref(db,'bank'),v=>S.bk=v),
+    on(ref(db,'bank'),v=>S.bk=v),on(query(ref(db,'adminlog'),limitToLast(80)),v=>S.log=v),
     on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
-    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||''})
+    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
   ];
   draw();
   show(el('h1',null,'📊 لوحة التحكم'),top,nav,body);

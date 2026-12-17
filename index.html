@@ -693,11 +693,11 @@ function bankErr(){
   show(el('h1',null,'😕'),el('p','mu c','تعذّر تحميل بنك الأسئلة. تأكد من الإنترنت، وإن ملف bank.json مرفوع بجانب index.html.'),btn('إعادة المحاولة',()=>location.reload()));
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
-const POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>(CMUL[i]||1)*n,ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+const POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
 const APPV=3;
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
-let PICK=null,UID=null,OFF=0,ROOM=null,PNAME='',PROFILE=null,CONFIG={},BANNED=false,SCR=null;
+let PICK=null,UID=null,OFF=0,ROOM=null,PNAME='',PROFILE=null,CONFIG={},FL={},COFF=new Set(),BANNED=false,SCR=null;
 const R={subs:[],qsubs:[],timers:[],rd:{}};
 const FR={subs:[],vsubs:[],reqs:{},fr:{},inv:{},fc:null};
 const sNow=()=>Date.now()+OFF;
@@ -747,7 +747,21 @@ let BANV=null;
 const banActive=()=>BANV===true||(typeof BANV==='number'&&BANV>sNow());
 async function loadBan(){try{BANV=(await get(ref(db,'bans/'+UID))).val()}catch(e){BANV=null}BANNED=banActive()}
 function bannedScreen(){show(el('h1',null,'⛔'),el('p','mu c',typeof BANV==='number'?tr('تم تجميد حسابك حتى ')+new Date(BANV).toLocaleString(LANG==='en'?'en':'ar'):'تم تعليق حسابك من قبل الإدارة.'))}
-async function loadConfig(){try{CONFIG=(await get(ref(db,'config'))).val()||{}}catch(e){CONFIG={}}}
+async function loadConfig(){try{CONFIG=(await get(ref(db,'config'))).val()||{}}catch(e){CONFIG={}}try{applyCfg()}catch(e){console.error(e)}}
+function applyCfg(){
+  FL=CONFIG.flags&&typeof CONFIG.flags==='object'?CONFIG.flags:{};
+  COFF=new Set(String(CONFIG.catsOff||'').split('|').filter(Boolean));
+  let st={};try{st=JSON.parse(CONFIG.store||'{}')||{}}catch(e){st={}}
+  const pn=v=>typeof v==='number'&&isFinite(v)&&v>=0&&v<=100000?Math.round(v):null,tt=t=>TIERS[t]&&t!=='common'?t:null;
+  Object.entries(st.spec||{}).forEach(([id,o])=>{const S=SPEC[id];if(!S||!o)return;if(tt(o.t))S.t=o.t;if(pn(o.p)!==null)S.pr=pn(o.p);if(o.on===false)S.off=true;CARDS[id].c=TIERS[S.t][0]});
+  const ov=(arr,m)=>arr.forEach(it=>{const o=m&&m[it.id];if(!o)return;if(tt(o.t))it.t=o.t;if(pn(o.p)!==null)it.p=pn(o.p);if(o.on===false)it.off=true});
+  ov(FRAMES,st.fr);ov(PREM,st.av);
+  if(st.an){ANIM.forEach(it=>{if(pn(st.an.p)!==null)it.p=pn(st.an.p);if(st.an.on===false)it.off=true})}
+  Object.entries(st.pk||{}).forEach(([k,o])=>{const pk=PACKS[k];if(!pk||!o)return;if(pn(o.p)!==null)pk.p=pn(o.p);if(o.on===false)pk.off=true});
+  BOFF=new Set(Object.entries(st.basic||{}).filter(([k,o])=>o&&o.on===false).map(x=>x[0]));
+  if(st.sp===false)Object.values(SPEC).forEach(x=>x.off=true);
+}
+let BOFF=new Set();
 function maintScreen(){show(el('h1',null,'🛠️'),el('p','mu c',CONFIG.announcement||'اللعبة تحت الصيانة حالياً، عد لاحقاً.'))}
 function logGame(){
   const g=R.game;if(!g||R.logged===g.gid)return;R.logged=g.gid;
@@ -1028,7 +1042,7 @@ function home(){
   head.append(av,who,br);head.onclick=()=>profileScreen(false);
   const nreq=isReg()?Object.keys(FR.reqs).length:0,g=el('div','tiles');
   const big=TILE('🎮','الألعاب','ابدأ اللعب مع أصدقائك','#8b5cf6',gamesScreen);big.classList.add('wide');
-  g.append(big,TILE('🔑','انضم بكود','','#06b6d4',joinScreen),TILE('👥','الأصدقاء','','#22c55e',friendsScreen,nreq),TILE('👤','الملف الشخصي','','#ec4899',()=>profileScreen(false)),TILE('🏆','الإنجازات','','#f59e0b',achScreen),TILE('🛒','المتجر','قريباً','#ef4444',storeScreen));
+  g.append(big,TILE('🔑','انضم بكود','','#06b6d4',joinScreen),TILE('👥','الأصدقاء','','#22c55e',friendsScreen,nreq),TILE('👤','الملف الشخصي','','#ec4899',()=>profileScreen(false)),TILE('🏆','الإنجازات','','#f59e0b',achScreen),...(FL.store===false?[]:[TILE('🛒','المتجر','قريباً','#ef4444',storeScreen)]));
   show(head,g,...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]));
   SCR='home';showInvites();
 }
@@ -1088,7 +1102,7 @@ function storeScreen(tab){
   const vet=el('div','mu c','⚡ أفضلية المخضرم: '+(VB?('+'+VB+' جزء من ألف من الثانية قبل الجميع'):'تبدأ مع أول مركز أول')+' — كل مركز أول = +1 (حد أقصى 2000 يعني ثانيتين)');
   if(STAB==='cards'){
     sec.append(el('h2',null,'🃏 بطاقات خاصة'),el('p','mu','اشتر البطاقة وطوّرها لـ3 مستويات. تستخدم واحدة منها بالمسابقة مع بطاقتك الأساسية، وبس بالجولات العادية (مش التصفيات).'));
-    Object.keys(SPEC).forEach(id=>{
+    Object.keys(SPEC).filter(id=>!SPEC[id].off&&FL.special!==false).forEach(id=>{
       const L=INV[id]||0,next=L+1,T=TIERS[SPEC[id].t],row=el('div','acard');row.style.setProperty('--cc',T[0]);
       row.append(el('div','ce',SPEC[id].e),el('b',null,SPEC[id].n),el('span','pill',T[1]+(L?' · مستوى '+L+' / 3':'')),el('div','mu',SPEC[id].d(L||1)));
       if(L<3){row.append(el('div','mu',L?tr('المستوى التالي: ')+SPEC[id].d(next):''));row.append(btn((L?'⬆️ ترقية':'🛒 شراء')+' · 🪙 '+spPrice(id,next),()=>buySpec(id),coinBal()>=spPrice(id,next)?'btn':'btn ghost'))}
@@ -1096,13 +1110,13 @@ function storeScreen(tab){
       sec.append(row)});
   }else if(STAB==='packs'){
     sec.append(el('h2',null,'💬 باقات الرسائل'),el('p','mu','كل باقة فيها 5 جمل جاهزة. بتبعتها أثناء اللعب بعد ما تجاوب أو وأنت بتتفرج، لواحد أو للكل.'));
-    Object.entries(PACKS).forEach(([k,pk])=>{
+    Object.entries(PACKS).filter(([k,pk])=>!pk.off||OWN['p_'+k]).forEach(([k,pk])=>{
       const row=el('div','acard'),own=!!OWN['p_'+k];row.style.setProperty('--cc','#14b8a6');
       row.append(el('div','ce',pk.e),el('b',null,pk.n),...pk.ph.map(t=>el('div','mu',t[LANG==='en'?1:0])));
       if(own)row.append(el('div','mu c','✅ ملكك'));else row.append(btn('🛒 شراء · 🪙 '+pk.p,()=>buyItem('p_'+k,pk.p,pk.n),coinBal()>=pk.p?'btn':'btn ghost'));
       sec.append(row)});
   }else{
-    const list=STAB==='frames'?FRAMES:ALLAV,grid=el('div','shop');
+    const list=(STAB==='frames'?FRAMES:ALLAV).filter(x=>!x.off||OWN[x.id]),grid=el('div','shop');
     sec.append(el('h2',null,STAB==='frames'?'🖼️ إطارات خاصة':'🧑 صور شخصية'),el('p','mu',STAB==='frames'?'تظهر حول صورتك لكل اللاعبين بالغرفة.':'صورتك الافتراضية حرفان من اسمك، وهالصور (إيموجي) لمن يشتريها فقط.'));
     list.forEach(it=>{
       const T=TIERS[it.t],c=el('div','sitem');if(!T)return;c.style.setProperty('--rc',T[0]);
@@ -1206,7 +1220,7 @@ const catName=k=>LANG==='en'?(CATEN[k]||k):k;
 const enN=k=>(LIB[k]||[]).filter(q=>q[3]).length;
 const hasEN=k=>enN(k)>=10;
 function setup(){
-  const sel=[],MAX=6,keys=Object.keys(LIB),cards=[];
+  const sel=[],MAX=6,keys=Object.keys(LIB).filter(k=>!COFF.has(k)),cards=[];
   let num=10,secs=20,last=-1,nt;
   const used=new Set(GROUPS.flatMap(g=>g[2])),rest=keys.filter(k=>!used.has(k));
   const groups=rest.length?[...GROUPS,['✨','مجالات أخرى',rest]]:GROUPS;
@@ -1234,7 +1248,7 @@ function setup(){
   btn.onclick=()=>makeRoom([...sel],num,secs,mode);
   const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),seg([5,10,15,20],10,'سؤال',v=>num=v),hint,el('h2',null,'مدة كل سؤال'),seg([10,15,20],20,'ثانية',v=>secs=v));
   {const MH={classic:tr('الأعلى نقاطاً بنهاية الأسئلة هو الفائز.'),elim:tr('كل 20% من الأسئلة بيطلع 20% من اللاعبين (لاعب على الأقل)، لحد ما يضل واحد. بدون تصفيات.'),war:tr('فريقان أحمر وأزرق. بكل سؤال الفريق اللي مجموع نقاط لاعبيه أعلى بياخد نقطة، والفريق الأكثر نقاطاً بيفوز.')};
-    const md=el('div','seg');[['classic','🎯 كلاسيكي'],['elim','💥 استبعاد'],['war','⚔️ حرب']].forEach(([k,t])=>{const b=el('button',k===mode?'on':null,t);b.type='button';b.onclick=()=>{[...md.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=k;mh.textContent=MH[k]};md.append(b)});
+    const md=el('div','seg');[['classic','🎯 كلاسيكي'],['elim','💥 استبعاد'],['war','⚔️ حرب']].filter(x=>!(x[0]==='elim'&&FL.elim===false)&&!(x[0]==='war'&&FL.war===false)).forEach(([k,t])=>{const b=el('button',k===mode?'on':null,t);b.type='button';b.onclick=()=>{[...md.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=k;mh.textContent=MH[k]};md.append(b)});
     const mh=el('div','mu',MH[mode]);
     c1.append(el('h2',null,'نمط اللعب'),md,mh)}
   const row=el('div','srow');row.append(slots,rb);
@@ -1339,7 +1353,7 @@ function drawLobby(){
   const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',LANG==='en'?m.n+' Q · '+m.secs+' s':m.n+' سؤال · '+m.secs+' ثانية لكل سؤال'));
   const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,inviteCard()];
   if(m.mode==='war'){R.teamEl=el('div','card');items.push(R.teamEl)}else R.teamEl=null;
-  items.push(pc,chatCard());
+  items.push(pc);if(FL.chat!==false)items.push(chatCard());
   R.startBtn=null;
   if(host){R.startBtn=btn('ابدأ اللعبة ▶️',startGame);R.hint=el('p','mu c','');items.push(R.hint,R.startBtn)}else items.push(el('p','mu c','بانتظار المضيف ليبدأ اللعبة…'));
   items.push(btn(host?'إلغاء الغرفة':'خروج',leaveRoom,'btn ghost'));
@@ -1466,7 +1480,7 @@ const SPEC={
   zero:{n:'على الصفر',e:'🔄',t:'leg',d:L=>'تصفير نقاط الجميع'+['',' وتبقى لك 50',' وتبقى لك 100'][L-1]+'. ممنوعة بآخر 3 أسئلة.'}
 };
 Object.keys(SPEC).forEach(k=>{CARDS[k]={n:SPEC[k].n,e:SPEC[k].e,c:TIERS[SPEC[k].t][0],d:SPEC[k].d(1)}});
-const spPrice=(id,L)=>{const b=TIERS[SPEC[id].t][2];return L===1?b:L===2?Math.ceil(b/2):b};
+const spPrice=(id,L)=>{const b=SPEC[id].pr!=null?SPEC[id].pr:TIERS[SPEC[id].t][2];return L===1?b:L===2?Math.ceil(b/2):b};
 const FRAMES=[
   {id:'f_green',n:'زمردي',p:300,t:'rare'},{id:'f_gold',n:'ذهبي',p:500,t:'rare'},{id:'f_neon',n:'نيون',p:600,t:'rare'},
   {id:'f_fire',n:'ناري',p:800,t:'epic'},{id:'f_ice',n:'جليدي',p:800,t:'epic'},{id:'f_galaxy',n:'مجرّة',p:1000,t:'epic'},
@@ -1477,7 +1491,7 @@ const PREM=[
   {id:'a_ninja',e:'S:ninja',n:'نينجا',p:750,t:'epic',c:'#334155'},{id:'a_dragon',e:'S:dragon',n:'تنين',p:900,t:'epic',c:'#ef4444'},
   {id:'a_vamp',e:'S:vamp',n:'مصاص دماء',p:1200,t:'leg',c:'#7f1d1d'},{id:'a_hero',e:'S:hero',n:'محارب',p:1500,t:'leg',c:'#f59e0b'}];
 let OWN={},EQ={},VB=0;
-const vetMs=w=>Math.min(2000,Math.max(0,Math.floor(w||0)));
+const vetMs=w=>FL.vet===false?0:Math.min(2000,Math.max(0,Math.floor(w||0)));
 const AVSVG={"dino": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_dino\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#34d399\"/><stop offset=\"1\" stop-color=\"#065f46\"/></linearGradient><radialGradient id=\"h_dino\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_dino)\"/><path d=\"M22 70 Q18 40 42 30 Q70 22 80 45 Q86 62 70 72 Q50 82 22 70Z\" fill=\"#86efac\"/><path d=\"M34 30 L38 16 L45 28 L53 14 L58 27 L67 17 L68 33Z\" fill=\"#047857\"/><circle cx=\"66\" cy=\"46\" r=\"8\" fill=\"#fff\"/><circle cx=\"68\" cy=\"47\" r=\"4.2\" fill=\"#052e16\"/><circle cx=\"69.5\" cy=\"45.5\" r=\"1.4\" fill=\"#fff\"/><path d=\"M52 62 Q66 70 78 60\" stroke=\"#065f46\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M58 64 l3 6 l3 -5Z M68 64 l3 6 l3 -6Z\" fill=\"#fff\"/><circle cx=\"80\" cy=\"50\" r=\"2\" fill=\"#065f46\"/><ellipse cx=\"40\" cy=\"58\" rx=\"6\" ry=\"4\" fill=\"#4ade80\" opacity=\".6\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_dino)\"/></svg>", "robot": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_robot\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#60a5fa\"/><stop offset=\"1\" stop-color=\"#1e3a8a\"/></linearGradient><radialGradient id=\"h_robot\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_robot)\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"17\" stroke=\"#cbd5e1\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"15\" r=\"5\" fill=\"#ef4444\"/><rect x=\"22\" y=\"44\" width=\"7\" height=\"16\" rx=\"3\" fill=\"#94a3b8\"/><rect x=\"71\" y=\"44\" width=\"7\" height=\"16\" rx=\"3\" fill=\"#94a3b8\"/><rect x=\"27\" y=\"29\" width=\"46\" height=\"46\" rx=\"12\" fill=\"#e2e8f0\"/><rect x=\"33\" y=\"40\" width=\"34\" height=\"18\" rx=\"8\" fill=\"#0f172a\"/><circle cx=\"42\" cy=\"49\" r=\"5.5\" fill=\"#22d3ee\"/><circle cx=\"58\" cy=\"49\" r=\"5.5\" fill=\"#22d3ee\"/><circle cx=\"43.5\" cy=\"47.5\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"59.5\" cy=\"47.5\" r=\"1.8\" fill=\"#fff\"/><rect x=\"38\" y=\"64\" width=\"24\" height=\"6\" rx=\"3\" fill=\"#475569\"/><path d=\"M43 64v6M50 64v6M57 64v6\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_robot)\"/></svg>", "wiz": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_wiz\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a78bfa\"/><stop offset=\"1\" stop-color=\"#3b0764\"/></linearGradient><radialGradient id=\"h_wiz\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_wiz)\"/><circle cx=\"50\" cy=\"60\" r=\"20\" fill=\"#fcd9b6\"/><path d=\"M30 64 Q50 98 70 64 Q64 84 50 86 Q36 84 30 64Z\" fill=\"#f8fafc\"/><ellipse cx=\"50\" cy=\"46\" rx=\"34\" ry=\"7\" fill=\"#4c1d95\"/><path d=\"M50 6 L28 46 L72 46Z\" fill=\"#6d28d9\"/><path d=\"M28 46 L72 46 L70 40 L30 40Z\" fill=\"#facc15\"/><path d=\"M50 18 l3 7 7 .6 -5.3 4.6 1.7 7 -6.4 -3.8 -6.4 3.8 1.7 -7 -5.3 -4.6 7 -.6Z\" fill=\"#fde68a\"/><circle cx=\"43\" cy=\"58\" r=\"2.6\" fill=\"#1e1b4b\"/><circle cx=\"57\" cy=\"58\" r=\"2.6\" fill=\"#1e1b4b\"/><path d=\"M45 68 Q50 72 55 68\" stroke=\"#92400e\" stroke-width=\"2\" fill=\"none\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_wiz)\"/></svg>", "alien": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_alien\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2dd4bf\"/><stop offset=\"1\" stop-color=\"#0f172a\"/></linearGradient><radialGradient id=\"h_alien\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_alien)\"/><ellipse cx=\"50\" cy=\"56\" rx=\"26\" ry=\"32\" fill=\"#86efac\"/><ellipse cx=\"38\" cy=\"52\" rx=\"10\" ry=\"14\" fill=\"#052e16\" transform=\"rotate(-18 38 52)\"/><ellipse cx=\"62\" cy=\"52\" rx=\"10\" ry=\"14\" fill=\"#052e16\" transform=\"rotate(18 62 52)\"/><ellipse cx=\"35\" cy=\"47\" rx=\"3\" ry=\"4.5\" fill=\"#fff\" opacity=\".85\"/><ellipse cx=\"65\" cy=\"47\" rx=\"3\" ry=\"4.5\" fill=\"#fff\" opacity=\".85\"/><path d=\"M44 74 Q50 78 56 74\" stroke=\"#14532d\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"26\" r=\"0\" fill=\"#fff\"/><path d=\"M50 24 L50 12\" stroke=\"#4ade80\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"10\" r=\"4.5\" fill=\"#fde047\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_alien)\"/></svg>", "ninja": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_ninja\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#64748b\"/><stop offset=\"1\" stop-color=\"#020617\"/></linearGradient><radialGradient id=\"h_ninja\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_ninja)\"/><circle cx=\"50\" cy=\"54\" r=\"30\" fill=\"#111827\"/><rect x=\"28\" y=\"46\" width=\"44\" height=\"17\" rx=\"8.5\" fill=\"#fcd9b6\"/><circle cx=\"41\" cy=\"54\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"59\" cy=\"54\" r=\"3.6\" fill=\"#0f172a\"/><circle cx=\"42\" cy=\"53\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"60\" cy=\"53\" r=\"1.2\" fill=\"#fff\"/><path d=\"M20 40 L80 40 L80 47 L20 47Z\" fill=\"#dc2626\"/><path d=\"M78 41 L96 34 L90 48 L96 58 L78 47Z\" fill=\"#b91c1c\"/><circle cx=\"50\" cy=\"43.5\" r=\"4\" fill=\"#fde047\"/><path d=\"M46 43.5h8\" stroke=\"#92400e\" stroke-width=\"1.6\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_ninja)\"/></svg>", "dragon": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_dragon\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fb923c\"/><stop offset=\"1\" stop-color=\"#7f1d1d\"/></linearGradient><radialGradient id=\"h_dragon\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_dragon)\"/><path d=\"M26 40 L20 14 L40 32Z\" fill=\"#fde68a\"/><path d=\"M74 40 L80 14 L60 32Z\" fill=\"#fde68a\"/><path d=\"M22 62 Q20 34 50 30 Q80 34 78 62 Q74 84 50 86 Q26 84 22 62Z\" fill=\"#ef4444\"/><path d=\"M34 46 Q42 40 46 48 Q40 52 34 46Z\" fill=\"#fde047\"/><path d=\"M66 46 Q58 40 54 48 Q60 52 66 46Z\" fill=\"#fde047\"/><path d=\"M38 45 v6M62 45 v6\" stroke=\"#111827\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"50\" cy=\"68\" rx=\"15\" ry=\"11\" fill=\"#f87171\"/><circle cx=\"44\" cy=\"67\" r=\"2.6\" fill=\"#7f1d1d\"/><circle cx=\"56\" cy=\"67\" r=\"2.6\" fill=\"#7f1d1d\"/><path d=\"M40 76 l2 5 l2 -5 M56 76 l2 5 l2 -5\" fill=\"#fff\"/><path d=\"M50 30 l-5 -10 10 0Z\" fill=\"#b91c1c\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_dragon)\"/></svg>", "vamp": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_vamp\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#991b1b\"/><stop offset=\"1\" stop-color=\"#0c0a09\"/></linearGradient><radialGradient id=\"h_vamp\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_vamp)\"/><path d=\"M14 92 L26 60 L50 76 L74 60 L86 92Z\" fill=\"#450a0a\"/><path d=\"M26 60 L50 76 L38 96 L18 92Z\" fill=\"#7f1d1d\"/><path d=\"M74 60 L50 76 L62 96 L82 92Z\" fill=\"#7f1d1d\"/><circle cx=\"50\" cy=\"48\" r=\"23\" fill=\"#f1f5f9\"/><path d=\"M27 46 Q28 22 50 22 Q72 22 73 46 Q66 34 50 34 Q34 34 27 46Z\" fill=\"#111827\"/><path d=\"M50 22 L44 34 L56 34Z\" fill=\"#111827\"/><circle cx=\"41\" cy=\"50\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"59\" cy=\"50\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"41\" cy=\"50\" r=\"1.6\" fill=\"#111\"/><circle cx=\"59\" cy=\"50\" r=\"1.6\" fill=\"#111\"/><path d=\"M41 62 Q50 68 59 62\" stroke=\"#7f1d1d\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M44 63 l2.4 8 l2.4 -7Z M53 64 l2.4 7 l2.4 -8Z\" fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\".6\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_vamp)\"/></svg>", "hero": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_hero\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fbbf24\"/><stop offset=\"1\" stop-color=\"#78350f\"/></linearGradient><radialGradient id=\"h_hero\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#fff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(#g_hero)\"/><path d=\"M50 6 Q44 18 50 30 Q56 18 50 6Z\" fill=\"#dc2626\"/><path d=\"M22 54 Q22 20 50 20 Q78 20 78 54 L78 62 L22 62Z\" fill=\"#cbd5e1\"/><path d=\"M22 54 Q22 20 50 20 Q78 20 78 54Z\" fill=\"#94a3b8\" opacity=\".45\"/><rect x=\"28\" y=\"44\" width=\"44\" height=\"9\" rx=\"4\" fill=\"#0f172a\"/><path d=\"M47 44 h6 v26 q-3 5 -6 0Z\" fill=\"#94a3b8\"/><path d=\"M22 62 L28 82 Q50 92 72 82 L78 62 L70 66 Q50 74 30 66Z\" fill=\"#e2e8f0\"/><circle cx=\"38\" cy=\"48.5\" r=\"2.4\" fill=\"#fde047\"/><circle cx=\"62\" cy=\"48.5\" r=\"2.4\" fill=\"#fde047\"/><rect x=\"20\" y=\"52\" width=\"6\" height=\"14\" rx=\"3\" fill=\"#facc15\"/><rect x=\"74\" y=\"52\" width=\"6\" height=\"14\" rx=\"3\" fill=\"#facc15\"/><rect width=\"100\" height=\"100\" fill=\"url(#h_hero)\"/></svg>"};
 const isS=e=>/^S:/.test(e||'');
 function svgScan(n){if(!n||n.nodeType!==1)return;const f=x=>{if(x.childElementCount===0){const m=/^S:([a-z]+)$/.exec(x.textContent);if(m&&AVSVG[m[1]]){x.innerHTML=AVSVG[m[1]];x.classList.add('svga')}}};f(n);n.querySelectorAll&&n.querySelectorAll('.pav,.av,.e,.se,button,.fe,.ce,span,b').forEach(f)}
@@ -1528,16 +1542,16 @@ function openMsgPanel(){
 }
 function msgBtn(){
   const old=document.getElementById('msgb');if(old)old.remove();
-  if(!isReg()||!myPacks().length||!document.body)return;
+  if(FL.msgs===false||!isReg()||!myPacks().length||!document.body)return;
   const b=el('button','msgb','💬');b.id='msgb';b.onclick=openMsgPanel;document.body.append(b);
 }
 const frCls=f=>f&&/^f_[a-z]+$/.test(f)?' '+f:'';
 let INV={},PICK2=null;
 const ALLC=['rest','first','spec','steal','dbl','peek','half','bon','late','shield'];
 function todayCards(){
-  const c=CONFIG.cards;
-  if(c&&c.mode==='manual'&&typeof c.list==='string'){const l=c.list.split(',').filter(x=>ALLC.includes(x));if(l.length)return l.slice(0,4)}
-  let h=(Math.floor((sNow()+3*3600e3)/864e5)*2654435761)>>>0;const a=ALLC.slice();
+  const c=CONFIG.cards,pool=ALLC.filter(x=>!BOFF.has(x));
+  if(c&&c.mode==='manual'&&typeof c.list==='string'){const l=c.list.split(',').filter(x=>pool.includes(x));if(l.length)return l.slice(0,4)}
+  let h=(Math.floor((sNow()+3*3600e3)/864e5)*2654435761)>>>0;const a=pool.length>=4?pool.slice():ALLC.slice();
   for(let i=a.length-1;i>0;i--){h=(h*1664525+1013904223)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}
   return a.slice(0,4);
 }
@@ -1550,7 +1564,7 @@ function cardView(k,o){
   c.append(el('div','ce',d.e),el('b',null,d.n),el('div','mu',d.d));return c;
 }
 function spPicker(){
-  const own=Object.keys(SPEC).filter(k=>INV[k]);if(!own.length||!isReg())return null;
+  const own=Object.keys(SPEC).filter(k=>INV[k]&&!SPEC[k].off&&FL.special!==false);if(!own.length||!isReg())return null;
   const g=el('div','cardgrid');
   const draw=()=>{g.replaceChildren(...[null,...own].map(k=>{
     if(!k){const c=el('div','acard'+(PICK2===null?' sel':''));c.append(el('div','ce','🚫'),el('b',null,'بدون بطاقة خاصة'));c.onclick=()=>{PICK2=null;draw()};return c}
@@ -2024,7 +2038,7 @@ function drawFinal(){
       if(/^#room-[a-z0-9]{6}$/.test(location.hash)){try{await signInAnonymously(auth)}catch(e){loginScreen()}return}
       if(WOFF){WOFF();WOFF=null}WAL={};updCoins();loginScreen();return
     }
-    UID=u.uid;await loadProfile();await loadPrefs();track();await loadBan();await loadConfig();await loadExtra();startFriends();watchWallet();await wait();if(!BANK_OK){bankErr();return}hideSplash();route();
+    UID=u.uid;await loadProfile();await loadPrefs();track();await loadBan();await loadConfig();if(FL.guest===false&&u.isAnonymous){show(el('h1',null,'🔒'),el('p','mu c',tr('الدخول كضيف متوقف حالياً. سجّل بحساب Google أو بريدك.')),btn(tr('رجوع'),async()=>{try{await signOut(auth)}catch(e){}},'btn ghost'));return}await loadExtra();startFriends();watchWallet();await wait();if(!BANK_OK){bankErr();return}hideSplash();route();
   });
 })();
 
