@@ -97,7 +97,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .acard{--cc:#8b5cf6;border:2px solid var(--cc);border-radius:18px;padding:12px 10px;text-align:center;cursor:pointer;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 24%,transparent),transparent 70%);box-shadow:0 0 16px -8px var(--cc);transition:.2s}
 .acard .ce{font-size:2.6rem;line-height:1.2;filter:drop-shadow(0 0 10px var(--cc))}.acard b{display:block;font-size:1.05rem;margin:2px 0}.acard .mu{font-size:.78rem}
 .acard.sel{box-shadow:0 0 0 3px var(--cc),0 0 26px var(--cc);transform:scale(1.03)}.acard.used{opacity:.4;filter:grayscale(1)}
-.neg{color:#f97316!important;font-weight:800}.fpop{direction:ltr;unicode-bidi:isolate;position:fixed;z-index:90;pointer-events:none;font-weight:900;font-size:20px;white-space:nowrap;text-shadow:0 2px 8px #000c;animation:fpop 1.5s ease-out forwards}.fpop.up{color:#22c55e}.fpop.dn{color:#ef4444}.fpop.big{font-size:46px;left:50%;top:42%}@keyframes fpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}.shk{animation:shake .12s 4}
+.neg{color:#f97316!important;font-weight:800}.fpop{direction:ltr;unicode-bidi:isolate;position:fixed;z-index:90;pointer-events:none;font-weight:900;font-size:20px;white-space:nowrap;text-shadow:0 2px 8px #000c;animation:fpop 4.5s ease-out forwards}.fpop.up{color:#22c55e}.fpop.dn{color:#ef4444}.fpop.big{font-size:46px;left:50%;top:42%}@keyframes fpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}.shk{animation:shake .12s 4}
 .fxb{--cc:#8b5cf6;border:1px solid var(--cc);background:color-mix(in srgb,var(--cc) 20%,transparent);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-weight:700;text-align:center;animation:pop .4s}
 .hide .q,.hide .pic{filter:blur(14px);user-select:none}
 .orb{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite alternate}
@@ -703,7 +703,7 @@ function countUp(elm,from,to,suffix){
 function popAt(elm,t,up,big){
   if(!document.body)return;const d=document.createElement('div');d.className='fpop '+(up?'up':'dn')+(big?' big':'');d.textContent=t;
   if(!big){if(!elm||!elm.isConnected)return;const r=elm.getBoundingClientRect();if(!r.width)return;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*.3)+'px'}
-  document.body.append(d);setTimeout(()=>d.remove(),1600);
+  document.body.append(d);setTimeout(()=>d.remove(),4700);
 }
 function shakeEl(e){if(!e)return;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');setTimeout(()=>e.classList.remove('shk'),600)}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -721,6 +721,24 @@ function scoreWatch(){
       if(u===UID&&!rew&&ph!=='question'){popAt(null,txt,d>0,true);sfx(d>0?'gain':'loss');vib(d>0?[30,40,30]:[180])}
     });
   },250);
+}
+let SEVN=0;
+function sevPut(upd,list){const b=Date.now()*100+(SEVN++%100);list.forEach(([u,d,k])=>{if(d)upd['game/sev/'+push(rr('game/sev')).key]={u:u,d:Math.round(d),k:k,b:b}})}
+const sevLbl=k=>({q:'✓ جواب صح',wrong:'✗ إجابة غلط',dbl:'💰 دبلها',bon:'🎁 مكافأة',stk:'🔥 ستريك',tb:'⚔️ سؤال فاصل'}[k]||(CARDS[k]?CARDS[k].e+' '+CARDS[k].n:''));
+function showSev(){
+  const g=R.game;if(!g)return;const sv=g.sev||{};
+  if(!R.sevSeen){R.sevSeen={};Object.keys(sv).forEach(k=>{R.sevSeen[k]=1});return}
+  const nw=Object.keys(sv).sort().filter(k=>!R.sevSeen[k]);if(!nw.length)return;
+  const bt={};nw.forEach(k=>{R.sevSeen[k]=1;const e=sv[k];if(!e||typeof e.d!=='number')return;(bt[e.b]=bt[e.b]||[]).push(e)});
+  R.sevQ=(R.sevQ||[]).concat(Object.keys(bt).sort().map(b=>bt[b]));if(!R.sevRun)sevNext();
+}
+function sevNext(){
+  const L=(R.sevQ||[]).shift();if(!L){R.sevRun=false;return}R.sevRun=true;
+  let mine=null;
+  L.forEach(e=>{const t=(e.d>0?'+':'')+e.d+' '+sevLbl(e.k),a=(R.av&&R.av[e.u]&&R.av[e.u].av&&R.av[e.u].av.isConnected)?R.av[e.u].av:document.querySelector('.row[data-u="'+e.u+'"]');
+    if(e.u===UID&&e.k!=='wrong')mine=[t,e];else popAt(a,t,e.d>0)});
+  if(mine){popAt(null,mine[0],mine[1].d>0,true);if(mine[1].k!=='q'){sfx(mine[1].d>0?'gain':'loss');vib(mine[1].d>0?[30,40,30]:[180])}}
+  setTimeout(sevNext,L.length&&L.every(e=>e.k==='wrong')?300:2200);
 }
 const CEVT={steal:e=>'🕵️ '+e.by+' فعّل «سرقة»!',gift:e=>'🎁 '+e.by+' تبرّع بنقاط لـ'+(e.to||''),grab:e=>'🦹 '+e.by+' فعّل «السرقة الكبرى»!',quake:e=>'🌋 '+e.by+' فعّل «زلزال»!',match:e=>'🤝 '+e.by+' فعّل «راس براس»',split:e=>'⚖️ '+e.by+' فعّل «قسمة بالعدل»!',zero:e=>'🔄 '+e.by+' فعّل «على الصفر»!'};
 function showCev(){
@@ -759,7 +777,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=8;
+const APPV=9;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1368,7 +1386,7 @@ function attach(){
   R.subs=[
     onValue(ref(db,'.info/connected'),s=>{if(s.val()){const o=rr('players/'+UID+'/on');onDisconnect(o).set(false);set(o,true).catch(()=>{})}}),
     onValue(rr('meta'),s=>{R.meta=s.val();R.rd.m=1;render()}),
-    onValue(rr('players'),s=>{R.players=dedupe(s.val()||{});R.rd.p=1;render();scoreWatch()}),
+    onValue(rr('players'),s=>{R.players=dedupe(s.val()||{});R.rd.p=1;render()}),
     onValue(rr('game'),s=>{R.game=s.val();R.rd.g=1;render()}),
     onValue(rr('cards/'+UID),s=>{R.myCard=s.val()}),
     onValue(rr('cards2/'+UID),s=>{R.myCard2=s.val()},()=>{}),
@@ -1389,6 +1407,7 @@ function render(){
   const key=(g.phase==='question'?'q':'r')+':'+g.qi;
   if(R.view!==key){R.view=key;g.phase==='question'?drawQ():drawResult()}
   if(R.view[0]==='r'){updBoard();showCev()}
+  showSev();
 }
 function maskBad(t){
   const w=(CONFIG.bad||'').split(',').map(x=>x.trim()).filter(Boolean);if(!w.length)return t;let o=t;
@@ -1765,7 +1784,8 @@ function applyNow(){
   const upd={},sh=Object.assign({},g.sh||{}),hit=JSON.parse(JSON.stringify(g.hit||{})),ev=[],done=[];
   const nm=u=>(R.players[u]&&R.players[u].name)||'لاعب',shd=x=>(sh[x]||-1)>=g.qi+1,late3=g.qi+1>=g.qs.length-3,pos=x=>Math.max(0,sc[x]||0);
   const addHit=(v,k,by,n)=>{if(n>0)(hit[v]=hit[v]||[]).push({k:k,a:by,n:n})};
-  L.forEach(([u,a,sl])=>{
+  L.forEach(([u,a,sl])=>{const b4=Object.assign({},sc);card1(u,a,sl);const ch=P.filter(x=>Math.round(sc[x])!==Math.round(b4[x])).map(x=>[x,sc[x]-b4[x],a.c]);if(ch.length)sevPut(upd,ch)});
+  function card1(u,a,sl){
     if(sl===2&&g.kind==='playoff')return;
     const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true;R.appl[key+sl+u]=1;done.push(key+sl+u)};
     const c=a.c,t=a.tg;
@@ -1777,7 +1797,7 @@ function applyNow(){
     if(c==='match'){if(late3)return;sc[u]=Math.max(...P.map(x=>sc[x]))+[0,25,50][lv-1];use();ev.push({id:'match',by:nm(u)});return}
     if(c==='split'){const avg=Math.round(P.reduce((q,x)=>q+sc[x],0)/P.length);P.forEach(x=>{sc[x]=avg});sc[u]+=[0,50,100][lv-1];use();ev.push({id:'split',by:nm(u)});return}
     if(c==='zero'){if(late3)return;P.forEach(x=>{sc[x]=0});sc[u]=[0,50,100][lv-1];use();ev.push({id:'zero',by:nm(u)});return}
-  });
+  }
   if(!done.length)return;
   P.forEach(x=>{if(sc[x]!==init[x])upd['players/'+x+'/score']=Math.round(sc[x])});
   upd['game/hit']=Object.keys(hit).length?hit:null;
@@ -1801,7 +1821,7 @@ async function judge(id,v,g,q,qk,P){
     const nx=norm(v.x||''),gs0=(R.curQ&&R.curQ.qk===qk&&R.curQ.gs)||{};
     const pen=!ok&&!g.tb&&!late&&!soon&&nx&&!(fx.rest&&fx.rest[v.u])&&P.includes(v.u)&&R.players[v.u]&&!Object.entries(gs0).some(([i2,w])=>i2<id&&w&&w.u===v.u&&norm(w.x||'')===nx);
     await set(rr('verdict/'+qk+'/'+id),ok);
-    if(pen)await set(rr('players/'+v.u+'/score'),increment(-WRONGP));
+    if(pen){const u2={};u2['players/'+v.u+'/score']=increment(-WRONGP);sevPut(u2,[[v.u,-WRONGP,'wrong']]);await update(rr(),u2)}
     if(ok&&!R.sv[v.u])await set(rr('solved/'+qk+'/'+v.u),v.t-Math.min(2000,(R.players[v.u]&&R.players[v.u].vb)||0));
   }catch(e){console.error(e);delete R.jd[id]}
 }
@@ -1939,13 +1959,15 @@ async function endQ(){
     if(!(await lockIt(key+'e')))return;
     const o=Object.entries((await get(rr('solved/'+key))).val()||{}).filter(x=>P.includes(x[0])&&R.players[x[0]]).sort((a,b)=>a[1]-b[1]),upd={},last={};
     const fxx=g.fx||{};
-    o.forEach(([u],k)=>{let p=POINTS[k]??REST;if(fxx.dbl&&fxx.dbl[u])p*=2;if(fxx.bon&&fxx.bon[u])p=Math.round(p*1.2);last[u]=p;upd['players/'+u+'/score']=(R.players[u].score||0)+p});
+    const sq=[],sd=[],sbn=[];
+    o.forEach(([u],k)=>{const p0=g.tb?0:(POINTS[k]??REST);let p=p0;if(fxx.dbl&&fxx.dbl[u])p*=2;const p1=p;if(fxx.bon&&fxx.bon[u])p=Math.round(p*1.2);last[u]=p;upd['players/'+u+'/score']=(R.players[u].score||0)+p;sq.push([u,p0,'q']);sd.push([u,p1-p0,'dbl']);sbn.push([u,p-p1,'bon'])});
+    if(!g.tb){sevPut(upd,sq);sevPut(upd,sd);sevPut(upd,sbn)}
     const rs={c:o.length,n:P.length};if(o.length){rs.f=o[0][0];rs.t=Math.max(0,o[0][1]-showAtFor(g,o[0][0]))}
     if(g.tb){
       const f=g.tb.f||0;let w=o.length?o[0][0]:null;
       if(!w&&f>=4){w=P[Math.floor(Math.random()*P.length)];rs.rnd=true}
       const t={};
-      if(w&&R.players[w]){const pts=Math.max(1,P.length-1);t[w]=pts;upd['players/'+w+'/score']=(R.players[w].score||0)+pts;rs.tw=w}
+      if(w&&R.players[w]){const pts=Math.max(1,P.length-1);t[w]=pts;upd['players/'+w+'/score']=(R.players[w].score||0)+pts;rs.tw=w;sevPut(upd,[[w,pts,'tb']])}
       Object.keys(upd).forEach(k=>{});
       upd['game/phase']='result';upd['game/last']=t;upd['game/resAt']=serverTimestamp();upd['game/rs']=rs;upd['game/bonus']=null;
       upd['game/dud']=w?null:true;if(!w)upd['game/tb/f']=f+1;
@@ -1953,7 +1975,7 @@ async function endQ(){
     }
     const stk=Object.assign({},g.stk||{});let bonus=null;
     if(o.length){P.forEach(u=>{stk[u]=(o[0][0]===u)?(stk[u]||0)+1:0});const w=o[0][0];
-      if(stk[w]>=3){bonus=w;stk[w]=0;last[w]=(last[w]||0)+100;upd['players/'+w+'/score']=(upd['players/'+w+'/score']||0)+100}}
+      if(stk[w]>=3){bonus=w;stk[w]=0;last[w]=(last[w]||0)+100;upd['players/'+w+'/score']=(upd['players/'+w+'/score']||0)+100;sevPut(upd,[[w,100,'stk']])}}
     const fa=Object.assign({},g.fa||{});o.forEach(([u,t])=>{const ms=Math.max(0,t-showAtFor(g,u));if(fa[u]===undefined||ms<fa[u])fa[u]=ms});upd['game/fa']=fa;
     upd['game/stk']=stk;upd['game/bonus']=bonus;
     upd['game/phase']='result';upd['game/last']=last;upd['game/resAt']=serverTimestamp();upd['game/rs']=rs;
@@ -1998,7 +2020,8 @@ async function nextQ(){
       }
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
-    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/cev':null,'game/rested':r.rested.length?r.rested:null},r.upd);
+    if(dud&&g.fx)['dbl','bon'].forEach(k=>{if(g.fx[k])r.fx[k]=Object.assign({},g.fx[k],r.fx[k]||{})});
+    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/cev':null,'game/sev':null,'game/rested':r.rested.length?r.rested:null},r.upd);
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
     if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qk(nq.q,nq.i)]=true}
