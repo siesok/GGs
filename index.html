@@ -97,6 +97,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .acard{--cc:#8b5cf6;border:2px solid var(--cc);border-radius:18px;padding:12px 10px;text-align:center;cursor:pointer;background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 24%,transparent),transparent 70%);box-shadow:0 0 16px -8px var(--cc);transition:.2s}
 .acard .ce{font-size:2.6rem;line-height:1.2;filter:drop-shadow(0 0 10px var(--cc))}.acard b{display:block;font-size:1.05rem;margin:2px 0}.acard .mu{font-size:.78rem}
 .acard.sel{box-shadow:0 0 0 3px var(--cc),0 0 26px var(--cc);transform:scale(1.03)}.acard.used{opacity:.4;filter:grayscale(1)}
+.neg{color:#f97316!important;font-weight:800}.fpop{direction:ltr;unicode-bidi:isolate;position:fixed;z-index:90;pointer-events:none;font-weight:900;font-size:20px;white-space:nowrap;text-shadow:0 2px 8px #000c;animation:fpop 1.5s ease-out forwards}.fpop.up{color:#22c55e}.fpop.dn{color:#ef4444}.fpop.big{font-size:46px;left:50%;top:42%}@keyframes fpop{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}.shk{animation:shake .12s 4}
 .fxb{--cc:#8b5cf6;border:1px solid var(--cc);background:color-mix(in srgb,var(--cc) 20%,transparent);border-radius:12px;padding:8px 10px;margin-bottom:8px;font-weight:700;text-align:center;animation:pop .4s}
 .hide .q,.hide .pic{filter:blur(14px);user-select:none}
 .orb{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite alternate}
@@ -576,7 +577,7 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 ريمونتادا|Comeback
 أول 4 لاعبين بالترتيب يتأخروا 3 ثوانٍ عن السؤال القادم.|The top 4 players are delayed 3 seconds on the next question.
 درع|Shield
-يحميك من بطاقات الإيقاف والسرقة لـ3 أسئلة قادمة.|Protects you from stop and steal cards for the next 3 questions.
+يحميك من «ريح معلم» والسرقة والسرقة الكبرى والزلزال لـ3 أسئلة، ويرجّعلك أي نقاط انسرقت منك بنفس الاستراحة.|Protects you from Take a Rest, Steal, Big Heist and Earthquake for 3 questions, and returns any points taken from you in the same break.
 💰 تم! نقاطك بالسؤال القادم مضاعفة|💰 Done! Your next question's points are doubled
 👁️ تم! سترى الإجابة لثانيتين عند بدء السؤال القادم|👁️ Done! You'll see the answer for 2 seconds on the next question
 ⏳ تم! الباقي بيلعبوا بنص الوقت|⏳ Done! Everyone else gets half the time
@@ -699,6 +700,40 @@ function countUp(elm,from,to,suffix){
   if(typeof requestAnimationFrame!=='function')return;
   const t0=performance.now(),d=700,step=t=>{const k=Math.min(1,(t-t0)/d),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));elm.textContent=tr(v+' نقطة'+suffix);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
 }
+function popAt(elm,t,up,big){
+  if(!document.body)return;const d=document.createElement('div');d.className='fpop '+(up?'up':'dn')+(big?' big':'');d.textContent=t;
+  if(!big){if(!elm||!elm.isConnected)return;const r=elm.getBoundingClientRect();if(!r.width)return;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height*.3)+'px'}
+  document.body.append(d);setTimeout(()=>d.remove(),1600);
+}
+function shakeEl(e){if(!e)return;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');setTimeout(()=>e.classList.remove('shk'),600)}
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function scoreWatch(){
+  clearTimeout(R.scT);R.scT=setTimeout(()=>{
+    const cur={};Object.entries(R.players||{}).forEach(([u,p])=>{cur[u]=(p&&p.score)||0});
+    const prev=R.prevSc;R.prevSc=cur;
+    if(!prev||!R.meta||R.meta.state!=='playing'||Object.values(cur).every(v=>v===0))return;
+    const g=R.game,ph=g&&g.phase,last=(g&&g.last)||{};
+    Object.keys(cur).forEach(u=>{
+      if(!(u in prev))return;const d=cur[u]-prev[u];if(!d)return;
+      const rew=ph==='result'&&last[u]===d,txt=(d>0?'+':'')+d;
+      const a=(R.av&&R.av[u]&&R.av[u].av&&R.av[u].av.isConnected)?R.av[u].av:document.querySelector('.row[data-u="'+u+'"]');
+      popAt(a,txt,d>0);
+      if(u===UID&&!rew&&ph!=='question'){popAt(null,txt,d>0,true);sfx(d>0?'gain':'loss');vib(d>0?[30,40,30]:[180])}
+    });
+  },250);
+}
+const CEVT={steal:e=>'🕵️ '+e.by+' فعّل «سرقة»!',gift:e=>'🎁 '+e.by+' تبرّع بنقاط لـ'+(e.to||''),grab:e=>'🦹 '+e.by+' فعّل «السرقة الكبرى»!',quake:e=>'🌋 '+e.by+' فعّل «زلزال»!',match:e=>'🤝 '+e.by+' فعّل «راس براس»',split:e=>'⚖️ '+e.by+' فعّل «قسمة بالعدل»!',zero:e=>'🔄 '+e.by+' فعّل «على الصفر»!'};
+function showCev(){
+  const g=R.game;if(!g||!g.cev||!R.cevBox)return;R.cevSeen=R.cevSeen||{};
+  Object.keys(g.cev).sort().forEach(k=>{
+    const e=g.cev[k];if(!e||R.cevSeen[k])return;R.cevSeen[k]=1;let t=null,c='#a855f7';
+    if(e.id==='blk'){if(e.a===UID)t='🛡️ اللاعب محمي بدرع — راحت بطاقتك';else if(e.v===UID)t='🛡️ درعك صدّ بطاقة موجّهة لك!';c='#64748b'}
+    else if(e.id==='shield'){if(e.n>0){t=e.u===UID?'🛡️ درعك رجّعلك '+e.n+' نقطة!':'🛡️ درع '+e.by+' رجّعله '+e.n+' نقطة';c='#64748b'}}
+    else if(CEVT[e.id])t=CEVT[e.id](e);
+    if(!t)return;const d=el('div','fxb',t);d.style.setProperty('--cc',c);R.cevBox.append(d);
+    if(e.id==='quake'){sfx('quake');shakeEl(app);vib([90,60,140])}else sfx('card');
+  });
+}
 let LIB={},BANK_OK=false,BANKMETA={};
 async function loadBank(){
   const r=await fetch('bank.json?t='+Math.floor(Date.now()/300000),{cache:'no-cache'});
@@ -723,8 +758,8 @@ function bankErr(){
   show(el('h1',null,'😕'),el('p','mu c','تعذّر تحميل بنك الأسئلة. تأكد من الإنترنت، وإن ملف bank.json مرفوع بجانب index.html.'),btn('إعادة المحاولة',()=>location.reload()));
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
-const POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=7;
+const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
+const APPV=8;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1197,6 +1232,9 @@ function tone(f,t,d,type,v,f2){const c=ac();if(!c||MUTED)return;const o=c.create
 function sfx(k){
   if(k==='ok')[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.4,'sine',.22));
   else if(k==='bad')tone(190,0,.3,'sawtooth',.18,90);
+  else if(k==='gain'){tone(988,0,.1,'square',.14);tone(1319,.08,.3,'square',.14)}
+  else if(k==='loss')tone(560,0,.4,'triangle',.24,150);
+  else if(k==='quake'){tone(70,0,.9,'sawtooth',.28,35);tone(95,.05,.7,'square',.12,40)}
   else if(k==='tick')tone(1100,0,.06,'square',.1);
   else if(k==='tick2')tone(1500,0,.09,'square',.14);
   else if(k==='end')tone(300,0,.5,'sawtooth',.2,110);
@@ -1330,7 +1368,7 @@ function attach(){
   R.subs=[
     onValue(ref(db,'.info/connected'),s=>{if(s.val()){const o=rr('players/'+UID+'/on');onDisconnect(o).set(false);set(o,true).catch(()=>{})}}),
     onValue(rr('meta'),s=>{R.meta=s.val();R.rd.m=1;render()}),
-    onValue(rr('players'),s=>{R.players=dedupe(s.val()||{});R.rd.p=1;render()}),
+    onValue(rr('players'),s=>{R.players=dedupe(s.val()||{});R.rd.p=1;render();scoreWatch()}),
     onValue(rr('game'),s=>{R.game=s.val();R.rd.g=1;render()}),
     onValue(rr('cards/'+UID),s=>{R.myCard=s.val()}),
     onValue(rr('cards2/'+UID),s=>{R.myCard2=s.val()},()=>{}),
@@ -1350,7 +1388,7 @@ function render(){
   if(m.state==='finished'){if(R.view!=='final'){R.view='final';drawFinal()}return}
   const key=(g.phase==='question'?'q':'r')+':'+g.qi;
   if(R.view!==key){R.view=key;g.phase==='question'?drawQ():drawResult()}
-  if(R.view[0]==='r')updBoard();
+  if(R.view[0]==='r'){updBoard();showCev()}
 }
 function maskBad(t){
   const w=(CONFIG.bad||'').split(',').map(x=>x.trim()).filter(Boolean);if(!w.length)return t;let o=t;
@@ -1509,7 +1547,7 @@ const CARDS={
   half:{n:'بكفيكم نص',e:'⏳',c:'#ef4444',d:'وقت السؤال القادم يصير النص لكل اللاعبين ما عداك.'},
   bon:{n:'مكافأة',e:'🎁',c:'#10b981',d:'تاخد زيادة 20% على نقاطك في السؤال القادم.'},
   late:{n:'ريمونتادا',e:'🐢',c:'#f97316',d:'أول 4 لاعبين بالترتيب يتأخروا 3 ثوانٍ عن السؤال القادم.'},
-  shield:{n:'درع',e:'🛡️',c:'#64748b',d:'يحميك من بطاقات الإيقاف والسرقة لـ3 أسئلة قادمة.'}
+  shield:{n:'درع',e:'🛡️',c:'#64748b',d:'يحميك من «ريح معلم» والسرقة والسرقة الكبرى والزلزال لـ3 أسئلة، ويرجّعلك أي نقاط انسرقت منك بنفس الاستراحة.'}
 };
 const TIERS={rare:['#3b82f6','نادرة',400],epic:['#a855f7','ملحمية',800],leg:['#f59e0b','أسطورية',1500]};
 const SPEC={
@@ -1636,7 +1674,7 @@ async function useCard(k,box,head,slot){
   if(!opts.length){toast('لا يوجد لاعب مناسب لاستخدام البطاقة الآن');return}
   if(typeof g.resAt==='number'&&sNow()>g.resAt+6500){toast('انتهى وقت استخدام البطاقات');return}
   try{await set(rr(AP+key+'/'+UID),{c:k,t:serverTimestamp()})}catch(e){console.error(e);toast('تعذّر تفعيل البطاقة ['+((e&&e.code)||'خطأ')+']');return}sfx('card');
-  const NT={first:'⚡ تم التفعيل! ستبدأ السؤال التالي قبل الجميع بـ3 ثوانٍ',dbl:'💰 تم! نقاطك بالسؤال القادم مضاعفة',peek:'👁️ تم! سترى الإجابة لثانيتين عند بدء السؤال القادم',half:'⏳ تم! الباقي بيلعبوا بنص الوقت',bon:'🎁 تم! +20% على نقاطك بالسؤال القادم',late:'🐢 تم! أول 4 لاعبين بيتأخروا 3 ثوانٍ',shield:'🛡️ تم! أنت محمي لـ3 أسئلة قادمة',grab:'🦹 تم! بتاخد من كل لاعب قبل السؤال القادم',quake:'🌋 تم! الزلزال بيضرب قبل السؤال القادم',match:'🤝 تم! نقاطك بتصير مثل الأول',split:'⚖️ تم! النقاط بتتقسم بالعدل',zero:'🔄 تم! الكل بيرجع للصفر'};
+  const NT={first:'⚡ تم التفعيل! ستبدأ السؤال التالي قبل الجميع بـ3 ثوانٍ',dbl:'💰 تم! نقاطك بالسؤال القادم مضاعفة',peek:'👁️ تم! سترى الإجابة لثانيتين عند بدء السؤال القادم',half:'⏳ تم! الباقي بيلعبوا بنص الوقت',bon:'🎁 تم! +20% على نقاطك بالسؤال القادم',late:'🐢 تم! أول 4 لاعبين بيتأخروا 3 ثوانٍ',shield:'🛡️ تم! أنت محمي لـ3 أسئلة، وأي نقاط انسرقت منك بهالاستراحة بترجعلك',grab:'🦹 تم! أخذت من كل لاعب',quake:'🌋 تم! الزلزال ضرب',match:'🤝 تم! نقاطك بتصير مثل الأول',split:'⚖️ تم! النقاط بتتقسم بالعدل',zero:'🔄 تم! الكل بيرجع للصفر'};
   if(NT[k]){box.replaceChildren(head,el('p','mu c',NT[k]));return}
   const end=sNow()+5000,cd=el('div','cnt');let done=false,iv=null;
   const fin=m=>{done=true;clearInterval(iv);box.replaceChildren(head,el('p','c',m))};
@@ -1680,7 +1718,9 @@ function resolveCards(g){
   const cd2=R.cd2||{},acts2=R.acts2||{},init=Object.assign({},scores);
   const ALLA=[...Object.entries(acts).map(([u,a])=>[u,a,1]),...Object.entries(acts2).map(([u,a])=>[u,a,2])];
   ALLA.filter(([u,a,sl])=>{const c=sl===1?cd[u]:cd2[u];return a&&a.c&&P.includes(u)&&c&&c.c===a.c&&!c.u&&typeof a.t==='number'}).sort((x,y)=>x[1].t-y[1].t).forEach(([u,a,sl])=>{
-    const use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true},lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,spr=(...x)=>{(fx.sp=fx.sp||[]).push(Object.assign({id:a.c,by:nm(u)},...x))};
+    const use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true};
+    if(POINTC.has(a.c)){if(!(R.appl&&R.appl[g.gid+'_'+g.qi+sl+u])&&TARGETED.has(a.c))use();return}
+    const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,spr=(...x)=>{(fx.sp=fx.sp||[]).push(Object.assign({id:a.c,by:nm(u)},...x))};
     const late3=g.qi+1>=g.qs.length-3,shd=x=>(sh[x]||-1)>=g.qi+1;
     if(sl===2&&g.kind==='playoff')return;
     if(a.c==='gift'){const t=a.tg;if(!t||t===u||!P.includes(t)){use();return}const amt=Math.min([100,150,200][lv-1],scores[u]);scores[u]-=amt;scores[t]+=amt;spr({to:nm(t)});use();return}
@@ -1711,15 +1751,45 @@ function resolveCards(g){
       upd['players/'+t+'/score']=scores[t];upd['players/'+u+'/score']=scores[u];(fx.steal=fx.steal||[]).push({by:nm(u)});use();
     }
   });
-  P.forEach(x=>{if(scores[x]!==init[x])upd['players/'+x+'/score']=Math.max(0,Math.round(scores[x]))});
+  P.forEach(x=>{if(scores[x]!==init[x])upd['players/'+x+'/score']=Math.round(scores[x])});
   return {fx,upd,rested,specQ};
 }
+const POINTC=new Set(['steal','gift','grab','quake','match','split','zero','shield']);
+function applyNow(){
+  const g=R.game;if(!isHost()||!g||g.phase!=='result'||typeof g.resAt!=='number')return;
+  const key=g.gid+'_'+g.qi;if(R.actKey!==key)return;R.appl=R.appl||{};
+  const cd=R.cardsData||{},cd2=R.cd2||{},P=part();
+  const L=[...Object.entries(R.acts||{}).map(([u,a])=>[u,a,1]),...Object.entries(R.acts2||{}).map(([u,a])=>[u,a,2])].filter(([u,a,sl])=>{const c=sl===1?cd[u]:cd2[u];return a&&POINTC.has(a.c)&&typeof a.t==='number'&&P.includes(u)&&c&&c.c===a.c&&!c.u&&!R.appl[key+sl+u]&&!(TARGETED.has(a.c)&&!a.tg)}).sort((x,y)=>x[1].t-y[1].t);
+  if(!L.length)return;
+  const sc={};P.forEach(u=>sc[u]=(R.players[u]&&R.players[u].score)||0);const init=Object.assign({},sc);
+  const upd={},sh=Object.assign({},g.sh||{}),hit=JSON.parse(JSON.stringify(g.hit||{})),ev=[],done=[];
+  const nm=u=>(R.players[u]&&R.players[u].name)||'لاعب',shd=x=>(sh[x]||-1)>=g.qi+1,late3=g.qi+1>=g.qs.length-3,pos=x=>Math.max(0,sc[x]||0);
+  const addHit=(v,k,by,n)=>{if(n>0)(hit[v]=hit[v]||[]).push({k:k,a:by,n:n})};
+  L.forEach(([u,a,sl])=>{
+    if(sl===2&&g.kind==='playoff')return;
+    const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true;R.appl[key+sl+u]=1;done.push(key+sl+u)};
+    const c=a.c,t=a.tg;
+    if(c==='shield'){sh[u]=g.qi+3;upd['game/sh/'+u]=g.qi+3;let back=0;(hit[u]||[]).forEach(h=>{back+=h.n;sc[u]+=h.n;if(h.k!=='quake'&&sc[h.a]!==undefined)sc[h.a]-=h.n});delete hit[u];use();ev.push({id:'shield',u:u,by:nm(u),n:back});return}
+    if(c==='steal'){if(!P.includes(t)||t===u){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}const n=Math.min(100,pos(t));sc[t]-=n;sc[u]+=n;addHit(t,'steal',u,n);use();ev.push({id:'steal',by:nm(u)});return}
+    if(c==='gift'){if(!P.includes(t)||t===u){use();return}const n=Math.min([100,150,200][lv-1],pos(u));sc[u]-=n;sc[t]+=n;use();ev.push({id:'gift',by:nm(u),to:nm(t)});return}
+    if(c==='grab'){const n=[25,35,50][lv-1];P.forEach(x=>{if(x===u||shd(x))return;const k=Math.min(n,pos(x));sc[x]-=k;sc[u]+=k;addHit(x,'grab',u,k)});use();ev.push({id:'grab',by:nm(u)});return}
+    if(c==='quake'){const r=[[5,15],[8,18],[10,25]][lv-1];P.forEach(x=>{if(x===u||shd(x)||sc[x]<=0)return;const pct=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)),k=Math.floor(sc[x]*pct/100);sc[x]-=k;addHit(x,'quake',u,k)});use();ev.push({id:'quake',by:nm(u)});return}
+    if(c==='match'){if(late3)return;sc[u]=Math.max(...P.map(x=>sc[x]))+[0,25,50][lv-1];use();ev.push({id:'match',by:nm(u)});return}
+    if(c==='split'){const avg=Math.round(P.reduce((q,x)=>q+sc[x],0)/P.length);P.forEach(x=>{sc[x]=avg});sc[u]+=[0,50,100][lv-1];use();ev.push({id:'split',by:nm(u)});return}
+    if(c==='zero'){if(late3)return;P.forEach(x=>{sc[x]=0});sc[u]=[0,50,100][lv-1];use();ev.push({id:'zero',by:nm(u)});return}
+  });
+  if(!done.length)return;
+  P.forEach(x=>{if(sc[x]!==init[x])upd['players/'+x+'/score']=Math.round(sc[x])});
+  upd['game/hit']=Object.keys(hit).length?hit:null;
+  ev.forEach(e=>{e.t=Date.now();upd['game/cev/'+push(rr('game/cev')).key]=e});
+  update(rr(),upd).catch(e=>{console.error(e);done.forEach(k=>{delete R.appl[k]});toast('تعذّر تنفيذ البطاقة ['+((e&&e.code)||'خطأ')+']')});
+}
 function hostWatch(g){
-  if(!R.cardSub)R.cardSub=onValue(rr('cards'),s=>{R.cardsData=s.val()||{}},()=>{});
-  if(!R.c2Sub)R.c2Sub=onValue(rr('cards2'),s=>{R.cd2=s.val()||{}},()=>{});
+  if(!R.cardSub)R.cardSub=onValue(rr('cards'),s=>{R.cardsData=s.val()||{};applyNow()},()=>{});
+  if(!R.c2Sub)R.c2Sub=onValue(rr('cards2'),s=>{R.cd2=s.val()||{};applyNow()},()=>{});
   if(!R.qmSub)R.qmSub=onValue(rr('qmem'),s=>{R.qmem=s.val()||{}},()=>{});
   const key=g&&g.phase==='result'?g.gid+'_'+g.qi:null;
-  if(R.actKey!==key){if(R.actSub){R.actSub();R.actSub=null}if(R.act2Sub){R.act2Sub();R.act2Sub=null}R.actKey=key;R.acts={};R.acts2={};if(key){R.actSub=onValue(rr('act/'+key),s=>{R.acts=s.val()||{}},()=>{});R.act2Sub=onValue(rr('act2/'+key),s=>{R.acts2=s.val()||{}},()=>{})}}
+  if(R.actKey!==key){if(R.actSub){R.actSub();R.actSub=null}if(R.act2Sub){R.act2Sub();R.act2Sub=null}R.actKey=key;R.acts={};R.acts2={};if(key){R.actSub=onValue(rr('act/'+key),s=>{R.acts=s.val()||{};applyNow()},()=>{});R.act2Sub=onValue(rr('act2/'+key),s=>{R.acts2=s.val()||{};applyNow()},()=>{})}}
 }
 const isHost=()=>!!R.meta&&R.meta.host===UID;
 async function judge(id,v,g,q,qk,P){
@@ -1728,7 +1798,10 @@ async function judge(id,v,g,q,qk,P){
   const late=num&&v.t>qEndFor(g,v.u)+600,soon=num&&v.t<showAtFor(g,v.u)-400;
   const ok=!late&&!soon&&!(fx.rest&&fx.rest[v.u])&&P.includes(v.u)&&qAns(q).some(a=>norm(a)===norm(v.x));
   try{
+    const nx=norm(v.x||''),gs0=(R.curQ&&R.curQ.qk===qk&&R.curQ.gs)||{};
+    const pen=!ok&&!g.tb&&!late&&!soon&&nx&&!(fx.rest&&fx.rest[v.u])&&P.includes(v.u)&&R.players[v.u]&&!Object.entries(gs0).some(([i2,w])=>i2<id&&w&&w.u===v.u&&norm(w.x||'')===nx);
     await set(rr('verdict/'+qk+'/'+id),ok);
+    if(pen)await set(rr('players/'+v.u+'/score'),increment(-WRONGP));
     if(ok&&!R.sv[v.u])await set(rr('solved/'+qk+'/'+v.u),v.t-Math.min(2000,(R.players[v.u]&&R.players[v.u].vb)||0));
   }catch(e){console.error(e);delete R.jd[id]}
 }
@@ -1755,7 +1828,7 @@ function supervise(){
     if(act.length&&act.every(u=>R.sv&&R.sv[u])){endQ();return}
     const c=R.curQ;if(c&&c.qk===g.gid+'_'+g.qi)Object.entries(c.gs).forEach(([id,v])=>{if(R.vd[id]===undefined)judge(id,v,g,c.q,c.qk,P)});
   }else if(typeof g.resAt==='number'){
-    const now=sNow();if(now-g.resAt<7000)return;
+    applyNow();const now=sNow();if(now-g.resAt<7000)return;
     if([...Object.values(R.acts||{}),...Object.values(R.acts2||{})].some(a=>a&&TARGETED.has(a.c)&&!a.tg&&typeof a.t==='number'&&now<a.t+5600))return;
     nextQ();
   }
@@ -1813,15 +1886,15 @@ function drawQ(){
     onValue(rr('solved/'+qk),s=>{
       const o=Object.entries(s.val()||{}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).filter(u=>P.includes(u));
       R.sv={};o.forEach(u=>R.sv[u]=1);R.svReady=true;
-      if(R.sv[UID]&&!R.mySolved){R.mySolved=true;fb.className='fb ok';fb.textContent=tr('✓ أجبت إجابة صحيحة');inp.disabled=go.disabled=true;tension(false)}
+      if(R.sv[UID]&&!R.mySolved){R.mySolved=true;fb.className='fb ok';fb.textContent=tr('✓ أجبت إجابة صحيحة');inp.blur();inp.disabled=go.disabled=true;tension(false)}
       o.forEach((u,k)=>{const a=R.av[u];if(!a)return;a.av.classList.add('done');a.bh.replaceChildren();if(!a.rk){a.rk=el('span','rk');(a.av.parentNode||a.av).append(a.rk)}a.rk.textContent=ORD[k]||('#'+(k+1))});
     }),
     onChildAdded(rr('guess/'+qk),s=>{const v=s.val();if(!v)return;gs[s.key]=v;if(isHost())judge(s.key,v,g,q,qk,P)}),
     onChildAdded(rr('verdict/'+qk),s=>{
       const ok=s.val(),v=gs[s.key];R.vd[s.key]=ok;
       if(mine.has(s.key)){
-        if(ok){R.mySolved=true;flash(card,'ok');fb.className='fb ok';fb.textContent=tr('✓ إجابة صحيحة!');inp.disabled=go.disabled=true;sfx('ok');confetti(14);tension(false)}
-        else{flash(card,'bad');fb.className='fb bad';fb.textContent=tr('✗ غلط، جرّب مرة ثانية');sfx('bad');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+        if(ok){R.mySolved=true;flash(card,'ok');fb.className='fb ok';fb.textContent=tr('✓ إجابة صحيحة!');inp.blur();inp.disabled=go.disabled=true;sfx('ok');vib([40,70,40,70,120]);confetti(14);tension(false)}
+        else{flash(card,'bad');shakeEl(card);fb.className='fb bad';fb.textContent=g.tb?tr('✗ غلط، جرّب مرة ثانية'):tr('✗ غلط، جرّب مرة ثانية')+' (-'+WRONGP+')';sfx('bad');vib(250)}
       }
       if(!ok&&v)think(v.u,v.x);
     })
@@ -1925,7 +1998,7 @@ async function nextQ(){
       }
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
-    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/rested':r.rested.length?r.rested:null},r.upd);
+    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/cev':null,'game/rested':r.rested.length?r.rested:null},r.upd);
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
     if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qk(nq.q,nq.i)]=true}
@@ -1935,10 +2008,10 @@ async function nextQ(){
 function boardRows(useLast){
   const P=part(),ps=ordU(R.game,Object.keys(R.players).filter(u=>P.includes(u))).map(u=>[u,R.players[u]]),mx=Math.max(1,...ps.map(x=>x[1].score||0)),last=(useLast&&R.game&&R.game.last)||{};
   const c=el('div','card');
-  ps.forEach(([u,p])=>{const r=el('div','row'),bw=el('div','bw'),t=el('div','t'),f=el('div','fill');
-    const sp=el('span',null,(p.score||0)+' نقطة'+(last[u]?'  +'+last[u]:''));if(useLast&&last[u])countUp(sp,(p.score||0)-last[u],p.score||0,'  +'+last[u]);
+  ps.forEach(([u,p])=>{const r=el('div','row'),bw=el('div','bw'),t=el('div','t'),f=el('div','fill');r.dataset.u=u;
+    const sp=el('span',(p.score||0)<0?'neg':null,(p.score||0)+' نقطة'+(last[u]?'  +'+last[u]:''));if(useLast&&last[u])countUp(sp,(p.score||0)-last[u],p.score||0,'  +'+last[u]);
     t.append(el('span',null,teamTag(R.game,u)+p.name+(u===UID?' (أنت)':'')),sp);
-    f.style.width=((p.score||0)/mx*100)+'%';bw.append(t,f);r.append(el('span','e',p.e),bw);c.append(r)});
+    f.style.width=(Math.max(0,p.score||0)/mx*100)+'%';bw.append(t,f);r.append(el('span','e',p.e),bw);c.append(r)});
   return c;
 }
 const PH={
@@ -1972,7 +2045,7 @@ function drawResult(){
   const g=R.game,q=Qd(g,g.qi),rs=g.rs||{},none=rs.c===0,fun=PREFS.fun!==false;
   if(none)sfx('lose');else if(!R.mySolved)sfx('end');else sfx('ping');
   const c1=el('div','card');c1.append(el('div','mu c','الإجابة الصحيحة'),el('div','ans',ansShow(q)));
-  const items=[];
+  const items=[];R.cevBox=el('div');items.push(R.cevBox);
   const left=Math.max(0,g.qs.length-g.qi-1+(g.dud?1:0));
   if(g.bonus&&R.players[g.bonus]){
     const bc=el('div','card msg fast bonus');bc.append(el('div','mt','🔥 '+R.players[g.bonus].name+' '+tr('حقق ثلاث مراكز أولى متتالية! +100 نقطة')));items.push(bc);
