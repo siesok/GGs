@@ -46,6 +46,22 @@
             "tm": {
               ".write": "auth != null && auth.uid === $u",
               ".validate": "newData.isString() && (newData.val() === 'r' || newData.val() === 'b')"
+            },
+            "nx": {
+              ".validate": "newData.isString() && newData.val().length <= 12",
+              ".write": "auth != null && auth.uid === $u && data.parent().exists() && (newData.val() === '' || root.child('users/'+$u+'/own/'+newData.val()).val() === true)"
+            },
+            "tt": {
+              ".validate": "newData.isString() && newData.val().length <= 12",
+              ".write": "auth != null && auth.uid === $u && data.parent().exists() && (newData.val() === '' || root.child('users/'+$u+'/own/'+newData.val()).val() === true)"
+            },
+            "wf": {
+              ".validate": "newData.isString() && newData.val().length <= 12",
+              ".write": "auth != null && auth.uid === $u && data.parent().exists() && (newData.val() === '' || root.child('users/'+$u+'/own/'+newData.val()).val() === true)"
+            },
+            "bs": {
+              ".validate": "newData.isString() && newData.val().length <= 12",
+              ".write": "auth != null && auth.uid === $u && data.parent().exists() && (newData.val() === '' || root.child('users/'+$u+'/own/'+newData.val()).val() === true)"
             }
           },
           ".read": "auth != null"
@@ -270,7 +286,7 @@
           ".read": "auth != null && auth.uid === $u",
           "$id": {
             ".write": "auth != null && ((auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u && !data.exists()) || root.child('admins').child(auth.uid).val() === true)",
-            ".validate": "$id.matches(/^(f_[a-z]+|a_[a-z]+|ae[0-9]{1,2}|p_[a-z]+)$/) && newData.val() === true"
+            ".validate": "$id.matches(/^(f_[a-z]+|a_[a-z0-9]+|ae[0-9]{1,2}|p_[a-z]+|n_[a-z]+|t_[a-z]+|w_[a-z]+|b_[a-z]+)$/) && newData.val() === true"
           }
         },
         "eq": {
@@ -278,9 +294,28 @@
           ".write": "auth != null && auth.uid === $u",
           "f": {
             ".validate": "newData.isString() && (newData.val() === '' || (newData.val().matches(/^f_[a-z]+$/) && root.child('users/'+$u+'/own/'+newData.val()).exists()))"
+          },
+          "n": {
+            ".validate": "newData.isString() && (newData.val() === '' || (newData.val().matches(/^n_[a-z]+$/) && root.child('users/'+$u+'/own/'+newData.val()).exists()))"
+          },
+          "t": {
+            ".validate": "newData.isString() && (newData.val() === '' || (newData.val().matches(/^t_[a-z]+$/) && root.child('users/'+$u+'/own/'+newData.val()).exists()))"
+          },
+          "w": {
+            ".validate": "newData.isString() && (newData.val() === '' || (newData.val().matches(/^w_[a-z]+$/) && root.child('users/'+$u+'/own/'+newData.val()).exists()))"
+          },
+          "b": {
+            ".validate": "newData.isString() && (newData.val() === '' || (newData.val().matches(/^b_[a-z]+$/) && root.child('users/'+$u+'/own/'+newData.val()).exists()))"
           }
         },
-        ".write": "root.child('admins').child(auth.uid).val() === true"
+        ".write": "root.child('admins').child(auth.uid).val() === true",
+        "usd": {
+          ".read": "auth != null && auth.uid === $u",
+          "$id": {
+            ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
+            ".validate": "$id.matches(/^(gift|grab|quake|match|split|zero|phil|blur|carry|swap|trap|flip|more|drain)$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
+          }
+        }
       },
       ".indexOn": [
         "meta/l"
