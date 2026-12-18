@@ -38,7 +38,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .qr{width:200px;max-width:100%;image-rendering:pixelated;border-radius:14px;background:#fff;padding:8px;display:block;margin:12px auto 0;box-sizing:border-box}
 .prow{display:flex;align-items:center;gap:10px;padding:8px 0}
 .prow.new{animation:pop .4s}
-.pav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
+.pav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:var(--c)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{background:var(--bd);border-radius:99px;padding:3px 10px;font-size:.82rem}
 .lnk{direction:ltr;word-break:break-all;margin-top:8px;font-size:.8rem}
 .status{text-align:center;min-height:1.5em;margin:6px 0;font-weight:700;color:var(--ok);font-size:.9rem}
@@ -65,8 +65,8 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .fb{min-height:1.6em;margin:8px 0;font-weight:800}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
 .arena{display:flex;gap:4px;margin:70px 0 6px}
 .pl{position:relative;flex:1;text-align:center}
-.av{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;background:radial-gradient(circle at 30% 30%,#fff3,var(--c));border:3px solid var(--c);box-shadow:0 0 18px var(--c);transition:.3s}
-.av.done{box-shadow:0 0 0 3px var(--ok),0 0 26px var(--ok)}
+.av{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:1.9rem;background:var(--c);transition:.3s}
+.av.done{box-shadow:0 0 0 3px var(--ok)}
 .rk{white-space:nowrap;position:absolute;top:-10px;inset-inline-end:-14px;background:var(--ok);color:#fff;font-size:.75rem;font-weight:800;border-radius:99px;padding:1px 8px;animation:pop .4s}
 .nm{font-weight:700;font-size:.9rem;margin-top:6px}.sc{font-size:.78rem;color:var(--mu)}
 .bh{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:10px;width:max-content;max-width:104px;pointer-events:none;z-index:3}
@@ -162,8 +162,11 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .fr{isolation:isolate}
 .fr::before{content:"";position:absolute;inset:-8px;border-radius:50%;z-index:-1;pointer-events:none;background:var(--fb,#22c55e);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));filter:drop-shadow(0 0 7px var(--fg,#22c55e));animation:frspin var(--fs,6s) linear infinite}
 .pav.fr{position:relative}.pav.fr::before{inset:-5px;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))}
-.av.fr .rk{z-index:6;top:-16px;inset-inline-end:-22px}
-.av.fr.done{box-shadow:0 0 0 3px var(--ok),0 0 22px var(--ok)}
+.pl>.rk{z-index:10;top:-14px;inset-inline-end:calc(50% - 52px)}
+.av.fr.done{box-shadow:none}
+.svga.fr{overflow:visible}
+.av.ini,.pav.ini{background:#000;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2e}.av.ini.done{box-shadow:0 0 0 3px var(--ok)}.av.ini.fr.done{box-shadow:inset 0 0 0 1px #ffffff2e}
+.frpick{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.frpick button{display:grid;justify-items:center;gap:8px;padding:12px 8px 6px;min-width:68px;border:1px solid var(--bd);border-radius:14px;background:transparent;color:var(--tx);cursor:pointer;font:inherit;font-size:.8rem}.frpick button.on{border-color:var(--ac);background:var(--bd)}
 .f_green{--fb:conic-gradient(#16a34a,#86efac,#22c55e,#16a34a);--fg:#22c55e}
 .f_gold{--fb:conic-gradient(#f59e0b,#fff7c2,#facc15,#b45309,#fde047,#f59e0b);--fg:#facc15;--fs:4s}
 .f_neon{--fb:conic-gradient(#22d3ee,#e879f9,#22d3ee,#a78bfa,#22d3ee);--fg:#22d3ee;--fs:2.4s}
@@ -607,6 +610,9 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 🖼️ الإطارات|🖼️ Frames
 🧑 الصور الشخصية|🧑 Avatars
 🖼️ إطارات خاصة|🖼️ Special frames
+🖼️ إطارك|🖼️ Your frame
+بلا إطار|No frame
+ما عندك إطارات بعد، اشترِ من المتجر.|You have no frames yet, buy one from the store.
 🧑 صور شخصية خاصة|🧑 Special avatars
 تظهر حول صورتك لكل اللاعبين بالغرفة.|Shown around your picture to everyone in the room.
 تصير صورتك بالملف الشخصي وداخل الألعاب.|Becomes your picture in your profile and in games.
@@ -718,7 +724,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=5;
+const APPV=6;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1036,6 +1042,7 @@ function profileScreen(first){
   });
   const draw=()=>{emo.replaceChildren();const nm=name.value.trim()||'؟';[{k:'ini',t:inits(nm)},...ALLAV.filter(x=>OWN[x.id]).map(x=>({k:x.e,t:x.e}))].forEach(o=>{const b=el('button',o.k===pick?'on':null,o.t);b.type='button';b.onclick=()=>{pick=o.k;draw()};emo.append(b)})};draw();name.addEventListener('input',draw);
   const c=el('div','card');c.append(el('label',null,'الاسم'),name,el('label',null,'اختر شخصيتك'),emo);
+  if(!first&&isReg()){const frs=el('div','frpick'),own=FRAMES.filter(x=>OWN[x.id]);const drawF=()=>{frs.replaceChildren();const sa=pick==='ini'?[inits(name.value.trim()||'؟'),'#000']:(ALLAV.find(x=>x.e===pick)?[pick,ALLAV.find(x=>x.e===pick).c]:selfAv());[{id:'',n:'بلا إطار'},...own].forEach(f=>{const b=el('button',(EQ.f||'')===f.id?'on':null),v=el('span','pav'+frCls(f.id)+(isEmo(sa[0])?'':' ini'),sa[0]);v.style.setProperty('--c',sa[1]);b.type='button';b.append(v,el('span',null,f.n));b.onclick=async()=>{try{await set(ref(db,'users/'+UID+'/eq/f'),f.id);EQ.f=f.id;syncFr();drawF()}catch(e){toast('تعذّر التطبيق ['+((e&&e.code)||'خطأ')+']')}};frs.append(b)})};drawF();emo.addEventListener('click',()=>setTimeout(drawF,0));name.addEventListener('input',drawF);c.append(el('label',null,'🖼️ إطارك'),own.length?frs:el('p','mu','ما عندك إطارات بعد، اشترِ من المتجر.'))}
   show(el('h1',null,first?'👤 أنشئ ملفك':'👤 ملفي الشخصي'),c,sv,out,...(first?[]:[myStats(),settingsCard()]),...(first?[btn('تخطّي الآن',()=>home(),'btn ghost')]:[btn('رجوع',()=>home(),'btn ghost')]));
 }
 function accountCard(){
@@ -1107,7 +1114,7 @@ async function buyItem(id,p,name){
   if(!isReg()){toast('الشراء للمسجّلين فقط');return}
   if(OWN[id])return;
   if(coinBal()<p){toast('رصيدك لا يكفي');return}
-  try{await update(ref(db),{['users/'+UID+'/own/'+id]:true,['users/'+UID+'/w/s']:increment(p)});OWN[id]=true;WAL.s=(WAL.s||0)+p;updCoins();toast('✓ '+name);sfx('win');confetti(30);storeScreen(STAB)}
+  try{await update(ref(db),{['users/'+UID+'/own/'+id]:true,['users/'+UID+'/w/s']:increment(p)});OWN[id]=true;WAL.s=(WAL.s||0)+p;updCoins();toast('✓ '+name);sfx('win');confetti(30);const fi=FRAMES.find(x=>x.id===id),ai=!fi&&ALLAV.find(x=>x.id===id);if(fi)await equipItem('f',fi);else if(ai)await equipItem('a',ai);else storeScreen(STAB)}
   catch(e){console.error(e);toast('تعذّر الشراء ['+((e&&e.code)||'خطأ')+']')}
 }
 async function equipItem(kind,it){
@@ -1145,8 +1152,7 @@ function storeScreen(tab){
     sec.append(el('h2',null,STAB==='frames'?'🖼️ إطارات خاصة':'🧑 صور شخصية'),el('p','mu',STAB==='frames'?'تظهر حول صورتك لكل اللاعبين بالغرفة.':'صورتك الافتراضية حرفان من اسمك، وهالصور (إيموجي) لمن يشتريها فقط.'));
     list.forEach(it=>{
       const T=TIERS[it.t],c=el('div','sitem');if(!T)return;c.style.setProperty('--rc',T[0]);
-      const prev=STAB==='frames'?(()=>{const v=el('div','av'+frCls(it.id),'😎');v.style.setProperty('--c','#8b5cf6');v.style.margin='14px auto 12px';return v})():el('span','se',it.e);
-      if(STAB==='frames')prev.style.setProperty('--c','#6366f1');
+      const prev=STAB==='frames'?(()=>{const sa=selfAv(),v=el('div','av'+frCls(it.id)+(isEmo(sa[0])?'':' ini'),sa[0]);v.style.setProperty('--c',sa[1]);v.style.margin='14px auto 12px';return v})():el('span','se',it.e);
       c.append(prev,el('b',null,it.n),el('span','mu',T[1]),el('span','sp','🪙 '+it.p));
       const owned=!!OWN[it.id];
       if(!owned)c.append(btn('🛒 شراء',()=>buyItem(it.id,it.p,it.n),coinBal()>=it.p?'btn':'btn ghost'));
@@ -1808,7 +1814,7 @@ function drawQ(){
       const o=Object.entries(s.val()||{}).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).filter(u=>P.includes(u));
       R.sv={};o.forEach(u=>R.sv[u]=1);R.svReady=true;
       if(R.sv[UID]&&!R.mySolved){R.mySolved=true;fb.className='fb ok';fb.textContent=tr('✓ أجبت إجابة صحيحة');inp.disabled=go.disabled=true;tension(false)}
-      o.forEach((u,k)=>{const a=R.av[u];if(!a)return;a.av.classList.add('done');a.bh.replaceChildren();if(!a.rk){a.rk=el('span','rk');a.av.append(a.rk)}a.rk.textContent=ORD[k]||('#'+(k+1))});
+      o.forEach((u,k)=>{const a=R.av[u];if(!a)return;a.av.classList.add('done');a.bh.replaceChildren();if(!a.rk){a.rk=el('span','rk');(a.av.parentNode||a.av).append(a.rk)}a.rk.textContent=ORD[k]||('#'+(k+1))});
     }),
     onChildAdded(rr('guess/'+qk),s=>{const v=s.val();if(!v)return;gs[s.key]=v;if(isHost())judge(s.key,v,g,q,qk,P)}),
     onChildAdded(rr('verdict/'+qk),s=>{
