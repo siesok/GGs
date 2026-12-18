@@ -445,7 +445,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   // ===== v2 additions: log, catalogs, drill-down, store editor, flags, categories =====
   const L_=a=>{try{push(ref(db,'adminlog'),{u:String(u.email||u.uid).slice(0,60),a:String(a).slice(0,190),t:Date.now()}).catch(()=>{})}catch(e){}};
   const T3=[['rare','نادرة'],['epic','ملحمية'],['leg','أسطورية']];
-  const D_SPEC=[['gift','🎁 تبرع سخي','rare',400],['grab','🦹 السرقة الكبرى','epic',800],['quake','🌋 زلزال','epic',800],['match','🤝 راس براس','epic',800],['split','⚖️ قسمة بالعدل','leg',1500],['zero','🔄 على الصفر','leg',1500]];
+  const D_SPEC=[['gift','🎁 تبرع سخي','rare',400],['grab','🦹 السرقة الكبرى','epic',800],['quake','🌋 زلزال','epic',800],['match','🤝 راس براس','epic',800],['split','⚖️ قسمة بالعدل','leg',1500],['zero','🔄 على الصفر','leg',1500],['phil','🤲 فاعل خير','rare',400],['blur','😵 صعبها عليهم','rare',400],['carry','🚌 خذوني معكم','rare',400],['swap','🔀 بدلهم','epic',800],['trap','🪤 فخ','epic',800],['flip','🙃 مقلوبة','epic',800],['more','➕ كمان 2','leg',1500],['drain','🩸 استنزاف','leg',1500]];
   const D_FR=[['f_green','زمردي','rare',300],['f_gold','ذهبي','rare',500],['f_neon','نيون','rare',600],['f_fire','ناري','epic',800],['f_ice','جليدي','epic',800],['f_galaxy','مجرّة','epic',1000],['f_rainbow','قوس قزح','leg',1500],['f_royal','ملكي','leg',1500]];
   const D_AV=[['a_dino','🦖 ديناصور','rare',250],['a_robot','🤖 روبوت','rare',300],['a_wiz','🧙 ساحر','rare',500],['a_alien','👽 فضائي','epic',600],['a_ninja','🥷 نينجا','epic',750],['a_dragon','🐉 تنين','epic',900],['a_vamp','🧛 مصاص دماء','leg',1200],['a_hero','⚔️ محارب','leg',1500]];
   const D_PK=[['anger','😡 غضب',150],['praise','👏 إعجاب',150],['laugh','😂 ضحك',150],['mock','😏 تهكم',150],['dare','💪 تحدي',150]];
