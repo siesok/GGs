@@ -27,7 +27,7 @@
               ".validate": "newData.isString() && newData.val().length <= 14"
             },
             "score": {
-              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && (data.exists() ? (newData.val() === 0 || newData.val() <= data.val() + 8000) : newData.val() === 0)"
+              ".validate": "newData.isNumber() && newData.val() >= -1000000 && newData.val() <= 1000000 && (data.exists() ? (newData.val() === 0 || newData.val() <= data.val() + 20000) : newData.val() === 0)"
             },
             "on": {
               ".write": "auth != null && auth.uid === $u",
