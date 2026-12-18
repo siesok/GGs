@@ -118,7 +118,7 @@
             ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
             ".validate": "newData.hasChildren(['c','u','l']) && newData.child('u').isBoolean() && newData.child('l').isNumber() && newData.child('l').val() >= 1 && newData.child('l').val() <= 3 && root.child('users/'+$u+'/inv/'+newData.child('c').val()).val() >= newData.child('l').val()",
             "c": {
-              ".validate": "newData.val() === 'gift' || newData.val() === 'grab' || newData.val() === 'quake' || newData.val() === 'match' || newData.val() === 'split' || newData.val() === 'zero'"
+              ".validate": "newData.val() === 'gift' || newData.val() === 'grab' || newData.val() === 'quake' || newData.val() === 'match' || newData.val() === 'split' || newData.val() === 'zero' || newData.val() === 'phil' || newData.val() === 'blur' || newData.val() === 'carry' || newData.val() === 'swap' || newData.val() === 'trap' || newData.val() === 'flip' || newData.val() === 'more' || newData.val() === 'drain'"
             }
           }
         },
@@ -130,7 +130,7 @@
               ".validate": "newData.hasChildren(['c','t']) && newData.child('t').val() === (data.child('t').exists() ? data.child('t').val() : now) && newData.child('c').val() === root.child('rooms/'+$r+'/cards2/'+$u+'/c').val() && root.child('rooms/'+$r+'/cards2/'+$u+'/u').val() === false",
               "tg": {
                 ".write": "auth != null && auth.uid === $u && !data.exists()",
-                ".validate": "newData.isString() && newData.val().length <= 40"
+                ".validate": "newData.isString() && newData.val().length <= 64"
               }
             }
           }
@@ -263,7 +263,7 @@
           ".read": "auth != null && auth.uid === $u",
           "$id": {
             ".write": "auth != null && ((auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous') || root.child('admins').child(auth.uid).val() === true)",
-            ".validate": "($id === 'gift' || $id === 'grab' || $id === 'quake' || $id === 'match' || $id === 'split' || $id === 'zero') && newData.isNumber() && newData.val() >= 1 && newData.val() <= 3 && (newData.val() <= (data.exists() ? data.val() : 0) + 1 || root.child('admins').child(auth.uid).val() === true)"
+            ".validate": "($id === 'gift' || $id === 'grab' || $id === 'quake' || $id === 'match' || $id === 'split' || $id === 'zero' || $id === 'phil' || $id === 'blur' || $id === 'carry' || $id === 'swap' || $id === 'trap' || $id === 'flip' || $id === 'more' || $id === 'drain') && newData.isNumber() && newData.val() >= 1 && newData.val() <= 3 && (newData.val() <= (data.exists() ? data.val() : 0) + 1 || root.child('admins').child(auth.uid).val() === true)"
           }
         },
         "own": {
