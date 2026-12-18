@@ -315,6 +315,11 @@
             ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
             ".validate": "$id.matches(/^(gift|grab|quake|match|split|zero|phil|blur|carry|swap|trap|flip|more|drain)$/) && newData.isNumber() && newData.val() >= 1 && newData.val() <= 3"
           }
+        },
+        "spin": {
+          ".read": "auth != null && auth.uid === $u",
+          ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
+          ".validate": "newData.isNumber() && newData.val() === now && (!data.exists() || now - data.val() >= 86340000)"
         }
       },
       ".indexOn": [
