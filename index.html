@@ -273,6 +273,8 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .regc ul{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;text-align:start}
 .tile.due{animation:whlglow 1.4s infinite}
 @keyframes whlglow{50%{box-shadow:0 0 22px #facc15}}
+.pill.shp{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:800;animation:shp 2s infinite}@keyframes shp{50%{box-shadow:0 0 14px #38bdf8}}
+.fxb.cin{animation:cin .5s ease-out}@keyframes cin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -817,35 +819,51 @@ function scoreWatch(){
   },250);
 }
 let SEVN=0;
-function sevPut(upd,list){const b=Date.now()*100+(SEVN++%100);list.forEach(([u,d,k])=>{if(d)upd['game/sev/'+push(rr('game/sev')).key]={u:u,d:Math.round(d),k:k,b:b}})}
+function sevPut(upd,list){const b=Date.now()*100+(SEVN++%100);list.forEach(([u,d,k])=>{if(d)upd['game/sev/'+push(rr('game/sev')).key]={u:u,d:Math.round(d),k:k,b:b}});return b}
+const CARDT=3800;
 const sevLbl=k=>({q:'✓ جواب صح',wrong:'✗ إجابة غلط',dbl:'💰 دبلها',bon:'🎁 مكافأة',stk:'🔥 ستريك',tb:'⚔️ سؤال فاصل'}[k]||(CARDS[k]?CARDS[k].e+' '+CARDS[k].n:''));
 function showSev(){
   const g=R.game;if(!g)return;const sv=g.sev||{};
   if(!R.sevSeen){R.sevSeen={};Object.keys(sv).forEach(k=>{R.sevSeen[k]=1});return}
   const nw=Object.keys(sv).sort().filter(k=>!R.sevSeen[k]);if(!nw.length)return;
-  const bt={};nw.forEach(k=>{R.sevSeen[k]=1;const e=sv[k];if(!e||typeof e.d!=='number')return;(bt[e.b]=bt[e.b]||[]).push(e)});
+  const bt={};nw.forEach(k=>{R.sevSeen[k]=1;const e=sv[k];if(!e||typeof e.d!=='number'||(R.cardB&&R.cardB[e.b]))return;(bt[e.b]=bt[e.b]||[]).push(e)});
   R.sevQ=(R.sevQ||[]).concat(Object.keys(bt).sort().map(b=>bt[b]));if(!R.sevRun)sevNext();
 }
 function sevNext(){
   const L=(R.sevQ||[]).shift();if(!L){R.sevRun=false;return}R.sevRun=true;
+  sevShow(L);setTimeout(sevNext,L.length&&L.every(e=>e.k==='wrong')?300:2200);
+}
+function sevShow(L){
   let mine=null;
   L.forEach(e=>{const t=(e.d>0?'+':'')+e.d+' '+sevLbl(e.k),rw=document.querySelector('.row[data-u="'+e.u+'"]'),a=(rw&&rw.getBoundingClientRect().width)?rw:(R.av&&R.av[e.u]&&R.av[e.u].av&&R.av[e.u].av.isConnected)?R.av[e.u].av:null;
     if(e.u===UID&&e.k!=='wrong')mine=[t,e];else popAt(a,t,e.d>0)});
   if(mine){popAt(null,mine[0],mine[1].d>0,true);if(mine[1].k!=='q'){sfx(mine[1].d>0?'gain':'loss');vib(mine[1].d>0?[30,40,30]:[180])}}
-  setTimeout(sevNext,L.length&&L.every(e=>e.k==='wrong')?300:2200);
 }
 const CEVT={steal:e=>'🕵️ '+e.by+' فعّل «سرقة»!',gift:e=>'🎁 '+e.by+' تبرّع بنقاط لـ'+(e.to||''),grab:e=>'🦹 '+e.by+' فعّل «السرقة الكبرى»!',quake:e=>'🌋 '+e.by+' فعّل «زلزال»!',match:e=>'🤝 '+e.by+' فعّل «راس براس»',split:e=>'⚖️ '+e.by+' فعّل «قسمة بالعدل»!',zero:e=>'🔄 '+e.by+' فعّل «على الصفر»!',phil:e=>'🤲 '+e.by+' فاعل خير: أخذ من '+e.fr+' وأهدى '+e.to,swap:e=>'🔀 '+e.by+' بدّل نقاط '+e.fr+' و'+e.to+'!',drain:e=>'🩸 '+e.by+' بدأ يستنزف '+e.to+' لآخر اللعبة!',more:e=>'➕ '+e.by+' زاد سؤالين على اللعبة!',carry:e=>'🚌 '+e.by+' فعّل «خذوني معكم»'};
 function showCev(){
-  const g=R.game;if(!g||!g.cev||!R.cevBox)return;R.cevSeen=R.cevSeen||{};
+  const g=R.game;if(!g||!g.cev||!R.cevBox)return;R.cevSeen=R.cevSeen||{};R.cardB=R.cardB||{};R.cq=R.cq||[];
   Object.keys(g.cev).sort().forEach(k=>{
-    const e=g.cev[k];if(!e||R.cevSeen[k])return;R.cevSeen[k]=1;let t=null,c='#a855f7';
-    if(e.id==='blk'){if(e.a===UID)t='🛡️ اللاعب محمي بدرع — راحت بطاقتك';else if(e.v===UID)t='🛡️ درعك صدّ بطاقة موجّهة لك!';c='#64748b'}
-    else if(e.id==='trapd'){t=e.a===UID?'🪤 وقعت بفخ '+e.vn+'! خسرت '+e.n+' نقطة':e.v===UID?'🪤 فخك صاد '+e.an+'! +'+e.n+' نقطة':'🪤 '+e.an+' وقع بفخ '+e.vn+'!';c='#f59e0b'}
-    else if(e.id==='shield'){if(e.n>0){t=e.u===UID?'🛡️ درعك رجّعلك '+e.n+' نقطة!':'🛡️ درع '+e.by+' رجّعله '+e.n+' نقطة';c='#64748b'}}
-    else if(CEVT[e.id])t=CEVT[e.id](e);
-    if(!t)return;const d=el('div','fxb',t);d.style.setProperty('--cc',c);R.cevBox.append(d);
-    if(e.id==='shield'&&e.u===UID)return;boom(e.id);
+    const e=g.cev[k];if(!e||R.cevSeen[k])return;R.cevSeen[k]=1;
+    let L=[];if(e.b){R.cardB[e.b]=1;const sv=g.sev||{};Object.keys(sv).sort().forEach(j=>{const x=sv[j];if(x&&x.b===e.b){L.push(x);if(R.sevSeen)R.sevSeen[j]=1}})}
+    const prev=R.cq[R.cq.length-1];if(prev&&prev.e.b&&prev.e.b===e.b){prev.more.push(e);return}
+    R.cq.push({e,L,more:[]});
   });
+  if(!R.cqRun)cqNext();
+}
+function cevText(e){
+  const cn=e.c&&CARDS[e.c]?'«'+tr(CARDS[e.c].n)+'»':tr('البطاقة');
+  if(e.id==='blk')return [e.a===UID?'🛡️ فشلت '+cn+': '+(e.vn||'اللاعب')+' محمي بدرع':e.v===UID?'🛡️ درعك حماك من '+cn+(e.an?' من '+e.an:'')+'!':'🛡️ درع '+(e.vn||'لاعب')+' صدّ '+cn+(e.an?' من '+e.an:''),'#38bdf8'];
+  if(e.id==='trapd')return [e.a===UID?'🪤 وقعت بفخ '+e.vn+'! خسرت '+e.n+' نقطة':e.v===UID?'🪤 فخك صاد '+e.an+'! +'+e.n+' نقطة':'🪤 '+e.an+' وقع بفخ '+e.vn+'!','#f59e0b'];
+  if(e.id==='shield')return e.n>0?[e.u===UID?'🛡️ درعك رجّعلك '+e.n+' نقطة!':'🛡️ درع '+e.by+' رجّعله '+e.n+' نقطة','#38bdf8']:e.u===UID?null:['🛡️ '+e.by+' فعّل «درع» لـ3 جولات','#38bdf8'];
+  return CEVT[e.id]?[CEVT[e.id](e),'#a855f7']:null;
+}
+function cqNext(){
+  const it=(R.cq||[]).shift();if(!it){R.cqRun=false;return}R.cqRun=true;
+  let shown=false;[it.e,...it.more].sort((x,y)=>(x.id==='blk'||x.id==='trapd'?1:0)-(y.id==='blk'||y.id==='trapd'?1:0)).forEach((e,i)=>{const t=cevText(e);if(!t)return;shown=true;
+    if(R.cevBox&&R.cevBox.isConnected){const d=el('div','fxb cin',t[0]);d.style.setProperty('--cc',t[1]);R.cevBox.append(d)}
+    if(i===0&&!(e.id==='shield'&&e.u===UID))boom(e.id)});
+  if(it.L.length)setTimeout(()=>sevShow(it.L),600);
+  setTimeout(cqNext,shown||it.L.length?CARDT:0);
 }
 let LIB={},BANK_OK=false,BANKMETA={};
 async function loadBank(){
@@ -872,7 +890,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=14;
+const APPV=15;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1216,7 +1234,7 @@ async function delAccount(out){
 }
 const TILE=(ic,t,sub,c,f,badge)=>{const b=el('button','tile');b.style.setProperty('--tc',c);b.onclick=()=>f();b.append(el('span','ti',ic),el('b',null,t));if(sub)b.append(el('span','ts',sub));if(badge)b.append(el('span','tb',String(badge)));return b};
 function home(){
-  clearSubs();tension(false);ROOM=null;R.view=null;R.players={};invClean();
+  clearSubs();tension(false);ROOM=null;R.view=null;R.players={};
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   const sa=selfAv(),u=auth.currentUser,guest=!u||u.isAnonymous;
   const head=el('div','hhead'),av=el('span','pav'+frCls(EQ.f)+(isEmo(sa[0])?'':' ini'),sa[0]),who=el('div','i'),br=el('div','brand','GG');
@@ -1859,7 +1877,7 @@ function syncFr(){try{if(!EQOK||!R||!R.id||!R.players||!R.players[UID])return;R.
 const frCls=f=>f&&/^f_[a-z]+$/.test(f)?' fr '+f+(FRX[f]?' '+FRX[f]:''):'';
 let INV={},PICK2=null;
 const invL=k=>(INV[k]&&(USD[k]||0)<INV[k])?INV[k]:0;
-function invClean(){if(!isReg())return;const u={};Object.keys(INV).forEach(k=>{if(!invL(k)){u['users/'+UID+'/inv/'+k]=null;u['users/'+UID+'/usd/'+k]=null}});if(Object.keys(u).length)update(ref(db),u).catch(()=>{})}
+
 const ALLC=['rest','first','spec','steal','dbl','peek','half','bon','late','shield'];
 function todayCards(){
   const c=CONFIG.cards,pool=ALLC.filter(x=>!BOFF.has(x));
@@ -1945,6 +1963,7 @@ function cardBox(g,mc,slot){
   else if(sp&&(mc.c==='match'||mc.c==='zero')&&g.qi+1>=g.qs.length-3)block='هذه البطاقة ممنوعة بآخر 3 أسئلة';
   else if(sp&&mc.c==='carry'&&(g.elim||g.war))block='هذه البطاقة بس للنمط الكلاسيكي (اللي فيه تصفيات)';
   else if(sp&&mc.c==='more'&&g.elim)block='هذه البطاقة غير متاحة بنمط الاستبعاد';
+  if(!block&&sp&&isReg()&&!invL(mc.c))block='🎟️ خلصت استخدامات هالبطاقة، اشتريها من جديد من المتجر';
   if(block){box.append(head,view(),el('div','mu',block));return box}
   const b=btn('استخدم الآن ⚡',()=>useCard(mc.c,box,head,slot));
   box.append(head,view(),b);
@@ -1991,7 +2010,7 @@ function resolveCards(g){
     else if(a.c==='shield'){sh[u]=g.qi+3;upd['game/sh/'+u]=g.qi+3;use()}
     else if(a.c==='rest'){
       const t=a.tg;if(!t||t===u||!P.includes(t)){use();return}
-      if((sh[t]||-1)>=g.qi+1){use();(fx.notes=fx.notes||{})[u]={k:'blocked'};(fx.blk=fx.blk||{})[t]=true;return}
+      if((sh[t]||-1)>=g.qi+1){use();(fx.notes=fx.notes||{})[u]={k:'blocked',by:nm(t),c:a.c};(fx.blk=fx.blk||{})[t]={a:nm(u),c:a.c};return}
       {const T=(g.trap||{})[t];if(T&&T.q>=g.qi+1){use();const n=Math.min(T.n,Math.max(0,scores[u]));scores[u]-=n;scores[t]+=n;sevPut(upd,[[u,-n,'trap'],[t,n,'trap']]);(fx.notes=fx.notes||{})[u]={k:'trapped',by:nm(t)};(fx.trp=fx.trp||{})[t]=nm(u);return}}
       if(rested.includes(t)||(fx.rest&&fx.rest[t])){(fx.notes=fx.notes||{})[u]={k:'rest',by:(fx.rest&&fx.rest[t])||''};return}
       fx.rest=fx.rest||{};fx.rest[t]=nm(u);rested.push(t);use();
@@ -2000,7 +2019,7 @@ function resolveCards(g){
       if(specDone){(fx.notes=fx.notes||{})[u]={k:'spec',by:fx.spec.by};return}specDone=true;fx.spec={by:nm(u),cat:a.tg};specQ=pickSpecial(a.tg,g);use();
     }else if(a.c==='steal'){
       const t=a.tg;if(!t||t===u||!top4.includes(t)){use();return}
-      if((sh[t]||-1)>=g.qi+1){use();(fx.notes=fx.notes||{})[u]={k:'blocked'};(fx.blk=fx.blk||{})[t]=true;return}
+      if((sh[t]||-1)>=g.qi+1){use();(fx.notes=fx.notes||{})[u]={k:'blocked',by:nm(t),c:a.c};(fx.blk=fx.blk||{})[t]={a:nm(u),c:a.c};return}
       const amt=Math.min(100,scores[t]);scores[t]-=amt;scores[u]+=amt;
       upd['players/'+t+'/score']=scores[t];upd['players/'+u+'/score']=scores[u];(fx.steal=fx.steal||[]).push({by:nm(u)});use();
     }
@@ -2021,8 +2040,8 @@ function applyNow(){
   const addHit=(v,k,by,n)=>{if(n>0)(hit[v]=hit[v]||[]).push({k:k,a:by,n:n})};
   const trap=JSON.parse(JSON.stringify(g.trap||{})),drn=JSON.parse(JSON.stringify(g.drn||{})),qsN=g.qs.slice();let xq=g.xq?JSON.parse(JSON.stringify(g.xq)):null,drnCh=false;
   const trapd=(x,att)=>{const T=trap[x];if(!T||T.q<g.qi+1||x===att)return false;const n=Math.min(T.n,pos(att));sc[att]-=n;sc[x]+=n;tpd=true;ev.push({id:'trapd',a:att,v:x,an:nm(att),vn:nm(x),n:n});return true};
-  let tpd=false;
-  L.forEach(([u,a,sl])=>{const b4=Object.assign({},sc);tpd=false;card1(u,a,sl);const ch=P.filter(x=>Math.round(sc[x])!==Math.round(b4[x])).map(x=>[x,sc[x]-b4[x],tpd&&!['grab','quake'].includes(a.c)?'trap':a.c]);if(ch.length)sevPut(upd,ch)});
+  let tpd=false,nCard=0;
+  L.forEach(([u,a,sl])=>{const b4=Object.assign({},sc),n0=ev.length;tpd=false;card1(u,a,sl);const ch=P.filter(x=>Math.round(sc[x])!==Math.round(b4[x])).map(x=>[x,sc[x]-b4[x],tpd&&!['grab','quake'].includes(a.c)?'trap':a.c]);const b=ch.length?sevPut(upd,ch):n0<ev.length?Date.now()*100+(SEVN++%100):0;for(let i=n0;i<ev.length;i++){ev[i].b=b;if(ev[i].id==='blk'){ev[i].c=a.c;ev[i].an=nm(ev[i].a);ev[i].vn=nm(ev[i].v)}}if(b)nCard++});
   function card1(u,a,sl){
     if(sl===2&&g.kind==='playoff')return;
     const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true;R.appl[key+sl+u]=1;done.push(key+sl+u)};
@@ -2030,8 +2049,8 @@ function applyNow(){
     if(c==='shield'){sh[u]=g.qi+3;upd['game/sh/'+u]=g.qi+3;let back=0;(hit[u]||[]).forEach(h=>{back+=h.n;sc[u]+=h.n;if(h.k!=='quake'&&sc[h.a]!==undefined)sc[h.a]-=h.n});delete hit[u];use();ev.push({id:'shield',u:u,by:nm(u),n:back});return}
     if(c==='steal'){if(!P.includes(t)||t===u){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}if(trapd(t,u)){use();return}const n=Math.min(100,pos(t));sc[t]-=n;sc[u]+=n;addHit(t,'steal',u,n);use();ev.push({id:'steal',by:nm(u)});return}
     if(c==='gift'){if(!P.includes(t)||t===u){use();return}const n=Math.min([100,150,200][lv-1],pos(u));sc[u]-=n;sc[t]+=n;use();ev.push({id:'gift',by:nm(u),to:nm(t)});return}
-    if(c==='grab'){const n=[25,35,50][lv-1];P.forEach(x=>{if(x===u||shd(x)||trapd(x,u))return;const k=Math.min(n,pos(x));sc[x]-=k;sc[u]+=k;addHit(x,'grab',u,k)});use();ev.push({id:'grab',by:nm(u)});return}
-    if(c==='quake'){const r=[[5,15],[8,18],[10,25]][lv-1];P.forEach(x=>{if(x===u||shd(x)||sc[x]<=0||trapd(x,u))return;const pct=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)),k=Math.floor(sc[x]*pct/100);sc[x]-=k;addHit(x,'quake',u,k)});use();ev.push({id:'quake',by:nm(u)});return}
+    if(c==='grab'){const n=[25,35,50][lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(trapd(x,u))return;const k=Math.min(n,pos(x));sc[x]-=k;sc[u]+=k;addHit(x,'grab',u,k)});use();ev.push({id:'grab',by:nm(u)});return}
+    if(c==='quake'){const r=[[5,15],[8,18],[10,25]][lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(sc[x]<=0||trapd(x,u))return;const pct=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)),k=Math.floor(sc[x]*pct/100);sc[x]-=k;addHit(x,'quake',u,k)});use();ev.push({id:'quake',by:nm(u)});return}
     if(c==='match'){if(late3)return;sc[u]=Math.max(...P.map(x=>sc[x]))+[0,25,50][lv-1];use();ev.push({id:'match',by:nm(u)});return}
     if(c==='split'){const avg=Math.round(P.reduce((q,x)=>q+sc[x],0)/P.length);P.forEach(x=>{sc[x]=avg});sc[u]+=[0,50,100][lv-1];use();ev.push({id:'split',by:nm(u)});return}
     if(c==='zero'){if(late3)return;P.forEach(x=>{sc[x]=0});sc[u]=[0,50,100][lv-1];use();ev.push({id:'zero',by:nm(u)});return}
@@ -2050,6 +2069,7 @@ function applyNow(){
   P.forEach(x=>{if(sc[x]!==init[x])upd['players/'+x+'/score']=Math.round(sc[x])});
   upd['game/hit']=Object.keys(hit).length?hit:null;if(drnCh)upd['game/drn']=drn;
   ev.forEach(e=>{e.t=Date.now();upd['game/cev/'+push(rr('game/cev')).key]=e});
+  if(nCard)upd['game/rx']=Math.max(typeof g.rx==='number'?g.rx:0,sNow())+nCard*CARDT;
   update(rr(),upd).catch(e=>{console.error(e);done.forEach(k=>{delete R.appl[k]});toast('تعذّر تنفيذ البطاقة ['+((e&&e.code)||'خطأ')+']')});
 }
 function hostWatch(g){
@@ -2096,7 +2116,7 @@ function supervise(){
     if(act.length&&act.every(u=>R.sv&&R.sv[u])){endQ();return}
     const c=R.curQ;if(c&&c.qk===g.gid+'_'+g.qi)Object.entries(c.gs).forEach(([id,v])=>{if(R.vd[id]===undefined)judge(id,v,g,c.q,c.qk,P)});
   }else if(typeof g.resAt==='number'){
-    applyNow();const now=sNow();if(now-g.resAt<7000)return;
+    applyNow();const now=sNow();if(now-g.resAt<7000)return;if(typeof g.rx==='number'&&now<g.rx+600)return;
     if([...Object.values(R.acts||{}),...Object.values(R.acts2||{})].some(a=>a&&TARGETED.has(a.c)&&!a.tg&&typeof a.t==='number'&&now<a.t+(TWO.has(a.c)?8600:5600)))return;
     nextQ();
   }
@@ -2126,7 +2146,7 @@ function drawQ(){
   if(fx.half)ban.push(bn(fx.half.u===UID?'⏳ وقتك كامل، والباقي بنص الوقت!':'⏳ '+fx.half.by+' فعّل «بكفيكم نص» — وقتك نص الوقت!','#ef4444'));
   if(fx.late&&fx.late.m)ban.push(bn(fx.late.m[UID]?'🐢 '+fx.late.by+' فعّل «ريمونتادا» — تتأخر 3 ثوانٍ':'🐢 '+fx.late.by+' فعّل «ريمونتادا» على أول 4','#f97316'));
   (fx.sp||[]).forEach(x=>{const T={gift:'🎁 '+x.by+' تبرّع بنقاط لـ'+(x.to||''),grab:'🦹 '+x.by+' فعّل «السرقة الكبرى»!',quake:'🌋 '+x.by+' فعّل «زلزال»!',match:'🤝 '+x.by+' فعّل «راس براس»',split:'⚖️ '+x.by+' فعّل «قسمة بالعدل»!',zero:'🔄 '+x.by+' فعّل «على الصفر»!'};ban.push(bn(T[x.id]||'✨ بطاقة خاصة','#a855f7'))});
-  if(fx.blk&&fx.blk[UID])ban.push(bn('🛡️ درعك صدّ بطاقة موجّهة لك!','#64748b'));
+  if(fx.blk&&fx.blk[UID]){const b=fx.blk[UID];ban.push(bn(b.a?'🛡️ درعك حماك من «'+tr((CARDS[b.c]||{n:'بطاقة'}).n)+'» من '+b.a+'!':'🛡️ درعك صدّ بطاقة موجّهة لك!','#38bdf8'))}
   if(fx.flip)ban.push(bn('🙃 '+fx.flip.by+' فعّل «مقلوبة» — الأبطأ بالإجابة الصحيحة بياخد أعلى نقاط!','#ec4899'));
   const blurS=Math.max(0,...Object.entries(fx.blur||{}).filter(([u])=>u!==UID).map(x=>x[1]));
   if(blurS&&!spec)ban.push(bn('😵 '+Object.entries(fx.blurBy||{}).filter(([u])=>u!==UID).map(x=>x[1]).join('، ')+' صعّبها عليك!','#64748b'));
@@ -2134,14 +2154,16 @@ function drawQ(){
   {const dr=((g.drn||{})[UID]||[]).filter(d=>d&&R.players[d.a]);if(dr.length&&!g.tb&&g.kind!=='playoff')ban.push(bn('🩸 '+dr.map(d=>R.players[d.a].name).join('، ')+' بيستنزفك — كل ثانية تأخير = 25 نقطة','#b91c1c'))}
   if(fx.trp&&fx.trp[UID])ban.push(bn('🪤 فخك صاد '+fx.trp[UID]+'!','#f59e0b'));
   if(fx.notes&&fx.notes[UID]&&fx.notes[UID].k==='trapped')ban.push(bn('🪤 وقعت بفخ '+fx.notes[UID].by+'! راحت بطاقتك وخسرت نقاط','#f59e0b'));
-  if(fx.notes&&fx.notes[UID]&&fx.notes[UID].k==='blocked')ban.push(bn('🛡️ اللاعب محمي بدرع — راحت بطاقتك','#64748b'));
+  if(fx.notes&&fx.notes[UID]&&fx.notes[UID].k==='blocked'){const nt=fx.notes[UID];ban.push(bn(nt.by?'🛡️ فشلت «'+tr((CARDS[nt.c]||{n:'بطاقتك'}).n)+'»: '+nt.by+' محمي بدرع، وراحت بطاقتك':'🛡️ اللاعب محمي بدرع — راحت بطاقتك','#38bdf8'))}
   else if(fx.notes&&fx.notes[UID]&&fx.notes[UID].k==='dup')ban.push(bn('↩️ '+fx.notes[UID].by+' سبقك بنفس البطاقة، وبطاقتك لسا معك!','#10b981'));
   else if(fx.notes&&fx.notes[UID]&&fx.notes[UID].k!=='trapped')ban.push(bn(fx.notes[UID].by?('↩️ سبقك '+fx.notes[UID].by+' بنفس البطاقة، وبطاقتك لسا معك!'):'↩️ هذا اللاعب أُوقف مسبقاً، وبطاقتك لسا معك!','#10b981'));
   const enames=early?Object.values(early).join('، '):'';
   if(early){if(early[UID])ban.push(bn('⚡ أنت بدأت قبل الجميع!','#f59e0b'));else{cdEl=bn('','#f59e0b');ban.push(cdEl)}}
   else if(fx.late&&fx.late.m&&fx.late.m[UID]){cdEl=bn('','#f97316');ban.push(cdEl)}
   const lbl=g.tb?'⚔️ سؤال فاصل · ':(g.kind==='playoff'?(g.stage===2?'النهائي · ':'تصفيات · '):'');
-  const head=el('div','head');head.append(el('span','pill',g.tb?lbl+catName(q.cat):lbl+(qi+1)+' / '+g.qs.length+' · '+catName(q.cat)),ring);
+  const head=el('div','head');head.append(el('span','pill',g.tb?lbl+catName(q.cat):lbl+(qi+1)+' / '+g.qs.length+' · '+catName(q.cat)));
+  {const sq=(g.sh||{})[UID];if(typeof sq==='number'&&sq>=qi&&!spec){const sp=el('span','pill shp','🛡️ '+tr('محمي')+' · '+(sq-qi+1));head.append(sp)}}
+  head.append(ring);
   const card=el('div','card');
   {const tm=g.war?teamOf(g,UID):'';if(tm){card.style.borderColor=TEAM[tm][2];card.style.boxShadow='0 0 0 2px '+TEAM[tm][2]+'66,0 8px 30px -12px '+TEAM[tm][2]}}
   const qEl=el('div','q',qText(q)),picEl=q.img?el('div','pic',q.img):null;
@@ -2290,7 +2312,7 @@ async function nextQ(){
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
     if(dud&&g.fx)['dbl','bon'].forEach(k=>{if(g.fx[k])r.fx[k]=Object.assign({},g.fx[k],r.fx[k]||{})});
-    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/cev':null,'game/sev':null,'game/rested':r.rested.length?r.rested:null},r.upd);
+    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/cev':null,'game/sev':null,'game/rx':null,'game/rested':r.rested.length?r.rested:null},r.upd);
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
     if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qk(nq.q,nq.i)]=true}
@@ -2338,6 +2360,7 @@ function drawResult(){
   if(none)sfx('lose');else if(!R.mySolved)sfx('end');else sfx('ping');
   const c1=el('div','card');c1.append(el('div','mu c','الإجابة الصحيحة'),el('div','ans',ansShow(q)));
   const items=[];R.cevBox=el('div');items.push(R.cevBox);
+  {const sq=(g.sh||{})[UID];if(typeof sq==='number'&&sq>=g.qi+1){const d=el('div','fxb','🛡️ '+tr('درعك شغّال لـ')+(sq-g.qi)+' '+tr('جولات: محمي من ريح معلم والسرقة والسرقة الكبرى والزلزال وفاعل خير وبدلهم والاستنزاف'));d.style.setProperty('--cc','#38bdf8');items.push(d)}}
   const left=Math.max(0,g.qs.length-g.qi-1+(g.dud?1:0));
   if(g.bonus&&R.players[g.bonus]){
     const bc=el('div','card msg fast bonus');bc.append(el('div','mt','🔥 '+R.players[g.bonus].name+' '+tr('حقق ثلاث مراكز أولى متتالية! +100 نقطة')));items.push(bc);
