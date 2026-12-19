@@ -111,7 +111,7 @@ import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.
 import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
 // ====== لعبة ٢: المافيا ======
-const MAFV=6;
+const MAFV=7;
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0;
@@ -170,7 +170,7 @@ function route(){const m=/#room-([a-z0-9]{6})/.exec(location.hash);if(m){if(R.id
 function seg(opts,cur,on){const d=el('div','seg');const bs=opts.map(([v,t])=>{const b=el('button','chip'+(v===cur?' on':''),t);b.type='button';b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');on(v)};d.append(b);return b});return d}
 function homeScreen(){
   const st={nar:'auto',st:30,rv:true,mic:true};
-  const how=el('div','card');how.append(el('h2',null,'📜 كيف بتنلعب؟'),el('div','mu','كل لاعب بياخد دور سري: 🔪 مافيا، 🩺 طبيب، 🕵️ محقق، أو 👤 مواطن. بالليل المافيا بتقتل، والطبيب بينقذ، والمحقق بيحقق. بالنهار كل واحد بدوره بيحكي، وبعدين الكل بيصوّت مين يطلع. أهل المدينة بيفوزوا إذا طردوا كل المافيا، والمافيا بتفوز إذا صار عددها قد عدد الباقيين.'),el('div','mu','⚖️ اللي بيطلع عليه التصويت بيبرّر دقيقة وبينعاد التصويت (مرة وحدة لكل لاعب بالدورة). وإذا تعادلوا، التصويت بيتقفل عليهم.'),el('div','mu','👑 إذا في 2 مافيا أو أكثر، واحد منهم شيخ المافيا: كل ليلة بيسكّت لاعب بالنهار الجاي.'),el('div','mu','👥 من 5 لاعبين وفوق.'));
+  const how=el('div','card');how.append(el('h2',null,'📜 كيف بتنلعب؟'),el('div','mu','كل لاعب بياخد دور سري: 🔪 مافيا، 🩺 طبيب، 🕵️ محقق، أو 👤 مواطن. اللعبة بتبدأ بالنهار (أول نهار جولتين كلام). بالليل المافيا بتقتل، والطبيب بينقذ، والمحقق بيحقق. بالنهار كل واحد بدوره بيحكي، وبعدين الكل بيصوّت مين يطلع. أهل المدينة بيفوزوا إذا طردوا كل المافيا، والمافيا بتفوز إذا صار عددها قد عدد الباقيين.'),el('div','mu','⚖️ اللي بيطلع عليه التصويت بيبرّر دقيقة وبينعاد التصويت (مرة وحدة لكل لاعب بالدورة). وإذا تعادلوا، التصويت بيتقفل عليهم.'),el('div','mu','👑 إذا في 2 مافيا أو أكثر، واحد منهم زعيم المافيا: كل ليلة بيسكّت لاعب بالنهار الجاي.'),el('div','mu','👥 من 5 لاعبين وفوق.'));
   const c=el('div','card');c.append(el('h2',null,'🏠 إنشاء غرفة'),
     el('div','mu','الراوي'),seg([['auto','🤖 الجوال هو الراوي (المضيف بيلعب)'],['human','🎙️ أنا الراوي (ما بلعب)']],'auto',v=>st.nar=v),
     el('div','mu','وقت الحكي لكل لاعب بالنهار'),seg([[20,'20 ث'],[30,'30 ث'],[45,'45 ث'],[60,'60 ث']],30,v=>st.st=v),
@@ -225,7 +225,7 @@ function onGame(o,g){
   const auto=R.meta&&R.meta.nar!=='human';
   if(ph==='roles'){say('تم توزيع الأدوار. شوف دورك وخبّيه.');vib(80)}
   if(ph==='night'){SFX.night();say('الليل. المدينة نامت. المافيا فتحت عيونها.')}
-  if(ph==='morning'){SFX.day();const sl=Object.keys(g.sil||{});if(sl.length)setTimeout(()=>say('شيخ المافيا سكّت '+sl.map(pname).join(' و ')),4500);if(g.kill){setTimeout(SFX.kill,500);say('صباح الخير. للأسف قتلت المافيا '+pname(g.kill))}else say('صباح الخير. ما حدا مات الليلة')}
+  if(ph==='morning'){SFX.day();const sl=Object.keys(g.sil||{});if(sl.length)setTimeout(()=>say('زعيم المافيا سكّت '+sl.map(pname).join(' و ')),4500);if(g.kill){setTimeout(SFX.kill,500);say('صباح الخير. للأسف قتلت المافيا '+pname(g.kill))}else if(g.sv)say('صباح الخير. المافيا حاولت تغتال حدا، بس الطبيب حماه. ما حدا مات');else say('صباح الخير. ما حدا مات الليلة')}
   if(ph==='day'&&!g.df&&g.rd===2)say('الجولة الثانية من الكلام');
   if(ph==='day'&&g.df){SFX.vote();say((g.tie?'التصويت تعادل. ':'التصويت طلع على '+pname((g.ord||[])[0])+'. ')+'معه دقيقة يبرّر')}
   if(ph==='vote'){SFX.vote();say(g.lk?'التصويت مقفول على '+(g.tie||[]).map(pname).join(' و '):g.vr?'إعادة التصويت':'وقت التصويت. مين المافيا؟')}
@@ -372,7 +372,7 @@ function vRoles(){
   if(isNar())return [el('div','card c','🎭 تم توزيع الأدوار. اللاعبين عم يشوفوا أدوارهم.'),vAllRoles()];
   if(!R.myRole)return [el('div','card c','👀 إنت بتتفرج على هاللعبة.')];
   const r=ROLE[R.myRole],c=el('div','card c');c.append(el('div','mu','دورك هو…'),el('div','role',r.e),el('div','big',r.n),el('p','mu',r.d));
-  if(R.myRole==='m'){const ms=Object.keys(R.mates||{});c.append(el('div','tag',ms.length?'🔪 معك بالمافيا: '+ms.map(pname).join('، '):'🔪 إنت المافيا الوحيد'));const sk=(R.priv||{}).sk;if(sk)c.append(el('div','tag',sk===UID?'👑 إنت شيخ المافيا: كل ليلة بتقدر تسكّت لاعب':'👑 شيخ المافيا: '+pname(sk)))}
+  if(R.myRole==='m'){const ms=Object.keys(R.mates||{});c.append(el('div','tag',ms.length?'🔪 معك بالمافيا: '+ms.map(pname).join('، '):'🔪 إنت المافيا الوحيد'));const sk=(R.priv||{}).sk;if(sk)c.append(el('div','tag',sk===UID?'👑 إنت زعيم المافيا: كل ليلة بتقدر تسكّت لاعب':'👑 زعيم المافيا: '+pname(sk)))}
   return [c,el('p','mu c','🤫 خبّي جوالك! لا تخلي حدا يشوف دورك.')];
 }
 function vAllRoles(){const g=G(),c=el('div','card');c.append(el('h2',null,'🎙️ أدوار اللاعبين (بتشوفها إنت بس)'));const gr=el('div','grid');Object.keys(g.al||{}).forEach(u=>gr.append(plTile(u,{showRole:R.allRoles||{}})));c.append(gr);return c}
@@ -387,12 +387,12 @@ function vNight(){
   const pick=async u=>{try{await set(rr('nact/'+n+'/'+UID),u);(R.nights=R.nights||{})[n]=u;SFX.tick();vib(30);R.vk=null;draw()}catch(e){console.error(e);toast('تعذّر الاختيار ['+((e&&e.code)||'خطأ')+']')}};
   if(role==='m'){
     const tg=al.filter(u=>!(R.mates||{})[u]&&u!==UID);
-    box.append(el('h2',null,'🔪 اختاروا ضحية الليلة'),el('div','mu','اللي بيختاره أكثر المافيا هو اللي بيموت. اختيارات المافيا التانيين بتظهر عندك.'),targetGrid(tg,mine,pick));
+    box.append(el('h2',null,'🔪 اختاروا ضحية الليلة'),el('div','mu','اللي بيختاره أكثر المافيا هو اللي بيموت. اختيارات المافيا التانيين بتظهر عندك. إذا تعادلتوا، اختيار 👑 الزعيم بيقدّم (وإذا ما في زعيم قرعة)، وإذا ما اخترتوا حدا بينختار واحد عشوائي.'),targetGrid(tg,mine,pick));
     watchMatesNight(n);
     if((R.priv||{}).sk===UID){const sm=(R.nights||{})[n+'s'],c2=el('div','card');
       if(sm===undefined&&R.nschk!==n){R.nschk=n;get(rr('nact/'+n+'s/'+UID)).then(x=>{if(x.val()){(R.nights=R.nights||{})[n+'s']=x.val();R.vk=null;draw()}}).catch(()=>{})}
       const spk=async u=>{try{await set(rr('nact/'+n+'s/'+UID),u);(R.nights=R.nights||{})[n+'s']=u;SFX.tick();vib(30);R.vk=null;draw()}catch(e){toast('تعذّر الاختيار')}};
-      c2.append(el('h2',null,'👑🤐 شيخ المافيا: مين بدك تسكّت بكرا؟'),el('div','mu','اللي بتختاره ما بيحكي ولا بيكتب ولا بيبرّر بالنهار الجاي، بس بيقدر يصوّت. فيك تسكّت حالك أو مافيا ثاني للتمويه.'));
+      c2.append(el('h2',null,'👑🤐 زعيم المافيا: مين بدك تسكّت بكرا؟'),el('div','mu','اللي بتختاره ما بيحكي ولا بيكتب ولا بيبرّر بالنهار الجاي، بس بيقدر يصوّت. فيك تسكّت حالك أو مافيا ثاني للتمويه.'));
       const gr=el('div','grid');al.forEach(u=>gr.append(plTile(u,{pick:spk,sel:sm===u})));c2.append(gr,btn('🙅 ما بدي أسكّت حدا',()=>spk('-'),'btn ghost'));
       if(sm)c2.append(el('p','mu c','✓ '+(sm==='-'?'ما رح تسكّت حدا':'رح تسكّت '+pname(sm))));
       return [box,c2,myRoleCard()]}
@@ -416,6 +416,7 @@ function watchMatesNight(n){
 function vMorning(){
   const g=G(),c=el('div','card c');
   if(g.kill){const d=(g.dead||{})[g.kill];c.append(el('div','role','💀'),el('div','ann','للأسف، المافيا قتلت '+pname(g.kill)+(d&&d.r?' — كان '+ROLE[d.r].e+' '+ROLE[d.r].n:'')))}
+  else if(g.sv)c.append(el('div','role','🩺'),el('div','ann','🔪 المافيا حاولت تغتال حدا الليلة… بس 🩺 الطبيب حماه حماية صحيحة! ما حدا مات 🙏'));
   else c.append(el('div','role','🌅'),el('div','ann','صباح الخير! ما حدا مات الليلة 🙏'));
   const out=[c];
   const pv=R.priv||{},r=pv['r'+g.n];if(R.myRole==='k'&&r)out.push(el('div','card c','🕵️ نتيجة تحقيقك: '+pname(r.t)+(r.m?' 🔪 مافيا!':' ✅ مش مافيا')));
@@ -428,7 +429,7 @@ function vDay(){
   const g=G(),sp=g.spk,c=el('div','card c');const sl=Object.keys(g.sil||{}).filter(u=>alive().includes(u));
   if(!g.df&&sl.length)c.append(el('div','mu','🤐 مسكّتين اليوم: '+sl.map(pname).join('، ')));
   if(g.df)c.append(el('div','tag',g.tie?'⚖️ التصويت تعادل بين: '+(g.tie||[]).map(pname).join(' · ')+' — كل واحد معه دقيقة تبرير، وبعدين التصويت بيتقفل عليهم':'⚖️ التصويت طلع على '+pname(sp)+' — معه دقيقة يبرّر، وبعدين إعادة تصويت'));
-  if(!g.df&&silenced(UID))c.append(el('div','tag','🤐 شيخ المافيا سكّتك اليوم: ما بتحكي ولا بتكتب، بس بتقدر تصوّت'));
+  if(!g.df&&silenced(UID))c.append(el('div','tag','🤐 زعيم المافيا سكّتك اليوم: ما بتحكي ولا بتكتب، بس بتقدر تصوّت'));
   if(sp===UID){c.append(el('div','role','🎤'),el('div','big',g.df?'دافع عن حالك!':'دورك تحكي!'),el('p','mu',g.df?'معك دقيقة تقنعهم إنك مش مافيا.':'دافع عن حالك أو اتّهم حدا.'),btn(g.df?'✓ خلصت تبريري':'✓ خلصت كلامي',async()=>{AU.doneK=HK(g);auStop();try{await set(rr('nact/sp'+VK(g)+'/'+UID),SPD(g))}catch(e){}}),(()=>{const d=el('div','mu c');d.id='hcnt';return d})())}
   else c.append(el('div','mu',g.df?'⚖️ هلأ بيبرّر':'🗣️ هلأ دور'),el('div','big',pname(sp)+(g.df?' بيبرّر':' يحكي')),el('p','mu',g.df?'اسمعوا تبريره منيح، بعدين بتصوّتوا من جديد.':'اسمعوه، وبعد ما يخلص الكل بيحكي بدوره.'));
   if(sp&&sp!==UID&&amAlive()&&!isNar()&&!g.pb){const mk=v=>async()=>{try{await set(rr('hear/'+HK(g)+'/'+UID),v);SFX.tick();vib(20)}catch(e){toast('تعذّر')}};
@@ -525,9 +526,9 @@ async function hostTick(){
   if(g.ph==='end')return;
   R.busy=true;
   try{
-    if(g.ph==='roles'&&due)await goNight(g,g.n);
+    if(g.ph==='roles'&&due)await goDay(g,1);
     else if(g.ph==='night'){if(due||await nightDone(g))await resolveNight(g)}
-    else if(g.ph==='morning'&&due){if(g.win)await finish(g);else await goDay(g)}
+    else if(g.ph==='morning'&&due){if(g.win)await finish(g);else await goDay(g,(g.n||1)+1)}
     else if(g.ph==='day'){const sp=g.spk,P=R.players||{};
       if(g.pb){let go=due;if(!go){const hv=(await get(rr('hear/'+HK(g)))).val()||{},dn=(await get(rr('hear/'+HK(g)+'d'))).val()||{};go=Object.keys(hv).filter(u=>hv[u]===false&&alive().includes(u)&&u!==sp&&!(P[u]&&P[u].on===false)).every(u=>dn[u])}if(go)await nextSpeaker(g)}
       else{let skip=due||(sp&&P[sp]&&P[sp].on===false&&now>(g.ss||0)+3000);if(!skip&&sp){const v=(await get(rr('nact/sp'+VK(g)+'/'+sp))).val();skip=v===SPD(g)}
@@ -535,11 +536,11 @@ async function hostTick(){
           if(deaf.length){const sl=g.df?DEF_MS:(R.meta.st||30)*1000,el2=Math.min(sl,Math.max(3000,now-(g.ss||now)));await update(rr('game'),{pb:1,end:now+el2+PB_EXTRA+2500})}
           else await nextSpeaker(g)}}}
     else if(g.ph==='vote'){if(due||await allVoted(g))await resolveVote(g)}
-    else if(g.ph==='result'&&due){if(g.win)await finish(g);else await goNight(g,g.n+1)}
+    else if(g.ph==='result'&&due){if(g.win)await finish(g);else await goNight(g,g.n)}
   }catch(e){console.error(e)}
   R.busy=false;
 }
-async function goNight(g,n){try{await update(rr(),{rtc:null,vm:null,hear:null})}catch(e){}await update(rr('game'),{pb:null,ph:'night',n,end:sNow()+NIGHT_MS,kill:null,out:null,vt:null,spk:null,ord:null,si:null,vr:null,tie:null,drw:null,df:null,lk:null,jd:null,sil:null,rd:null})}
+async function goNight(g,n){try{await update(rr(),{rtc:null,vm:null,hear:null})}catch(e){}await update(rr('game'),{pb:null,ph:'night',n,end:sNow()+NIGHT_MS,kill:null,sv:null,out:null,vt:null,spk:null,ord:null,si:null,vr:null,tie:null,drw:null,df:null,lk:null,jd:null,sil:null,rd:null})}
 async function nightDone(g){
   const roles=await loadRoles(),al=alive(),acts=(await get(rr('nact/'+g.n))).val()||{};
   if(!al.filter(u=>roles[u]&&roles[u]!=='c').every(u=>acts[u]))return false;
@@ -549,7 +550,10 @@ async function nightDone(g){
 async function resolveNight(g){
   const roles=await loadRoles(),al=alive(),acts=(await get(rr('nact/'+g.n))).val()||{},H=await hs(),st=H.st||{};
   const cnt={};al.filter(u=>roles[u]==='m').forEach(u=>{const t=acts[u];if(t&&al.includes(t)&&roles[t]!=='m')cnt[t]=(cnt[t]||0)+1});
-  const mx=Math.max(0,...Object.values(cnt)),top=Object.keys(cnt).filter(u=>cnt[u]===mx&&mx>0),target=top.length?top[Math.floor(Math.random()*top.length)]:null;
+  const mx=Math.max(0,...Object.values(cnt)),top=Object.keys(cnt).filter(u=>cnt[u]===mx&&mx>0),rnd=a=>a[Math.floor(Math.random()*a.length)];
+  // تعادل: صوت الزعيم بيقدّم، وإذا ما في زعيم قرعة بين المتعادلين؛ وإذا ما حدا اختار: اغتيال عشوائي
+  let target=null,kr=null;if(top.length===1)target=top[0];else if(top.length>1){const skp=H.sk&&al.includes(H.sk)?acts[H.sk]:null;if(skp&&top.includes(skp)){target=skp;kr='sk'}else{target=rnd(top);kr='tie'}}
+  else{const pool=al.filter(u=>roles[u]!=='m');if(pool.length){target=rnd(pool);kr='rnd'}}
   const doc=al.find(u=>roles[u]==='d'),det=al.find(u=>roles[u]==='k'),upd={};
   let save=doc?acts[doc]:null;if(save&&(!al.includes(save)||save===H.dl||(save===doc&&H.ds)))save=null;
   if(doc){upd['hs/dl']=save||null;upd['priv/'+doc+'/dl']=save||null;if(save===doc){upd['hs/ds']=true;upd['priv/'+doc+'/ds']=true}}
@@ -557,16 +561,16 @@ async function resolveNight(g){
   if(target&&save===target&&doc){upd['hs/st/'+doc+'/s']=((st[doc]||{}).s||0)+1}
   if(det){const t=acts[det];if(t&&al.includes(t)&&t!==det){const isM=roles[t]==='m';upd['priv/'+det+'/r'+g.n]={t,m:isM};if(isM)upd['hs/st/'+det+'/f']=((st[det]||{}).f||0)+1}}
   const al2=Object.assign({},g.al);if(kill)al2[kill]=false;
-  upd['game/ph']='morning';upd['game/end']=sNow()+ANN_MS;upd['game/kill']=kill;upd['game/al']=al2;
+  upd['game/ph']='morning';upd['game/end']=sNow()+ANN_MS;upd['game/kill']=kill;upd['game/sv']=target&&!kill?true:null;upd['hs/kr/'+g.n]=kr;upd['game/al']=al2;
   if(kill){upd['game/dead/'+kill]={r:R.meta.rv?roles[kill]:null,by:'n',n:g.n};upd['hs/kc']=(H.kc||0)+1}
   upd['game/sil']=null;if(H.sk&&al.includes(H.sk)){let t=null;try{t=(await get(rr('nact/'+g.n+'s/'+H.sk))).val()}catch(e){}if(t&&t!=='-'&&al.includes(t)&&t!==kill)upd['game/sil']={[t]:true}}
   const w=winOf(al2,roles);upd['game/win']=w||null;
   await update(rr(),upd);
 }
-async function goDay(g){
+async function goDay(g,n){
   const P=R.players||{},ord=alive().filter(u=>!(g.sil||{})[u]).sort((a,b)=>((P[a]||{}).j||0)-((P[b]||{}).j||0));const s=(R.meta.st||30)*1000;
-  if(!ord.length){await update(rr('game'),{ph:'vote',vr:0,end:sNow()+VOTE_MS,spk:null,cs:sNow()});return}
-  await update(rr('game'),{ph:'day',ord,si:0,spk:ord[0]||null,end:sNow()+s,ss:sNow(),cs:sNow()});
+  if(!ord.length){await update(rr('game'),{ph:'vote',n,vr:0,end:sNow()+VOTE_MS,spk:null,cs:sNow()});return}
+  await update(rr('game'),{ph:'day',n,si:0,spk:ord[0]||null,end:sNow()+s,ss:sNow(),cs:sNow()});
 }
 async function nextSpeaker(g){
   const ord=g.ord||[],P=R.players||{};let i=(g.si||0)+1;
