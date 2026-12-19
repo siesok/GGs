@@ -945,7 +945,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=21;
+const APPV=22;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2215,7 +2215,8 @@ function supervise(){
     if(qEnd(g)-sNow()<=0){endQ();return}
     const fx=g.fx||{},P=qpart(g),act=P.filter(u=>R.players[u]&&R.players[u].on!==false&&!(fx.rest&&fx.rest[u]));
     if(act.length&&act.every(u=>R.sv&&R.sv[u])){endQ();return}
-    const c=R.curQ;if(c&&c.qk===g.gid+'_'+g.qi)Object.entries(c.gs).forEach(([id,v])=>{if(R.vd[id]===undefined)judge(id,v,g,c.q,c.qk,P)});
+    const c=R.curQ;
+    if(isQuick()&&act.length&&c&&c.qk===g.gid+'_'+g.qi){const wr=new Set(Object.entries(c.gs).filter(([id])=>R.vd[id]===false).map(([,v])=>v.u));if(act.every(u=>(R.sv&&R.sv[u])||wr.has(u))){endQ();return}}if(c&&c.qk===g.gid+'_'+g.qi)Object.entries(c.gs).forEach(([id,v])=>{if(R.vd[id]===undefined)judge(id,v,g,c.q,c.qk,P)});
   }else if(typeof g.resAt==='number'){
     applyNow();const now=sNow();if(now-brk(g)<7000)return;if(typeof g.rx==='number'&&now<g.rx+600)return;
     if([...Object.values(R.acts||{}),...Object.values(R.acts2||{})].some(a=>a&&TARGETED.has(a.c)&&!a.tg&&typeof a.t==='number'&&now<a.t+(TWO.has(a.c)?8600:5600)))return;
