@@ -190,6 +190,15 @@
         },
         "hs": {
           ".read": "root.child('rooms/'+$r+'/meta/host').val() === auth.uid"
+        },
+        "hear": {
+          ".read": "auth != null",
+          "$k": {
+            "$u": {
+              ".write": "auth != null && auth.uid === $u && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
+              ".validate": "newData.isBoolean()"
+            }
+          }
         }
       }
     },
