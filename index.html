@@ -273,7 +273,15 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .regc ul{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;text-align:start}
 .tile.due{animation:whlglow 1.4s infinite}
 @keyframes whlglow{50%{box-shadow:0 0 22px #facc15}}
-.pill.shp{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:800;animation:shp 2s infinite}@keyframes shp{50%{box-shadow:0 0 14px #38bdf8}}
+.pill.shp{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:800;animation:shp 2s infinite}
+.pill.tmr{background:#ef4444;color:#fff;font-weight:800}.pill.tmb{background:#3b82f6;color:#fff;font-weight:800}
+.warfx{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;flex-direction:column;overflow:hidden}
+.warfx .wr,.warfx .wb{flex:0 0 50%;transition:flex-basis .3s ease-in-out;display:flex;align-items:center;justify-content:center;font-size:58px}
+.warfx .wr{background:linear-gradient(180deg,#7f1d1d,#ef4444)}.warfx .wb{background:linear-gradient(0deg,#1e3a8a,#3b82f6)}
+.warfx .wl{position:absolute;left:0;right:0;height:6px;top:50%;margin-top:-3px;background:#fff;box-shadow:0 0 24px #fff,0 0 60px #fde68a;transition:top .3s ease-in-out,opacity .3s}
+.warfx .wt{position:absolute;left:6%;right:6%;top:50%;transform:translateY(-50%) scale(.5);opacity:0;text-align:center;color:#fff;font-weight:900;font-size:30px;line-height:1.35;text-shadow:0 3px 18px #000a;transition:all .4s}
+.warfx.done .wt{opacity:1;transform:translateY(-50%) scale(1)}.warfx .ws{display:block;font-size:15px;font-weight:700;margin-top:10px}
+.warfx.lg .wr,.warfx.lg .wb{animation:shp .5s infinite}@keyframes shp{50%{box-shadow:0 0 14px #38bdf8}}
 .fxb.cin{animation:cin .5s ease-out}@keyframes cin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
@@ -752,7 +760,7 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 إنت بالخطر! ركّز 🔥|You are in danger! Focus 🔥
 المهددون: |At risk: 
 ⚔️ حرب|⚔️ War
-فريقان أحمر وأزرق. بكل سؤال الفريق اللي مجموع نقاط لاعبيه أعلى بياخد نقطة، والفريق الأكثر نقاطاً بيفوز.|Two teams, red and blue. Each question the team with the higher total points scores a point, and the team with the most points wins.
+فريقان أحمر وأزرق. بكل سؤال الفريق اللي معدّل نقاط لاعبيه أعلى بياخد نقطة (المعدّل = مجموع نقاط الفريق ÷ عدد لاعبيه)، وإذا تساوى المعدّل بياخدها الأسرع بمعدّل وقت الإجابة. الفريق الأكثر نقاطاً بيفوز.|Two teams, red and blue. Each question the team with the higher average points per player scores a point (average = team points ÷ team size); if the averages tie, the faster team by average answer time takes it. The team with the most points wins.
 ⚔️ اختر فريقك|⚔️ Choose your team
 الأحمر|Red
 الأزرق|Blue
@@ -763,6 +771,17 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 نقاط الفرق: |Team points: 
 هو الفائز!|wins!
 مجموع النقاط: |Total points: 
+ث|s
+معدّل النقاط للاعب: |Average points per player: 
+مين أخذ نقطة هالسؤال؟ 🤔|Who took this question's point? 🤔
+كسب النقطة!|took the point!
+تعادل أسطوري!|Legendary tie!
++100 لكل لاعب ونقطة لكل فريق|+100 for every player and a point for each team
+تعادل أسطوري! +100 لكل لاعب ونقطة لكل فريق|Legendary tie! +100 for every player and a point for each team
+معدّل النقاط: |Average points: 
+الوقت: |Time: 
+معدّل النقاط للاعب بهالسؤال|Average points per player this question
+تعادل بالمعدّل، وكسبها الأسرع: معدّل الوقت |Averages tied, the faster team took it: average time 
 `.split('\n').map(l=>{const i=l.lastIndexOf('|');return [l.slice(0,i).replace(/§NL§/g,'\n'),l.slice(i+1).replace(/§NL§/g,'\n')]}).sort((a,b)=>b[0].length-a[0].length);
 function tr(s){if(LANG!=='en'||typeof s!=='string')return s;for(const [a,e] of DICT){if(s.includes(a))s=s.split(a).join(e)}return s}
 let PREFS={th:'auto',lg:'ar',inv:false,fun:true};
@@ -797,6 +816,32 @@ function popAt(elm,t,up,big){
 function shakeEl(e){if(!e)return;e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');setTimeout(()=>e.classList.remove('shk'),600)}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const FXC={steal:['#ef4444','🕵️','steal',[60,40,160]],grab:['#dc2626','🦹','grab',[120,50,120,50,200]],quake:['#f97316','🌋','quake',[90,60,140,60,220]],gift:['#22c55e','🎁','gift',[40,40,80]],match:['#3b82f6','🤝','match',[80,50,80]],split:['#eab308','⚖️','split',[60,60,60,60,120]],zero:['#a855f7','🔄','zero',[200,80,200]],shield:['#38bdf8','🛡️','shield',[50,40,50]],phil:['#10b981','🤲','gift',[40,40,80]],swap:['#06b6d4','🔀','swap',[70,50,70,50,70]],trap:['#f59e0b','🪤','trap',[30,30,30]],trapd:['#f59e0b','🪤','trap',[200,60,200]],flip:['#ec4899','🙃','flip',[60,60,120]],blur:['#64748b','😵','blur',[100,50,100]],more:['#8b5cf6','➕','more',[40,40,40,40,120]],drain:['#b91c1c','🩸','drain',[150,50,150,50,150]],carry:['#0ea5e9','🚌','carry',[40,60,40]],blk:['#38bdf8','🛡️','shield',[50,40,50]]};
+function warCard(g){
+  const q=g.war.q,wc=el('div','card msg '+(q&&q.w&&q.w===teamOf(g,UID)?'up':q&&q.w?'down':'same'));
+  if(q){wc.append(el('div','mu c',tr('معدّل النقاط للاعب بهالسؤال')),el('div','mt','⚔️ '+TEAM.r[0]+' '+q.r+'  —  '+q.b+' '+TEAM.b[0]),el('div','mt',q.w?(TEAM[q.w][0]+' '+tr('الفريق')+' '+tr(TEAM[q.w][1])+' '+tr('كسب نقطة!')):q.lg?'⚡ '+tr('تعادل أسطوري! +100 لكل لاعب ونقطة لكل فريق'):tr('تعادل بين الفريقين')));
+    if(q.sp)wc.append(el('div','mu c','⏱️ '+tr('تعادل بالمعدّل، وكسبها الأسرع: معدّل الوقت ')+TEAM.r[0]+' '+(q.tr/1000).toFixed(1)+tr('ث')+' · '+TEAM.b[0]+' '+(q.tb/1000).toFixed(1)+tr('ث')))}
+  wc.append(el('div','mu c',tr('نقاط الفرق: ')+TEAM.r[0]+' '+(g.war.r||0)+' · '+TEAM.b[0]+' '+(g.war.b||0)));return wc;
+}
+function warFx(q,my,done){
+  if(!document.body){done();return}
+  const d=document.createElement('div');d.className='warfx';const mk=(c,t)=>{const x=document.createElement('div');x.className=c;if(t)x.textContent=t;return x};
+  const r=mk('wr','🔴'),b=mk('wb','🔵'),l=mk('wl'),t=mk('wt');d.append(r,b,l,t);document.body.append(d);
+  const put=x=>{r.style.flexBasis=x+'%';b.style.flexBasis=(100-x)+'%';l.style.top=x+'%'};put(50);
+  const seq=[42,60,36,57,45,64,33,58,46,54,49];let i=0;
+  const iv=setInterval(()=>{put(seq[i]);sfx(i%2?'tick':'tick2');vib(20);i++;if(i>=seq.length){clearInterval(iv);fin()}},270);
+  function fin(){
+    l.style.opacity=0;r.textContent=b.textContent='';if(q.w)put(q.w==='r'?100:0);else{put(50);d.classList.add('lg')}
+    setTimeout(()=>{
+      const ws=document.createElement('span');ws.className='ws';
+      ws.textContent=tr('معدّل النقاط: ')+'🔴 '+q.r+' · 🔵 '+q.b+(q.sp||q.lg?' — ⏱️ '+tr('الوقت: ')+'🔴 '+(q.tr/1000).toFixed(1)+tr('ث')+' · 🔵 '+(q.tb/1000).toFixed(1)+tr('ث'):'');
+      t.textContent=q.w?(TEAM[q.w][0]+' '+tr('الفريق')+' '+tr(TEAM[q.w][1])+' '+tr('كسب النقطة!')):'⚡ '+tr('تعادل أسطوري!')+' ⚡';
+      if(q.lg){const x=document.createElement('span');x.className='ws';x.textContent=tr('+100 لكل لاعب ونقطة لكل فريق');t.append(x)}
+      t.append(ws);d.classList.add('done');
+      if(q.lg||q.w===my){sfx('win');confetti(q.lg?80:50);vib([60,40,60,40,120])}else{sfx('lose');vib(250)}
+    },350);
+    setTimeout(()=>{d.style.transition='opacity .4s';d.style.opacity='0';setTimeout(()=>{d.remove();done()},420)},2400);
+  }
+}
 function boom(k){
   const f=FXC[k]||['#a855f7',(CARDS[k]&&CARDS[k].e)||'✨','card',[40,30,40]],now=Date.now(),at=Math.max(now,R.boomAt||0);R.boomAt=at+1500;
   setTimeout(()=>{if(!document.body)return;const d=document.createElement('div');d.className='flash';d.style.setProperty('--fc',f[0]+'cc');const b=document.createElement('b');b.textContent=f[1];const an={flip:'flip',swap:'swap',drain:'drain',trap:'trap',trapd:'trap',blur:'blur',more:'more',carry:'carry',quake:'quake',steal:'steal',grab:'steal',shield:'shield',blk:'shield',zero:'zero'}[k];if(an)b.className='a-'+an;
@@ -821,7 +866,7 @@ function scoreWatch(){
 let SEVN=0;
 function sevPut(upd,list){const b=Date.now()*100+(SEVN++%100);list.forEach(([u,d,k])=>{if(d)upd['game/sev/'+push(rr('game/sev')).key]={u:u,d:Math.round(d),k:k,b:b}});return b}
 const CARDT=3800;
-const sevLbl=k=>({q:'✓ جواب صح',wrong:'✗ إجابة غلط',dbl:'💰 دبلها',bon:'🎁 مكافأة',stk:'🔥 ستريك',tb:'⚔️ سؤال فاصل'}[k]||(CARDS[k]?CARDS[k].e+' '+CARDS[k].n:''));
+const sevLbl=k=>({q:'✓ جواب صح',wrong:'✗ إجابة غلط',dbl:'💰 دبلها',bon:'🎁 مكافأة',stk:'🔥 ستريك',tb:'⚔️ سؤال فاصل',lg:'⚡ تعادل أسطوري'}[k]||(CARDS[k]?CARDS[k].e+' '+CARDS[k].n:''));
 function showSev(){
   const g=R.game;if(!g)return;const sv=g.sev||{};
   if(!R.sevSeen){R.sevSeen={};Object.keys(sv).forEach(k=>{R.sevSeen[k]=1});return}
@@ -890,7 +935,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=16;
+const APPV=18;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2185,7 +2230,7 @@ function drawQ(){
   {const sq=(g.sh||{})[UID];if(typeof sq==='number'&&sq>=qi&&!spec){const sp=el('span','pill shp','🛡️ '+tr('محمي')+' · '+(sq-qi+1));head.append(sp)}}
   head.append(ring);
   const card=el('div','card');
-  {const tm=g.war?teamOf(g,UID):'';if(tm){card.style.borderColor=TEAM[tm][2];card.style.boxShadow='0 0 0 2px '+TEAM[tm][2]+'66,0 8px 30px -12px '+TEAM[tm][2]}}
+  {const tm=g.war?teamOf(g,UID):'';if(tm)head.insertBefore(el('span','pill tm'+tm,TEAM[tm][0]+' '+tr(TEAM[tm][1])),ring)}
   const qEl=el('div','q',qText(q)),picEl=q.img?el('div','pic',q.img):null;
   if(blurS&&!spec){const orig=qEl.textContent,sh=w=>{const a=[...w];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.join('')};
     qEl.textContent=orig.split(' ').map(sh).join(' ');qEl.classList.add('blr');if(picEl)picEl.classList.add('blr');
@@ -2293,9 +2338,11 @@ async function endQ(){
     const isDud=(o.length===0&&(g.duds||0)<4);
     upd['game/dud']=isDud?true:null;
     if(g.war&&!isDud){
-      let sr=0,sb=0;Object.entries(last).forEach(([u,p])=>{const t=g.war.tm[u];if(t==='r')sr+=p;else if(t==='b')sb+=p});
-      const w=sr>sb?'r':sb>sr?'b':'';
-      upd['game/war/q']={r:sr,b:sb,w};if(w)upd['game/war/'+w]=((g.war[w])||0)+1;
+      const W=g.war,full=(g.secs||20)*1000,tav=t=>{const m=Object.keys(W.tm).filter(u=>W.tm[u]===t&&R.players[u]&&R.players[u].on!==false);if(!m.length)return [0,full];let p=0,ms=0;m.forEach(u=>{p+=last[u]||0;ms+=typeof sol[u]==='number'?Math.min(full,Math.max(0,sol[u]-showAtFor(g,u))):full});return [Math.round(p/m.length),Math.round(ms/m.length)]};
+      const [ar,tr_]=tav('r'),[ab,tb]=tav('b'),r1=Math.round(tr_/100),b1=Math.round(tb/100),w=ar>ab?'r':ab>ar?'b':r1<b1?'r':b1<r1?'b':'',lg=!w?1:null;
+      upd['game/war/q']={r:ar,b:ab,tr:tr_,tb,w,sp:(w&&ar===ab)?1:null,lg};if(w)upd['game/war/'+w]=((W[w])||0)+1;if(lg){upd['game/war/r']=(W.r||0)+1;upd['game/war/b']=(W.b||0)+1}
+      upd['game/rx']=sNow()+10500;
+      upd['game/war/ts']={r:((W.ts&&W.ts.r)||0)+tr_,b:((W.ts&&W.ts.b)||0)+tb};
     }else if(g.war)upd['game/war/q']=null;
     if(g.elim){
       const E=g.elim,gp=Object.assign({},E.gp||{});
@@ -2316,6 +2363,7 @@ async function nextQ(){
   try{
     if(!(await lockIt(key+'n')))return;
     const dud=!!g.dud,E=g.elim;let eu={};
+    if(g.war&&g.war.q&&g.war.q.lg&&!dud){const lu={},dl=[];Object.keys(g.war.tm||{}).forEach(u=>{const p=R.players[u];if(p&&p.on!==false){lu['players/'+u+'/score']=(p.score||0)+100;dl.push([u,100,'lg'])}});sevPut(lu,dl);await update(rr(),lu).catch(()=>{})}
     if(E&&!dud){
       const ann=(E.ann&&E.ann.u)||[],rb=E.ann&&E.ann.r;
       if(ann.length||rb){
@@ -2394,10 +2442,14 @@ function drawResult(){
     setTimeout(()=>{confetti(60);sfx('win')},120);
   }
   if(g.war){
-    const q=g.war.q,wc=el('div','card msg '+(q&&q.w&&q.w===teamOf(g,UID)?'up':q&&q.w?'down':'same'));
-    if(q)wc.append(el('div','mt','⚔️ '+TEAM.r[0]+' '+q.r+'  —  '+q.b+' '+TEAM.b[0]),el('div','mt',q.w?(TEAM[q.w][0]+' '+tr('الفريق')+' '+tr(TEAM[q.w][1])+' '+tr('كسب نقطة!')):tr('تعادل بين الفريقين')));
-    wc.append(el('div','mu c',tr('نقاط الفرق: ')+TEAM.r[0]+' '+(g.war.r||0)+' · '+TEAM.b[0]+' '+(g.war.b||0)));items.push(wc);
-    if(q&&q.w&&q.w===teamOf(g,UID)){setTimeout(()=>{confetti(20);sfx('ping')},200)}
+    const q0=g.war.q,wk=g.gid+'_'+g.qi;
+    if(q0&&R.warDone!==wk){
+      const pc=el('div','card msg same'),dr=(q0.w==='r'||q0.lg)?1:0,db=(q0.w==='b'||q0.lg)?1:0;R.warPc=pc;
+      pc.append(el('div','mt','⚔️ '+tr('مين أخذ نقطة هالسؤال؟ 🤔')),el('div','mu c',tr('نقاط الفرق: ')+TEAM.r[0]+' '+((g.war.r||0)-dr)+' · '+TEAM.b[0]+' '+((g.war.b||0)-db)));items.push(pc);
+      if(R.warAnim!==wk){R.warAnim=wk;const dl=(typeof g.resAt==='number'?g.resAt:sNow())+3000-sNow();
+        const fin=()=>{R.warDone=wk;const G=R.game;if(R.warPc&&R.warPc.isConnected&&G&&G.war&&G.gid+'_'+G.qi===wk)R.warPc.replaceWith(warCard(G))};
+        if(dl<-3500)setTimeout(fin,0);else setTimeout(()=>warFx(q0,teamOf(g,UID),fin),Math.max(0,dl))}
+    }else items.push(warCard(g));
   }
   if(g.elim&&!g.tb){
     const E=g.elim,ann=(E.ann&&E.ann.u)||[],nm=u=>(R.players[u]?R.players[u].name:'?'),sc=u=>(R.players[u]&&R.players[u].score)||0;
@@ -2478,10 +2530,11 @@ function drawFinal(){
     items.push(el('h1',null,'🏅 المتأهلون للنهائي'),el('p','c',q2.map(x=>x[1].name).join(' و ')),boardRows(false));
     items.push(host?btn('ابدأ النهائي ▶️',()=>launch({part:q2.map(x=>x[0]),kind:'playoff',stage:2,n:5})):el('p','mu c','بانتظار المضيف لبدء النهائي…'));
   }else if(g.war){
-    const W=g.war;let sr=0,sb=0;ps.forEach(([u,p])=>{const t=teamOf(g,u);if(t==='r')sr+=p.score||0;else if(t==='b')sb+=p.score||0});
-    const wt=(W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':'';
+    const W=g.war;let sr=0,sb=0,nr=0,nb=0;ps.forEach(([u,p])=>{const t=teamOf(g,u);if(t==='r'){sr+=p.score||0;nr++}else if(t==='b'){sb+=p.score||0;nb++}});
+    sr=nr?Math.round(sr/nr):0;sb=nb?Math.round(sb/nb):0;const tr_=(W.ts&&W.ts.r)||0,tb=(W.ts&&W.ts.b)||0;
+    const wt=(W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':tr_&&tb&&tr_<tb?'r':tr_&&tb&&tb<tr_?'b':'';
     const w=el('div','win');w.append(el('span',null,'🏆'),document.createTextNode(wt?(tr('الفريق ')+tr(TEAM[wt][1])+' '+TEAM[wt][0]+' '+tr('هو الفائز!')):tr('تعادل بين الفريقين')));
-    const sc=el('div','card c');sc.append(el('h2',null,TEAM.r[0]+' '+(W.r||0)+'  —  '+(W.b||0)+' '+TEAM.b[0]),el('div','mu',tr('مجموع النقاط: ')+TEAM.r[0]+' '+sr+' · '+TEAM.b[0]+' '+sb));
+    const sc=el('div','card c');sc.append(el('h2',null,TEAM.r[0]+' '+(W.r||0)+'  —  '+(W.b||0)+' '+TEAM.b[0]),el('div','mu',tr('معدّل النقاط للاعب: ')+TEAM.r[0]+' '+sr+' · '+TEAM.b[0]+' '+sb));
     items.push(w,sc,boardRows(false));if(wt&&wt===teamOf(g,UID)){sfx('win');confetti(90)}else sfx('lose');
     if(host){const o=el('div','card opts');o.append(el('h2',null,'ماذا تريد الآن؟'),btn('🔁 إعادة بنفس الفئات',()=>launch({})),btn('🎲 إعادة بفئات جديدة',()=>{R.regame=true;ROOM={name:R.meta.name};setup()}));items.push(o)}else items.push(el('p','mu c','بانتظار قرار المضيف…'));
   }else{
