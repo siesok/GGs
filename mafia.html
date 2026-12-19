@@ -43,7 +43,7 @@ input{width:100%;padding:13px;border:1px solid var(--bd);border-radius:14px;back
 .pl.dead{opacity:.38;filter:grayscale(1)}
 .pl.sel{border-color:#facc15;box-shadow:0 0 0 3px rgba(250,204,21,.45)}
 .pl.spk{border-color:#facc15;box-shadow:0 0 22px rgba(250,204,21,.7);animation:pulse 1.2s infinite}
-.pl.off .nm::after{content:' 📴'}
+.pl.off{opacity:.55}.pl.off::after{content:'📴 مش متصل';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#555;color:#fff;border-radius:99px;font-size:.62rem;font-weight:800;padding:0 6px;white-space:nowrap}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .av{width:54px;height:54px;border-radius:50%;margin:0 auto 2px;display:grid;place-items:center;font-weight:800;font-size:1.25rem;overflow:hidden;background:#334155;color:#fff}
 .av img{width:100%;height:100%;object-fit:cover}
@@ -200,6 +200,8 @@ async function enter(id){
     else if(pr.on===false)await set(rr('players/'+UID+'/on'),true);
     if(pr||m.state==='lobby')onDisconnect(rr('players/'+UID+'/on')).set(false);
   }catch(e){console.error(e);toast('تعذّر الانضمام ['+((e&&e.code)||'خطأ')+']')}
+  // لما الاتصال يرجع (بعد ما الجوال يطلع من الصفحة أو يقطع النت) رجّع اللاعب «متصل»
+  R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
   sub('meta',v=>{R.meta=v;draw()});
   sub('hm',v=>{R.hm=v;try{hmSync()}catch(e){console.error(e)}hmPaint()});
@@ -357,7 +359,7 @@ function drawLobby(){
   const s=el('div','card');s.append(el('div','tags'));s.firstChild.append(el('span','tag',m.nar==='human'?'🎙️ راوي: '+pname(m.host):'🤖 راوي تلقائي'),el('span','tag','🗣️ '+m.st+' ث لكل لاعب'),el('span','tag',m.rv?'🔓 الدور ينكشف بالموت':'🔒 الأدوار سر لآخر اللعبة'));
   s.firstChild.append(el('span','tag',m.mic===false?'🙊 بدون ميكروفون':'🎙️ ميكروفون شغّال'));if(m.mic!==false)s.append(btn(AU.ok?'✅ الميكروفون جاهز':'🎙️ اسمح بالميكروفون (مرة وحدة)',async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());AU.ok=true;toast('✅ تمام! الميكروفون جاهز');drawLobby()}catch(e){toast('الجوال ما سمح بالميكروفون. افتح إعدادات المتصفح واسمح للموقع')}},'btn ghost'));
   const gr=el('div','grid');ids.forEach(u=>{const t=plTile(u,{mark:u===m.host?(m.nar==='human'?'🎙️':'👑'):''});gr.append(t)});
-  const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبين ('+play.length+')'),gr);
+  const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبين ('+play.length+(ids.length>play.length?' متصل من '+ids.length:'')+')'),gr);if(ids.some(u=>P[u].on===false))pc.append(el('div','mu c','اللي مكتوب عليه «📴 مش متصل» طلع من الصفحة أو انقطع عنده النت، وبيرجع لحاله أول ما يفتح الصفحة.'));
   const n=play.length,mf=mafN(n);
   const info=el('div','mu c',n>=5?'الأدوار: '+mf+' 🔪 مافيا · 1 🩺 طبيب · 1 🕵️ محقق · '+(n-mf-2)+' 👤 مواطن':'لازم 5 لاعبين على الأقل (باقي '+(5-n)+')');
   const parts=[el('h1',null,'🕵️ المافيا'),c,s,pc,info];
