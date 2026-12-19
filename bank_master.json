@@ -3342,7 +3342,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليانغتسي",
+    "المسيسيبي",
+    "الكونغو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0002",
@@ -3360,7 +3368,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإسكندرية",
+    "الأقصر",
+    "أسوان"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0003",
@@ -3378,7 +3394,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفريقيا",
+    "أمريكا الشمالية",
+    "أوروبا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0004",
@@ -3396,7 +3420,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كندا",
+    "الصين",
+    "أمريكا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0005",
@@ -3416,7 +3448,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كي 2",
+    "كانشينجونغا",
+    "لوتسي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0006",
@@ -3435,7 +3475,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصحراء العربية",
+    "صحراء كالاهاري",
+    "الصحراء الأسترالية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0007",
@@ -3454,7 +3502,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحر الأحمر",
+    "بحيرة طبريا",
+    "البحر المتوسط"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0008",
@@ -3473,7 +3529,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيلات",
+    "نويبع",
+    "ضبا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0009",
@@ -3492,7 +3556,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرات",
+    "شط العرب",
+    "الزاب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0010",
@@ -3510,7 +3582,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غينيا الجديدة",
+    "بورنيو",
+    "مدغشقر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0011",
@@ -3529,7 +3609,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوروبا",
+    "أمريكا الجنوبية",
+    "أستراليا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0012",
@@ -3549,7 +3637,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهادئ",
+    "الهندي",
+    "المتجمد الشمالي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0013",
@@ -3567,7 +3663,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جرش",
+    "أم قيس",
+    "مادبا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0014",
@@ -3585,7 +3689,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزرقاء",
+    "إربد",
+    "العقبة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0015",
@@ -3603,7 +3715,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البتراء",
+    "أم قيس",
+    "عجلون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0016",
@@ -3621,7 +3741,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العراق",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0017",
@@ -3639,7 +3767,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلجيكا",
+    "سويسرا",
+    "إيطاليا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0018",
@@ -3658,7 +3794,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدينة المنورة",
+    "جدة",
+    "الطائف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0019",
@@ -3677,7 +3821,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مكة",
+    "جدة",
+    "تبوك"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0020",
@@ -3696,7 +3848,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البوسفور",
+    "هرمز",
+    "باب المندب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0021",
@@ -3715,7 +3875,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قناة بنما",
+    "قناة كيل",
+    "قناة كورنث"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0022",
@@ -3734,7 +3902,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملاوي",
+    "تشاد",
+    "توركانا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0023",
@@ -3752,7 +3928,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "كوريا الجنوبية",
+    "تايلاند"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0024",
@@ -3770,7 +3954,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "كولومبيا",
+    "بيرو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0025",
@@ -3788,7 +3980,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إثيوبيا",
+    "مصر",
+    "الكونغو الديمقراطية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0026",
@@ -3806,7 +4006,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "تونس",
+    "موريتانيا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0027",
@@ -3825,7 +4033,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موناكو",
+    "سان مارينو",
+    "ناورو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0028",
@@ -3845,7 +4061,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خليج عمان",
+    "البحر الأحمر",
+    "خليج عدن"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0029",
@@ -3864,7 +4088,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آسيا",
+    "أوروبا",
+    "أنتاركتيكا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0030",
@@ -3882,7 +4114,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إسبانيا",
+    "فرنسا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "GEO-0031",
@@ -3906,7 +4146,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحيط الأطلسي",
+    "المحيط الهندي",
+    "المحيط المتجمد الجنوبي"
+   ],
+   "en": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Southern Ocean"
+   ]
+  }
  },
  {
   "id": "GEO-0032",
@@ -3929,7 +4181,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحيط المتجمد الجنوبي",
+    "المحيط الهندي",
+    "المحيط الأطلسي"
+   ],
+   "en": [
+    "Southern Ocean",
+    "Indian Ocean",
+    "Atlantic Ocean"
+   ]
+  }
  },
  {
   "id": "GEO-0033",
@@ -3952,7 +4216,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "6",
+    "8"
+   ],
+   "en": [
+    "5",
+    "6",
+    "8"
+   ]
+  }
  },
  {
   "id": "GEO-0034",
@@ -3972,7 +4248,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعودية",
+    "السودان",
+    "ليبيا"
+   ],
+   "en": [
+    "Saudi Arabia",
+    "Sudan",
+    "Libya"
+   ]
+  }
  },
  {
   "id": "GEO-0035",
@@ -3995,7 +4283,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بحيرة فيكتوريا",
+    "بحيرة هورون",
+    "بحيرة بايكال"
+   ],
+   "en": [
+    "Lake Victoria",
+    "Lake Huron",
+    "Lake Baikal"
+   ]
+  }
  },
  {
   "id": "GEO-0036",
@@ -4017,7 +4317,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بحيرة تنجانيقا",
+    "بحيرة سوبيريور",
+    "بحيرة فيكتوريا"
+   ],
+   "en": [
+    "Lake Tanganyika",
+    "Lake Superior",
+    "Lake Victoria"
+   ]
+  }
  },
  {
   "id": "GEO-0037",
@@ -4039,7 +4351,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خندق تونغا",
+    "خندق كوريل",
+    "خندق بورتوريكو"
+   ],
+   "en": [
+    "Tonga Trench",
+    "Kuril Trench",
+    "Puerto Rico Trench"
+   ]
+  }
  },
  {
   "id": "GEO-0038",
@@ -4061,7 +4385,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيمالايا",
+    "جبال الروكي",
+    "جبال الأطلس"
+   ],
+   "en": [
+    "Himalayas",
+    "Rockies",
+    "Atlas"
+   ]
+  }
  },
  {
   "id": "GEO-0039",
@@ -4084,7 +4420,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الألب",
+    "الكاربات",
+    "البلقان"
+   ],
+   "en": [
+    "Alps",
+    "Carpathians",
+    "Balkans"
+   ]
+  }
  },
  {
   "id": "GEO-0040",
@@ -4107,7 +4455,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبل كينيا",
+    "رونزوري",
+    "جبل ميرو"
+   ],
+   "en": [
+    "Mount Kenya",
+    "Rwenzori",
+    "Mount Meru"
+   ]
+  }
  },
  {
   "id": "GEO-0041",
@@ -4130,7 +4490,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماترهورن",
+    "مونت روزا",
+    "غروسغلوكنر"
+   ],
+   "en": [
+    "Matterhorn",
+    "Monte Rosa",
+    "Grossglockner"
+   ]
+  }
  },
  {
   "id": "GEO-0042",
@@ -4152,7 +4524,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البارانا",
+    "الأورينوكو",
+    "ريو دي لا بلاتا"
+   ],
+   "en": [
+    "Parana",
+    "Orinoco",
+    "Rio de la Plata"
+   ]
+  }
  },
  {
   "id": "GEO-0043",
@@ -4175,7 +4559,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدانوب",
+    "الراين",
+    "الدنيبر"
+   ],
+   "en": [
+    "Danube",
+    "Rhine",
+    "Dnieper"
+   ]
+  }
  },
  {
   "id": "GEO-0044",
@@ -4197,7 +4593,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللوار",
+    "الرون",
+    "الراين"
+   ],
+   "en": [
+    "Loire",
+    "Rhone",
+    "Rhine"
+   ]
+  }
  },
  {
   "id": "GEO-0045",
@@ -4219,7 +4627,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السين",
+    "السيفرن",
+    "الميرسي"
+   ],
+   "en": [
+    "Seine",
+    "Severn",
+    "Mersey"
+   ]
+  }
  },
  {
   "id": "GEO-0046",
@@ -4241,7 +4661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرات",
+    "دجلة",
+    "الأردن"
+   ],
+   "en": [
+    "Euphrates",
+    "Tigris",
+    "Jordan"
+   ]
+  }
  },
  {
   "id": "GEO-0047",
@@ -4264,7 +4696,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العاصي",
+    "الفرات",
+    "الليطاني"
+   ],
+   "en": [
+    "Orontes",
+    "Euphrates",
+    "Litani"
+   ]
+  }
  },
  {
   "id": "GEO-0048",
@@ -4287,7 +4731,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليرموك",
+    "الزرقاء",
+    "الليطاني"
+   ],
+   "en": [
+    "Yarmouk",
+    "Zarqa",
+    "Litani"
+   ]
+  }
  },
  {
   "id": "GEO-0049",
@@ -4309,7 +4765,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وادي موسى",
+    "وادي عربة",
+    "وادي الموجب"
+   ],
+   "en": [
+    "Wadi Musa",
+    "Wadi Araba",
+    "Wadi Mujib"
+   ]
+  }
  },
  {
   "id": "GEO-0050",
@@ -4331,7 +4799,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النفود الكبير",
+    "الدهناء",
+    "صحراء النقب"
+   ],
+   "en": [
+    "Great Nafud",
+    "Dahna",
+    "Negev"
+   ]
+  }
  },
  {
   "id": "GEO-0051",
@@ -4354,7 +4834,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تكلامكان",
+    "كاراكوم",
+    "ثار"
+   ],
+   "en": [
+    "Taklamakan",
+    "Karakum",
+    "Thar"
+   ]
+  }
  },
  {
   "id": "GEO-0052",
@@ -4375,7 +4867,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "الكويت",
+    "الإمارات"
+   ],
+   "en": [
+    "Qatar",
+    "Kuwait",
+    "UAE"
+   ]
+  }
  },
  {
   "id": "GEO-0053",
@@ -4398,7 +4902,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحيط الأطلسي",
+    "المحيط الهادئ",
+    "المحيط المتجمد الجنوبي"
+   ],
+   "en": [
+    "Atlantic Ocean",
+    "Pacific Ocean",
+    "Southern Ocean"
+   ]
+  }
  },
  {
   "id": "GEO-0054",
@@ -4420,7 +4936,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خليج عدن",
+    "البحر العربي",
+    "البحر المتوسط"
+   ],
+   "en": [
+    "Gulf of Aden",
+    "Arabian Sea",
+    "Mediterranean Sea"
+   ]
+  }
  },
  {
   "id": "GEO-0055",
@@ -4443,7 +4971,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحر الأحمر",
+    "البحر الأدرياتيكي",
+    "بحر إيجة"
+   ],
+   "en": [
+    "Red Sea",
+    "Adriatic Sea",
+    "Aegean Sea"
+   ]
+  }
  },
  {
   "id": "GEO-0056",
@@ -4463,7 +5003,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلغاريا",
+    "رومانيا",
+    "جورجيا"
+   ],
+   "en": [
+    "Bulgaria",
+    "Romania",
+    "Georgia"
+   ]
+  }
  },
  {
   "id": "GEO-0057",
@@ -4485,7 +5037,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قناة السويس",
+    "قناة كيل",
+    "قناة نيكاراغوا"
+   ],
+   "en": [
+    "Suez Canal",
+    "Kiel Canal",
+    "Nicaragua Canal"
+   ]
+  }
  },
  {
   "id": "GEO-0058",
@@ -4507,7 +5071,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدردنيل",
+    "جبل طارق",
+    "هرمز"
+   ],
+   "en": [
+    "Dardanelles",
+    "Gibraltar",
+    "Hormuz"
+   ]
+  }
  },
  {
   "id": "GEO-0059",
@@ -4529,7 +5105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باب المندب",
+    "مضيق ملقا",
+    "البوسفور"
+   ],
+   "en": [
+    "Bab el-Mandeb",
+    "Strait of Malacca",
+    "Bosphorus"
+   ]
+  }
  },
  {
   "id": "GEO-0060",
@@ -4551,7 +5139,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هرمز",
+    "جبل طارق",
+    "مضيق تيران"
+   ],
+   "en": [
+    "Hormuz",
+    "Gibraltar",
+    "Strait of Tiran"
+   ]
+  }
  },
  {
   "id": "GEO-0061",
@@ -4571,7 +5171,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "ليبيا",
+    "المغرب"
+   ],
+   "en": [
+    "Algeria",
+    "Libya",
+    "Morocco"
+   ]
+  }
  },
  {
   "id": "GEO-0062",
@@ -4592,7 +5204,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولومبيا",
+    "بيرو",
+    "بوليفيا"
+   ],
+   "en": [
+    "Colombia",
+    "Peru",
+    "Bolivia"
+   ]
+  }
  },
  {
   "id": "GEO-0063",
@@ -4614,7 +5238,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "إندونيسيا",
+    "باكستان"
+   ],
+   "en": [
+    "USA",
+    "Indonesia",
+    "Pakistan"
+   ]
+  }
  },
  {
   "id": "GEO-0064",
@@ -4634,7 +5270,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكونغو الديمقراطية",
+    "السودان",
+    "ليبيا"
+   ],
+   "en": [
+    "DR Congo",
+    "Sudan",
+    "Libya"
+   ]
+  }
  },
  {
   "id": "GEO-0065",
@@ -4654,7 +5302,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماليزيا",
+    "بروناي",
+    "الفلبين"
+   ],
+   "en": [
+    "Malaysia",
+    "Brunei",
+    "Philippines"
+   ]
+  }
  },
  {
   "id": "GEO-0066",
@@ -4674,7 +5334,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "المكسيك",
+    "غرينلاند"
+   ],
+   "en": [
+    "USA",
+    "Mexico",
+    "Greenland"
+   ]
+  }
  },
  {
   "id": "GEO-0067",
@@ -4695,7 +5367,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرتغال",
+    "المكسيك",
+    "الأرجنتين"
+   ],
+   "en": [
+    "Portugal",
+    "Mexico",
+    "Argentina"
+   ]
+  }
  },
  {
   "id": "GEO-0068",
@@ -4716,7 +5400,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "اليونان",
+    "إسبانيا"
+   ],
+   "en": [
+    "France",
+    "Greece",
+    "Spain"
+   ]
+  }
  },
  {
   "id": "GEO-0069",
@@ -4737,7 +5433,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوزيلندا",
+    "جنوب أفريقيا",
+    "إندونيسيا"
+   ],
+   "en": [
+    "New Zealand",
+    "South Africa",
+    "Indonesia"
+   ]
+  }
  },
  {
   "id": "GEO-0070",
@@ -4757,7 +5465,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السويد",
+    "الدنمارك",
+    "فنلندا"
+   ],
+   "en": [
+    "Sweden",
+    "Denmark",
+    "Finland"
+   ]
+  }
  },
  {
   "id": "GEO-0071",
@@ -4778,7 +5498,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأوروغواي",
+    "البرازيل",
+    "تشيلي"
+   ],
+   "en": [
+    "Uruguay",
+    "Brazil",
+    "Chile"
+   ]
+  }
  },
  {
   "id": "GEO-0072",
@@ -4798,7 +5530,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولومبيا",
+    "الأرجنتين",
+    "بيرو"
+   ],
+   "en": [
+    "Colombia",
+    "Argentina",
+    "Peru"
+   ]
+  }
  },
  {
   "id": "GEO-0073",
@@ -4820,7 +5564,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العراق",
+    "اليمن",
+    "عمان"
+   ],
+   "en": [
+    "Iraq",
+    "Yemen",
+    "Oman"
+   ]
+  }
  },
  {
   "id": "GEO-0074",
@@ -4841,7 +5597,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوريا",
+    "الكويت",
+    "لبنان"
+   ],
+   "en": [
+    "Syria",
+    "Kuwait",
+    "Lebanon"
+   ]
+  }
  },
  {
   "id": "GEO-0075",
@@ -4861,7 +5629,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغرب",
+    "مالي",
+    "السنغال"
+   ],
+   "en": [
+    "Morocco",
+    "Mali",
+    "Senegal"
+   ]
+  }
  },
  {
   "id": "GEO-0076",
@@ -4882,7 +5662,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليمن",
+    "الإمارات",
+    "قطر"
+   ],
+   "en": [
+    "Yemen",
+    "UAE",
+    "Qatar"
+   ]
+  }
  },
  {
   "id": "GEO-0077",
@@ -4902,7 +5694,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحرين",
+    "الكويت",
+    "الإمارات"
+   ],
+   "en": [
+    "Bahrain",
+    "Kuwait",
+    "UAE"
+   ]
+  }
  },
  {
   "id": "GEO-0078",
@@ -4926,7 +5730,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "البحرين",
+    "سلطنة عمان"
+   ],
+   "en": [
+    "Qatar",
+    "Bahrain",
+    "Oman"
+   ]
+  }
  },
  {
   "id": "GEO-0079",
@@ -4946,7 +5762,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جنوب السودان",
+    "إثيوبيا",
+    "تشاد"
+   ],
+   "en": [
+    "South Sudan",
+    "Ethiopia",
+    "Chad"
+   ]
+  }
  },
  {
   "id": "GEO-0080",
@@ -4966,7 +5794,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلطنة عمان",
+    "السعودية",
+    "الصومال"
+   ],
+   "en": [
+    "Oman",
+    "Saudi Arabia",
+    "Somalia"
+   ]
+  }
  },
  {
   "id": "GEO-0081",
@@ -4986,7 +5826,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونس",
+    "الجزائر",
+    "مصر"
+   ],
+   "en": [
+    "Tunisia",
+    "Algeria",
+    "Egypt"
+   ]
+  }
  },
  {
   "id": "GEO-0082",
@@ -5011,7 +5863,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أستراليا",
+    "اليابان",
+    "نيوزيلندا"
+   ],
+   "en": [
+    "Australia",
+    "Japan",
+    "New Zealand"
+   ]
+  }
  },
  {
   "id": "GEO-0083",
@@ -5035,7 +5899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "21",
+    "20",
+    "23"
+   ],
+   "en": [
+    "21",
+    "20",
+    "23"
+   ]
+  }
  },
  {
   "id": "GEO-0084",
@@ -5056,7 +5932,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا الشمالية",
+    "أفريقيا",
+    "أمريكا الوسطى"
+   ],
+   "en": [
+    "North America",
+    "Africa",
+    "Central America"
+   ]
+  }
  },
  {
   "id": "GEO-0085",
@@ -5078,7 +5966,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القطب الشمالي",
+    "غرينلاند",
+    "الدائرة القطبية"
+   ],
+   "en": [
+    "Arctic",
+    "Greenland",
+    "Arctic Circle"
+   ]
+  }
  },
  {
   "id": "GEO-0086",
@@ -5100,7 +6000,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بحيرة سوبيريور",
+    "بحر آرال",
+    "بحيرة فيكتوريا"
+   ],
+   "en": [
+    "Lake Superior",
+    "Aral Sea",
+    "Lake Victoria"
+   ]
+  }
  },
  {
   "id": "GEO-0087",
@@ -5122,7 +6034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبال الهيمالايا",
+    "خندق ماريانا",
+    "سلسلة هاواي"
+   ],
+   "en": [
+    "Himalayas",
+    "Mariana Trench",
+    "Hawaiian chain"
+   ]
+  }
  },
  {
   "id": "GEO-0088",
@@ -5144,7 +6068,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خط غرينتش",
+    "مدار السرطان",
+    "مدار الجدي"
+   ],
+   "en": [
+    "Prime Meridian",
+    "Tropic of Cancer",
+    "Tropic of Capricorn"
+   ]
+  }
  },
  {
   "id": "GEO-0089",
@@ -5169,7 +6105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خط الاستواء",
+    "خط التاريخ الدولي",
+    "مدار السرطان"
+   ],
+   "en": [
+    "Equator",
+    "International Date Line",
+    "Tropic of Cancer"
+   ]
+  }
  },
  {
   "id": "GEO-0090",
@@ -5192,7 +6140,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "8",
+    "2"
+   ],
+   "en": [
+    "6",
+    "8",
+    "2"
+   ]
+  }
  },
  {
   "id": "GEO-0091",
@@ -5214,7 +6174,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغرب",
+    "الشمال",
+    "الجنوب"
+   ],
+   "en": [
+    "west",
+    "north",
+    "south"
+   ]
+  }
  },
  {
   "id": "GEO-0092",
@@ -5236,7 +6208,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بحيرة طبريا",
+    "منخفض القطارة",
+    "وادي الموت"
+   ],
+   "en": [
+    "Sea of Galilee",
+    "Qattara Depression",
+    "Death Valley"
+   ]
+  }
  },
  {
   "id": "GEO-0093",
@@ -5258,7 +6242,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإمارات",
+    "سلطنة عمان",
+    "اليمن"
+   ],
+   "en": [
+    "UAE",
+    "Oman",
+    "Yemen"
+   ]
+  }
  },
  {
   "id": "GEO-0094",
@@ -5279,7 +6275,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنقرة",
+    "إزمير",
+    "بورصة"
+   ],
+   "en": [
+    "Ankara",
+    "Izmir",
+    "Bursa"
+   ]
+  }
  },
  {
   "id": "GEO-0095",
@@ -5299,7 +6307,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جدة",
+    "مكة",
+    "الدمام"
+   ],
+   "en": [
+    "Jeddah",
+    "Mecca",
+    "Dammam"
+   ]
+  }
  },
  {
   "id": "GEO-0096",
@@ -5319,7 +6339,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإسكندرية",
+    "بورسعيد",
+    "المنصورة"
+   ],
+   "en": [
+    "Alexandria",
+    "Port Said",
+    "Mansoura"
+   ]
+  }
  },
  {
   "id": "GEO-0097",
@@ -5341,7 +6373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوس أنجلوس",
+    "شيكاغو",
+    "ميامي"
+   ],
+   "en": [
+    "Los Angeles",
+    "Chicago",
+    "Miami"
+   ]
+  }
  },
  {
   "id": "GEO-0098",
@@ -5363,7 +6407,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلورنسا",
+    "ميلانو",
+    "نابولي"
+   ],
+   "en": [
+    "Florence",
+    "Milan",
+    "Naples"
+   ]
+  }
  },
  {
   "id": "GEO-0099",
@@ -5383,7 +6439,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليون",
+    "مرسيليا",
+    "نيس"
+   ],
+   "en": [
+    "Lyon",
+    "Marseille",
+    "Nice"
+   ]
+  }
  },
  {
   "id": "SCI-0001",
@@ -5401,7 +6469,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النيتروجين",
+    "الهيدروجين",
+    "ثاني أكسيد الكربون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0002",
@@ -5419,7 +6495,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزهرة",
+    "المشتري",
+    "عطارد"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0003",
@@ -5437,7 +6521,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "h2o2",
+    "co2",
+    "ho"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0004",
@@ -5457,7 +6549,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيدروجين",
+    "الهيليوم",
+    "الأرغون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0005",
@@ -5476,7 +6576,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "7",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0006",
@@ -5494,7 +6602,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزهرة",
+    "المريخ",
+    "الأرض"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0007",
@@ -5512,7 +6628,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشتري",
+    "المريخ",
+    "الزهرة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0008",
@@ -5530,7 +6654,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشمس",
+    "المريخ",
+    "الزهرة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0009",
@@ -5550,7 +6682,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "90",
+    "80",
+    "120"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0010",
@@ -5569,7 +6709,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "10",
+    "32"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0011",
@@ -5587,7 +6735,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرئتان",
+    "الكبد",
+    "الكلى"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0012",
@@ -5607,7 +6763,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "7"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0013",
@@ -5626,7 +6790,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "النخاع الشوكي",
+    "الأعصاب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0014",
@@ -5645,7 +6817,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيدروجين",
+    "الهيليوم",
+    "أول أكسيد الكربون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0015",
@@ -5664,7 +6844,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التكاثف",
+    "التسامي",
+    "الانصهار"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0016",
@@ -5682,7 +6870,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصوت",
+    "الصاروخ",
+    "الطائرة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0017",
@@ -5700,7 +6896,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغناطيسية",
+    "الاحتكاك",
+    "الطرد المركزي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0018",
@@ -5718,7 +6922,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "208",
+    "212",
+    "196"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0019",
@@ -5736,7 +6948,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرصاص",
+    "القصدير",
+    "الألمنيوم"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0020",
@@ -5754,7 +6974,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحاس",
+    "الفضة",
+    "الرصاص"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0021",
@@ -5772,7 +7000,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيليوم",
+    "الأكسجين",
+    "النيتروجين"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0022",
@@ -5790,7 +7026,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القمر",
+    "الشعرى",
+    "النجم القطبي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0023",
@@ -5809,7 +7053,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القرش",
+    "الأخطبوط",
+    "السلحفاة البحرية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0024",
@@ -5828,7 +7080,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكاروتين",
+    "الميلانين",
+    "السليلوز"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0025",
@@ -5846,7 +7106,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أورانوس",
+    "نبتون",
+    "الأرض"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0026",
@@ -5865,7 +7133,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخسوف",
+    "المحاق",
+    "الشفق"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0027",
@@ -5885,7 +7161,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "10",
+    "4"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0028",
@@ -5904,7 +7188,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البيضة",
+    "اليرقة",
+    "الحورية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0029",
@@ -5923,7 +7215,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البارومتر",
+    "الهيغرومتر",
+    "الأنيمومتر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0030",
@@ -5941,7 +7241,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "الأمعاء",
+    "الدماغ"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SCI-0031",
@@ -5961,7 +7269,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زحل",
+    "أورانوس",
+    "نبتون"
+   ],
+   "en": [
+    "Saturn",
+    "Uranus",
+    "Neptune"
+   ]
+  }
  },
  {
   "id": "SCI-0032",
@@ -5983,7 +7303,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "الزهرة",
+    "القمر"
+   ],
+   "en": [
+    "Mars",
+    "Venus",
+    "the Moon"
+   ]
+  }
  },
  {
   "id": "SCI-0033",
@@ -6005,7 +7337,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أندروميدا",
+    "المثلث",
+    "سحابة ماجلان"
+   ],
+   "en": [
+    "Andromeda",
+    "Triangulum",
+    "Magellanic Cloud"
+   ]
+  }
  },
  {
   "id": "SCI-0034",
@@ -6031,7 +7375,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنة",
+    "شهر",
+    "12 ساعة"
+   ],
+   "en": [
+    "a year",
+    "a month",
+    "12 hours"
+   ]
+  }
  },
  {
   "id": "SCI-0035",
@@ -6057,7 +7413,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شهر",
+    "أسبوع",
+    "يوم"
+   ],
+   "en": [
+    "a month",
+    "a week",
+    "a day"
+   ]
+  }
  },
  {
   "id": "SCI-0036",
@@ -6079,7 +7447,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأكسجين",
+    "الأرغون",
+    "ثاني أكسيد الكربون"
+   ],
+   "en": [
+    "oxygen",
+    "argon",
+    "carbon dioxide"
+   ]
+  }
  },
  {
   "id": "SCI-0037",
@@ -6100,7 +7480,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "co",
+    "o2",
+    "ch4"
+   ],
+   "en": [
+    "co",
+    "o2",
+    "ch4"
+   ]
+  }
  },
  {
   "id": "SCI-0038",
@@ -6122,7 +7514,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "kcl",
+    "naoh",
+    "caco3"
+   ],
+   "en": [
+    "kcl",
+    "naoh",
+    "caco3"
+   ]
+  }
  },
  {
   "id": "SCI-0039",
@@ -6145,7 +7549,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساق",
+    "الأوراق",
+    "الأزهار"
+   ],
+   "en": [
+    "stem",
+    "leaves",
+    "flowers"
+   ]
+  }
  },
  {
   "id": "SCI-0040",
@@ -6167,7 +7583,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التنفس الخلوي",
+    "التخمر",
+    "النتح"
+   ],
+   "en": [
+    "cellular respiration",
+    "fermentation",
+    "transpiration"
+   ]
+  }
  },
  {
   "id": "SCI-0041",
@@ -6191,7 +7619,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آكل اللحوم",
+    "آكل كل شيء",
+    "آكل الحشرات"
+   ],
+   "en": [
+    "carnivore",
+    "omnivore",
+    "insectivore"
+   ]
+  }
  },
  {
   "id": "SCI-0042",
@@ -6215,7 +7655,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آكل الأعشاب",
+    "آكل كل شيء",
+    "آكل الفواكه"
+   ],
+   "en": [
+    "herbivore",
+    "omnivore",
+    "frugivore"
+   ]
+  }
  },
  {
   "id": "SCI-0043",
@@ -6239,7 +7691,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آكل اللحوم",
+    "آكل الأعشاب",
+    "آكل الحشرات"
+   ],
+   "en": [
+    "carnivore",
+    "herbivore",
+    "insectivore"
+   ]
+  }
  },
  {
   "id": "SCI-0044",
@@ -6262,7 +7726,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "30",
+    "36"
+   ],
+   "en": [
+    "28",
+    "30",
+    "36"
+   ]
+  }
  },
  {
   "id": "SCI-0045",
@@ -6285,7 +7761,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "SCI-0046",
@@ -6309,7 +7797,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "الرئتان",
+    "المعدة"
+   ],
+   "en": [
+    "heart",
+    "lungs",
+    "stomach"
+   ]
+  }
  },
  {
   "id": "SCI-0047",
@@ -6333,7 +7833,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "القصبة الهوائية",
+    "الحجاب الحاجز"
+   ],
+   "en": [
+    "heart",
+    "trachea",
+    "diaphragm"
+   ]
+  }
  },
  {
   "id": "SCI-0048",
@@ -6358,7 +7870,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أ",
+    "سي",
+    "ب12"
+   ],
+   "en": [
+    "vitamin a",
+    "vitamin c",
+    "vitamin b12"
+   ]
+  }
  },
  {
   "id": "SCI-0049",
@@ -6379,7 +7903,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحديد",
+    "الصوديوم",
+    "البوتاسيوم"
+   ],
+   "en": [
+    "iron",
+    "sodium",
+    "potassium"
+   ]
+  }
  },
  {
   "id": "SCI-0050",
@@ -6401,7 +7937,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التلسكوب",
+    "المنظار",
+    "البيريسكوب"
+   ],
+   "en": [
+    "telescope",
+    "binoculars",
+    "periscope"
+   ]
+  }
  },
  {
   "id": "SCI-0051",
@@ -6425,7 +7973,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البوصلة",
+    "الميزان",
+    "الترمومتر"
+   ],
+   "en": [
+    "compass",
+    "scale",
+    "thermometer"
+   ]
+  }
  },
  {
   "id": "SCI-0052",
@@ -6448,7 +8008,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السنتيمتر",
+    "الكيلومتر",
+    "القدم"
+   ],
+   "en": [
+    "centimeter",
+    "kilometer",
+    "foot"
+   ]
+  }
  },
  {
   "id": "SCI-0053",
@@ -6473,7 +8045,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغرام",
+    "الطن",
+    "الرطل"
+   ],
+   "en": [
+    "gram",
+    "ton",
+    "pound"
+   ]
+  }
  },
  {
   "id": "SCI-0054",
@@ -6496,7 +8080,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كسوف الشمس",
+    "المحاق",
+    "الهلال"
+   ],
+   "en": [
+    "solar eclipse",
+    "new moon",
+    "crescent"
+   ]
+  }
  },
  {
   "id": "SCI-0055",
@@ -6519,7 +8115,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خسوف القمر",
+    "الشفق",
+    "المحاق"
+   ],
+   "en": [
+    "lunar eclipse",
+    "twilight",
+    "new moon"
+   ]
+  }
  },
  {
   "id": "SCI-0056",
@@ -6541,7 +8149,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "5",
+    "8"
+   ],
+   "en": [
+    "6",
+    "5",
+    "8"
+   ]
+  }
  },
  {
   "id": "SCI-0057",
@@ -6563,7 +8183,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرنين",
+    "الصفير",
+    "الرعد"
+   ],
+   "en": [
+    "resonance",
+    "whistle",
+    "thunder"
+   ]
+  }
  },
  {
   "id": "SCI-0058",
@@ -6588,7 +8220,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحول",
+    "البطارية",
+    "المولد"
+   ],
+   "en": [
+    "transformer",
+    "battery",
+    "generator"
+   ]
+  }
  },
  {
   "id": "SCI-0059",
@@ -6610,7 +8254,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بروكسيما سنتوري",
+    "الشعرى اليمانية",
+    "النجم القطبي"
+   ],
+   "en": [
+    "Proxima Centauri",
+    "Sirius",
+    "Polaris"
+   ]
+  }
  },
  {
   "id": "SCI-0060",
@@ -6633,7 +8289,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيل أرمسترونغ",
+    "ألان شيبرد",
+    "جون غلين"
+   ],
+   "en": [
+    "Neil Armstrong",
+    "Alan Shepard",
+    "John Glenn"
+   ]
+  }
  },
  {
   "id": "SCI-0061",
@@ -6656,7 +8324,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبولو 13",
+    "جيميني 4",
+    "فوستوك 1"
+   ],
+   "en": [
+    "Apollo 13",
+    "Gemini 4",
+    "Vostok 1"
+   ]
+  }
  },
  {
   "id": "SCI-0062",
@@ -6678,7 +8358,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فوستوك",
+    "إكسبلورر 1",
+    "أبولو"
+   ],
+   "en": [
+    "Vostok",
+    "Explorer 1",
+    "Apollo"
+   ]
+  }
  },
  {
   "id": "SCI-0063",
@@ -6701,7 +8393,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوتن",
+    "ماكس بلانك",
+    "نيلز بور"
+   ],
+   "en": [
+    "Newton",
+    "Max Planck",
+    "Niels Bohr"
+   ]
+  }
  },
  {
   "id": "SCI-0064",
@@ -6724,7 +8428,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غاليليو",
+    "كبلر",
+    "أينشتاين"
+   ],
+   "en": [
+    "Galileo",
+    "Kepler",
+    "Einstein"
+   ]
+  }
  },
  {
   "id": "SCI-0065",
@@ -6747,7 +8463,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روزاليند فرانكلين",
+    "ليز مايتنر",
+    "دوروثي هودجكن"
+   ],
+   "en": [
+    "Rosalind Franklin",
+    "Lise Meitner",
+    "Dorothy Hodgkin"
+   ]
+  }
  },
  {
   "id": "SCI-0066",
@@ -6769,7 +8497,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزيء",
+    "الخلية",
+    "البلورة"
+   ],
+   "en": [
+    "molecule",
+    "cell",
+    "crystal"
+   ]
+  }
  },
  {
   "id": "SCI-0067",
@@ -6792,7 +8532,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإلكترونات",
+    "النيوترونات",
+    "الفوتونات"
+   ],
+   "en": [
+    "electrons",
+    "neutrons",
+    "photons"
+   ]
+  }
  },
  {
   "id": "SCI-0068",
@@ -6816,7 +8568,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البروتونات",
+    "النيوترونات",
+    "الفوتونات"
+   ],
+   "en": [
+    "protons",
+    "neutrons",
+    "photons"
+   ]
+  }
  },
  {
   "id": "SCI-0069",
@@ -6837,7 +8601,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الألمنيوم",
+    "الصوديوم",
+    "المغنيسيوم"
+   ],
+   "en": [
+    "aluminium",
+    "sodium",
+    "magnesium"
+   ]
+  }
  },
  {
   "id": "SCI-0070",
@@ -6860,7 +8636,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوارتز",
+    "الياقوت",
+    "الغرافيت"
+   ],
+   "en": [
+    "quartz",
+    "ruby",
+    "graphite"
+   ]
+  }
  },
  {
   "id": "SCI-0071",
@@ -6881,7 +8669,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الألمنيوم",
+    "الحديد",
+    "البرونز"
+   ],
+   "en": [
+    "aluminium",
+    "iron",
+    "bronze"
+   ]
+  }
  },
  {
   "id": "SCI-0072",
@@ -6904,7 +8704,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلازما",
+    "الهلامية",
+    "البلورية"
+   ],
+   "en": [
+    "plasma",
+    "gel",
+    "crystalline"
+   ]
+  }
  },
  {
   "id": "SCI-0073",
@@ -6927,7 +8739,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التبخر",
+    "الانصهار",
+    "التكاثف"
+   ],
+   "en": [
+    "evaporation",
+    "melting",
+    "condensation"
+   ]
+  }
  },
  {
   "id": "SCI-0074",
@@ -6950,7 +8774,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التجمد",
+    "التبخر",
+    "التسامي"
+   ],
+   "en": [
+    "freezing",
+    "evaporation",
+    "sublimation"
+   ]
+  }
  },
  {
   "id": "SCI-0075",
@@ -6972,7 +8808,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأكسجين",
+    "الهيليوم",
+    "الهيدروجين"
+   ],
+   "en": [
+    "oxygen",
+    "helium",
+    "hydrogen"
+   ]
+  }
  },
  {
   "id": "SCI-0076",
@@ -6996,7 +8844,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وحيد القرن",
+    "فرس النهر",
+    "الزرافة"
+   ],
+   "en": [
+    "rhino",
+    "hippo",
+    "giraffe"
+   ]
+  }
  },
  {
   "id": "SCI-0077",
@@ -7020,7 +8880,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسر الذهبي",
+    "الباز",
+    "الطائر الطنان"
+   ],
+   "en": [
+    "golden eagle",
+    "goshawk",
+    "hummingbird"
+   ]
+  }
  },
  {
   "id": "SCI-0078",
@@ -7043,7 +8915,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "4",
+    "10"
+   ],
+   "en": [
+    "8",
+    "4",
+    "10"
+   ]
+  }
  },
  {
   "id": "SCI-0079",
@@ -7065,7 +8949,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحلة",
+    "دودة الأرض",
+    "النملة"
+   ],
+   "en": [
+    "bee",
+    "earthworm",
+    "ant"
+   ]
+  }
  },
  {
   "id": "SCI-0080",
@@ -7087,7 +8983,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطريق",
+    "الفقمة",
+    "الفظ"
+   ],
+   "en": [
+    "penguin",
+    "seal",
+    "walrus"
+   ]
+  }
  },
  {
   "id": "SCI-0081",
@@ -7110,7 +9018,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكنغر",
+    "الخفاش",
+    "الكوالا"
+   ],
+   "en": [
+    "kangaroo",
+    "bat",
+    "koala"
+   ]
+  }
  },
  {
   "id": "SCI-0082",
@@ -7132,7 +9052,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإيمو",
+    "البجعة",
+    "البطريق الإمبراطوري"
+   ],
+   "en": [
+    "emu",
+    "swan",
+    "emperor penguin"
+   ]
+  }
  },
  {
   "id": "SCI-0083",
@@ -7154,7 +9086,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحبار",
+    "نجم البحر",
+    "قنديل البحر"
+   ],
+   "en": [
+    "squid",
+    "starfish",
+    "jellyfish"
+   ]
+  }
  },
  {
   "id": "SCI-0084",
@@ -7176,7 +9120,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجول",
+    "الواط",
+    "الباسكال"
+   ],
+   "en": [
+    "joule",
+    "watt",
+    "pascal"
+   ]
+  }
  },
  {
   "id": "SCI-0085",
@@ -7198,7 +9154,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النيوتن",
+    "الواط",
+    "الفولت"
+   ],
+   "en": [
+    "newton",
+    "watt",
+    "volt"
+   ]
+  }
  },
  {
   "id": "SCI-0086",
@@ -7220,7 +9188,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفولت",
+    "الأمبير",
+    "الجول"
+   ],
+   "en": [
+    "volt",
+    "ampere",
+    "joule"
+   ]
+  }
  },
  {
   "id": "SCI-0087",
@@ -7244,7 +9224,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "150000",
+    "3000000",
+    "30000"
+   ],
+   "en": [
+    "150000",
+    "3000000",
+    "30000"
+   ]
+  }
  },
  {
   "id": "SCI-0088",
@@ -7265,7 +9257,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيليوم",
+    "الأكسجين",
+    "النيتروجين"
+   ],
+   "en": [
+    "helium",
+    "oxygen",
+    "nitrogen"
+   ]
+  }
  },
  {
   "id": "SCI-0089",
@@ -7286,7 +9290,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المثلث",
+    "الدوامة",
+    "السومبريرو"
+   ],
+   "en": [
+    "Triangulum",
+    "Whirlpool",
+    "Sombrero"
+   ]
+  }
  },
  {
   "id": "SCI-0090",
@@ -7307,7 +9323,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "عطارد",
+    "زحل"
+   ],
+   "en": [
+    "Mars",
+    "Mercury",
+    "Saturn"
+   ]
+  }
  },
  {
   "id": "SCI-0091",
@@ -7328,7 +9356,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عطارد",
+    "المريخ",
+    "المشتري"
+   ],
+   "en": [
+    "Mercury",
+    "Mars",
+    "Jupiter"
+   ]
+  }
  },
  {
   "id": "SCI-0092",
@@ -7349,7 +9389,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أورانوس",
+    "زحل",
+    "المشتري"
+   ],
+   "en": [
+    "Uranus",
+    "Saturn",
+    "Jupiter"
+   ]
+  }
  },
  {
   "id": "HIS-0001",
@@ -9269,7 +11321,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "9",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0002",
@@ -9287,7 +11347,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإمارات",
+    "السعودية",
+    "روسيا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0003",
@@ -9305,7 +11373,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرة السلة",
+    "التنس",
+    "كرة اليد"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0004",
@@ -9325,7 +11401,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "7",
+    "4"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0005",
@@ -9344,7 +11428,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإسكواش",
+    "الريشة الطائرة",
+    "تنس الطاولة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0006",
@@ -9364,7 +11456,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المصارعة",
+    "الجودو",
+    "الكاراتيه"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0007",
@@ -9384,7 +11484,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "7"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0008",
@@ -9404,7 +11512,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0009",
@@ -9423,7 +11539,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرة اليد",
+    "الكرة الطائرة",
+    "البيسبول"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0010",
@@ -9442,7 +11566,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغطس",
+    "ركوب الأمواج",
+    "كرة الماء"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0011",
@@ -9462,7 +11594,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التنس",
+    "الإسكواش",
+    "تنس الطاولة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0012",
@@ -9483,7 +11623,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التايكوندو",
+    "الكونغ فو",
+    "الملاكمة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0013",
@@ -9503,7 +11651,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهوكي",
+    "الكريكيت",
+    "البولو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0014",
@@ -9522,7 +11678,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كارل لويس",
+    "يوهان بليك",
+    "تايسون غاي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0015",
@@ -9542,7 +11706,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفضية",
+    "البرونزية",
+    "البلاتينية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0016",
@@ -9561,7 +11733,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرة اليد",
+    "كرة السلة",
+    "التنس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0017",
@@ -9579,7 +11759,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40",
+    "30",
+    "50"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0018",
@@ -9598,7 +11786,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رونالدينيو",
+    "نيمار",
+    "لويس فيغو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0019",
@@ -9617,7 +11813,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيرو دي إيطاليا",
+    "فويلتا إسبانيا",
+    "طواف عمان"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0020",
@@ -9637,7 +11841,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكيرلنغ",
+    "التزلج الفني",
+    "البياثلون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0021",
@@ -9656,7 +11868,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمباز",
+    "المبارزة",
+    "سباق الهجن"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0022",
@@ -9675,7 +11895,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمباز",
+    "الترايثلون",
+    "الخماسي الحديث"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0023",
@@ -9694,7 +11922,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أصفر",
+    "أخضر",
+    "أبيض"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0024",
@@ -9712,7 +11948,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدوري الأوروبي",
+    "كأس السوبر الأوروبي",
+    "دوري المؤتمر الأوروبي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0025",
@@ -9731,7 +11975,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رولان غاروس",
+    "أمريكا المفتوحة",
+    "أستراليا المفتوحة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0026",
@@ -9750,7 +12002,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرازيل",
+    "ألمانيا",
+    "المغرب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0027",
@@ -9769,7 +12029,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرة القدم الأمريكية",
+    "البيسبول",
+    "التنس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0028",
@@ -9788,7 +12056,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغولف",
+    "الإسكواش",
+    "تنس الطاولة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0029",
@@ -9807,7 +12083,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطاولة",
+    "الدومينو",
+    "الغو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0030",
@@ -9827,7 +12111,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "8",
+    "9"
+   ],
+   "en": []
+  }
  },
  {
   "id": "SPO-0031",
@@ -9849,7 +12141,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "البرازيل",
+    "إيطاليا"
+   ],
+   "en": [
+    "Argentina",
+    "Brazil",
+    "Italy"
+   ]
+  }
  },
  {
   "id": "SPO-0032",
@@ -9869,7 +12173,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألمانيا",
+    "إيطاليا",
+    "الأرجنتين"
+   ],
+   "en": [
+    "Germany",
+    "Italy",
+    "Argentina"
+   ]
+  }
  },
  {
   "id": "SPO-0033",
@@ -9892,7 +12208,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "3"
+   ],
+   "en": [
+    "4",
+    "6",
+    "3"
+   ]
+  }
  },
  {
   "id": "SPO-0034",
@@ -9913,7 +12241,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "كرواتيا",
+    "المغرب"
+   ],
+   "en": [
+    "France",
+    "Croatia",
+    "Morocco"
+   ]
+  }
  },
  {
   "id": "SPO-0035",
@@ -9933,7 +12273,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرواتيا",
+    "بلجيكا",
+    "إنجلترا"
+   ],
+   "en": [
+    "Croatia",
+    "Belgium",
+    "England"
+   ]
+  }
  },
  {
   "id": "SPO-0036",
@@ -9954,7 +12306,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "البرازيل",
+    "هولندا"
+   ],
+   "en": [
+    "Argentina",
+    "Brazil",
+    "Netherlands"
+   ]
+  }
  },
  {
   "id": "SPO-0037",
@@ -9974,7 +12338,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "البرازيل",
+    "ألمانيا"
+   ],
+   "en": [
+    "Qatar",
+    "Brazil",
+    "Germany"
+   ]
+  }
  },
  {
   "id": "SPO-0038",
@@ -9996,7 +12372,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "المغرب",
+    "أستراليا"
+   ],
+   "en": [
+    "Qatar",
+    "Morocco",
+    "Australia"
+   ]
+  }
  },
  {
   "id": "SPO-0039",
@@ -10018,7 +12406,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دي ماريا",
+    "أغويرو",
+    "ديبالا"
+   ],
+   "en": [
+    "Di Maria",
+    "Aguero",
+    "Dybala"
+   ]
+  }
  },
  {
   "id": "SPO-0040",
@@ -10040,7 +12440,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريستيانو رونالدو",
+    "ميشيل بلاتيني",
+    "يوهان كرويف"
+   ],
+   "en": [
+    "Cristiano Ronaldo",
+    "Michel Platini",
+    "Johan Cruyff"
+   ]
+  }
  },
  {
   "id": "SPO-0041",
@@ -10062,7 +12474,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمد النني",
+    "عمر مرموش",
+    "تريزيغيه"
+   ],
+   "en": [
+    "Mohamed Elneny",
+    "Omar Marmoush",
+    "Trezeguet"
+   ]
+  }
  },
  {
   "id": "SPO-0042",
@@ -10084,7 +12508,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غارينشا",
+    "زيكو",
+    "رونالدينيو"
+   ],
+   "en": [
+    "Garrincha",
+    "Zico",
+    "Ronaldinho"
+   ]
+  }
  },
  {
   "id": "SPO-0043",
@@ -10107,7 +12543,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميسي",
+    "باتيستوتا",
+    "كيمبس"
+   ],
+   "en": [
+    "Messi",
+    "Batistuta",
+    "Kempes"
+   ]
+  }
  },
  {
   "id": "SPO-0044",
@@ -10128,7 +12576,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أتلتيكو مدريد",
+    "فالنسيا",
+    "إشبيلية"
+   ],
+   "en": [
+    "Atletico Madrid",
+    "Valencia",
+    "Sevilla"
+   ]
+  }
  },
  {
   "id": "SPO-0045",
@@ -10150,7 +12610,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريال مدريد",
+    "أتلتيكو مدريد",
+    "إسبانيول"
+   ],
+   "en": [
+    "Real Madrid",
+    "Atletico Madrid",
+    "Espanyol"
+   ]
+  }
  },
  {
   "id": "SPO-0046",
@@ -10171,7 +12643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برنابيو",
+    "ميتروبوليتانو",
+    "مستايا"
+   ],
+   "en": [
+    "Bernabeu",
+    "Metropolitano",
+    "Mestalla"
+   ]
+  }
  },
  {
   "id": "SPO-0047",
@@ -10194,7 +12678,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كامب نو",
+    "ميتروبوليتانو",
+    "مستايا"
+   ],
+   "en": [
+    "Camp Nou",
+    "Metropolitano",
+    "Mestalla"
+   ]
+  }
  },
  {
   "id": "SPO-0048",
@@ -10215,7 +12711,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آنفيلد",
+    "ملعب الإمارات",
+    "ستامفورد بريدج"
+   ],
+   "en": [
+    "Anfield",
+    "Emirates Stadium",
+    "Stamford Bridge"
+   ]
+  }
  },
  {
   "id": "SPO-0049",
@@ -10239,7 +12747,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشامبيونشيب",
+    "الليغا",
+    "البوندسليغا"
+   ],
+   "en": [
+    "Championship",
+    "La Liga",
+    "Bundesliga"
+   ]
+  }
  },
  {
   "id": "SPO-0050",
@@ -10262,7 +12782,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيريا أ",
+    "البريميرليغ",
+    "الليغ 1"
+   ],
+   "en": [
+    "Serie A",
+    "Premier League",
+    "Ligue 1"
+   ]
+  }
  },
  {
   "id": "SPO-0051",
@@ -10286,7 +12818,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الليغا",
+    "الليغ 1",
+    "البوندسليغا"
+   ],
+   "en": [
+    "La Liga",
+    "Ligue 1",
+    "Bundesliga"
+   ]
+  }
  },
  {
   "id": "SPO-0052",
@@ -10308,7 +12852,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإيريديفيزي",
+    "الليغا",
+    "السيريا أ"
+   ],
+   "en": [
+    "Eredivisie",
+    "La Liga",
+    "Serie A"
+   ]
+  }
  },
  {
   "id": "SPO-0053",
@@ -10330,7 +12886,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكأس الذهبية",
+    "كأس القارات",
+    "كوبا ليبرتادوريس"
+   ],
+   "en": [
+    "Gold Cup",
+    "Confederations Cup",
+    "Copa Libertadores"
+   ]
+  }
  },
  {
   "id": "SPO-0054",
@@ -10354,7 +12922,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوبا أمريكا",
+    "كأس القارات",
+    "الكأس الذهبية"
+   ],
+   "en": [
+    "Copa America",
+    "Confederations Cup",
+    "Gold Cup"
+   ]
+  }
  },
  {
   "id": "SPO-0055",
@@ -10377,7 +12957,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كأس آسيا",
+    "كأس العرب",
+    "دوري أبطال أفريقيا"
+   ],
+   "en": [
+    "Asian Cup",
+    "Arab Cup",
+    "CAF Champions League"
+   ]
+  }
  },
  {
   "id": "SPO-0056",
@@ -10399,7 +12991,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كأس الخليج",
+    "كأس العرب",
+    "دوري أبطال آسيا"
+   ],
+   "en": [
+    "Gulf Cup",
+    "Arab Cup",
+    "AFC Champions League"
+   ]
+  }
  },
  {
   "id": "SPO-0057",
@@ -10421,7 +13025,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كأس الخليج",
+    "كأس آسيا",
+    "البطولة العربية للأندية"
+   ],
+   "en": [
+    "Gulf Cup",
+    "Asian Cup",
+    "Arab Club Championship"
+   ]
+  }
  },
  {
   "id": "SPO-0058",
@@ -10443,7 +13059,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "80",
+    "100",
+    "120"
+   ],
+   "en": [
+    "80",
+    "100",
+    "120"
+   ]
+  }
  },
  {
   "id": "SPO-0059",
@@ -10467,7 +13095,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصفراء",
+    "الزرقاء",
+    "الخضراء"
+   ],
+   "en": [
+    "yellow card",
+    "blue card",
+    "green card"
+   ]
+  }
  },
  {
   "id": "SPO-0060",
@@ -10491,7 +13131,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمراء",
+    "الزرقاء",
+    "الخضراء"
+   ],
+   "en": [
+    "red card",
+    "blue card",
+    "green card"
+   ]
+  }
  },
  {
   "id": "SPO-0061",
@@ -10514,7 +13166,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدافع",
+    "الليبرو",
+    "الظهير"
+   ],
+   "en": [
+    "defender",
+    "libero",
+    "full-back"
+   ]
+  }
  },
  {
   "id": "SPO-0062",
@@ -10539,7 +13203,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الركلة الحرة",
+    "الركلة الركنية",
+    "ضربة المرمى"
+   ],
+   "en": [
+    "free kick",
+    "corner kick",
+    "goal kick"
+   ]
+  }
  },
  {
   "id": "SPO-0063",
@@ -10561,7 +13237,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذهبية وبلاتينية وفضية",
+    "ماسية وذهبية وفضية",
+    "ذهبية وفضية وحديدية"
+   ],
+   "en": [
+    "gold platinum silver",
+    "diamond gold silver",
+    "gold silver iron"
+   ]
+  }
  },
  {
   "id": "SPO-0064",
@@ -10583,7 +13271,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنجلترا",
+    "اليابان",
+    "الولايات المتحدة"
+   ],
+   "en": [
+    "England",
+    "Japan",
+    "USA"
+   ]
+  }
  },
  {
   "id": "SPO-0065",
@@ -10603,7 +13303,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باريس",
+    "لندن",
+    "بكين"
+   ],
+   "en": [
+    "Paris",
+    "London",
+    "Beijing"
+   ]
+  }
  },
  {
   "id": "SPO-0066",
@@ -10623,7 +13335,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "كوريا الجنوبية",
+    "تايلاند"
+   ],
+   "en": [
+    "China",
+    "South Korea",
+    "Thailand"
+   ]
+  }
  },
  {
   "id": "SPO-0067",
@@ -10645,7 +13369,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "الصين",
+    "تايلاند"
+   ],
+   "en": [
+    "Japan",
+    "China",
+    "Thailand"
+   ]
+  }
  },
  {
   "id": "SPO-0068",
@@ -10669,7 +13405,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أستراليا",
+    "الهند",
+    "فرنسا"
+   ],
+   "en": [
+    "Australia",
+    "India",
+    "France"
+   ]
+  }
  },
  {
   "id": "SPO-0069",
@@ -10692,7 +13440,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إن إف إل",
+    "إم إل بي",
+    "إن إتش إل"
+   ],
+   "en": [
+    "NFL",
+    "MLB",
+    "NHL"
+   ]
+  }
  },
  {
   "id": "SPO-0070",
@@ -10715,7 +13475,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سكوتي بيبن",
+    "كوبي براينت",
+    "ليبرون جيمس"
+   ],
+   "en": [
+    "Scottie Pippen",
+    "Kobe Bryant",
+    "LeBron James"
+   ]
+  }
  },
  {
   "id": "SPO-0071",
@@ -10740,7 +13512,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "0"
+   ],
+   "en": [
+    "2",
+    "3",
+    "0"
+   ]
+  }
  },
  {
   "id": "SPO-0072",
@@ -10763,7 +13547,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "4",
+    "1"
+   ],
+   "en": [
+    "2",
+    "4",
+    "1"
+   ]
+  }
  },
  {
   "id": "SPO-0073",
@@ -10786,7 +13582,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الريشة الطائرة",
+    "الإسكواش",
+    "البادل"
+   ],
+   "en": [
+    "badminton",
+    "squash",
+    "padel"
+   ]
+  }
  },
  {
   "id": "SPO-0074",
@@ -10807,7 +13615,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهوكي",
+    "التزلج السريع",
+    "البوبسليد"
+   ],
+   "en": [
+    "hockey",
+    "speed skating",
+    "bobsleigh"
+   ]
+  }
  },
  {
   "id": "SPO-0075",
@@ -10830,7 +13650,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نادال",
+    "ديوكوفيتش",
+    "موراي"
+   ],
+   "en": [
+    "Nadal",
+    "Djokovic",
+    "Murray"
+   ]
+  }
  },
  {
   "id": "SPO-0076",
@@ -10853,7 +13685,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألكاراز",
+    "ديوكوفيتش",
+    "فيدرر"
+   ],
+   "en": [
+    "Alcaraz",
+    "Djokovic",
+    "Federer"
+   ]
+  }
  },
  {
   "id": "SPO-0077",
@@ -10877,7 +13721,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نادال",
+    "فيدرر",
+    "ألكاراز"
+   ],
+   "en": [
+    "Nadal",
+    "Federer",
+    "Alcaraz"
+   ]
+  }
  },
  {
   "id": "SPO-0078",
@@ -10900,7 +13756,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فورمولا إي",
+    "رالي داكار",
+    "ناسكار"
+   ],
+   "en": [
+    "Formula E",
+    "Dakar Rally",
+    "NASCAR"
+   ]
+  }
  },
  {
   "id": "SPO-0079",
@@ -10923,7 +13791,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتيل",
+    "روزبرغ",
+    "هاميلتون"
+   ],
+   "en": [
+    "Vettel",
+    "Rosberg",
+    "Hamilton"
+   ]
+  }
  },
  {
   "id": "SPO-0080",
@@ -10946,7 +13826,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التنس",
+    "البيسبول",
+    "البولو"
+   ],
+   "en": [
+    "tennis",
+    "baseball",
+    "polo"
+   ]
+  }
  },
  {
   "id": "SPO-0081",
@@ -10969,7 +13861,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كندا",
+    "بريطانيا",
+    "اليابان"
+   ],
+   "en": [
+    "Canada",
+    "Britain",
+    "Japan"
+   ]
+  }
  },
  {
   "id": "SPO-0082",
@@ -10991,7 +13895,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرة السلة",
+    "البيسبول",
+    "كرة القدم الأمريكية"
+   ],
+   "en": [
+    "basketball",
+    "baseball",
+    "American football"
+   ]
+  }
  },
  {
   "id": "SPO-0083",
@@ -11014,7 +13930,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "7",
+    "9"
+   ],
+   "en": [
+    "5",
+    "7",
+    "9"
+   ]
+  }
  },
  {
   "id": "SPO-0084",
@@ -11036,7 +13964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "13",
+    "11",
+    "12"
+   ],
+   "en": [
+    "13",
+    "11",
+    "12"
+   ]
+  }
  },
  {
   "id": "SPO-0085",
@@ -11060,7 +14000,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحرة",
+    "الفراشة",
+    "الصدر"
+   ],
+   "en": [
+    "freestyle",
+    "butterfly",
+    "breaststroke"
+   ]
+  }
  },
  {
   "id": "SPO-0086",
@@ -11084,7 +14036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "200 متر",
+    "400 متر",
+    "110 متر حواجز"
+   ],
+   "en": [
+    "200m",
+    "400m",
+    "110m hurdles"
+   ]
+  }
  },
  {
   "id": "SPO-0087",
@@ -11106,7 +14070,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نصف الماراثون",
+    "الترايثلون",
+    "سباق الضاحية"
+   ],
+   "en": [
+    "half marathon",
+    "triathlon",
+    "cross country"
+   ]
+  }
  },
  {
   "id": "SPO-0088",
@@ -11129,7 +14105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الترويض",
+    "البولو",
+    "سباق الخيل"
+   ],
+   "en": [
+    "dressage",
+    "polo",
+    "horse racing"
+   ]
+  }
  },
  {
   "id": "SPO-0089",
@@ -11151,7 +14139,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهوكي",
+    "الرماية",
+    "الجمباز"
+   ],
+   "en": [
+    "hockey",
+    "shooting",
+    "gymnastics"
+   ]
+  }
  },
  {
   "id": "SPO-0090",
@@ -11173,7 +14173,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المبارزة",
+    "رمي الرمح",
+    "رمي القرص"
+   ],
+   "en": [
+    "fencing",
+    "javelin",
+    "discus"
+   ]
+  }
  },
  {
   "id": "SPO-0091",
@@ -11194,7 +14206,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كمال الأجسام",
+    "رمي الجلة",
+    "المصارعة"
+   ],
+   "en": [
+    "bodybuilding",
+    "shot put",
+    "wrestling"
+   ]
+  }
  },
  {
   "id": "SPO-0092",
@@ -11215,7 +14239,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطاولة",
+    "الدومينو",
+    "الغو"
+   ],
+   "en": [
+    "backgammon",
+    "dominoes",
+    "go"
+   ]
+  }
  },
  {
   "id": "SPO-0093",
@@ -11236,7 +14272,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أخضر",
+    "برتقالي",
+    "أبيض"
+   ],
+   "en": [
+    "green",
+    "orange",
+    "white"
+   ]
+  }
  },
  {
   "id": "SPO-0094",
@@ -11259,7 +14307,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أزرق وأصفر",
+    "أبيض وأسود",
+    "أحمر وأبيض"
+   ],
+   "en": [
+    "blue and yellow",
+    "black and white",
+    "red and white"
+   ]
+  }
  },
  {
   "id": "SPO-0095",
@@ -11280,7 +14340,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "تونس",
+    "الجزائر"
+   ],
+   "en": [
+    "Sudan",
+    "Tunisia",
+    "Algeria"
+   ]
+  }
  },
  {
   "id": "SPO-0096",
@@ -11301,7 +14373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "تونس",
+    "الكاميرون"
+   ],
+   "en": [
+    "Algeria",
+    "Tunisia",
+    "Cameroon"
+   ]
+  }
  },
  {
   "id": "SPO-0097",
@@ -11322,7 +14406,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلسطين",
+    "العراق",
+    "سوريا"
+   ],
+   "en": [
+    "Palestine",
+    "Iraq",
+    "Syria"
+   ]
+  }
  },
  {
   "id": "SPO-0098",
@@ -11344,7 +14440,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإمارات",
+    "الكويت",
+    "عمان"
+   ],
+   "en": [
+    "UAE",
+    "Kuwait",
+    "Oman"
+   ]
+  }
  },
  {
   "id": "ENG-0001",
@@ -56752,7 +59860,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البئر",
+    "الجبل",
+    "الكيس"
+   ],
+   "en": [
+    "a well",
+    "a mountain",
+    "a bag"
+   ]
+  }
  },
  {
   "id": "RDL-0002",
@@ -56774,7 +59894,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقص",
+    "الملعقة",
+    "الفرشاة"
+   ],
+   "en": [
+    "scissors",
+    "a spoon",
+    "a brush"
+   ]
+  }
  },
  {
   "id": "RDL-0003",
@@ -56797,7 +59929,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الريح",
+    "النهر",
+    "الضباب"
+   ],
+   "en": [
+    "the wind",
+    "a river",
+    "fog"
+   ]
+  }
  },
  {
   "id": "RDL-0004",
@@ -56820,7 +59964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتاب",
+    "الدفتر",
+    "الممحاة"
+   ],
+   "en": [
+    "a book",
+    "a notebook",
+    "an eraser"
+   ]
+  }
  },
  {
   "id": "RDL-0005",
@@ -56843,7 +59999,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسمار",
+    "الدبوس",
+    "الخيط"
+   ],
+   "en": [
+    "a nail",
+    "a pin",
+    "a thread"
+   ]
+  }
  },
  {
   "id": "RDL-0006",
@@ -56865,7 +60033,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الريح",
+    "المرآة",
+    "الظل"
+   ],
+   "en": [
+    "the wind",
+    "a mirror",
+    "a shadow"
+   ]
+  }
  },
  {
   "id": "RDL-0007",
@@ -56891,7 +60071,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القفل",
+    "الجيتار",
+    "الطبل"
+   ],
+   "en": [
+    "a lock",
+    "a guitar",
+    "a drum"
+   ]
+  }
  },
  {
   "id": "RDL-0008",
@@ -56915,7 +60107,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحصان",
+    "الغزال",
+    "الصخرة"
+   ],
+   "en": [
+    "a horse",
+    "a deer",
+    "a rock"
+   ]
+  }
  },
  {
   "id": "RDL-0009",
@@ -56939,7 +60143,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزرافة",
+    "الكوب",
+    "الصحن"
+   ],
+   "en": [
+    "a giraffe",
+    "a cup",
+    "a plate"
+   ]
+  }
  },
  {
   "id": "RDL-0010",
@@ -56962,7 +60178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصابون",
+    "الشمس",
+    "المظلة"
+   ],
+   "en": [
+    "soap",
+    "the sun",
+    "an umbrella"
+   ]
+  }
  },
  {
   "id": "RDL-0011",
@@ -56984,7 +60212,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساعة",
+    "السجادة",
+    "الثريا"
+   ],
+   "en": [
+    "a clock",
+    "a carpet",
+    "a chandelier"
+   ]
+  }
  },
  {
   "id": "RDL-0012",
@@ -57008,7 +60248,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القرد",
+    "الدب",
+    "الكنغر"
+   ],
+   "en": [
+    "a monkey",
+    "a bear",
+    "a kangaroo"
+   ]
+  }
  },
  {
   "id": "RDL-0013",
@@ -57029,7 +60281,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النبتة",
+    "السمكة",
+    "الجمل"
+   ],
+   "en": [
+    "a plant",
+    "a fish",
+    "a camel"
+   ]
+  }
  },
  {
   "id": "RDL-0014",
@@ -57051,7 +60315,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصدى",
+    "الحذاء",
+    "المطر"
+   ],
+   "en": [
+    "an echo",
+    "a shoe",
+    "rain"
+   ]
+  }
  },
  {
   "id": "RDL-0015",
@@ -57076,7 +60352,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المصعد",
+    "الأرجوحة",
+    "الطائرة"
+   ],
+   "en": [
+    "an elevator",
+    "a swing",
+    "a plane"
+   ]
+  }
  },
  {
   "id": "RDL-0016",
@@ -57099,7 +60387,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المال",
+    "الطول",
+    "الوزن"
+   ],
+   "en": [
+    "money",
+    "height",
+    "weight"
+   ]
+  }
  },
  {
   "id": "RDL-0017",
@@ -57125,7 +60425,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزجاج",
+    "الصحن",
+    "الكأس"
+   ],
+   "en": [
+    "glass",
+    "a plate",
+    "a cup"
+   ]
+  }
  },
  {
   "id": "RDL-0018",
@@ -57151,7 +60463,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحذاء",
+    "الجورب",
+    "القط"
+   ],
+   "en": [
+    "a shoe",
+    "a sock",
+    "a cat"
+   ]
+  }
  },
  {
   "id": "RDL-0019",
@@ -57174,7 +60498,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المرآة",
+    "النظارة",
+    "الأذن"
+   ],
+   "en": [
+    "a mirror",
+    "glasses",
+    "an ear"
+   ]
+  }
  },
  {
   "id": "RDL-0020",
@@ -57199,7 +60535,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "2",
+    "11"
+   ],
+   "en": [
+    "1",
+    "2",
+    "11"
+   ]
+  }
  },
  {
   "id": "RDL-0021",
@@ -57221,7 +60569,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصحن",
+    "الزجاج",
+    "الكأس"
+   ],
+   "en": [
+    "a plate",
+    "glass",
+    "a cup"
+   ]
+  }
  },
  {
   "id": "RDL-0022",
@@ -57244,7 +60604,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدمية",
+    "الصورة",
+    "المرآة"
+   ],
+   "en": [
+    "a doll",
+    "a picture",
+    "a mirror"
+   ]
+  }
  },
  {
   "id": "RDL-0023",
@@ -57267,7 +60639,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المنشفة",
+    "المشط",
+    "الملعقة"
+   ],
+   "en": [
+    "a towel",
+    "a comb",
+    "a spoon"
+   ]
+  }
  },
  {
   "id": "RDL-0024",
@@ -57289,7 +60673,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطائرة",
+    "العصفور",
+    "الفراشة"
+   ],
+   "en": [
+    "a plane",
+    "a sparrow",
+    "a butterfly"
+   ]
+  }
  },
  {
   "id": "RDL-0025",
@@ -57313,7 +60709,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأفعى",
+    "السمكة",
+    "الفأر"
+   ],
+   "en": [
+    "a snake",
+    "a fish",
+    "a mouse"
+   ]
+  }
  },
  {
   "id": "RDL-0026",
@@ -57337,7 +60745,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيارة",
+    "الحصان",
+    "الحقيبة"
+   ],
+   "en": [
+    "a car",
+    "a horse",
+    "a bag"
+   ]
+  }
  },
  {
   "id": "RDL-0027",
@@ -57359,7 +60779,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكنز",
+    "الهدية",
+    "الطعام"
+   ],
+   "en": [
+    "treasure",
+    "a gift",
+    "food"
+   ]
+  }
  },
  {
   "id": "RDL-0028",
@@ -57380,7 +60812,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزجاج",
+    "الوعد",
+    "الصيام"
+   ],
+   "en": [
+    "glass",
+    "a promise",
+    "fasting"
+   ]
+  }
  },
  {
   "id": "RDL-0029",
@@ -57402,7 +60846,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصابون",
+    "الثلج",
+    "الحجر"
+   ],
+   "en": [
+    "soap",
+    "ice",
+    "a stone"
+   ]
+  }
  },
  {
   "id": "RDL-0030",
@@ -57425,7 +60881,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغربال",
+    "المصفاة",
+    "الشبكة"
+   ],
+   "en": [
+    "a sieve",
+    "a strainer",
+    "a net"
+   ]
+  }
  },
  {
   "id": "RDL-0031",
@@ -57448,7 +60916,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النخلة",
+    "الزيتونة",
+    "السنديانة"
+   ],
+   "en": [
+    "a palm tree",
+    "an olive tree",
+    "an oak tree"
+   ]
+  }
  },
  {
   "id": "RDL-0032",
@@ -57471,7 +60951,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البومة",
+    "القطة",
+    "الخفاش"
+   ],
+   "en": [
+    "an owl",
+    "a cat",
+    "a bat"
+   ]
+  }
  },
  {
   "id": "RDL-0033",
@@ -57493,7 +60985,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "القلب",
+    "الدماغ"
+   ],
+   "en": [
+    "liver",
+    "heart",
+    "brain"
+   ]
+  }
  },
  {
   "id": "RDL-0034",
@@ -57515,7 +61019,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثعلب",
+    "الذئب",
+    "الحرباء"
+   ],
+   "en": [
+    "fox",
+    "wolf",
+    "chameleon"
+   ]
+  }
  },
  {
   "id": "RDL-0035",
@@ -57539,7 +61055,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسر",
+    "الطاووس",
+    "البجعة"
+   ],
+   "en": [
+    "eagle",
+    "peacock",
+    "swan"
+   ]
+  }
  },
  {
   "id": "RDL-0036",
@@ -57562,7 +61090,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصورة",
+    "الكتاب",
+    "الساعة"
+   ],
+   "en": [
+    "a picture",
+    "a book",
+    "a clock"
+   ]
+  }
  },
  {
   "id": "RDL-0037",
@@ -57585,7 +61125,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "8",
+    "0"
+   ],
+   "en": [
+    "9",
+    "8",
+    "0"
+   ]
+  }
  },
  {
   "id": "RDL-0038",
@@ -57608,7 +61160,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "4",
+    "3"
+   ],
+   "en": [
+    "1",
+    "4",
+    "3"
+   ]
+  }
  },
  {
   "id": "RDL-0039",
@@ -57631,7 +61195,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "5",
+    "0"
+   ],
+   "en": [
+    "2",
+    "5",
+    "0"
+   ]
+  }
  },
  {
   "id": "RDL-0040",
@@ -57656,7 +61232,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "4",
+    "0"
+   ],
+   "en": [
+    "5",
+    "4",
+    "0"
+   ]
+  }
  },
  {
   "id": "RDL-0041",
@@ -57679,7 +61267,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المطرقة",
+    "الطبل",
+    "الجرس"
+   ],
+   "en": [
+    "a hammer",
+    "a drum",
+    "a bell"
+   ]
+  }
  },
  {
   "id": "RDL-0042",
@@ -57701,7 +61301,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشجرة",
+    "الجبل",
+    "البيت"
+   ],
+   "en": [
+    "a tree",
+    "a mountain",
+    "a house"
+   ]
+  }
  },
  {
   "id": "RDL-0043",
@@ -57725,7 +61337,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصوت",
+    "الصاروخ",
+    "الطائرة"
+   ],
+   "en": [
+    "sound",
+    "a rocket",
+    "a plane"
+   ]
+  }
  },
  {
   "id": "RDL-0044",
@@ -57748,7 +61372,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتاب",
+    "الطابعة",
+    "الآلة الحاسبة"
+   ],
+   "en": [
+    "a book",
+    "a printer",
+    "a calculator"
+   ]
+  }
  },
  {
   "id": "RDL-0045",
@@ -57771,7 +61407,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغيم",
+    "الضباب",
+    "الشفق القطبي"
+   ],
+   "en": [
+    "clouds",
+    "fog",
+    "aurora"
+   ]
+  }
  },
  {
   "id": "RDL-0046",
@@ -57792,7 +61440,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القمر",
+    "الشهاب",
+    "النجم"
+   ],
+   "en": [
+    "the moon",
+    "a meteor",
+    "a star"
+   ]
+  }
  },
  {
   "id": "RDL-0047",
@@ -57815,7 +61475,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمر",
+    "الفيل",
+    "الدب"
+   ],
+   "en": [
+    "tiger",
+    "elephant",
+    "bear"
+   ]
+  }
  },
  {
   "id": "RDL-0048",
@@ -57838,7 +61510,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحصان",
+    "الحمار",
+    "البغل"
+   ],
+   "en": [
+    "horse",
+    "donkey",
+    "mule"
+   ]
+  }
  },
  {
   "id": "RDL-0049",
@@ -57862,7 +61546,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل",
+    "القرش الحوتي",
+    "الزرافة"
+   ],
+   "en": [
+    "elephant",
+    "whale shark",
+    "giraffe"
+   ]
+  }
  },
  {
   "id": "RDL-0050",
@@ -57885,7 +61581,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل",
+    "النعامة",
+    "الجمل"
+   ],
+   "en": [
+    "elephant",
+    "ostrich",
+    "camel"
+   ]
+  }
  },
  {
   "id": "RDL-0051",
@@ -57909,7 +61617,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمر",
+    "الغزال",
+    "الحصان"
+   ],
+   "en": [
+    "leopard",
+    "gazelle",
+    "horse"
+   ]
+  }
  },
  {
   "id": "RDL-0052",
@@ -57932,7 +61652,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وحيد القرن",
+    "فرس النهر",
+    "الجاموس"
+   ],
+   "en": [
+    "rhino",
+    "hippo",
+    "buffalo"
+   ]
+  }
  },
  {
   "id": "RDL-0053",
@@ -57956,7 +61688,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدبور",
+    "النملة",
+    "الذبابة"
+   ],
+   "en": [
+    "wasp",
+    "ant",
+    "fly"
+   ]
+  }
  },
  {
   "id": "RDL-0054",
@@ -57983,7 +61727,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القنفذ",
+    "الكسلان",
+    "الضفدع"
+   ],
+   "en": [
+    "hedgehog",
+    "sloth",
+    "frog"
+   ]
+  }
  },
  {
   "id": "RDL-0055",
@@ -58005,7 +61761,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السحلية",
+    "الضفدع",
+    "الوزغة"
+   ],
+   "en": [
+    "lizard",
+    "frog",
+    "gecko"
+   ]
+  }
  },
  {
   "id": "RDL-0056",
@@ -58028,7 +61796,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخفاش",
+    "الغراب",
+    "الصقر"
+   ],
+   "en": [
+    "bat",
+    "crow",
+    "falcon"
+   ]
+  }
  },
  {
   "id": "RDL-0057",
@@ -58052,7 +61832,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلبل",
+    "الكناري",
+    "الطاووس"
+   ],
+   "en": [
+    "nightingale",
+    "canary",
+    "peacock"
+   ]
+  }
  },
  {
   "id": "RDL-0058",
@@ -58076,7 +61868,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البجعة",
+    "النورس",
+    "اللقلق"
+   ],
+   "en": [
+    "swan",
+    "seagull",
+    "stork"
+   ]
+  }
  },
  {
   "id": "RDL-0059",
@@ -58098,7 +61902,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشمس",
+    "المريخ",
+    "الزهرة"
+   ],
+   "en": [
+    "the sun",
+    "Mars",
+    "Venus"
+   ]
+  }
  },
  {
   "id": "RDL-0060",
@@ -58119,7 +61935,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "الزهرة",
+    "المشتري"
+   ],
+   "en": [
+    "Mars",
+    "Venus",
+    "Jupiter"
+   ]
+  }
  },
  {
   "id": "RDL-0061",
@@ -58141,7 +61969,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القمر",
+    "النجم القطبي",
+    "سهيل"
+   ],
+   "en": [
+    "the moon",
+    "Polaris",
+    "Canopus"
+   ]
+  }
  },
  {
   "id": "RDL-0062",
@@ -58164,7 +62004,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البوصلة",
+    "الصحراء",
+    "الساعة"
+   ],
+   "en": [
+    "a compass",
+    "a desert",
+    "a clock"
+   ]
+  }
  },
  {
   "id": "RDL-0063",
@@ -58185,7 +62037,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المطر",
+    "الندى",
+    "الضباب"
+   ],
+   "en": [
+    "rain",
+    "dew",
+    "fog"
+   ]
+  }
  },
  {
   "id": "RDL-0064",
@@ -58209,7 +62073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحيط الأطلسي",
+    "المحيط الهندي",
+    "المحيط المتجمد الجنوبي"
+   ],
+   "en": [
+    "Atlantic Ocean",
+    "Indian Ocean",
+    "Southern Ocean"
+   ]
+  }
  },
  {
   "id": "RDL-0065",
@@ -58231,7 +62107,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمازون",
+    "المسيسيبي",
+    "اليانغتسي"
+   ],
+   "en": [
+    "Amazon",
+    "Mississippi",
+    "Yangtze"
+   ]
+  }
  },
  {
   "id": "RDL-0066",
@@ -58255,7 +62143,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كي 2",
+    "كليمنجارو",
+    "مون بلان"
+   ],
+   "en": [
+    "K2",
+    "Kilimanjaro",
+    "Mont Blanc"
+   ]
+  }
  },
  {
   "id": "RDL-0067",
@@ -58278,7 +62178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوروبا",
+    "أنتاركتيكا",
+    "أمريكا الجنوبية"
+   ],
+   "en": [
+    "Europe",
+    "Antarctica",
+    "South America"
+   ]
+  }
  },
  {
   "id": "RDL-0068",
@@ -58305,7 +62217,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الظرف",
+    "الحمامة",
+    "الطابع البريدي"
+   ],
+   "en": [
+    "an envelope",
+    "a pigeon",
+    "a stamp"
+   ]
+  }
  },
  {
   "id": "RDL-0069",
@@ -58329,7 +62253,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حرف الياء",
+    "حرف الهاء",
+    "حرف النون"
+   ],
+   "en": [
+    "Y",
+    "H",
+    "N"
+   ]
+  }
  },
  {
   "id": "RDL-0070",
@@ -58352,7 +62288,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "6",
+    "8"
+   ],
+   "en": [
+    "5",
+    "6",
+    "8"
+   ]
+  }
  },
  {
   "id": "RDL-0071",
@@ -58375,7 +62323,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "11",
+    "13"
+   ],
+   "en": [
+    "10",
+    "11",
+    "13"
+   ]
+  }
  },
  {
   "id": "RDL-0072",
@@ -58399,7 +62359,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "22",
+    "48"
+   ],
+   "en": [
+    "12",
+    "22",
+    "48"
+   ]
+  }
  },
  {
   "id": "RDL-0073",
@@ -58422,7 +62394,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "6",
+    "8"
+   ],
+   "en": [
+    "5",
+    "6",
+    "8"
+   ]
+  }
  },
  {
   "id": "RDL-0074",
@@ -58444,7 +62428,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطبل",
+    "الجرس",
+    "الباب"
+   ],
+   "en": [
+    "a drum",
+    "a bell",
+    "a door"
+   ]
+  }
  },
  {
   "id": "RDL-0075",
@@ -58466,7 +62462,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "الرئة",
+    "الكلية"
+   ],
+   "en": [
+    "the liver",
+    "the lungs",
+    "the kidney"
+   ]
+  }
  },
  {
   "id": "RDL-0076",
@@ -58491,7 +62499,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكرسي",
+    "الطاولة",
+    "الخزانة"
+   ],
+   "en": [
+    "a chair",
+    "a table",
+    "a wardrobe"
+   ]
+  }
  },
  {
   "id": "RDL-0077",
@@ -58512,7 +62532,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحليب",
+    "العصير",
+    "الشاي"
+   ],
+   "en": [
+    "milk",
+    "juice",
+    "tea"
+   ]
+  }
  },
  {
   "id": "RDL-0078",
@@ -58536,7 +62568,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحديد",
+    "الحجر",
+    "الورق"
+   ],
+   "en": [
+    "iron",
+    "stone",
+    "paper"
+   ]
+  }
  },
  {
   "id": "RDL-0079",
@@ -58559,7 +62603,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البوصلة",
+    "الميزان",
+    "عداد السرعة"
+   ],
+   "en": [
+    "a compass",
+    "a scale",
+    "a speedometer"
+   ]
+  }
  },
  {
   "id": "RDL-0080",
@@ -58582,7 +62638,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملفوف",
+    "الثوم",
+    "الخس"
+   ],
+   "en": [
+    "a cabbage",
+    "garlic",
+    "lettuce"
+   ]
+  }
  },
  {
   "id": "RDL-0081",
@@ -58605,7 +62673,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الياء",
+    "الألف",
+    "السين"
+   ],
+   "en": [
+    "I",
+    "A",
+    "S"
+   ]
+  }
  },
  {
   "id": "RDL-0082",
@@ -58627,7 +62707,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفراولة",
+    "الكرز",
+    "الرمان"
+   ],
+   "en": [
+    "strawberry",
+    "cherry",
+    "pomegranate"
+   ]
+  }
  },
  {
   "id": "RDL-0083",
@@ -58651,7 +62743,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدلفين",
+    "الفقمة",
+    "القرش"
+   ],
+   "en": [
+    "dolphin",
+    "seal",
+    "shark"
+   ]
+  }
  },
  {
   "id": "RDL-0084",
@@ -58673,7 +62777,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقرب",
+    "الأخطبوط",
+    "دودة القز"
+   ],
+   "en": [
+    "a scorpion",
+    "an octopus",
+    "a silkworm"
+   ]
+  }
  },
  {
   "id": "RDL-0085",
@@ -58694,7 +62810,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "الزهرة",
+    "الأرض"
+   ],
+   "en": [
+    "Mars",
+    "Venus",
+    "Earth"
+   ]
+  }
  },
  {
   "id": "RDL-0086",
@@ -58715,7 +62843,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزهرة",
+    "المشتري",
+    "عطارد"
+   ],
+   "en": [
+    "Venus",
+    "Jupiter",
+    "Mercury"
+   ]
+  }
  },
  {
   "id": "RDL-0087",
@@ -58736,7 +62876,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زحل",
+    "أورانوس",
+    "نبتون"
+   ],
+   "en": [
+    "Saturn",
+    "Uranus",
+    "Neptune"
+   ]
+  }
  },
  {
   "id": "RDL-0088",
@@ -58759,7 +62911,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوالا",
+    "الأرنب",
+    "الضفدع"
+   ],
+   "en": [
+    "koala",
+    "rabbit",
+    "frog"
+   ]
+  }
  },
  {
   "id": "RDL-0089",
@@ -58782,7 +62946,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوالا",
+    "الدب القطبي",
+    "الغرير"
+   ],
+   "en": [
+    "koala",
+    "polar bear",
+    "badger"
+   ]
+  }
  },
  {
   "id": "RDL-0090",
@@ -58805,7 +62981,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحبار",
+    "نجم البحر",
+    "قنديل البحر"
+   ],
+   "en": [
+    "squid",
+    "starfish",
+    "jellyfish"
+   ]
+  }
  },
  {
   "id": "RDL-0091",
@@ -58828,7 +63016,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المانجو",
+    "الأناناس",
+    "الليمون"
+   ],
+   "en": [
+    "mango",
+    "pineapple",
+    "lemon"
+   ]
+  }
  },
  {
   "id": "RDL-0092",
@@ -58851,7 +63051,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليقطين",
+    "الفجل",
+    "البطاطا"
+   ],
+   "en": [
+    "pumpkin",
+    "radish",
+    "potato"
+   ]
+  }
  },
  {
   "id": "RDL-0093",
@@ -58873,7 +63085,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القهوة",
+    "العصير",
+    "الماء"
+   ],
+   "en": [
+    "coffee",
+    "juice",
+    "water"
+   ]
+  }
  },
  {
   "id": "RDL-0094",
@@ -58897,7 +63121,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العود",
+    "الجيتار",
+    "القانون"
+   ],
+   "en": [
+    "oud",
+    "guitar",
+    "qanun"
+   ]
+  }
  },
  {
   "id": "RDL-0095",
@@ -58921,7 +63157,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البارومتر",
+    "جهاز الضغط",
+    "الأميتر"
+   ],
+   "en": [
+    "barometer",
+    "blood pressure monitor",
+    "ammeter"
+   ]
+  }
  },
  {
   "id": "RDL-0096",
@@ -58945,7 +63193,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المجهر",
+    "العدسة المكبرة",
+    "البيريسكوب"
+   ],
+   "en": [
+    "microscope",
+    "magnifying glass",
+    "periscope"
+   ]
+  }
  },
  {
   "id": "RDL-0097",
@@ -58968,7 +63228,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الباء",
+    "التاء",
+    "الياء"
+   ],
+   "en": [
+    "ba",
+    "ta",
+    "ya"
+   ]
+  }
  },
  {
   "id": "RDL-0098",
@@ -58989,7 +63261,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شعبان",
+    "شوال",
+    "رجب"
+   ],
+   "en": [
+    "Shaban",
+    "Shawwal",
+    "Rajab"
+   ]
+  }
  },
  {
   "id": "RDL-0099",
@@ -59011,7 +63295,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأذن",
+    "الأنف",
+    "الحاجب"
+   ],
+   "en": [
+    "ear",
+    "nose",
+    "eyebrow"
+   ]
+  }
  },
  {
   "id": "FIG-0001",

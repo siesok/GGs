@@ -274,7 +274,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .tile.due{animation:whlglow 1.4s infinite}
 @keyframes whlglow{50%{box-shadow:0 0 22px #facc15}}
 .pill.shp{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:800;animation:shp 2s infinite}
-.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.qopt{padding:14px 8px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;transition:transform .12s,background .2s}.qopt:active{transform:scale(.96)}.qopt.sel{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}.qopt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.qopt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.qopt.gone{opacity:.25;text-decoration:line-through;pointer-events:none}.qopt:disabled{cursor:default}.qcand{grid-column:1/-1;text-align:center;font-size:1.35rem;font-weight:900;padding:10px;border-radius:14px;background:var(--bd)}.qopts .fb{grid-column:1/-1}.qopts.tf .qopt{font-size:1.2rem;padding:18px 8px}
+.qcand.neg{color:#ff8a8a}.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.qopt{padding:14px 8px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;transition:transform .12s,background .2s}.qopt:active{transform:scale(.96)}.qopt.sel{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}.qopt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.qopt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.qopt.gone{opacity:.25;text-decoration:line-through;pointer-events:none}.qopt:disabled{cursor:default}.qcand{grid-column:1/-1;text-align:center;font-size:1.35rem;font-weight:900;padding:10px;border-radius:14px;background:var(--bd)}.qopts .fb{grid-column:1/-1}.qopts.tf .qopt{font-size:1.2rem;padding:18px 8px}
 .pill.tmr{background:#ef4444;color:#fff;font-weight:800}.pill.tmb{background:#3b82f6;color:#fff;font-weight:800}
 .warfx{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;flex-direction:column;overflow:hidden}
 .warfx .wr,.warfx .wb{flex:0 0 50%;transition:flex-basis .3s ease-in-out;display:flex;align-items:center;justify-content:center;font-size:58px}
@@ -945,7 +945,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=20;
+const APPV=21;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -994,7 +994,7 @@ function qWrong(q,en,rnd){
 function quickQ(g,qi,q){
   const en=LANG==='en'&&!!q.qe,rnd=srng(hsh(g.gid+'_'+qi+'|'+q.q)),right=String(((en?q.ae:q.a)||[])[0]||''),wr=qWrong(q,en,rnd);
   const qt=(R.meta&&R.meta.qt)||'mix',tf=qt==='tf'||(qt==='mix'&&rnd()<0.5)||wr.length<1;
-  if(tf){const t=wr.length<1||rnd()<0.5;return {tf:true,cand:t?right:wr[Math.floor(rnd()*wr.length)],truth:t,right}}
+  if(tf){const t=wr.length<1||rnd()<0.5;const cand=t?right:wr[Math.floor(rnd()*wr.length)];return {tf:true,cand,truth:t,neg:rnd()<0.5,right}}
   const o=[right,...wr];for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {tf:false,opts:o,right};
 }
 const quickOk=(q,x)=>{const m=qAns(q).map(a=>norm(String(a).slice(0,28)));if(/^[TF]\|/.test(x)){const c=norm(x.slice(2));return (x[0]==='T')===m.includes(c)}return m.includes(norm(String(x).slice(0,28)))};
@@ -2273,7 +2273,7 @@ function drawQ(){
   const qEl=el('div','q',qText(q)),picEl=q.img?el('div','pic',q.img):null;
   const QQ=isQuick()?quickQ(g,qi,q):null,qbtns=[];let qbox=null;
   if(QQ){qbox=el('div','qopts'+(QQ.tf?' tf':''));const mk=(t,x)=>{const b=el('button','qopt',t);b.type='button';b.dataset.x=x;b.disabled=spec;b.onclick=()=>quickPick(b);qbox.append(b);qbtns.push(b)};
-    if(QQ.tf){qbox.append(el('div','qcand','👉 '+QQ.cand+' ؟'));mk('✅ '+tr('صح'),'T|'+QQ.cand.slice(0,28));mk('❌ '+tr('خطأ'),'F|'+QQ.cand.slice(0,28))}
+    if(QQ.tf){const ng=!!QQ.neg,cc=QQ.cand.slice(0,28);qbox.append(el('div','qcand'+(ng?' neg':''),ng?(LANG==='en'?'🚫 NOT the answer: ':'🚫 الإجابة مش: ')+QQ.cand+' ؟':'👉 '+QQ.cand+' ؟'));mk('✅ '+tr('صح'),(ng?'F|':'T|')+cc);mk('❌ '+tr('خطأ'),(ng?'T|':'F|')+cc)}
     else QQ.opts.forEach(o=>mk(o,o.slice(0,30)));
     if(!spec)qbox.append(fb)}
   if(blurS&&!spec){const orig=qEl.textContent,sh=w=>{const a=[...w];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.join('')};
