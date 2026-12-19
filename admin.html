@@ -235,7 +235,7 @@ function dashboard(u){
     x.ps.sort((p,q)=>(ro[p[0]]==='m'?0:1)-(ro[q[0]]==='m'?0:1)).forEach(([uid,p])=>{
       const row=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
       const tags=[MR[ro[uid]]||'❔ لسا ما انوزّع',mStat(g,uid)];
-      if(H.sk===uid)tags.push('👑 شيخ المافيا');if(sil[uid])tags.push('🤐 مسكّت');if(wrn[uid])tags.push('⚠️ '+wrn[uid]+'/3');
+      if(H.sk===uid)tags.push('👑 زعيم المافيا');if(sil[uid])tags.push('🤐 مسكّت');if(wrn[uid])tags.push('⚠️ '+wrn[uid]+'/3');
       if(uid===m.host)tags.push('المضيف');if(g.ph==='vote'&&vt[uid])tags.push('صوّت: '+(vt[uid]==='-'?'ما بدي أصوّت':nm(vt[uid])));
       i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',tags.filter(Boolean).join(' · ')));row.append(d,i);tb.append(row)});
     v.append(c,tb);
