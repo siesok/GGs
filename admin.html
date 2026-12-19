@@ -178,10 +178,15 @@ function dashboard(u){
   ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,fbox,cbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
   const cls=x=>x.state==='finished'?'fin':(x.online>0?(x.state==='playing'?'live':'lob'):'dead');
   const CL={live:'🟢 جارية',lob:'🟡 في اللوبي',fin:'🏁 منتهية',dead:'⚪ متروكة'},ORDER={live:0,lob:1,fin:2,dead:3};
+  const MR={m:'🔪 مافيا',d:'🩺 طبيب',k:'🕵️ محقق',c:'👤 مواطن'},MPH={roles:'🎭 توزيع الأدوار',night:'🌙 ليلة',morning:'🌅 صباح',day:'☀️ نهار',vote:'🗳️ تصويت',result:'📋 نتيجة التصويت',end:'🏁 انتهت'};
+  const isMaf=r=>!!(r&&r.meta&&r.meta.game==='mafia');
+  const mPh=g=>!g||!g.ph?'—':(g.ph==='day'&&g.df?'⚖️ تبرير':MPH[g.ph]||g.ph)+(g.n&&g.ph!=='end'&&g.ph!=='roles'?' '+g.n:'');
+  const mWin=g=>g&&g.win==='m'?'🔪 المافيا':g&&g.win==='c'?'🏙️ المدينة':'—';
+  const mStat=(g,uid)=>{if(!g||!g.al)return '';if(g.al[uid])return '❤️ عايش';const d=(g.dead||{})[uid]||{};return d.by==='w'?'🟥 طُرد بالإنذارات':d.by==='v'?'🗳️ طلع بالتصويت':'💀 انقتل'};
   const info=(id,r)=>{
     const m=r.meta||{},pl=r.players||{},ps=Object.entries(pl),g=r.game,P=g&&g.part?g.part:ps.map(x=>x[0]);
     const top=ps.filter(x=>P.includes(x[0])).sort((p,q)=>(q[1].score||0)-(p[1].score||0));
-    const x={id,m,ps,g,r,state:m.state,host:(pl[m.host]||{}).name||'؟',online:ps.filter(y=>y[1].on===true).length,t:m.createdAt||0,win:top.length?top[0][1].name:'—'};
+    const x={id,m,ps,g,r,state:m.state,host:(pl[m.host]||{}).name||'؟',online:ps.filter(y=>y[1].on===true).length,t:m.createdAt||0,win:isMaf(r)?mWin(g):top.length?top[0][1].name:'—'};
     x.c=cls(x);return x;
   };
   const lookup=async raw=>{
@@ -212,11 +217,44 @@ function dashboard(u){
     v.append(c1,c2,c3,c4);return v;
   };
   const unwatch=()=>{if(S.wsub){S.wsub();S.wsub=null}clearInterval(S.wt);S.watch=null;S.wdata=null};
-  const watch=id=>{unwatch();S.watch=id;S.wsub=onValue(ref(db,'rooms/'+id),s=>{S.wdata=s.val();draw()});S.wt=setInterval(draw,1000)};
+  const watch=id=>{unwatch();S.watch=id;
+    if(isMaf(S.rooms[id])){S.wdata={};const subs=['meta','players','game','roles','vote','nact','hs','chat'].map(k=>onValue(k==='chat'?query(ref(db,'rooms/'+id+'/chat'),limitToLast(15)):ref(db,'rooms/'+id+'/'+k),s=>{S.wdata={...S.wdata,[k]:s.val()};draw()}));S.wsub=()=>subs.forEach(f=>f())}
+    else S.wsub=onValue(ref(db,'rooms/'+id),s=>{S.wdata=s.val();draw()});
+    S.wt=setInterval(draw,1000)};
+  const viewMafia=(v,r)=>{
+    const x=info(S.watch,r),g=r.game||{},m=r.meta||{},pl=r.players||{},ro=r.roles||{},H=r.hs||{},nm=u=>(pl[u]||{}).name||'؟';
+    const c=el('div','card');
+    c.append(el('h2',null,'👁️ مراقبة 🕵️ مافيا: '+(m.name||'—')+' · '+S.watch),el('div','mu',CL[x.c]+' · المضيف: '+x.host+' · '+x.online+' متصل · لا يعلم اللاعبون بمراقبتك'));
+    const left=typeof g.end==='number'?Math.max(0,Math.ceil((g.end-Date.now())/1000)):0;
+    c.append(el('div','q',mPh(g)+(g.ph==='day'&&g.spk?' · عم يحكي: '+nm(g.spk)+(g.rd===2?' (الجولة 2)':''):'')+(g.pb?' · ⏸️ وقفة سماع تسجيل':'')+(left&&g.ph!=='end'?' · متبقي '+left+' ث':'')));
+    c.append(el('div','mu','الراوي: '+(m.nar==='human'?'المضيف':'الجوال')+' · الميكروفون: '+(m.mic===false?'مطفي':'شغّال')+' · الشات: '+(m.nochat?'مسكّر':'مفتوح')+' · كشف دور الميت: '+(m.rv===false?'لا':'نعم')+(g.ph==='end'?' · 🏆 الفائز: '+mWin(g):'')));
+    if(g.ph==='morning')c.append(el('div','mu',g.kill?'🔪 انقتل الليلة: '+nm(g.kill):'🩺 ما حدا مات الليلة'));
+    if(g.ph==='result')c.append(el('div','mu',g.out?'🗳️ طلع بالتصويت: '+nm(g.out):'🤷 ما حدا طلع'));
+    const vk=g.n+(g.vr?'v'+g.vr:''),vt=(r.vote||{})[vk]||{},sil=g.sil||{},wrn=g.wrn||{};
+    const tb=el('div','card');tb.append(el('h2',null,'👥 اللاعبون والأدوار'));
+    x.ps.sort((p,q)=>(ro[p[0]]==='m'?0:1)-(ro[q[0]]==='m'?0:1)).forEach(([uid,p])=>{
+      const row=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
+      const tags=[MR[ro[uid]]||'❔ لسا ما انوزّع',mStat(g,uid)];
+      if(H.sk===uid)tags.push('👑 شيخ المافيا');if(sil[uid])tags.push('🤐 مسكّت');if(wrn[uid])tags.push('⚠️ '+wrn[uid]+'/3');
+      if(uid===m.host)tags.push('المضيف');if(g.ph==='vote'&&vt[uid])tags.push('صوّت: '+(vt[uid]==='-'?'ما بدي أصوّت':nm(vt[uid])));
+      i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',tags.filter(Boolean).join(' · ')));row.append(d,i);tb.append(row)});
+    v.append(c,tb);
+    const na=(r.nact||{})[g.n]||{},ns=(r.nact||{})[g.n+'s']||{};
+    if(g.ph==='night'){const nc=el('div','card');nc.append(el('h2',null,'🌙 اختيارات الليلة '+g.n));
+      const rows=Object.entries(na).map(([u,t])=>(MR[ro[u]]||'')+' '+nm(u)+' ← '+(t==='-'?'ما اختار حدا':nm(t)));
+      Object.entries(ns).forEach(([u,t])=>rows.push('👑 '+nm(u)+' بيسكّت ← '+(t==='-'?'ما حدا':nm(t))));
+      if(!rows.length)nc.append(el('div','mu','لسا ما حدا اختار'));rows.forEach(t=>nc.append(el('div','tr',t)));v.append(nc)}
+    if(g.ph==='vote'){const cnt={};Object.values(vt).forEach(t=>cnt[t]=(cnt[t]||0)+1);const vc=el('div','card');vc.append(el('h2',null,'🗳️ الأصوات'+(g.lk?' (مقفول على المتعادلين)':'')));
+      const e=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);if(!e.length)vc.append(el('div','mu','لسا ما حدا صوّت'));e.forEach(([t,n])=>vc.append(el('div','tr',(t==='-'?'🤷 ما بدي أصوّت':nm(t))+': '+n)));v.append(vc)}
+    const ch=Object.values(r.chat||{});if(ch.length){const cc=el('div','card');cc.append(el('h2',null,'💬 آخر الشات'));ch.slice(-15).forEach(y=>cc.append(el('div','tr',(y.n||nm(y.u))+': '+(y.m||''))));v.append(cc)}
+    v.append(el('div','mu c','🔇 التسجيلات الصوتية ما بتنعرض هون.'));
+    return v;
+  };
   const viewWatch=()=>{
     const v=el('div'),r=S.wdata;
     v.append(mini('← رجوع للغرف',()=>{unwatch();draw()}));
     if(!r||!r.meta){v.append(el('p','mu c','جارٍ التحميل…'));return v}
+    if(isMaf(r))return viewMafia(v,r);
     const x=info(S.watch,r),g=r.game,c=el('div','card');
     c.append(el('h2',null,'👁️ مراقبة: '+(x.m.name||'—')+' · '+S.watch),el('div','mu',CL[x.c]+' · المضيف: '+x.host+' · '+x.online+' متصل · لا يعلم اللاعبون بمراقبتك'));
     if(g&&g.qs&&g.qs[g.qi]){
@@ -244,15 +282,15 @@ function dashboard(u){
     if(!list.length)v.append(el('p','mu c','لا غرف بالفترة الأخيرة.'));
     list.forEach(x=>{
       const c=el('div','card'),h=el('div','row');h.style.justifyContent='space-between';
-      h.append(el('b',null,'🚪 '+(x.m.name||'—')+' · '+x.id),el('span','pill',CL[x.c]));
-      c.append(h,el('div','mu','المضيف: '+x.host+' · اللاعبون: '+x.ps.length+' ('+x.online+' متصل) · '+(x.g&&x.g.qs?('السؤال '+(x.g.qi+1)+'/'+x.g.qs.length):'—')+' · منذ '+ago(x.t)+(x.c==='fin'?' · 🏆 الفائز: '+x.win:'')));
+      h.append(el('b',null,(isMaf(x.r)?'🕵️ ':'🚪 ')+(x.m.name||'—')+' · '+x.id),el('span','pill',CL[x.c]));
+      c.append(h,el('div','mu','المضيف: '+x.host+' · اللاعبون: '+x.ps.length+' ('+x.online+' متصل) · '+(isMaf(x.r)?'🕵️ مافيا · '+mPh(x.g):x.g&&x.g.qs?('السؤال '+(x.g.qi+1)+'/'+x.g.qs.length):'—')+' · منذ '+ago(x.t)+(x.c==='fin'?' · 🏆 الفائز: '+x.win:'')));
       const a=el('div','acts');
       if(x.c==='live'||x.c==='lob')a.append(mini('👁️ مراقبة',()=>watch(x.id)));
       a.append(mini(S.open===x.id?'إخفاء اللاعبين':'👥 اللاعبون',()=>{S.open=S.open===x.id?null:x.id;draw()}),mini('🗑️ إنهاء الغرفة',()=>{if(confirm('حذف هذه الغرفة وإخراج جميع اللاعبين؟')){L_('حذف غرفة '+x.id);remove(ref(db,'rooms/'+x.id))}}));
       c.append(a);
       if(S.open===x.id)x.ps.sort((p,q)=>(q[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{
         const r=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
-        i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',(p.score||0)+' نقطة'+(uid===x.m.host?' · المضيف':'')));
+        i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',(isMaf(x.r)?[MR[(x.r.roles||{})[uid]]||'❔',mStat(x.g,uid)].filter(Boolean).join(' · '):(p.score||0)+' نقطة')+(uid===x.m.host?' · المضيف':'')));
         r.append(d,i,mini('طرد',()=>remove(ref(db,'rooms/'+x.id+'/players/'+uid))),mini(banned(S.bans[uid])?'رفع الحظر':'حظر/تجميد',()=>ban(uid,!banned(S.bans[uid]))));
         c.append(r);
       });
