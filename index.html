@@ -872,7 +872,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=13;
+const APPV=14;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1216,7 +1216,7 @@ async function delAccount(out){
 }
 const TILE=(ic,t,sub,c,f,badge)=>{const b=el('button','tile');b.style.setProperty('--tc',c);b.onclick=()=>f();b.append(el('span','ti',ic),el('b',null,t));if(sub)b.append(el('span','ts',sub));if(badge)b.append(el('span','tb',String(badge)));return b};
 function home(){
-  clearSubs();tension(false);ROOM=null;R.view=null;R.players={};
+  clearSubs();tension(false);ROOM=null;R.view=null;R.players={};invClean();
   try{history.replaceState(null,'',location.pathname)}catch(e){}
   const sa=selfAv(),u=auth.currentUser,guest=!u||u.isAnonymous;
   const head=el('div','hhead'),av=el('span','pav'+frCls(EQ.f)+(isEmo(sa[0])?'':' ini'),sa[0]),who=el('div','i'),br=el('div','brand','GG');
@@ -1258,7 +1258,7 @@ function achScreen(){
 }
 async function buySpec(id){
   if(!isReg()){toast('الشراء للمسجّلين فقط');return}
-  const L=(INV[id]||0)+1;if(L>3)return;const p=spPrice(id,L);
+  const L=invL(id)+1;if(L>3)return;const p=spPrice(id,L);
   if(coinBal()<p){toast('رصيدك لا يكفي');return}
   try{const u0={['users/'+UID+'/inv/'+id]:L,['users/'+UID+'/w/s']:increment(p)};if(L===1)u0['users/'+UID+'/usd/'+id]=null;await update(ref(db),u0);INV[id]=L;if(L===1)delete USD[id];WAL.s=(WAL.s||0)+p;updCoins();toast('✓ '+CARDS[id].n+' · '+tr('مستوى')+' '+L);sfx('win');confetti(30);storeScreen()}
   catch(e){console.error(e);toast('تعذّر الشراء ['+((e&&e.code)||'خطأ')+']')}
@@ -1290,7 +1290,7 @@ function storeScreen(tab){
   if(STAB==='cards'){
     sec.append(el('h2',null,'🃏 بطاقات خاصة'),el('p','mu','اشتر البطاقة وطوّرها لـ3 مستويات. المستوى 1 = استخدام واحد، المستوى 2 = استخدامين، المستوى 3 = 3 استخدامات، وبعدها بتخلص وبترجع تشتريها. تستخدم واحدة بالمسابقة مع بطاقتك الأساسية، وبس بالجولات العادية (مش التصفيات).'));
     Object.keys(SPEC).filter(id=>!SPEC[id].off&&FL.special!==false).forEach(id=>{
-      const L=INV[id]||0,next=L+1,T=TIERS[SPEC[id].t],row=el('div','acard');row.style.setProperty('--cc',T[0]);
+      const L=invL(id),next=L+1,T=TIERS[SPEC[id].t],row=el('div','acard');row.style.setProperty('--cc',T[0]);
       row.append(el('div','ce',SPEC[id].e),el('b',null,SPEC[id].n),el('span','pill',T[1]+(L?' · مستوى '+L+' / 3':'')),el('div','mu',SPEC[id].d(L||1)),...(L?[el('div','mu c','🎟️ '+tr('استخدامات باقية: ')+Math.max(0,L-(USD[id]||0))+' / '+L)]:[]));
       if(L<3){row.append(el('div','mu',L?tr('المستوى التالي: ')+SPEC[id].d(next):''));row.append(btn((L?'⬆️ ترقية':'🛒 شراء')+' · 🪙 '+spPrice(id,next),()=>buySpec(id),coinBal()>=spPrice(id,next)?'btn':'btn ghost'))}
       else row.append(el('div','mu c','✅ أعلى مستوى'));
@@ -1738,7 +1738,7 @@ const SPIN_MS=86400000;let SPIN=null,WHL_AUTO=false;
 const wPick=(arr,wf)=>{const t=arr.reduce((a,x)=>a+wf(x),0);let r=Math.random()*t;for(const x of arr){r-=wf(x);if(r<=0)return x}return arr[arr.length-1]};
 const cheapW=x=>{const p=x.p||300;return 1/(p*p)};
 function wheelItem(k){
-  if(k==='s'){const L=Object.keys(SPEC).filter(id=>!INV[id]);if(!L.length)return null;const id=wPick(L,id=>({rare:6,epic:3,leg:1})[SPEC[id].t]||1);return {id,n:SPEC[id].e+' '+SPEC[id].n+' (م1)',spec:true}}
+  if(k==='s'){const L=Object.keys(SPEC).filter(id=>!invL(id));if(!L.length)return null;const id=wPick(L,id=>({rare:6,epic:3,leg:1})[SPEC[id].t]||1);return {id,n:SPEC[id].e+' '+SPEC[id].n+' (م1)',spec:true}}
   const L=(k==='a'?ALLAV.filter(x=>(x.g==='toon'||x.p)&&!x.off&&x.g!=='ani'&&x.g!=='old'):k==='f'?FRAMES:XK[k]).filter(x=>!OWN[x.id]&&(x.p||0)<=2000);
   if(!L.length)return null;const it=wPick(L,cheapW);return {id:it.id,n:(it.e&&!/^[SI]:/.test(it.e)?it.e+' ':'')+it.n,kind:k,it}
 }
@@ -1858,6 +1858,8 @@ let EQOK=false;
 function syncFr(){try{if(!EQOK||!R||!R.id||!R.players||!R.players[UID])return;R.eqBusy=R.eqBusy||{};Object.entries(XP).forEach(([pk,ek])=>{const want=EQ[ek]||'';if((R.players[UID][pk]||'')===want||R.eqBusy[pk]===want)return;R.eqBusy[pk]=want;set(rr('players/'+UID+'/'+pk),want).then(()=>{R.eqBusy[pk]=null}).catch(()=>{R.eqBusy[pk]=null})})}catch(e){}}
 const frCls=f=>f&&/^f_[a-z]+$/.test(f)?' fr '+f+(FRX[f]?' '+FRX[f]:''):'';
 let INV={},PICK2=null;
+const invL=k=>(INV[k]&&(USD[k]||0)<INV[k])?INV[k]:0;
+function invClean(){if(!isReg())return;const u={};Object.keys(INV).forEach(k=>{if(!invL(k)){u['users/'+UID+'/inv/'+k]=null;u['users/'+UID+'/usd/'+k]=null}});if(Object.keys(u).length)update(ref(db),u).catch(()=>{})}
 const ALLC=['rest','first','spec','steal','dbl','peek','half','bon','late','shield'];
 function todayCards(){
   const c=CONFIG.cards,pool=ALLC.filter(x=>!BOFF.has(x));
@@ -1875,7 +1877,7 @@ function cardView(k,o){
   c.append(el('div','ce',d.e),el('b',null,d.n),el('div','mu',d.d));return c;
 }
 function spPicker(){
-  const own=Object.keys(SPEC).filter(k=>INV[k]&&!SPEC[k].off&&FL.special!==false);if(!own.length||!isReg())return null;
+  const own=Object.keys(SPEC).filter(k=>invL(k)&&!SPEC[k].off&&FL.special!==false);if(!own.length||!isReg())return null;
   const g=el('div','cardgrid');
   const draw=()=>{g.replaceChildren(...[null,...own].map(k=>{
     if(!k){const c=el('div','acard'+(PICK2===null?' sel':''));c.append(el('div','ce','🚫'),el('b',null,'بدون بطاقة خاصة'));c.onclick=()=>{PICK2=null;draw()};return c}
@@ -1915,7 +1917,7 @@ async function useCard(k,box,head,slot){
   if(!opts.length){toast('لا يوجد لاعب مناسب لاستخدام البطاقة الآن');return}
   if(typeof g.resAt==='number'&&sNow()>g.resAt+6500){toast('انتهى وقت استخدام البطاقات');return}
   try{await set(rr(AP+key+'/'+UID),{c:k,t:serverTimestamp()})}catch(e){console.error(e);toast('تعذّر تفعيل البطاقة ['+((e&&e.code)||'خطأ')+']');return}
-  if(slot===2&&isReg()){const lv=INV[k]||1,us=(USD[k]||0)+1,fin=us>=lv,u2=fin?{['users/'+UID+'/inv/'+k]:null,['users/'+UID+'/usd/'+k]:null}:{['users/'+UID+'/usd/'+k]:us};update(ref(db),u2).then(()=>{if(fin){delete INV[k];delete USD[k];toast('🎟️ '+tr('خلصت استخدامات البطاقة، اشتريها من جديد من المتجر'))}else{USD[k]=us;toast('🎟️ '+tr('باقي ')+(lv-us)+tr(' استخدام لهالبطاقة'))}}).catch(e=>console.error(e))}if(k==='shield'||!CEVT[k])boom(k);
+  if(slot===2&&isReg()){const lv=INV[k]||1,us=(USD[k]||0)+1,fin=us>=lv,u2={['users/'+UID+'/usd/'+k]:us};update(ref(db),u2).then(()=>{if(fin){USD[k]=us;toast('🎟️ '+tr('خلصت استخدامات البطاقة، اشتريها من جديد من المتجر'))}else{USD[k]=us;toast('🎟️ '+tr('باقي ')+(lv-us)+tr(' استخدام لهالبطاقة'))}}).catch(e=>console.error(e))}if(k==='shield'||!CEVT[k])boom(k);
   const NT={first:'⚡ تم التفعيل! ستبدأ السؤال التالي قبل الجميع بـ3 ثوانٍ',dbl:'💰 تم! نقاطك بالسؤال القادم مضاعفة',peek:'👁️ تم! سترى الإجابة لثانيتين عند بدء السؤال القادم',half:'⏳ تم! الباقي بيلعبوا بنص الوقت',bon:'🎁 تم! +20% على نقاطك بالسؤال القادم',late:'🐢 تم! أول 4 لاعبين بيتأخروا 3 ثوانٍ',shield:'🛡️ تم! أنت محمي لـ3 أسئلة، وأي نقاط انسرقت منك بهالاستراحة بترجعلك',grab:'🦹 تم! أخذت من كل لاعب',quake:'🌋 تم! الزلزال ضرب',match:'🤝 تم! نقاطك بتصير مثل الأول',split:'⚖️ تم! النقاط بتتقسم بالعدل',zero:'🔄 تم! الكل بيرجع للصفر',trap:'🪤 تم! فخك جاهز لـ3 أسئلة، وما حدا بيعرف عنه',flip:'🙃 تم! نقاط السؤال الجاي مقلوبة',blur:'😵 تم! السؤال الجاي مشوّش عليهم',more:'➕ تم! زدنا سؤالين على اللعبة',carry:'🚌 تم! إذا ما طلعت من أول 4 بتتأهل خامس للتصفيات'};
   if(NT[k]){box.replaceChildren(head,el('p','mu c',NT[k]));return}
   const end=sNow()+(TWO.has(k)?8000:5000),cd=el('div','cnt');let done=false,iv=null;
@@ -2157,7 +2159,7 @@ function drawQ(){
   let lock=false;
   const submit=()=>{
     const v=inp.value.trim();if(R.mySolved||lock||R.left<=0||!R.svReady||waiting()||!v)return;
-    lock=true;const r=push(rr('guess/'+qk),{u:UID,x:v.slice(0,30),t:serverTimestamp()});mine.add(r.key);r.catch(()=>{});
+    lock=true;const r=push(rr('guess/'+qk));mine.add(r.key);set(r,{u:UID,x:v.slice(0,30),t:serverTimestamp()}).catch(()=>{});
     inp.value='';fb.className='fb';fb.textContent='…';inp.focus();setTimeout(()=>{lock=false;inp.focus()},700);
   };
   R.qsubs=[
