@@ -123,7 +123,7 @@
         "chat": {
           ".read": "auth != null",
           "$m": {
-            ".write": "auth != null && !data.exists() && newData.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && !root.child('rooms/'+$r+'/mute/'+auth.uid).exists() && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now))",
+            ".write": "auth != null && !data.exists() && newData.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && !root.child('rooms/'+$r+'/mute/'+auth.uid).exists() && !root.child('rooms/'+$r+'/game/sil/'+auth.uid).exists() && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now))",
             ".validate": "newData.hasChildren(['u','n','m','t']) && newData.child('u').val() === auth.uid && newData.child('t').val() === now && newData.child('n').isString() && newData.child('n').val().length <= 14 && newData.child('m').isString() && newData.child('m').val().length >= 1 && newData.child('m').val().length <= 120 && (!newData.child('e').exists() || (newData.child('e').isString() && newData.child('e').val().length <= 8))"
           }
         },
