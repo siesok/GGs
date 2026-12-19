@@ -12396,7 +12396,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مايكل أنجلو",
+    "رافاييل",
+    "رامبرانت"
+   ],
+   "en": [
+    "Michelangelo",
+    "Raphael",
+    "Rembrandt"
+   ]
+  }
  },
  {
   "id": "ART-0002",
@@ -12417,7 +12429,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كتاب الأدغال",
+    "مدغشقر",
+    "الأسد الملك الصغير"
+   ],
+   "en": [
+    "The Jungle Book",
+    "Madagascar",
+    "Lion Cub"
+   ]
+  }
  },
  {
   "id": "ART-0003",
@@ -12439,7 +12463,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نفخية",
+    "إيقاعية",
+    "نحاسية"
+   ],
+   "en": [
+    "wind",
+    "percussion",
+    "brass"
+   ]
+  }
  },
  {
   "id": "ART-0004",
@@ -12460,7 +12496,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأورغ",
+    "الأكورديون",
+    "القانون"
+   ],
+   "en": [
+    "organ",
+    "accordion",
+    "qanun"
+   ]
+  }
  },
  {
   "id": "ART-0005",
@@ -12482,7 +12530,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التشيلو",
+    "العود",
+    "الجيتار"
+   ],
+   "en": [
+    "cello",
+    "oud",
+    "guitar"
+   ]
+  }
  },
  {
   "id": "ART-0006",
@@ -12504,7 +12564,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلفادور دالي",
+    "فرانشيسكو غويا",
+    "خوان ميرو"
+   ],
+   "en": [
+    "Salvador Dali",
+    "Francisco Goya",
+    "Joan Miro"
+   ]
+  }
  },
  {
   "id": "ART-0007",
@@ -12529,7 +12601,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيروز",
+    "وردة الجزائرية",
+    "أسمهان"
+   ],
+   "en": [
+    "Fairuz",
+    "Warda",
+    "Asmahan"
+   ]
+  }
  },
  {
   "id": "ART-0008",
@@ -12552,7 +12636,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صباح",
+    "ماجدة الرومي",
+    "وديع الصافي"
+   ],
+   "en": [
+    "Sabah",
+    "Majida El Roumi",
+    "Wadih El Safi"
+   ]
+  }
  },
  {
   "id": "ART-0009",
@@ -12574,7 +12670,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سميح القاسم",
+    "توفيق زياد",
+    "إبراهيم طوقان"
+   ],
+   "en": [
+    "Samih al-Qasim",
+    "Tawfiq Zayyad",
+    "Ibrahim Tuqan"
+   ]
+  }
  },
  {
   "id": "ART-0010",
@@ -12597,7 +12705,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طه حسين",
+    "توفيق الحكيم",
+    "يوسف إدريس"
+   ],
+   "en": [
+    "Taha Hussein",
+    "Tawfiq al-Hakim",
+    "Yusuf Idris"
+   ]
+  }
  },
  {
   "id": "ART-0011",
@@ -12617,7 +12737,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماكبث",
+    "عطيل",
+    "الملك لير"
+   ],
+   "en": [
+    "Macbeth",
+    "Othello",
+    "King Lear"
+   ]
+  }
  },
  {
   "id": "ART-0012",
@@ -12641,7 +12773,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حافظ إبراهيم",
+    "المتنبي",
+    "نزار قباني"
+   ],
+   "en": [
+    "Hafez Ibrahim",
+    "al-Mutanabbi",
+    "Nizar Qabbani"
+   ]
+  }
  },
  {
   "id": "ART-0013",
@@ -12667,7 +12811,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدف",
+    "الطبل",
+    "الرق"
+   ],
+   "en": [
+    "daf",
+    "drum",
+    "riq"
+   ]
+  }
  },
  {
   "id": "ART-0014",
@@ -12688,7 +12844,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفاتار",
+    "بيرل هاربر",
+    "بوسيدون"
+   ],
+   "en": [
+    "Avatar",
+    "Pearl Harbor",
+    "Poseidon"
+   ]
+  }
  },
  {
   "id": "ART-0015",
@@ -12711,7 +12879,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مونيه",
+    "بيكاسو",
+    "غوغان"
+   ],
+   "en": [
+    "Monet",
+    "Picasso",
+    "Gauguin"
+   ]
+  }
  },
  {
   "id": "ART-0016",
@@ -12733,7 +12913,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرسم",
+    "الخط",
+    "الفسيفساء"
+   ],
+   "en": [
+    "painting",
+    "calligraphy",
+    "mosaic"
+   ]
+  }
  },
  {
   "id": "ART-0017",
@@ -12755,7 +12947,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسخ",
+    "الثلث",
+    "الديواني"
+   ],
+   "en": [
+    "Naskh",
+    "Thuluth",
+    "Diwani"
+   ]
+  }
  },
  {
   "id": "ART-0018",
@@ -12777,7 +12981,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رولينغ ستونز",
+    "كوين",
+    "بينك فلويد"
+   ],
+   "en": [
+    "The Rolling Stones",
+    "Queen",
+    "Pink Floyd"
+   ]
+  }
  },
  {
   "id": "ART-0019",
@@ -12801,7 +13017,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أورسيه",
+    "البرادو",
+    "المتحف البريطاني"
+   ],
+   "en": [
+    "Orsay",
+    "Prado",
+    "British Museum"
+   ]
+  }
  },
  {
   "id": "ART-0020",
@@ -12826,7 +13054,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كليلة ودمنة",
+    "السندباد",
+    "حي بن يقظان"
+   ],
+   "en": [
+    "Kalila and Dimna",
+    "Sinbad",
+    "Hayy ibn Yaqzan"
+   ]
+  }
  },
  {
   "id": "ART-0021",
@@ -12848,7 +13088,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإيكيبانا",
+    "الكاليغرافي",
+    "الكيريغامي"
+   ],
+   "en": [
+    "ikebana",
+    "calligraphy",
+    "kirigami"
+   ]
+  }
  },
  {
   "id": "ART-0022",
@@ -12871,7 +13123,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السامري",
+    "الزفة",
+    "الدحية"
+   ],
+   "en": [
+    "samri",
+    "zaffa",
+    "dahiya"
+   ]
+  }
  },
  {
   "id": "ART-0023",
@@ -12896,7 +13160,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فريد الأطرش",
+    "محمد عبد الوهاب",
+    "محمد منير"
+   ],
+   "en": [
+    "Farid al-Atrash",
+    "Mohammed Abdel Wahab",
+    "Mohamed Mounir"
+   ]
+  }
  },
  {
   "id": "ART-0024",
@@ -12923,7 +13199,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المزمار",
+    "البوق",
+    "الساكسفون"
+   ],
+   "en": [
+    "mizmar",
+    "bugle",
+    "saxophone"
+   ]
+  }
  },
  {
   "id": "ART-0025",
@@ -12949,7 +13237,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناظم الغزالي",
+    "حسين الجسمي",
+    "ماجد المهندس"
+   ],
+   "en": [
+    "Nazem al-Ghazali",
+    "Hussain Al Jassmi",
+    "Majid Al Mohandis"
+   ]
+  }
  },
  {
   "id": "ART-0026",
@@ -12972,7 +13272,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمر غامق",
+    "برتقالي",
+    "بنفسجي"
+   ],
+   "en": [
+    "dark red",
+    "orange",
+    "purple"
+   ]
+  }
  },
  {
   "id": "ART-0027",
@@ -12995,7 +13307,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "7",
+    "12"
+   ],
+   "en": [
+    "4",
+    "7",
+    "12"
+   ]
+  }
  },
  {
   "id": "ART-0028",
@@ -13018,7 +13342,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزخرفة",
+    "النحت",
+    "الرسم"
+   ],
+   "en": [
+    "ornamentation",
+    "sculpture",
+    "painting"
+   ]
+  }
  },
  {
   "id": "ART-0029",
@@ -13040,7 +13376,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إلفيس بريسلي",
+    "برنس",
+    "جاستن بيبر"
+   ],
+   "en": [
+    "Elvis Presley",
+    "Prince",
+    "Justin Bieber"
+   ]
+  }
  },
  {
   "id": "ART-0030",
@@ -13064,7 +13412,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هاملت",
+    "عطيل",
+    "ماكبث"
+   ],
+   "en": [
+    "Hamlet",
+    "Othello",
+    "Macbeth"
+   ]
+  }
  },
  {
   "id": "LNG-0001",
@@ -22912,7 +23272,19 @@
   },
   "type": "emoji",
   "image": "🦁",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نمر",
+    "فهد",
+    "لبؤة"
+   ],
+   "en": [
+    "tiger",
+    "cheetah",
+    "lioness"
+   ]
+  }
  },
  {
   "id": "ANI-0002",
@@ -22932,7 +23304,19 @@
   },
   "type": "emoji",
   "image": "🐘",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماموث",
+    "وحيد القرن",
+    "فرس النهر"
+   ],
+   "en": [
+    "mammoth",
+    "rhino",
+    "hippo"
+   ]
+  }
  },
  {
   "id": "ANI-0003",
@@ -22952,7 +23336,19 @@
   },
   "type": "emoji",
   "image": "🐪",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لاما",
+    "حصان",
+    "زرافة"
+   ],
+   "en": [
+    "llama",
+    "horse",
+    "giraffe"
+   ]
+  }
  },
  {
   "id": "ANI-0004",
@@ -22972,7 +23368,19 @@
   },
   "type": "emoji",
   "image": "🐎",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمار",
+    "بغل",
+    "مهر"
+   ],
+   "en": [
+    "donkey",
+    "mule",
+    "pony"
+   ]
+  }
  },
  {
   "id": "ANI-0005",
@@ -22992,7 +23400,19 @@
   },
   "type": "emoji",
   "image": "🐄",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثور",
+    "جاموس",
+    "بيسون"
+   ],
+   "en": [
+    "ox",
+    "buffalo",
+    "bison"
+   ]
+  }
  },
  {
   "id": "ANI-0006",
@@ -23016,7 +23436,19 @@
   },
   "type": "emoji",
   "image": "🐑",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماعز",
+    "لاما",
+    "ألبكة"
+   ],
+   "en": [
+    "goat",
+    "llama",
+    "alpaca"
+   ]
+  }
  },
  {
   "id": "ANI-0007",
@@ -23037,7 +23469,19 @@
   },
   "type": "emoji",
   "image": "🐐",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غزال",
+    "وعل",
+    "خروف"
+   ],
+   "en": [
+    "gazelle",
+    "ibex",
+    "sheep"
+   ]
+  }
  },
  {
   "id": "ANI-0008",
@@ -23059,7 +23503,19 @@
   },
   "type": "emoji",
   "image": "🐓",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دجاجة",
+    "ديك رومي",
+    "طاووس"
+   ],
+   "en": [
+    "hen",
+    "turkey",
+    "peacock"
+   ]
+  }
  },
  {
   "id": "ANI-0009",
@@ -23079,7 +23535,19 @@
   },
   "type": "emoji",
   "image": "🐕",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذئب",
+    "ثعلب",
+    "ضبع"
+   ],
+   "en": [
+    "wolf",
+    "fox",
+    "hyena"
+   ]
+  }
  },
  {
   "id": "ANI-0010",
@@ -23100,7 +23568,19 @@
   },
   "type": "emoji",
   "image": "🐈",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نمر",
+    "وشق",
+    "فهد"
+   ],
+   "en": [
+    "tiger",
+    "lynx",
+    "cheetah"
+   ]
+  }
  },
  {
   "id": "ANI-0011",
@@ -23121,7 +23601,19 @@
   },
   "type": "emoji",
   "image": "🐇",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنجاب",
+    "فأر",
+    "هامستر"
+   ],
+   "en": [
+    "squirrel",
+    "mouse",
+    "hamster"
+   ]
+  }
  },
  {
   "id": "ANI-0012",
@@ -23141,7 +23633,19 @@
   },
   "type": "emoji",
   "image": "🐒",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوريلا",
+    "شمبانزي",
+    "أورانغوتان"
+   ],
+   "en": [
+    "gorilla",
+    "chimpanzee",
+    "orangutan"
+   ]
+  }
  },
  {
   "id": "ANI-0013",
@@ -23161,7 +23665,19 @@
   },
   "type": "emoji",
   "image": "🦒",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جمل",
+    "لاما",
+    "غزال"
+   ],
+   "en": [
+    "camel",
+    "llama",
+    "gazelle"
+   ]
+  }
  },
  {
   "id": "ANI-0014",
@@ -23182,7 +23698,19 @@
   },
   "type": "emoji",
   "image": "🐊",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سحلية",
+    "ورل",
+    "ديناصور"
+   ],
+   "en": [
+    "lizard",
+    "monitor lizard",
+    "dinosaur"
+   ]
+  }
  },
  {
   "id": "ANI-0015",
@@ -23204,7 +23732,19 @@
   },
   "type": "emoji",
   "image": "🐍",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دودة",
+    "ثعبان البحر",
+    "سحلية"
+   ],
+   "en": [
+    "worm",
+    "eel",
+    "lizard"
+   ]
+  }
  },
  {
   "id": "ANI-0016",
@@ -23226,7 +23766,19 @@
   },
   "type": "emoji",
   "image": "🐢",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حلزون",
+    "سلطعون",
+    "قنفذ"
+   ],
+   "en": [
+    "snail",
+    "crab",
+    "hedgehog"
+   ]
+  }
  },
  {
   "id": "ANI-0017",
@@ -23246,7 +23798,19 @@
   },
   "type": "emoji",
   "image": "🐬",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حوت",
+    "قرش",
+    "فقمة"
+   ],
+   "en": [
+    "whale",
+    "shark",
+    "seal"
+   ]
+  }
  },
  {
   "id": "ANI-0018",
@@ -23266,7 +23830,19 @@
   },
   "type": "emoji",
   "image": "🦈",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دلفين",
+    "حوت",
+    "سمكة أبو سيف"
+   ],
+   "en": [
+    "dolphin",
+    "whale",
+    "swordfish"
+   ]
+  }
  },
  {
   "id": "ANI-0019",
@@ -23286,7 +23862,19 @@
   },
   "type": "emoji",
   "image": "🐙",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حبار",
+    "قنديل البحر",
+    "نجم البحر"
+   ],
+   "en": [
+    "squid",
+    "jellyfish",
+    "starfish"
+   ]
+  }
  },
  {
   "id": "ANI-0020",
@@ -23306,7 +23894,19 @@
   },
   "type": "emoji",
   "image": "🐧",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطة",
+    "نورس",
+    "طائر البفن"
+   ],
+   "en": [
+    "duck",
+    "seagull",
+    "puffin"
+   ]
+  }
  },
  {
   "id": "ANI-0021",
@@ -23327,7 +23927,19 @@
   },
   "type": "emoji",
   "image": "🦅",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صقر",
+    "باز",
+    "غراب"
+   ],
+   "en": [
+    "falcon",
+    "buzzard",
+    "crow"
+   ]
+  }
  },
  {
   "id": "ANI-0022",
@@ -23347,7 +23959,19 @@
   },
   "type": "emoji",
   "image": "🦉",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صقر",
+    "ببغاء",
+    "غراب"
+   ],
+   "en": [
+    "falcon",
+    "parrot",
+    "crow"
+   ]
+  }
  },
  {
   "id": "ANI-0023",
@@ -23368,7 +23992,19 @@
   },
   "type": "emoji",
   "image": "🦇",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غراب",
+    "بومة",
+    "طائر"
+   ],
+   "en": [
+    "crow",
+    "owl",
+    "bird"
+   ]
+  }
  },
  {
   "id": "ANI-0024",
@@ -23388,7 +24024,19 @@
   },
   "type": "emoji",
   "image": "🐺",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كلب",
+    "ثعلب",
+    "ضبع"
+   ],
+   "en": [
+    "dog",
+    "fox",
+    "hyena"
+   ]
+  }
  },
  {
   "id": "ANI-0025",
@@ -23408,7 +24056,19 @@
   },
   "type": "emoji",
   "image": "🦊",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذئب",
+    "كلب",
+    "قط بري"
+   ],
+   "en": [
+    "wolf",
+    "dog",
+    "wildcat"
+   ]
+  }
  },
  {
   "id": "ANI-0026",
@@ -23428,7 +24088,19 @@
   },
   "type": "emoji",
   "image": "🐻",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باندا",
+    "غوريلا",
+    "راكون"
+   ],
+   "en": [
+    "panda",
+    "gorilla",
+    "raccoon"
+   ]
+  }
  },
  {
   "id": "ANI-0027",
@@ -23449,7 +24121,19 @@
   },
   "type": "emoji",
   "image": "🐼",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دب قطبي",
+    "كوالا",
+    "راكون"
+   ],
+   "en": [
+    "polar bear",
+    "koala",
+    "raccoon"
+   ]
+  }
  },
  {
   "id": "ANI-0028",
@@ -23470,7 +24154,19 @@
   },
   "type": "emoji",
   "image": "🦓",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حصان",
+    "حمار",
+    "أوكابي"
+   ],
+   "en": [
+    "horse",
+    "donkey",
+    "okapi"
+   ]
+  }
  },
  {
   "id": "ANI-0029",
@@ -23491,7 +24187,19 @@
   },
   "type": "emoji",
   "image": "🦍",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شمبانزي",
+    "قرد",
+    "أورانغوتان"
+   ],
+   "en": [
+    "chimpanzee",
+    "monkey",
+    "orangutan"
+   ]
+  }
  },
  {
   "id": "ANI-0030",
@@ -23511,7 +24219,19 @@
   },
   "type": "emoji",
   "image": "🦘",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أرنب",
+    "والابي",
+    "غزال"
+   ],
+   "en": [
+    "rabbit",
+    "wallaby",
+    "deer"
+   ]
+  }
  },
  {
   "id": "FOD-0001",
@@ -23532,7 +24252,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقلوبة",
+    "المسخن",
+    "الكبسة"
+   ],
+   "en": [
+    "maqluba",
+    "musakhan",
+    "kabsa"
+   ]
+  }
  },
  {
   "id": "FOD-0002",
@@ -23554,7 +24286,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "متبل",
+    "لبنة",
+    "فول"
+   ],
+   "en": [
+    "mutabbal",
+    "labneh",
+    "ful"
+   ]
+  }
  },
  {
   "id": "FOD-0003",
@@ -23575,7 +24319,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كبة",
+    "سمبوسك",
+    "عوامة"
+   ],
+   "en": [
+    "kibbeh",
+    "sambousek",
+    "awwameh"
+   ]
+  }
  },
  {
   "id": "FOD-0004",
@@ -23598,7 +24354,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بقلاوة",
+    "قطايف",
+    "بسبوسة"
+   ],
+   "en": [
+    "baklava",
+    "qatayef",
+    "basbousa"
+   ]
+  }
  },
  {
   "id": "FOD-0005",
@@ -23619,7 +24387,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كنافة",
+    "معمول",
+    "بسبوسة"
+   ],
+   "en": [
+    "kunafa",
+    "maamoul",
+    "basbousa"
+   ]
+  }
  },
  {
   "id": "FOD-0006",
@@ -23641,7 +24421,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كفتة",
+    "فلافل",
+    "سمبوسك"
+   ],
+   "en": [
+    "kofta",
+    "falafel",
+    "sambousek"
+   ]
+  }
  },
  {
   "id": "FOD-0007",
@@ -23664,7 +24456,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمص",
+    "عدس",
+    "مسبحة"
+   ],
+   "en": [
+    "hummus",
+    "lentils",
+    "msabaha"
+   ]
+  }
  },
  {
   "id": "FOD-0008",
@@ -23686,7 +24490,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فتوش",
+    "سلطة عربية",
+    "بابا غنوج"
+   ],
+   "en": [
+    "fattoush",
+    "Arabic salad",
+    "baba ghanoush"
+   ]
+  }
  },
  {
   "id": "FOD-0009",
@@ -23711,7 +24527,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صفيحة",
+    "فطاير",
+    "كعك"
+   ],
+   "en": [
+    "sfiha",
+    "fatayer",
+    "ka'ak"
+   ]
+  }
  },
  {
   "id": "FOD-0010",
@@ -23732,7 +24560,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مندي",
+    "مضبي",
+    "برياني"
+   ],
+   "en": [
+    "mandi",
+    "madhbi",
+    "biryani"
+   ]
+  }
  },
  {
   "id": "FOD-0011",
@@ -23758,7 +24598,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملفوف محشي",
+    "كوسا محشي",
+    "يالنجي"
+   ],
+   "en": [
+    "stuffed cabbage",
+    "stuffed zucchini",
+    "yalanji"
+   ]
+  }
  },
  {
   "id": "FOD-0012",
@@ -23781,7 +24633,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شاي",
+    "زهورات",
+    "ميرمية"
+   ],
+   "en": [
+    "tea",
+    "herbal tea",
+    "sage tea"
+   ]
+  }
  },
  {
   "id": "FOD-0013",
@@ -23803,7 +24667,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مجدرة",
+    "محشي",
+    "فتة"
+   ],
+   "en": [
+    "mujaddara",
+    "mahshi",
+    "fatteh"
+   ]
+  }
  },
  {
   "id": "FOD-0014",
@@ -23825,7 +24701,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عرق سوس",
+    "خروب",
+    "قمر الدين"
+   ],
+   "en": [
+    "licorice",
+    "carob",
+    "qamar al-din"
+   ]
+  }
  },
  {
   "id": "FOD-0015",
@@ -23846,7 +24734,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كباب",
+    "كفتة",
+    "شيش طاووق"
+   ],
+   "en": [
+    "kebab",
+    "kofta",
+    "shish tawook"
+   ]
+  }
  },
  {
   "id": "FOD-0016",
@@ -23867,7 +24767,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طاجين",
+    "حريرة",
+    "بسطيلة"
+   ],
+   "en": [
+    "tagine",
+    "harira",
+    "pastilla"
+   ]
+  }
  },
  {
   "id": "FOD-0017",
@@ -23890,7 +24802,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زيتونة",
+    "تينة",
+    "دالية"
+   ],
+   "en": [
+    "olive tree",
+    "fig tree",
+    "grapevine"
+   ]
+  }
  },
  {
   "id": "FOD-0018",
@@ -23912,7 +24836,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زيت السمسم",
+    "زيت الذرة",
+    "السمن البلدي"
+   ],
+   "en": [
+    "sesame oil",
+    "corn oil",
+    "ghee"
+   ]
+  }
  },
  {
   "id": "FOD-0019",
@@ -23934,7 +24870,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منسف",
+    "مسخن",
+    "مجدرة"
+   ],
+   "en": [
+    "mansaf",
+    "musakhan",
+    "mujaddara"
+   ]
+  }
  },
  {
   "id": "FOD-0020",
@@ -23958,7 +24906,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبنة عكاوي",
+    "جبنة حلوم",
+    "جبنة مجدولة"
+   ],
+   "en": [
+    "akkawi",
+    "halloumi",
+    "braided cheese"
+   ]
+  }
  },
  {
   "id": "FOD-0021",
@@ -23985,7 +24945,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطايف",
+    "بلح الشام",
+    "كعك العيد"
+   ],
+   "en": [
+    "qatayef",
+    "balah el sham",
+    "eid cookies"
+   ]
+  }
  },
  {
   "id": "FOD-0022",
@@ -24006,7 +24978,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عجة",
+    "فول",
+    "فتة"
+   ],
+   "en": [
+    "omelet",
+    "ful",
+    "fatteh"
+   ]
+  }
  },
  {
   "id": "FOD-0023",
@@ -24028,7 +25012,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلفل أحمر",
+    "شمندر",
+    "فجل"
+   ],
+   "en": [
+    "red pepper",
+    "beetroot",
+    "radish"
+   ]
+  }
  },
  {
   "id": "FOD-0024",
@@ -24053,7 +25049,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طابون",
+    "كماج",
+    "قرص"
+   ],
+   "en": [
+    "taboon",
+    "kmaj",
+    "qurs"
+   ]
+  }
  },
  {
   "id": "FOD-0025",
@@ -24076,7 +25084,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رز بحليب",
+    "كاسترد",
+    "أم علي"
+   ],
+   "en": [
+    "rice pudding",
+    "custard",
+    "Umm Ali"
+   ]
+  }
  },
  {
   "id": "FOD-0026",
@@ -24100,7 +25120,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمص",
+    "محمرة",
+    "فتوش"
+   ],
+   "en": [
+    "hummus",
+    "muhammara",
+    "fattoush"
+   ]
+  }
  },
  {
   "id": "FOD-0027",
@@ -24121,7 +25153,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صيادية",
+    "زبيدي مقلي",
+    "سمك مشوي بالفرن"
+   ],
+   "en": [
+    "sayadieh",
+    "fried pomfret",
+    "oven fish"
+   ]
+  }
  },
  {
   "id": "FOD-0028",
@@ -24143,7 +25187,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مقلوبة",
+    "مسقعة",
+    "يخنة"
+   ],
+   "en": [
+    "maqluba",
+    "moussaka",
+    "stew"
+   ]
+  }
  },
  {
   "id": "FOD-0029",
@@ -24168,7 +25224,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مهلبية",
+    "كنافة",
+    "بسبوسة"
+   ],
+   "en": [
+    "muhallabia",
+    "kunafa",
+    "basbousa"
+   ]
+  }
  },
  {
   "id": "FOD-0030",
@@ -24193,7 +25261,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لفت",
+    "مكدوس",
+    "زيتون"
+   ],
+   "en": [
+    "turnip pickle",
+    "makdous",
+    "olives"
+   ]
+  }
  },
  {
   "id": "FBL-0001",
@@ -59347,7 +60427,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بنفسجي",
+    "برتقالي",
+    "بني"
+   ],
+   "en": [
+    "purple",
+    "orange",
+    "brown"
+   ]
+  }
  },
  {
   "id": "ART-0032",
@@ -59368,7 +60460,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وردي",
+    "بني",
+    "أخضر"
+   ],
+   "en": [
+    "pink",
+    "brown",
+    "green"
+   ]
+  }
  },
  {
   "id": "ART-0033",
@@ -59393,7 +60497,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أخضر",
+    "برتقالي",
+    "بني"
+   ],
+   "en": [
+    "green",
+    "orange",
+    "brown"
+   ]
+  }
  },
  {
   "id": "ART-0034",
@@ -59416,7 +60532,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيج",
+    "كحلي",
+    "فضي"
+   ],
+   "en": [
+    "beige",
+    "navy",
+    "silver"
+   ]
+  }
  },
  {
   "id": "ART-0035",
@@ -59439,7 +60567,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "4",
+    "7"
+   ],
+   "en": [
+    "2",
+    "4",
+    "7"
+   ]
+  }
  },
  {
   "id": "ART-0036",
@@ -59462,7 +60602,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حامل",
+    "كانفاس",
+    "إطار"
+   ],
+   "en": [
+    "easel",
+    "canvas",
+    "frame"
+   ]
+  }
  },
  {
   "id": "ART-0037",
@@ -59486,7 +60638,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باليت",
+    "إطار",
+    "كانفاس"
+   ],
+   "en": [
+    "palette",
+    "frame",
+    "canvas"
+   ]
+  }
  },
  {
   "id": "ART-0038",
@@ -59510,7 +60674,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سكين ألوان",
+    "إسفنجة",
+    "قلم فحم"
+   ],
+   "en": [
+    "palette knife",
+    "sponge",
+    "charcoal"
+   ]
+  }
  },
  {
   "id": "ART-0039",
@@ -59535,7 +60711,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دف",
+    "رق",
+    "صنج"
+   ],
+   "en": [
+    "daf",
+    "riq",
+    "cymbal"
+   ]
+  }
  },
  {
   "id": "ART-0040",
@@ -59558,7 +60746,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ساكسفون",
+    "ترومبون",
+    "فلوت"
+   ],
+   "en": [
+    "saxophone",
+    "trombone",
+    "flute"
+   ]
+  }
  },
  {
   "id": "ART-0041",
@@ -59581,7 +60781,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملحن",
+    "عازف أول",
+    "مخرج"
+   ],
+   "en": [
+    "composer",
+    "concertmaster",
+    "director"
+   ]
+  }
  },
  {
   "id": "ART-0042",
@@ -59603,7 +60815,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سينما",
+    "متحف",
+    "أوبرا"
+   ],
+   "en": [
+    "cinema",
+    "museum",
+    "opera house"
+   ]
+  }
  },
  {
   "id": "ART-0043",
@@ -59629,7 +60853,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مسرح",
+    "مكتبة",
+    "أرشيف"
+   ],
+   "en": [
+    "theater",
+    "library",
+    "archive"
+   ]
+  }
  },
  {
   "id": "ART-0044",
@@ -59649,7 +60885,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تانغو",
+    "فالس",
+    "سالسا"
+   ],
+   "en": [
+    "tango",
+    "waltz",
+    "salsa"
+   ]
+  }
  },
  {
   "id": "ART-0045",
@@ -59670,7 +60918,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روائي",
+    "ناثر",
+    "ملحن"
+   ],
+   "en": [
+    "novelist",
+    "prose writer",
+    "composer"
+   ]
+  }
  },
  {
   "id": "ART-0046",
@@ -59693,7 +60953,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منظر طبيعي",
+    "طبيعة صامتة",
+    "كاريكاتير"
+   ],
+   "en": [
+    "landscape",
+    "still life",
+    "caricature"
+   ]
+  }
  },
  {
   "id": "ART-0047",
@@ -59714,7 +60986,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جداريات",
+    "فريسكو",
+    "موزاييك"
+   ],
+   "en": [
+    "murals",
+    "fresco",
+    "mosaic"
+   ]
+  }
  },
  {
   "id": "ART-0048",
@@ -59738,7 +61022,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نجارة",
+    "زجاج معشق",
+    "حدادة"
+   ],
+   "en": [
+    "carpentry",
+    "stained glass",
+    "blacksmithing"
+   ]
+  }
  },
  {
   "id": "ART-0049",
@@ -59759,7 +61055,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قانون",
+    "عود",
+    "ربابة"
+   ],
+   "en": [
+    "qanun",
+    "oud",
+    "rebab"
+   ]
+  }
  },
  {
   "id": "ART-0050",
@@ -59781,7 +61089,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولاج",
+    "نحت بارز",
+    "تطريز"
+   ],
+   "en": [
+    "collage",
+    "relief",
+    "embroidery"
+   ]
+  }
  },
  {
   "id": "ART-0051",
@@ -59803,7 +61123,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مخرج",
+    "مؤلف",
+    "منتج"
+   ],
+   "en": [
+    "director",
+    "writer",
+    "producer"
+   ]
+  }
  },
  {
   "id": "ART-0052",
@@ -59831,7 +61163,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روايات",
+    "دواوين",
+    "مجلات"
+   ],
+   "en": [
+    "novels",
+    "poetry books",
+    "magazines"
+   ]
+  }
  },
  {
   "id": "ART-0053",
@@ -59854,7 +61198,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوحة",
+    "جدارية",
+    "مزهرية"
+   ],
+   "en": [
+    "painting",
+    "mural",
+    "vase"
+   ]
+  }
  },
  {
   "id": "ART-0054",
@@ -59877,7 +61233,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رسم",
+    "نحت",
+    "خط"
+   ],
+   "en": [
+    "painting",
+    "sculpture",
+    "calligraphy"
+   ]
+  }
  },
  {
   "id": "ART-0055",
@@ -59897,7 +61265,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قصيدة",
+    "مقالة",
+    "قصة قصيرة"
+   ],
+   "en": [
+    "poem",
+    "essay",
+    "short story"
+   ]
+  }
  },
  {
   "id": "ART-0056",
@@ -59919,7 +61299,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تمثال المسيح الفادي",
+    "أبو الهول",
+    "تمثال الحرية الصغير"
+   ],
+   "en": [
+    "Christ the Redeemer",
+    "Sphinx",
+    "Little Liberty"
+   ]
+  }
  },
  {
   "id": "ART-0057",
@@ -59944,7 +61336,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألوان زيتية",
+    "أكريليك",
+    "ألوان شمع"
+   ],
+   "en": [
+    "oil paints",
+    "acrylic",
+    "crayons"
+   ]
+  }
  },
  {
   "id": "ART-0058",
@@ -59966,7 +61370,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كلارينيت",
+    "أوبوا",
+    "ساكسفون"
+   ],
+   "en": [
+    "clarinet",
+    "oboe",
+    "saxophone"
+   ]
+  }
  },
  {
   "id": "ART-0059",
@@ -59989,7 +61405,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوركسترا",
+    "ثنائي",
+    "فرقة إيقاع"
+   ],
+   "en": [
+    "orchestra",
+    "duo",
+    "percussion band"
+   ]
+  }
  },
  {
   "id": "ART-0060",
@@ -60015,7 +61443,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفلام وثائقية",
+    "دمى متحركة",
+    "مسرح عرائس"
+   ],
+   "en": [
+    "documentaries",
+    "puppets",
+    "puppet theater"
+   ]
+  }
  },
  {
   "id": "ART-0061",
@@ -60037,7 +61477,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيانو",
+    "هارب",
+    "طبلة"
+   ],
+   "en": [
+    "piano",
+    "harp",
+    "drum"
+   ]
+  }
  },
  {
   "id": "ART-0062",
@@ -60063,7 +61515,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مايكل أنجلو",
+    "رافاييل",
+    "تيتيان"
+   ],
+   "en": [
+    "Michelangelo",
+    "Raphael",
+    "Titian"
+   ]
+  }
  },
  {
   "id": "ART-0063",
@@ -60085,7 +61549,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عود",
+    "ربابة",
+    "سنطور"
+   ],
+   "en": [
+    "oud",
+    "rebab",
+    "santur"
+   ]
+  }
  },
  {
   "id": "ART-0064",
@@ -60106,7 +61582,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تانغو",
+    "سالسا",
+    "سامبا"
+   ],
+   "en": [
+    "tango",
+    "salsa",
+    "samba"
+   ]
+  }
  },
  {
   "id": "ART-0065",
@@ -60130,7 +61618,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كمان",
+    "كونترباص",
+    "فيولا"
+   ],
+   "en": [
+    "violin",
+    "double bass",
+    "viola"
+   ]
+  }
  },
  {
   "id": "ART-0066",
@@ -60156,7 +61656,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "امرؤ القيس",
+    "زهير بن أبي سلمى",
+    "طرفة بن العبد"
+   ],
+   "en": [
+    "Imru al-Qais",
+    "Zuhayr",
+    "Tarafa"
+   ]
+  }
  },
  {
   "id": "ART-0067",
@@ -60181,7 +61693,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألكسندر دوما",
+    "إميل زولا",
+    "بلزاك"
+   ],
+   "en": [
+    "Alexandre Dumas",
+    "Emile Zola",
+    "Balzac"
+   ]
+  }
  },
  {
   "id": "ART-0068",
@@ -60205,7 +61729,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو تمام",
+    "البحتري",
+    "أبو فراس الحمداني"
+   ],
+   "en": [
+    "Abu Tammam",
+    "al-Buhturi",
+    "Abu Firas"
+   ]
+  }
  },
  {
   "id": "ART-0069",
@@ -60230,7 +61766,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمود درويش",
+    "بدر شاكر السياب",
+    "عمر أبو ريشة"
+   ],
+   "en": [
+    "Mahmoud Darwish",
+    "Badr Shakir al-Sayyab",
+    "Omar Abu Risha"
+   ]
+  }
  },
  {
   "id": "ART-0070",
@@ -60256,7 +61804,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بليغ حمدي",
+    "رياض السنباطي",
+    "سيد درويش"
+   ],
+   "en": [
+    "Baligh Hamdi",
+    "Riad Al Sunbati",
+    "Sayed Darwish"
+   ]
+  }
  },
  {
   "id": "ART-0071",
@@ -60276,7 +61836,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوبريت",
+    "باليه",
+    "مسرحية موسيقية"
+   ],
+   "en": [
+    "operetta",
+    "ballet",
+    "musical"
+   ]
+  }
  },
  {
   "id": "ART-0072",
@@ -60297,7 +61869,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كورال",
+    "تخت شرقي",
+    "فرقة روك"
+   ],
+   "en": [
+    "choir",
+    "takht",
+    "rock band"
+   ]
+  }
  },
  {
   "id": "ART-0073",
@@ -60317,7 +61901,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مانغا",
+    "كارتون",
+    "دونغهوا"
+   ],
+   "en": [
+    "manga",
+    "cartoon",
+    "donghua"
+   ]
+  }
  },
  {
   "id": "ART-0074",
@@ -60339,7 +61935,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دوناتيلو",
+    "رودان",
+    "برنيني"
+   ],
+   "en": [
+    "Donatello",
+    "Rodin",
+    "Bernini"
+   ]
+  }
  },
  {
   "id": "ART-0075",
@@ -60362,7 +61970,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البندقية",
+    "برلين",
+    "صندانس"
+   ],
+   "en": [
+    "Venice",
+    "Berlin",
+    "Sundance"
+   ]
+  }
  },
  {
   "id": "ART-0076",
@@ -60385,7 +62005,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرامي",
+    "إيمي",
+    "غولدن غلوب"
+   ],
+   "en": [
+    "Grammy",
+    "Emmy",
+    "Golden Globe"
+   ]
+  }
  },
  {
   "id": "ART-0077",
@@ -60405,7 +62037,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تاجر البندقية",
+    "هاملت",
+    "ماكبث"
+   ],
+   "en": [
+    "The Merchant of Venice",
+    "Hamlet",
+    "Macbeth"
+   ]
+  }
  },
  {
   "id": "ART-0078",
@@ -60429,7 +62073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانشو بانزا",
+    "زورو",
+    "الفارس الأسود"
+   ],
+   "en": [
+    "Sancho Panza",
+    "Zorro",
+    "Black Knight"
+   ]
+  }
  },
  {
   "id": "ART-0079",
@@ -60451,7 +62107,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رقعة",
+    "ثلث",
+    "ديواني"
+   ],
+   "en": [
+    "Ruqah",
+    "Thuluth",
+    "Diwani"
+   ]
+  }
  },
  {
   "id": "ART-0080",
@@ -60476,7 +62144,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نسخ",
+    "كوفي",
+    "فارسي"
+   ],
+   "en": [
+    "Naskh",
+    "Kufic",
+    "Persian"
+   ]
+  }
  },
  {
   "id": "ART-0081",
@@ -60503,7 +62183,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورتريه جماعي",
+    "كاريكاتير",
+    "منظر"
+   ],
+   "en": [
+    "group portrait",
+    "caricature",
+    "landscape"
+   ]
+  }
  },
  {
   "id": "ART-0082",
@@ -60528,7 +62220,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البؤساء",
+    "الكونت دي مونت كريستو",
+    "فاوست"
+   ],
+   "en": [
+    "Les Miserables",
+    "The Count of Monte Cristo",
+    "Faust"
+   ]
+  }
  },
  {
   "id": "ART-0083",
@@ -60553,7 +62257,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوركا",
+    "غابرييل ماركيز",
+    "بورخيس"
+   ],
+   "en": [
+    "Lorca",
+    "Gabriel Marquez",
+    "Borges"
+   ]
+  }
  },
  {
   "id": "ART-0084",
@@ -60578,7 +62294,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فان جوخ",
+    "كليمت",
+    "ماتيس"
+   ],
+   "en": [
+    "Van Gogh",
+    "Klimt",
+    "Matisse"
+   ]
+  }
  },
  {
   "id": "ART-0085",
@@ -60601,7 +62329,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تكعيبية",
+    "انطباعية",
+    "دادائية"
+   ],
+   "en": [
+    "cubism",
+    "impressionism",
+    "dadaism"
+   ]
+  }
  },
  {
   "id": "ART-0086",
@@ -60626,7 +62366,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نوتردام",
+    "القديس بطرس",
+    "كاتدرائية ميلانو"
+   ],
+   "en": [
+    "Notre-Dame",
+    "St Peter's",
+    "Milan Cathedral"
+   ]
+  }
  },
  {
   "id": "ART-0087",
@@ -60649,7 +62401,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "7",
+    "12"
+   ],
+   "en": [
+    "5",
+    "7",
+    "12"
+   ]
+  }
  },
  {
   "id": "ART-0088",
@@ -60672,7 +62436,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رامبرانت",
+    "فان جوخ",
+    "روبنز"
+   ],
+   "en": [
+    "Rembrandt",
+    "Van Gogh",
+    "Rubens"
+   ]
+  }
  },
  {
   "id": "ART-0089",
@@ -60694,7 +62470,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دوستويفسكي",
+    "تشيخوف",
+    "بوشكين"
+   ],
+   "en": [
+    "Dostoevsky",
+    "Chekhov",
+    "Pushkin"
+   ]
+  }
  },
  {
   "id": "ART-0090",
@@ -60717,7 +62505,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شكسبير",
+    "جين أوستن",
+    "مارك توين"
+   ],
+   "en": [
+    "Shakespeare",
+    "Jane Austen",
+    "Mark Twain"
+   ]
+  }
  },
  {
   "id": "ART-0091",
@@ -60738,7 +62538,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سريالية",
+    "انطباعية",
+    "تعبيرية"
+   ],
+   "en": [
+    "surrealism",
+    "impressionism",
+    "expressionism"
+   ]
+  }
  },
  {
   "id": "ART-0092",
@@ -60759,7 +62571,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تكعيبية",
+    "واقعية",
+    "رومانسية"
+   ],
+   "en": [
+    "cubism",
+    "realism",
+    "romanticism"
+   ]
+  }
  },
  {
   "id": "ART-0093",
@@ -60780,7 +62604,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رحمانينوف",
+    "ريمسكي كورساكوف",
+    "سترافينسكي"
+   ],
+   "en": [
+    "Rachmaninoff",
+    "Rimsky-Korsakov",
+    "Stravinsky"
+   ]
+  }
  },
  {
   "id": "ART-0094",
@@ -60801,7 +62637,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيردي",
+    "روسيني",
+    "بوتشيني"
+   ],
+   "en": [
+    "Verdi",
+    "Rossini",
+    "Puccini"
+   ]
+  }
  },
  {
   "id": "ART-0095",
@@ -60824,7 +62672,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميخائيل نعيمة",
+    "إيليا أبو ماضي",
+    "أمين الريحاني"
+   ],
+   "en": [
+    "Mikhail Naimy",
+    "Elia Abu Madi",
+    "Ameen Rihani"
+   ]
+  }
  },
  {
   "id": "ART-0096",
@@ -60847,7 +62707,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الرحمن منيف",
+    "غسان كنفاني",
+    "حنا مينه"
+   ],
+   "en": [
+    "Abdul Rahman Munif",
+    "Ghassan Kanafani",
+    "Hanna Mina"
+   ]
+  }
  },
  {
   "id": "ART-0097",
@@ -60868,7 +62740,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوريغامي",
+    "بونساي",
+    "كابوكي"
+   ],
+   "en": [
+    "origami",
+    "bonsai",
+    "kabuki"
+   ]
+  }
  },
  {
   "id": "ART-0098",
@@ -60889,7 +62773,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فسيفساء",
+    "أرابيسك",
+    "موزاييك"
+   ],
+   "en": [
+    "mosaic",
+    "arabesque",
+    "tessellation"
+   ]
+  }
  },
  {
   "id": "ART-0099",
@@ -60911,7 +62807,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رينوار",
+    "ديغا",
+    "سيزان"
+   ],
+   "en": [
+    "Renoir",
+    "Degas",
+    "Cezanne"
+   ]
+  }
  },
  {
   "id": "ART-0100",
@@ -60933,7 +62841,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألدوس هكسلي",
+    "إتش جي ويلز",
+    "راي برادبري"
+   ],
+   "en": [
+    "Aldous Huxley",
+    "H. G. Wells",
+    "Ray Bradbury"
+   ]
+  }
  },
  {
   "id": "ANI-0031",
@@ -60955,7 +62875,19 @@
   },
   "type": "emoji",
   "image": "🐝",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دبور",
+    "ذبابة",
+    "دبور أصفر"
+   ],
+   "en": [
+    "wasp",
+    "fly",
+    "hornet"
+   ]
+  }
  },
  {
   "id": "ANI-0032",
@@ -60975,7 +62907,19 @@
   },
   "type": "emoji",
   "image": "🦋",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عثة",
+    "يعسوب",
+    "دعسوقة"
+   ],
+   "en": [
+    "moth",
+    "dragonfly",
+    "ladybug"
+   ]
+  }
  },
  {
   "id": "ANI-0033",
@@ -60996,7 +62940,19 @@
   },
   "type": "emoji",
   "image": "🐸",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سحلية",
+    "سلحفاة",
+    "علجوم"
+   ],
+   "en": [
+    "lizard",
+    "turtle",
+    "toad"
+   ]
+  }
  },
  {
   "id": "ANI-0034",
@@ -61020,7 +62976,19 @@
   },
   "type": "emoji",
   "image": "🦀",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كركند",
+    "عقرب",
+    "جمبري"
+   ],
+   "en": [
+    "lobster",
+    "scorpion",
+    "shrimp"
+   ]
+  }
  },
  {
   "id": "ANI-0035",
@@ -61040,7 +63008,19 @@
   },
   "type": "emoji",
   "image": "🐅",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسد",
+    "فهد",
+    "جاكوار"
+   ],
+   "en": [
+    "lion",
+    "cheetah",
+    "jaguar"
+   ]
+  }
  },
  {
   "id": "ANI-0036",
@@ -61062,7 +63042,19 @@
   },
   "type": "emoji",
   "image": "🦜",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طاووس",
+    "كناري",
+    "حمامة"
+   ],
+   "en": [
+    "peacock",
+    "canary",
+    "pigeon"
+   ]
+  }
  },
  {
   "id": "ANI-0037",
@@ -61082,7 +63074,19 @@
   },
   "type": "emoji",
   "image": "🐿️",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فأر",
+    "جرذ",
+    "أرنب"
+   ],
+   "en": [
+    "mouse",
+    "rat",
+    "rabbit"
+   ]
+  }
  },
  {
   "id": "ANI-0038",
@@ -61104,7 +63108,19 @@
   },
   "type": "emoji",
   "image": "🐌",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلحفاة",
+    "دودة",
+    "محار"
+   ],
+   "en": [
+    "turtle",
+    "worm",
+    "clam"
+   ]
+  }
  },
  {
   "id": "ANI-0039",
@@ -61124,7 +63140,19 @@
   },
   "type": "emoji",
   "image": "🦂",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عنكبوت",
+    "سلطعون",
+    "جرادة"
+   ],
+   "en": [
+    "spider",
+    "crab",
+    "locust"
+   ]
+  }
  },
  {
   "id": "ANI-0040",
@@ -61144,7 +63172,19 @@
   },
   "type": "emoji",
   "image": "🕷️",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عقرب",
+    "نملة",
+    "خنفساء"
+   ],
+   "en": [
+    "scorpion",
+    "ant",
+    "beetle"
+   ]
+  }
  },
  {
   "id": "ANI-0041",
@@ -61165,7 +63205,19 @@
   },
   "type": "emoji",
   "image": "🐜",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نحلة",
+    "خنفساء",
+    "عنكبوت"
+   ],
+   "en": [
+    "bee",
+    "beetle",
+    "spider"
+   ]
+  }
  },
  {
   "id": "ANI-0042",
@@ -61186,7 +63238,19 @@
   },
   "type": "emoji",
   "image": "🦆",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إوزة",
+    "بجعة",
+    "دجاجة"
+   ],
+   "en": [
+    "goose",
+    "swan",
+    "hen"
+   ]
+  }
  },
  {
   "id": "ANI-0043",
@@ -61210,7 +63274,19 @@
   },
   "type": "emoji",
   "image": "🐔",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطة",
+    "ديك رومي",
+    "إوزة"
+   ],
+   "en": [
+    "duck",
+    "turkey",
+    "goose"
+   ]
+  }
  },
  {
   "id": "ANI-0044",
@@ -61233,7 +63309,19 @@
   },
   "type": "emoji",
   "image": "🐭",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنجاب",
+    "هامستر",
+    "أرنب"
+   ],
+   "en": [
+    "squirrel",
+    "hamster",
+    "rabbit"
+   ]
+  }
  },
  {
   "id": "ANI-0045",
@@ -61254,7 +63342,19 @@
   },
   "type": "emoji",
   "image": "🐟",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دلفين",
+    "حوت",
+    "ضفدع"
+   ],
+   "en": [
+    "dolphin",
+    "whale",
+    "frog"
+   ]
+  }
  },
  {
   "id": "ANI-0046",
@@ -61278,7 +63378,19 @@
   },
   "type": "emoji",
   "image": "🐦",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمامة",
+    "ببغاء",
+    "غراب"
+   ],
+   "en": [
+    "pigeon",
+    "parrot",
+    "crow"
+   ]
+  }
  },
  {
   "id": "ANI-0047",
@@ -61303,7 +63415,19 @@
   },
   "type": "emoji",
   "image": "🐛",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثعبان",
+    "حلزون",
+    "أم أربعة وأربعين"
+   ],
+   "en": [
+    "snake",
+    "snail",
+    "centipede"
+   ]
+  }
  },
  {
   "id": "ANI-0048",
@@ -61325,7 +63449,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العشب",
+    "الفواكه",
+    "ورق الكينا"
+   ],
+   "en": [
+    "grass",
+    "fruit",
+    "eucalyptus"
+   ]
+  }
  },
  {
   "id": "ANI-0049",
@@ -61348,7 +63484,19 @@
   },
   "type": "emoji",
   "image": "🦛",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وحيد القرن",
+    "جاموس",
+    "فيل"
+   ],
+   "en": [
+    "rhino",
+    "buffalo",
+    "elephant"
+   ]
+  }
  },
  {
   "id": "ANI-0050",
@@ -61371,7 +63519,19 @@
   },
   "type": "emoji",
   "image": "🦏",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرس النهر",
+    "جاموس",
+    "فيل"
+   ],
+   "en": [
+    "hippo",
+    "buffalo",
+    "elephant"
+   ]
+  }
  },
  {
   "id": "ANI-0051",
@@ -61395,7 +63555,19 @@
   },
   "type": "emoji",
   "image": "🦩",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طاووس",
+    "لقلق",
+    "بجعة"
+   ],
+   "en": [
+    "peacock",
+    "stork",
+    "swan"
+   ]
+  }
  },
  {
   "id": "ANI-0052",
@@ -61417,7 +63589,19 @@
   },
   "type": "emoji",
   "image": "🦚",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديك رومي",
+    "فلامنغو",
+    "ببغاء"
+   ],
+   "en": [
+    "turkey",
+    "flamingo",
+    "parrot"
+   ]
+  }
  },
  {
   "id": "ANI-0053",
@@ -61438,7 +63622,19 @@
   },
   "type": "emoji",
   "image": "🦔",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنجاب",
+    "فأر",
+    "خلد"
+   ],
+   "en": [
+    "squirrel",
+    "mouse",
+    "mole"
+   ]
+  }
  },
  {
   "id": "ANI-0054",
@@ -61461,7 +63657,19 @@
   },
   "type": "emoji",
   "image": "🦙",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جمل",
+    "ماعز",
+    "خروف"
+   ],
+   "en": [
+    "camel",
+    "goat",
+    "sheep"
+   ]
+  }
  },
  {
   "id": "ANI-0055",
@@ -61487,7 +63695,19 @@
   },
   "type": "emoji",
   "image": "🦌",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماعز",
+    "حصان",
+    "لاما"
+   ],
+   "en": [
+    "goat",
+    "horse",
+    "llama"
+   ]
+  }
  },
  {
   "id": "ANI-0056",
@@ -61511,7 +63731,19 @@
   },
   "type": "emoji",
   "image": "🦑",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أخطبوط",
+    "قنديل البحر",
+    "حلزون"
+   ],
+   "en": [
+    "octopus",
+    "jellyfish",
+    "snail"
+   ]
+  }
  },
  {
   "id": "ANI-0057",
@@ -61535,7 +63767,19 @@
   },
   "type": "emoji",
   "image": "🦐",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كركند",
+    "سلطعون",
+    "حبار"
+   ],
+   "en": [
+    "lobster",
+    "crab",
+    "squid"
+   ]
+  }
  },
  {
   "id": "ANI-0058",
@@ -61558,7 +63802,19 @@
   },
   "type": "emoji",
   "image": "🦞",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جمبري",
+    "سلطعون",
+    "عقرب"
+   ],
+   "en": [
+    "shrimp",
+    "crab",
+    "scorpion"
+   ]
+  }
  },
  {
   "id": "ANI-0059",
@@ -61582,7 +63838,19 @@
   },
   "type": "emoji",
   "image": "🦎",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تمساح",
+    "ثعبان",
+    "سلمندر"
+   ],
+   "en": [
+    "crocodile",
+    "snake",
+    "salamander"
+   ]
+  }
  },
  {
   "id": "ANI-0060",
@@ -61607,7 +63875,19 @@
   },
   "type": "emoji",
   "image": "🐞",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نحلة",
+    "عنكبوت",
+    "صرصور"
+   ],
+   "en": [
+    "bee",
+    "spider",
+    "cockroach"
+   ]
+  }
  },
  {
   "id": "ANI-0061",
@@ -61627,7 +63907,19 @@
   },
   "type": "emoji",
   "image": "🦝",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرير",
+    "ظربان",
+    "ثعلب"
+   ],
+   "en": [
+    "badger",
+    "skunk",
+    "fox"
+   ]
+  }
  },
  {
   "id": "ANI-0062",
@@ -61651,7 +63943,19 @@
   },
   "type": "emoji",
   "image": "🦢",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطة",
+    "إوزة",
+    "فلامنغو"
+   ],
+   "en": [
+    "duck",
+    "goose",
+    "flamingo"
+   ]
+  }
  },
  {
   "id": "ANI-0063",
@@ -61674,7 +63978,19 @@
   },
   "type": "emoji",
   "image": "🦃",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دجاجة",
+    "طاووس",
+    "نعامة"
+   ],
+   "en": [
+    "hen",
+    "peacock",
+    "ostrich"
+   ]
+  }
  },
  {
   "id": "ANI-0064",
@@ -61699,7 +64015,19 @@
   },
   "type": "emoji",
   "image": "🐆",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسد",
+    "وشق",
+    "ضبع"
+   ],
+   "en": [
+    "lion",
+    "lynx",
+    "hyena"
+   ]
+  }
  },
  {
   "id": "ANI-0065",
@@ -61721,7 +64049,19 @@
   },
   "type": "emoji",
   "image": "🐃",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثور",
+    "بيسون",
+    "بقرة"
+   ],
+   "en": [
+    "ox",
+    "bison",
+    "cow"
+   ]
+  }
  },
  {
   "id": "ANI-0066",
@@ -61742,7 +64082,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حوت",
+    "فقمة",
+    "قرش"
+   ],
+   "en": [
+    "whale",
+    "seal",
+    "shark"
+   ]
+  }
  },
  {
   "id": "ANI-0067",
@@ -61763,7 +64115,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عصفور الدوري",
+    "السنونو",
+    "الكناري"
+   ],
+   "en": [
+    "sparrow",
+    "swallow",
+    "canary"
+   ]
+  }
  },
  {
   "id": "ANI-0068",
@@ -61783,7 +64147,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كنغر",
+    "باندا",
+    "حيوان الكسلان"
+   ],
+   "en": [
+    "kangaroo",
+    "panda",
+    "sloth"
+   ]
+  }
  },
  {
   "id": "ANI-0069",
@@ -61810,7 +64186,19 @@
   },
   "type": "emoji",
   "image": "🐡",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سمكة القرش",
+    "سمكة المهرج",
+    "سمكة الشمس"
+   ],
+   "en": [
+    "shark",
+    "clownfish",
+    "sunfish"
+   ]
+  }
  },
  {
   "id": "ANI-0070",
@@ -61834,7 +64222,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قنديل البحر",
+    "نجم البحر",
+    "سلطعون"
+   ],
+   "en": [
+    "jellyfish",
+    "starfish",
+    "crab"
+   ]
+  }
  },
  {
   "id": "ANI-0071",
@@ -61861,7 +64261,19 @@
   },
   "type": "emoji",
   "image": "🦗",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نملة",
+    "خنفساء",
+    "صرصور"
+   ],
+   "en": [
+    "ant",
+    "beetle",
+    "cockroach"
+   ]
+  }
  },
  {
   "id": "ANI-0072",
@@ -61885,7 +64297,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "10",
+    "4"
+   ],
+   "en": [
+    "6",
+    "10",
+    "4"
+   ]
+  }
  },
  {
   "id": "ANI-0073",
@@ -61912,7 +64336,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفراشة",
+    "النحلة",
+    "اليعسوب"
+   ],
+   "en": [
+    "butterfly",
+    "bee",
+    "dragonfly"
+   ]
+  }
  },
  {
   "id": "ANI-0074",
@@ -61934,7 +64370,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثعبان البحر",
+    "قنديل البحر",
+    "نجم البحر"
+   ],
+   "en": [
+    "eel",
+    "jellyfish",
+    "starfish"
+   ]
+  }
  },
  {
   "id": "ANI-0075",
@@ -61957,7 +64405,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأخطبوط",
+    "نجم البحر",
+    "الإسفنج"
+   ],
+   "en": [
+    "octopus",
+    "starfish",
+    "sponge"
+   ]
+  }
  },
  {
   "id": "ANI-0076",
@@ -61983,7 +64443,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الببغاء",
+    "الصقر",
+    "الغراب"
+   ],
+   "en": [
+    "parrot",
+    "falcon",
+    "crow"
+   ]
+  }
  },
  {
   "id": "ANI-0077",
@@ -62004,7 +64476,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفقمة",
+    "أسد البحر",
+    "الدب القطبي"
+   ],
+   "en": [
+    "seal",
+    "sea lion",
+    "polar bear"
+   ]
+  }
  },
  {
   "id": "ANI-0078",
@@ -62027,7 +64511,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "0"
+   ],
+   "en": [
+    "2",
+    "3",
+    "0"
+   ]
+  }
  },
  {
   "id": "ANI-0079",
@@ -62049,7 +64545,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القنفذ",
+    "الخلد",
+    "البنغول"
+   ],
+   "en": [
+    "hedgehog",
+    "mole",
+    "pangolin"
+   ]
+  }
  },
  {
   "id": "ANI-0080",
@@ -62075,7 +64583,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لاحمة",
+    "قارتة",
+    "مفترسة"
+   ],
+   "en": [
+    "carnivores",
+    "omnivores",
+    "predators"
+   ]
+  }
  },
  {
   "id": "ANI-0081",
@@ -62097,7 +64617,19 @@
   },
   "type": "emoji",
   "image": "🦨",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "راكون",
+    "غرير",
+    "سنجاب"
+   ],
+   "en": [
+    "raccoon",
+    "badger",
+    "squirrel"
+   ]
+  }
  },
  {
   "id": "ANI-0082",
@@ -62120,7 +64652,19 @@
   },
   "type": "emoji",
   "image": "🦡",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "راكون",
+    "ظربان",
+    "دب"
+   ],
+   "en": [
+    "raccoon",
+    "skunk",
+    "bear"
+   ]
+  }
  },
  {
   "id": "ANI-0083",
@@ -62141,7 +64685,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ضفدع",
+    "زرافة",
+    "أفعى"
+   ],
+   "en": [
+    "frog",
+    "giraffe",
+    "snake"
+   ]
+  }
  },
  {
   "id": "ANI-0084",
@@ -62161,7 +64717,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زرافة",
+    "حوت",
+    "جمل"
+   ],
+   "en": [
+    "giraffe",
+    "whale",
+    "camel"
+   ]
+  }
  },
  {
   "id": "ANI-0085",
@@ -62182,7 +64750,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوالا",
+    "راكون",
+    "قرد الكبوشي"
+   ],
+   "en": [
+    "koala",
+    "raccoon",
+    "capuchin"
+   ]
+  }
  },
  {
   "id": "ANI-0086",
@@ -62202,7 +64782,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيمو",
+    "موا",
+    "كاكابو"
+   ],
+   "en": [
+    "emu",
+    "moa",
+    "kakapo"
+   ]
+  }
  },
  {
   "id": "ANI-0087",
@@ -62224,7 +64816,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحوت الأزرق",
+    "القرش الأبيض",
+    "سمكة الشمس"
+   ],
+   "en": [
+    "blue whale",
+    "great white shark",
+    "sunfish"
+   ]
+  }
  },
  {
   "id": "ANI-0088",
@@ -62248,7 +64852,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثعبان",
+    "قرش",
+    "تمساح"
+   ],
+   "en": [
+    "snake",
+    "shark",
+    "crocodile"
+   ]
+  }
  },
  {
   "id": "ANI-0089",
@@ -62270,7 +64886,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قنفذ البحر",
+    "قنديل البحر",
+    "الأخطبوط"
+   ],
+   "en": [
+    "sea urchin",
+    "jellyfish",
+    "octopus"
+   ]
+  }
  },
  {
   "id": "ANI-0090",
@@ -62291,7 +64919,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوالا",
+    "سلحفاة",
+    "باندا"
+   ],
+   "en": [
+    "koala",
+    "turtle",
+    "panda"
+   ]
+  }
  },
  {
   "id": "ANI-0091",
@@ -62312,7 +64952,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غراب",
+    "عقعق",
+    "حمامة"
+   ],
+   "en": [
+    "crow",
+    "magpie",
+    "pigeon"
+   ]
+  }
  },
  {
   "id": "ANI-0092",
@@ -62334,7 +64986,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثعلب أحمر",
+    "قط رملي",
+    "جربوع"
+   ],
+   "en": [
+    "red fox",
+    "sand cat",
+    "jerboa"
+   ]
+  }
  },
  {
   "id": "ANI-0093",
@@ -62357,7 +65021,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "1"
+   ],
+   "en": [
+    "2",
+    "3",
+    "1"
+   ]
+  }
  },
  {
   "id": "ANI-0094",
@@ -62380,7 +65056,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسد",
+    "جاكوار",
+    "فهد"
+   ],
+   "en": [
+    "lion",
+    "jaguar",
+    "cheetah"
+   ]
+  }
  },
  {
   "id": "ANI-0095",
@@ -62402,7 +65090,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذكر",
+    "العاملة",
+    "الخشرم"
+   ],
+   "en": [
+    "drone",
+    "worker",
+    "swarm"
+   ]
+  }
  },
  {
   "id": "ANI-0096",
@@ -62425,7 +65125,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسد",
+    "قرش أبيض",
+    "ضبع"
+   ],
+   "en": [
+    "lion",
+    "great white shark",
+    "hyena"
+   ]
+  }
  },
  {
   "id": "ANI-0097",
@@ -62448,7 +65160,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "انقسام",
+    "تكاثر",
+    "تبويض"
+   ],
+   "en": [
+    "division",
+    "reproduction",
+    "ovulation"
+   ]
+  }
  },
  {
   "id": "ANI-0098",
@@ -62471,7 +65195,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هجرة",
+    "تزاوج",
+    "انسلاخ"
+   ],
+   "en": [
+    "migration",
+    "mating",
+    "molting"
+   ]
+  }
  },
  {
   "id": "ANI-0099",
@@ -62494,7 +65230,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدرع",
+    "القنفذ",
+    "التمساح"
+   ],
+   "en": [
+    "armadillo",
+    "hedgehog",
+    "crocodile"
+   ]
+  }
  },
  {
   "id": "ANI-0100",
@@ -62515,7 +65263,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رئتين",
+    "جلد",
+    "زعانف"
+   ],
+   "en": [
+    "lungs",
+    "skin",
+    "fins"
+   ]
+  }
  },
  {
   "id": "FOD-0031",
@@ -62536,7 +65296,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منسف",
+    "مقلوبة",
+    "فتة"
+   ],
+   "en": [
+    "mansaf",
+    "maqluba",
+    "fatteh"
+   ]
+  }
  },
  {
   "id": "FOD-0032",
@@ -62556,7 +65328,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تبولة",
+    "سلطة عربية",
+    "سلطة الزبادي"
+   ],
+   "en": [
+    "tabbouleh",
+    "Arabic salad",
+    "yogurt salad"
+   ]
+  }
  },
  {
   "id": "FOD-0033",
@@ -62580,7 +65364,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كعك بسمسم",
+    "غريبة",
+    "برازق"
+   ],
+   "en": [
+    "sesame ka'ak",
+    "ghraybeh",
+    "barazek"
+   ]
+  }
  },
  {
   "id": "FOD-0034",
@@ -62602,7 +65398,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبنة",
+    "متبل",
+    "حمص"
+   ],
+   "en": [
+    "labneh",
+    "mutabbal",
+    "hummus"
+   ]
+  }
  },
  {
   "id": "FOD-0035",
@@ -62628,7 +65436,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سماق",
+    "ميرمية",
+    "بقدونس"
+   ],
+   "en": [
+    "sumac",
+    "sage",
+    "parsley"
+   ]
+  }
  },
  {
   "id": "FOD-0036",
@@ -62650,7 +65470,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جميد",
+    "جبنة بيضاء",
+    "قشطة"
+   ],
+   "en": [
+    "jameed",
+    "white cheese",
+    "cream"
+   ]
+  }
  },
  {
   "id": "FOD-0037",
@@ -62674,7 +65506,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قهوة",
+    "زهورات",
+    "حليب"
+   ],
+   "en": [
+    "coffee",
+    "herbal tea",
+    "milk"
+   ]
+  }
  },
  {
   "id": "FOD-0038",
@@ -62697,7 +65541,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زبيب",
+    "تين",
+    "مشمش"
+   ],
+   "en": [
+    "raisins",
+    "figs",
+    "apricots"
+   ]
+  }
  },
  {
   "id": "FOD-0039",
@@ -62721,7 +65577,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عرق سوس",
+    "تمر هندي",
+    "خروب"
+   ],
+   "en": [
+    "licorice",
+    "tamarind",
+    "carob"
+   ]
+  }
  },
  {
   "id": "FOD-0040",
@@ -62744,7 +65612,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عوامة",
+    "كنافة",
+    "بسبوسة"
+   ],
+   "en": [
+    "awwameh",
+    "kunafa",
+    "basbousa"
+   ]
+  }
  },
  {
   "id": "FOD-0041",
@@ -62770,7 +65650,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خبز طابون",
+    "خبز شراك",
+    "خبز فينو"
+   ],
+   "en": [
+    "taboon bread",
+    "shrak",
+    "baguette"
+   ]
+  }
  },
  {
   "id": "FOD-0042",
@@ -62794,7 +65686,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تمر هندي",
+    "عرق سوس",
+    "سوبيا"
+   ],
+   "en": [
+    "tamarind",
+    "licorice",
+    "sobia"
+   ]
+  }
  },
  {
   "id": "FOD-0043",
@@ -62817,7 +65721,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زنجبيل",
+    "يانسون",
+    "ميرمية"
+   ],
+   "en": [
+    "ginger",
+    "anise",
+    "sage"
+   ]
+  }
  },
  {
   "id": "FOD-0044",
@@ -62839,7 +65755,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شوربة فريكة",
+    "شوربة خضار",
+    "شوربة شعيرية"
+   ],
+   "en": [
+    "freekeh soup",
+    "vegetable soup",
+    "vermicelli soup"
+   ]
+  }
  },
  {
   "id": "FOD-0045",
@@ -62862,7 +65790,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فريكة",
+    "سميد",
+    "شعير"
+   ],
+   "en": [
+    "freekeh",
+    "semolina",
+    "barley"
+   ]
+  }
  },
  {
   "id": "FOD-0046",
@@ -62883,7 +65823,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلفل أحمر",
+    "بابريكا",
+    "كركم"
+   ],
+   "en": [
+    "chili",
+    "paprika",
+    "turmeric"
+   ]
+  }
  },
  {
   "id": "FOD-0047",
@@ -62906,7 +65858,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كمون",
+    "بابريكا",
+    "زنجبيل"
+   ],
+   "en": [
+    "cumin",
+    "paprika",
+    "ginger"
+   ]
+  }
  },
  {
   "id": "FOD-0048",
@@ -62930,7 +65894,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مهلبية",
+    "بسبوسة",
+    "معمول"
+   ],
+   "en": [
+    "muhallabia",
+    "basbousa",
+    "maamoul"
+   ]
+  }
  },
  {
   "id": "FOD-0049",
@@ -62952,7 +65928,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جريش",
+    "مرقوق",
+    "ثريد"
+   ],
+   "en": [
+    "jareesh",
+    "marqouq",
+    "tharid"
+   ]
+  }
  },
  {
   "id": "FOD-0050",
@@ -62975,7 +65963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سبانخ",
+    "بامية",
+    "خبيزة"
+   ],
+   "en": [
+    "spinach",
+    "okra",
+    "mallow"
+   ]
+  }
  },
  {
   "id": "FOD-0051",
@@ -63001,7 +66001,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبن رائب",
+    "كشك",
+    "جلاب"
+   ],
+   "en": [
+    "yogurt",
+    "kishk",
+    "jallab"
+   ]
+  }
  },
  {
   "id": "FOD-0052",
@@ -63023,7 +66035,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كشري",
+    "محشي",
+    "مسقعة"
+   ],
+   "en": [
+    "koshari",
+    "mahshi",
+    "moussaka"
+   ]
+  }
  },
  {
   "id": "FOD-0053",
@@ -63047,7 +66071,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مقلوبة",
+    "كشري",
+    "فريكة"
+   ],
+   "en": [
+    "maqluba",
+    "koshari",
+    "freekeh"
+   ]
+  }
  },
  {
   "id": "FOD-0054",
@@ -63073,7 +66109,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صفيحة",
+    "سمبوسك",
+    "منقوشة"
+   ],
+   "en": [
+    "sfiha",
+    "sambousek",
+    "manakish"
+   ]
+  }
  },
  {
   "id": "FOD-0055",
@@ -63098,7 +66146,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كنافة",
+    "غريبة",
+    "معمول"
+   ],
+   "en": [
+    "kunafa",
+    "ghraybeh",
+    "maamoul"
+   ]
+  }
  },
  {
   "id": "FOD-0056",
@@ -63122,7 +66182,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوز",
+    "فستق حلبي",
+    "بندق"
+   ],
+   "en": [
+    "walnuts",
+    "pistachios",
+    "hazelnuts"
+   ]
+  }
  },
  {
   "id": "FOD-0057",
@@ -63144,7 +66216,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كسكس",
+    "حريرة",
+    "طنجية"
+   ],
+   "en": [
+    "couscous",
+    "harira",
+    "tanjia"
+   ]
+  }
  },
  {
   "id": "FOD-0058",
@@ -63166,7 +66250,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مقلوبة",
+    "مجدرة",
+    "مسخن"
+   ],
+   "en": [
+    "maqluba",
+    "mujaddara",
+    "musakhan"
+   ]
+  }
  },
  {
   "id": "FOD-0059",
@@ -63189,7 +66285,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "معصوب",
+    "عريكة",
+    "شفوت"
+   ],
+   "en": [
+    "masoub",
+    "areeka",
+    "shafut"
+   ]
+  }
  },
  {
   "id": "FOD-0060",
@@ -63213,7 +66321,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باجة",
+    "دولمة",
+    "قوزي"
+   ],
+   "en": [
+    "pacha",
+    "dolma",
+    "quzi"
+   ]
+  }
  },
  {
   "id": "FOD-0061",
@@ -63236,7 +66356,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كبة لبنية",
+    "فتة",
+    "مقلوبة"
+   ],
+   "en": [
+    "kibbeh labaniyeh",
+    "fatteh",
+    "maqluba"
+   ]
+  }
  },
  {
   "id": "FOD-0062",
@@ -63259,7 +66391,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كنافة",
+    "قطايف بالقشطة",
+    "بلح الشام"
+   ],
+   "en": [
+    "kunafa",
+    "qatayef",
+    "balah el sham"
+   ]
+  }
  },
  {
   "id": "FOD-0063",
@@ -63279,7 +66423,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شطة",
+    "محمرة",
+    "كاتشب"
+   ],
+   "en": [
+    "chili sauce",
+    "muhammara",
+    "ketchup"
+   ]
+  }
  },
  {
   "id": "FOD-0064",
@@ -63301,7 +66457,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سمبوسك",
+    "فطاير",
+    "بسطيلة"
+   ],
+   "en": [
+    "sambousek",
+    "fatayer",
+    "pastilla"
+   ]
+  }
  },
  {
   "id": "FOD-0065",
@@ -63321,7 +66489,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شوربة عدس",
+    "حساء الفريكة",
+    "شوربة خضار"
+   ],
+   "en": [
+    "lentil soup",
+    "freekeh soup",
+    "vegetable soup"
+   ]
+  }
  },
  {
   "id": "FOD-0066",
@@ -63345,7 +66525,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بريك",
+    "مسمن",
+    "رفيسة"
+   ],
+   "en": [
+    "brik",
+    "msemen",
+    "rfissa"
+   ]
+  }
  },
  {
   "id": "FOD-0067",
@@ -63369,7 +66561,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بتاو",
+    "خبز بلدي",
+    "رقاق"
+   ],
+   "en": [
+    "bataw",
+    "baladi bread",
+    "roqaq"
+   ]
+  }
  },
  {
   "id": "FOD-0068",
@@ -63392,7 +66596,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بط محشي",
+    "دجاج محشي",
+    "سمان"
+   ],
+   "en": [
+    "stuffed duck",
+    "stuffed chicken",
+    "quail"
+   ]
+  }
  },
  {
   "id": "FOD-0069",
@@ -63418,7 +66634,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طحينة",
+    "متبل",
+    "لبنة"
+   ],
+   "en": [
+    "tahini",
+    "mutabbal",
+    "labneh"
+   ]
+  }
  },
  {
   "id": "FOD-0070",
@@ -63445,7 +66673,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فطاير",
+    "منقوشة",
+    "كعك"
+   ],
+   "en": [
+    "fatayer",
+    "manakish",
+    "ka'ak"
+   ]
+  }
  },
  {
   "id": "FOD-0071",
@@ -63470,7 +66710,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كبة لبنية",
+    "شيخ المحشي",
+    "منسف"
+   ],
+   "en": [
+    "kibbeh labaniyeh",
+    "sheikh al mahshi",
+    "mansaf"
+   ]
+  }
  },
  {
   "id": "FOD-0072",
@@ -63492,7 +66744,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مقلوبة",
+    "محشي",
+    "بابا غنوج"
+   ],
+   "en": [
+    "maqluba",
+    "mahshi",
+    "baba ghanoush"
+   ]
+  }
  },
  {
   "id": "FOD-0073",
@@ -63520,7 +66784,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبنة عكاوي",
+    "جبنة حلوم",
+    "جبنة نابلسية"
+   ],
+   "en": [
+    "akkawi",
+    "halloumi",
+    "Nabulsi"
+   ]
+  }
  },
  {
   "id": "FOD-0074",
@@ -63543,7 +66819,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عرق سوس",
+    "تمر هندي",
+    "جلاب"
+   ],
+   "en": [
+    "licorice",
+    "tamarind",
+    "jallab"
+   ]
+  }
  },
  {
   "id": "FOD-0075",
@@ -63568,7 +66856,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تمر هندي",
+    "خروب",
+    "جلاب"
+   ],
+   "en": [
+    "tamarind",
+    "carob",
+    "jallab"
+   ]
+  }
  },
  {
   "id": "FOD-0076",
@@ -63594,7 +66894,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مندي",
+    "كبسة",
+    "مضبي"
+   ],
+   "en": [
+    "mandi",
+    "kabsa",
+    "madhbi"
+   ]
+  }
  },
  {
   "id": "FOD-0077",
@@ -63615,7 +66927,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لقيمات",
+    "خبيصة",
+    "عصيدة"
+   ],
+   "en": [
+    "luqaimat",
+    "khabeesa",
+    "aseeda"
+   ]
+  }
  },
  {
   "id": "FOD-0078",
@@ -63643,7 +66967,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زعفران",
+    "هيل",
+    "سماق"
+   ],
+   "en": [
+    "saffron",
+    "cardamom",
+    "sumac"
+   ]
+  }
  },
  {
   "id": "FOD-0079",
@@ -63667,7 +67003,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كبة مشوية",
+    "كبة لبنية",
+    "كبة بالصينية"
+   ],
+   "en": [
+    "grilled kibbeh",
+    "kibbeh labaniyeh",
+    "baked kibbeh"
+   ]
+  }
  },
  {
   "id": "FOD-0080",
@@ -63687,7 +67035,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "متبل",
+    "حمص",
+    "تبولة"
+   ],
+   "en": [
+    "mutabbal",
+    "hummus",
+    "tabbouleh"
+   ]
+  }
  },
  {
   "id": "FOD-0081",
@@ -63714,7 +67074,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برازق",
+    "كماج",
+    "معمول"
+   ],
+   "en": [
+    "barazek",
+    "kmaj",
+    "maamoul"
+   ]
+  }
  },
  {
   "id": "FOD-0082",
@@ -63736,7 +67108,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مهلبية",
+    "رز بحليب",
+    "بسبوسة"
+   ],
+   "en": [
+    "muhallabia",
+    "rice pudding",
+    "basbousa"
+   ]
+  }
  },
  {
   "id": "FOD-0083",
@@ -63760,7 +67144,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قرفة بالحليب",
+    "مغلي",
+    "سحلب بارد بالمكسرات"
+   ],
+   "en": [
+    "cinnamon milk",
+    "meghli",
+    "cold almond milk"
+   ]
+  }
  },
  {
   "id": "FOD-0084",
@@ -63782,7 +67178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوسا بلبن",
+    "كبة لبنية",
+    "شاكرية"
+   ],
+   "en": [
+    "zucchini in yogurt",
+    "kibbeh labaniyeh",
+    "shakriyeh"
+   ]
+  }
  },
  {
   "id": "FOD-0085",
@@ -63802,7 +67210,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيل",
+    "فانيلا",
+    "كركم"
+   ],
+   "en": [
+    "cardamom",
+    "vanilla",
+    "turmeric"
+   ]
+  }
  },
  {
   "id": "FOD-0086",
@@ -63823,7 +67243,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طاجين",
+    "كسكس",
+    "مروزية"
+   ],
+   "en": [
+    "tagine",
+    "couscous",
+    "mrouzia"
+   ]
+  }
  },
  {
   "id": "FOD-0087",
@@ -63850,7 +67282,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نوجا",
+    "مارشميلو",
+    "حلاوة طحينية"
+   ],
+   "en": [
+    "nougat",
+    "marshmallow",
+    "halva"
+   ]
+  }
  },
  {
   "id": "FOD-0088",
@@ -63874,7 +67318,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عصيدة",
+    "زربيان",
+    "معصوب"
+   ],
+   "en": [
+    "aseeda",
+    "zurbian",
+    "masoub"
+   ]
+  }
  },
  {
   "id": "FOD-0089",
@@ -63896,7 +67352,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلو",
+    "غريبة",
+    "كعب الغزال"
+   ],
+   "en": [
+    "sellou",
+    "ghriba",
+    "kaab el ghazal"
+   ]
+  }
  },
  {
   "id": "FOD-0090",
@@ -63919,7 +67387,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كعك عراقي",
+    "معمول",
+    "كليجة بالسمسم"
+   ],
+   "en": [
+    "Iraqi ka'ak",
+    "maamoul",
+    "sesame kleicha"
+   ]
+  }
  },
  {
   "id": "FOD-0091",
@@ -63940,7 +67420,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قراصة",
+    "عصيدة",
+    "كابيدة"
+   ],
+   "en": [
+    "gurasa",
+    "aseeda",
+    "kabida"
+   ]
+  }
  },
  {
   "id": "FOD-0092",
@@ -63962,7 +67454,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رشتة",
+    "كسكس",
+    "ثريد"
+   ],
+   "en": [
+    "rechta",
+    "couscous",
+    "tharid"
+   ]
+  }
  },
  {
   "id": "FOD-0093",
@@ -63984,7 +67488,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لقيمات",
+    "بلاليط",
+    "عصيدة"
+   ],
+   "en": [
+    "luqaimat",
+    "balaleet",
+    "aseeda"
+   ]
+  }
  },
  {
   "id": "FOD-0094",
@@ -64009,7 +67525,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قهوة عربية",
+    "شاي عدني",
+    "قهوة بالهيل"
+   ],
+   "en": [
+    "Arabic coffee",
+    "Adeni tea",
+    "cardamom coffee"
+   ]
+  }
  },
  {
   "id": "FOD-0095",
@@ -64032,7 +67560,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مشاكيك",
+    "عرسية",
+    "مضروبة"
+   ],
+   "en": [
+    "mashakeek",
+    "arsia",
+    "madrouba"
+   ]
+  }
  },
  {
   "id": "FOD-0096",
@@ -64057,7 +67597,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زربيان",
+    "مندي",
+    "سلتة"
+   ],
+   "en": [
+    "zurbian",
+    "mandi",
+    "saltah"
+   ]
+  }
  },
  {
   "id": "FOD-0097",
@@ -64078,7 +67630,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بسطيلة",
+    "مسمن",
+    "حريرة"
+   ],
+   "en": [
+    "pastilla",
+    "msemen",
+    "harira"
+   ]
+  }
  },
  {
   "id": "FOD-0098",
@@ -64099,7 +67663,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عصيدة",
+    "كسكسي",
+    "شربة"
+   ],
+   "en": [
+    "aseeda",
+    "couscous",
+    "sharba"
+   ]
+  }
  },
  {
   "id": "FOD-0099",
@@ -64124,7 +67700,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بغرير",
+    "حرشة",
+    "بطبوط"
+   ],
+   "en": [
+    "baghrir",
+    "harcha",
+    "batbout"
+   ]
+  }
  },
  {
   "id": "FOD-0100",
@@ -64145,7 +67733,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كسكسي",
+    "شكشوكة",
+    "بريك"
+   ],
+   "en": [
+    "couscous",
+    "shakshuka",
+    "brik"
+   ]
+  }
  },
  {
   "id": "FBL-0031",
