@@ -25295,7 +25295,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "80",
+    "100",
+    "120"
+   ],
+   "en": [
+    "80",
+    "100",
+    "120"
+   ]
+  }
  },
  {
   "id": "FBL-0002",
@@ -25315,7 +25327,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "البرازيل",
+    "كرواتيا"
+   ],
+   "en": [
+    "France",
+    "Brazil",
+    "Croatia"
+   ]
+  }
  },
  {
   "id": "FBL-0003",
@@ -25335,7 +25359,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرواتيا",
+    "البرازيل",
+    "بلجيكا"
+   ],
+   "en": [
+    "Croatia",
+    "Brazil",
+    "Belgium"
+   ]
+  }
  },
  {
   "id": "FBL-0004",
@@ -25355,7 +25391,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألمانيا",
+    "إيطاليا",
+    "الأرجنتين"
+   ],
+   "en": [
+    "Germany",
+    "Italy",
+    "Argentina"
+   ]
+  }
  },
  {
   "id": "FBL-0005",
@@ -25377,7 +25425,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دي ماريا",
+    "أغويرو",
+    "مارادونا"
+   ],
+   "en": [
+    "Di Maria",
+    "Aguero",
+    "Maradona"
+   ]
+  }
  },
  {
   "id": "FBL-0006",
@@ -25399,7 +25459,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أتلتيكو مدريد",
+    "رايو فاليكانو",
+    "خيتافي"
+   ],
+   "en": [
+    "Atletico Madrid",
+    "Rayo Vallecano",
+    "Getafe"
+   ]
+  }
  },
  {
   "id": "FBL-0007",
@@ -25422,7 +25494,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسبانيول",
+    "جيرونا",
+    "فالنسيا"
+   ],
+   "en": [
+    "Espanyol",
+    "Girona",
+    "Valencia"
+   ]
+  }
  },
  {
   "id": "FBL-0008",
@@ -25445,7 +25529,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيبي",
+    "فيغو",
+    "برونو فرنانديز"
+   ],
+   "en": [
+    "Pepe",
+    "Figo",
+    "Bruno Fernandes"
+   ]
+  }
  },
  {
   "id": "FBL-0009",
@@ -25470,7 +25566,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسبانيا",
+    "اسكتلندا",
+    "أيرلندا"
+   ],
+   "en": [
+    "Spain",
+    "Scotland",
+    "Ireland"
+   ]
+  }
  },
  {
   "id": "FBL-0010",
@@ -25490,7 +25598,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أصفر",
+    "أزرق",
+    "أسود"
+   ],
+   "en": [
+    "yellow",
+    "blue",
+    "black"
+   ]
+  }
  },
  {
   "id": "FBL-0011",
@@ -25510,7 +25630,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمر",
+    "أخضر",
+    "برتقالي"
+   ],
+   "en": [
+    "red",
+    "green",
+    "orange"
+   ]
+  }
  },
  {
   "id": "FBL-0012",
@@ -25530,7 +25662,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإمارات",
+    "السعودية",
+    "روسيا"
+   ],
+   "en": [
+    "UAE",
+    "Saudi Arabia",
+    "Russia"
+   ]
+  }
  },
  {
   "id": "FBL-0013",
@@ -25552,7 +25696,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصقور",
+    "الفدائي",
+    "الأحمر"
+   ],
+   "en": [
+    "The Falcons",
+    "Al-Fida'i",
+    "The Reds"
+   ]
+  }
  },
  {
   "id": "FBL-0014",
@@ -25576,7 +25732,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العنابي",
+    "الأحمر",
+    "الأبيض"
+   ],
+   "en": [
+    "The Maroon",
+    "The Reds",
+    "The Whites"
+   ]
+  }
  },
  {
   "id": "FBL-0015",
@@ -25597,7 +25765,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محاربو الصحراء",
+    "نسور قرطاج",
+    "الفراعنة"
+   ],
+   "en": [
+    "Desert Warriors",
+    "Eagles of Carthage",
+    "The Pharaohs"
+   ]
+  }
  },
  {
   "id": "FBL-0016",
@@ -25618,7 +25798,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسود الأطلس",
+    "النشامى",
+    "الصقور"
+   ],
+   "en": [
+    "Atlas Lions",
+    "Al-Nashama",
+    "The Falcons"
+   ]
+  }
  },
  {
   "id": "FBL-0017",
@@ -25639,7 +25831,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أخضر",
+    "أزرق",
+    "أبيض"
+   ],
+   "en": [
+    "green",
+    "blue",
+    "white"
+   ]
+  }
  },
  {
   "id": "FBL-0018",
@@ -25660,7 +25864,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كأس القارات",
+    "دوري الأمم",
+    "كأس الأمم"
+   ],
+   "en": [
+    "Confederations Cup",
+    "Nations League",
+    "Nations Cup"
+   ]
+  }
  },
  {
   "id": "FBL-0019",
@@ -25683,7 +25899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمد النني",
+    "عمر مرموش",
+    "مصطفى محمد"
+   ],
+   "en": [
+    "Mohamed Elneny",
+    "Omar Marmoush",
+    "Mostafa Mohamed"
+   ]
+  }
  },
  {
   "id": "FBL-0020",
@@ -25707,7 +25935,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الليبرو",
+    "المدافع",
+    "لاعب الوسط"
+   ],
+   "en": [
+    "libero",
+    "defender",
+    "midfielder"
+   ]
+  }
  },
  {
   "id": "FBL-0021",
@@ -25731,7 +25971,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مانشستر سيتي",
+    "ليفربول",
+    "آرسنال"
+   ],
+   "en": [
+    "Manchester City",
+    "Liverpool",
+    "Arsenal"
+   ]
+  }
  },
  {
   "id": "FBL-0022",
@@ -25753,7 +26005,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهلال",
+    "الاتحاد",
+    "الأهلي"
+   ],
+   "en": [
+    "Al Hilal",
+    "Al Ittihad",
+    "Al Ahli"
+   ]
+  }
  },
  {
   "id": "FBL-0023",
@@ -25775,7 +26039,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارادونا",
+    "زيكو",
+    "غارينشا"
+   ],
+   "en": [
+    "Maradona",
+    "Zico",
+    "Garrincha"
+   ]
+  }
  },
  {
   "id": "FBL-0024",
@@ -25795,7 +26071,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "البرازيل",
+    "هولندا"
+   ],
+   "en": [
+    "Argentina",
+    "Brazil",
+    "Netherlands"
+   ]
+  }
  },
  {
   "id": "FBL-0025",
@@ -25818,7 +26106,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "1",
+    "4"
+   ],
+   "en": [
+    "2",
+    "1",
+    "4"
+   ]
+  }
  },
  {
   "id": "FBL-0026",
@@ -25844,7 +26144,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ركلة حرة",
+    "ركلة ركنية",
+    "ركلة مرمى"
+   ],
+   "en": [
+    "free kick",
+    "corner",
+    "goal kick"
+   ]
+  }
  },
  {
   "id": "FBL-0027",
@@ -25864,7 +26176,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تماس",
+    "خطأ",
+    "لمسة يد"
+   ],
+   "en": [
+    "throw-in",
+    "foul",
+    "handball"
+   ]
+  }
  },
  {
   "id": "FBL-0028",
@@ -25887,7 +26211,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برنابيو",
+    "ميستايا",
+    "واندا ميتروبوليتانو"
+   ],
+   "en": [
+    "Bernabeu",
+    "Mestalla",
+    "Metropolitano"
+   ]
+  }
  },
  {
   "id": "FBL-0029",
@@ -25912,7 +26248,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كامب نو",
+    "ميستايا",
+    "واندا ميتروبوليتانو"
+   ],
+   "en": [
+    "Camp Nou",
+    "Mestalla",
+    "Metropolitano"
+   ]
+  }
  },
  {
   "id": "FBL-0030",
@@ -25936,7 +26284,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غريزمان",
+    "جيرو",
+    "ديمبيلي"
+   ],
+   "en": [
+    "Griezmann",
+    "Giroud",
+    "Dembele"
+   ]
+  }
  },
  {
   "id": "MOV-0001",
@@ -25957,7 +26317,19 @@
   },
   "type": "emoji",
   "image": "🦁👑",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كتاب الأدغال",
+    "مدغشقر",
+    "الأسد الصغير"
+   ],
+   "en": [
+    "The Jungle Book",
+    "Madagascar",
+    "The Little Lion"
+   ]
+  }
  },
  {
   "id": "MOV-0002",
@@ -25979,7 +26351,19 @@
   },
   "type": "emoji",
   "image": "🧊👸❄️",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مملكة الجليد",
+    "الأميرة الشتوية",
+    "ملكة الثلج والنار"
+   ],
+   "en": [
+    "Ice Kingdom",
+    "Winter Princess",
+    "Snow and Fire"
+   ]
+  }
  },
  {
   "id": "MOV-0003",
@@ -26001,7 +26385,19 @@
   },
   "type": "emoji",
   "image": "🐠🔍",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحث عن دوري",
+    "حكاية سمكة",
+    "المحيط الأزرق"
+   ],
+   "en": [
+    "Finding Dory",
+    "Shark Tale",
+    "The Blue Ocean"
+   ]
+  }
  },
  {
   "id": "MOV-0004",
@@ -26024,7 +26420,19 @@
   },
   "type": "emoji",
   "image": "🕷️🧑",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلاك بانثر",
+    "آيرون مان",
+    "الرجل الوطواط"
+   ],
+   "en": [
+    "Black Panther",
+    "Iron Man",
+    "Batman"
+   ]
+  }
  },
  {
   "id": "MOV-0005",
@@ -26045,7 +26453,19 @@
   },
   "type": "emoji",
   "image": "🧞🪔",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سندباد",
+    "علي بابا",
+    "الأمير والمصباح"
+   ],
+   "en": [
+    "Sinbad",
+    "Ali Baba",
+    "The Prince and the Lamp"
+   ]
+  }
  },
  {
   "id": "MOV-0006",
@@ -26065,7 +26485,19 @@
   },
   "type": "emoji",
   "image": "🚢💔",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيرل هاربر",
+    "بوسيدون",
+    "أفاتار"
+   ],
+   "en": [
+    "Pearl Harbor",
+    "Poseidon",
+    "Avatar"
+   ]
+  }
  },
  {
   "id": "MOV-0007",
@@ -26086,7 +26518,19 @@
   },
   "type": "emoji",
   "image": "🤖🚗",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريل ستيل",
+    "باسيفيك ريم",
+    "الرجل الآلي"
+   ],
+   "en": [
+    "Real Steel",
+    "Pacific Rim",
+    "RoboCop"
+   ]
+  }
  },
  {
   "id": "MOV-0008",
@@ -26106,7 +26550,19 @@
   },
   "type": "emoji",
   "image": "🧙⚡",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيد الخواتم",
+    "ساحر أوز",
+    "نارنيا"
+   ],
+   "en": [
+    "The Lord of the Rings",
+    "The Wizard of Oz",
+    "Narnia"
+   ]
+  }
  },
  {
   "id": "MOV-0009",
@@ -26127,7 +26583,19 @@
   },
   "type": "emoji",
   "image": "🐼🥋",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدغشقر",
+    "باندا الكسولة",
+    "النمر الطائر"
+   ],
+   "en": [
+    "Madagascar",
+    "Lazy Panda",
+    "Flying Tiger"
+   ]
+  }
  },
  {
   "id": "MOV-0010",
@@ -26149,7 +26617,19 @@
   },
   "type": "emoji",
   "image": "🦇🌃",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوبرمان",
+    "الرجل العنكبوت",
+    "الجوكر"
+   ],
+   "en": [
+    "Superman",
+    "Spider-Man",
+    "Joker"
+   ]
+  }
  },
  {
   "id": "MOV-0011",
@@ -26172,7 +26652,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكابتن رابح",
+    "الهداف",
+    "الكابتن ثامر"
+   ],
+   "en": [
+    "Captain Rabeh",
+    "The Scorer",
+    "Captain Thamer"
+   ]
+  }
  },
  {
   "id": "MOV-0012",
@@ -26195,7 +26687,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باتريك",
+    "شفيق",
+    "سبونج الأحمر"
+   ],
+   "en": [
+    "Patrick",
+    "Squidward",
+    "Red Sponge"
+   ]
+  }
  },
  {
   "id": "MOV-0013",
@@ -26217,7 +26721,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيري",
+    "ميني ماوس",
+    "دونالد داك"
+   ],
+   "en": [
+    "Jerry",
+    "Minnie Mouse",
+    "Donald Duck"
+   ]
+  }
  },
  {
   "id": "MOV-0014",
@@ -26239,7 +26755,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزير سالم",
+    "ليالي الصالحية",
+    "أهل الراية"
+   ],
+   "en": [
+    "Al-Zir Salem",
+    "Layali Al-Salhiya",
+    "Ahl Al-Raya"
+   ]
+  }
  },
  {
   "id": "MOV-0015",
@@ -26262,7 +26790,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنوات الضياع",
+    "العشق الممنوع",
+    "وادي الذئاب"
+   ],
+   "en": [
+    "Lost Years",
+    "Forbidden Love",
+    "Valley of the Wolves"
+   ]
+  }
  },
  {
   "id": "MOV-0016",
@@ -26283,7 +26823,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيارات",
+    "وحوش المدرسة",
+    "حياة حشرة"
+   ],
+   "en": [
+    "Cars",
+    "Monsters University",
+    "A Bug's Life"
+   ]
+  }
  },
  {
   "id": "MOV-0017",
@@ -26304,7 +26856,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيلفستر وتويتي",
+    "القط والفأر",
+    "بينك بانثر"
+   ],
+   "en": [
+    "Sylvester and Tweety",
+    "Cat and Mouse",
+    "Pink Panther"
+   ]
+  }
  },
  {
   "id": "MOV-0018",
@@ -26328,7 +26892,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بادينغتون",
+    "بالو",
+    "الدب يوغي"
+   ],
+   "en": [
+    "Paddington",
+    "Baloo",
+    "Yogi Bear"
+   ]
+  }
  },
  {
   "id": "MOV-0019",
@@ -26348,7 +26924,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارلين",
+    "جيل",
+    "نيمو"
+   ],
+   "en": [
+    "Marlin",
+    "Gill",
+    "Nemo"
+   ]
+  }
  },
  {
   "id": "MOV-0020",
@@ -26369,7 +26957,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمد هنيدي",
+    "أحمد زكي",
+    "نور الشريف"
+   ],
+   "en": [
+    "Mohamed Henedy",
+    "Ahmed Zaki",
+    "Nour El-Sherif"
+   ]
+  }
  },
  {
   "id": "MOV-0021",
@@ -26389,7 +26989,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بينوكيو",
+    "علاء الدين",
+    "هوك"
+   ],
+   "en": [
+    "Pinocchio",
+    "Aladdin",
+    "Hook"
+   ]
+  }
  },
  {
   "id": "MOV-0022",
@@ -26412,7 +27024,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنو وايت",
+    "سندريلا",
+    "رابونزل"
+   ],
+   "en": [
+    "Snow White",
+    "Cinderella",
+    "Rapunzel"
+   ]
+  }
  },
  {
   "id": "MOV-0023",
@@ -26432,7 +27056,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سندريلا",
+    "إلسا",
+    "أورورا"
+   ],
+   "en": [
+    "Cinderella",
+    "Elsa",
+    "Aurora"
+   ]
+  }
  },
  {
   "id": "MOV-0024",
@@ -26452,7 +27088,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بياض الثلج",
+    "بيل",
+    "أورورا"
+   ],
+   "en": [
+    "Snow White",
+    "Belle",
+    "Aurora"
+   ]
+  }
  },
  {
   "id": "MOV-0025",
@@ -26474,7 +27122,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "6",
+    "9"
+   ],
+   "en": [
+    "5",
+    "6",
+    "9"
+   ]
+  }
  },
  {
   "id": "MOV-0026",
@@ -26496,7 +27156,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيبي والدب",
+    "مارينا والدب",
+    "ماشا والذئب"
+   ],
+   "en": [
+    "Bibi and the Bear",
+    "Marina and the Bear",
+    "Masha and the Wolf"
+   ]
+  }
  },
  {
   "id": "MOV-0027",
@@ -26517,7 +27189,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثانوس",
+    "غروت",
+    "الرجل الأخضر"
+   ],
+   "en": [
+    "Thanos",
+    "Groot",
+    "Green Man"
+   ]
+  }
  },
  {
   "id": "MOV-0028",
@@ -26538,7 +27222,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بروس واين",
+    "ستيف روجرز",
+    "بيتر باركر"
+   ],
+   "en": [
+    "Bruce Wayne",
+    "Steve Rogers",
+    "Peter Parker"
+   ]
+  }
  },
  {
   "id": "MOV-0029",
@@ -26559,7 +27255,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أورلاندو بلوم",
+    "براد بيت",
+    "ليوناردو دي كابريو"
+   ],
+   "en": [
+    "Orlando Bloom",
+    "Brad Pitt",
+    "Leonardo DiCaprio"
+   ]
+  }
  },
  {
   "id": "MOV-0030",
@@ -26579,7 +27287,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رايتشو",
+    "بلباسور",
+    "شارمندر"
+   ],
+   "en": [
+    "Raichu",
+    "Bulbasaur",
+    "Charmander"
+   ]
+  }
  },
  {
   "id": "MTH-0001",
@@ -67769,7 +68489,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "4",
+    "1"
+   ],
+   "en": [
+    "3",
+    "4",
+    "1"
+   ]
+  }
  },
  {
   "id": "FBL-0032",
@@ -67795,7 +68527,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاستراحة",
+    "الشوط الإضافي",
+    "ركلات الترجيح"
+   ],
+   "en": [
+    "half-time",
+    "extra half",
+    "penalty shootout"
+   ]
+  }
  },
  {
   "id": "FBL-0033",
@@ -67821,7 +68565,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحكم الرابع",
+    "حكم الفيديو",
+    "مراقب المباراة"
+   ],
+   "en": [
+    "fourth official",
+    "video referee",
+    "match commissioner"
+   ]
+  }
  },
  {
   "id": "FBL-0034",
@@ -67846,7 +68602,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عين الصقر",
+    "خط المرمى الذكي",
+    "الإعادة البطيئة"
+   ],
+   "en": [
+    "Hawk-Eye",
+    "goal-line tech",
+    "slow motion"
+   ]
+  }
  },
  {
   "id": "FBL-0035",
@@ -67870,7 +68638,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ركلة حرة",
+    "رمية تماس",
+    "ركلة مرمى"
+   ],
+   "en": [
+    "free kick",
+    "throw-in",
+    "goal kick"
+   ]
+  }
  },
  {
   "id": "FBL-0036",
@@ -67894,7 +68674,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوبر هاتريك",
+    "دبل",
+    "بوكر"
+   ],
+   "en": [
+    "super hat-trick",
+    "brace",
+    "poker"
+   ]
+  }
  },
  {
   "id": "FBL-0037",
@@ -67914,7 +68706,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توتنهام",
+    "وست هام",
+    "تشيلسي"
+   ],
+   "en": [
+    "Tottenham",
+    "West Ham",
+    "Chelsea"
+   ]
+  }
  },
  {
   "id": "FBL-0038",
@@ -67936,7 +68740,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تورينو",
+    "ميلان",
+    "إنتر ميلان"
+   ],
+   "en": [
+    "Torino",
+    "AC Milan",
+    "Inter Milan"
+   ]
+  }
  },
  {
   "id": "FBL-0039",
@@ -67960,7 +68776,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوروسيا دورتموند",
+    "باير ليفركوزن",
+    "1860 ميونخ"
+   ],
+   "en": [
+    "Borussia Dortmund",
+    "Bayer Leverkusen",
+    "1860 Munich"
+   ]
+  }
  },
  {
   "id": "FBL-0040",
@@ -67987,7 +68815,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارسيليا",
+    "ليون",
+    "موناكو"
+   ],
+   "en": [
+    "Marseille",
+    "Lyon",
+    "Monaco"
+   ]
+  }
  },
  {
   "id": "FBL-0041",
@@ -68012,7 +68852,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهدف الذهبي",
+    "الوقت الإضافي",
+    "القرعة"
+   ],
+   "en": [
+    "golden goal",
+    "extra time",
+    "coin toss"
+   ]
+  }
  },
  {
   "id": "FBL-0042",
@@ -68035,7 +68887,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحذاء الذهبي",
+    "القفاز الذهبي",
+    "جائزة الفيفا"
+   ],
+   "en": [
+    "Golden Boot",
+    "Golden Glove",
+    "FIFA award"
+   ]
+  }
  },
  {
   "id": "FBL-0043",
@@ -68060,7 +68924,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ركلة ركنية",
+    "ضربة مرمى",
+    "ركلة حرة"
+   ],
+   "en": [
+    "corner",
+    "goal kick",
+    "free kick"
+   ]
+  }
  },
  {
   "id": "FBL-0044",
@@ -68082,7 +68958,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكرة الذهبية",
+    "القفاز الذهبي",
+    "الكأس الفضية"
+   ],
+   "en": [
+    "Golden Ball",
+    "Golden Glove",
+    "Silver Cup"
+   ]
+  }
  },
  {
   "id": "FBL-0045",
@@ -68104,7 +68992,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النصر",
+    "الاتحاد",
+    "الشباب"
+   ],
+   "en": [
+    "Al Nassr",
+    "Al Ittihad",
+    "Al Shabab"
+   ]
+  }
  },
  {
   "id": "FBL-0046",
@@ -68127,7 +69027,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزمالك",
+    "الإسماعيلي",
+    "بيراميدز"
+   ],
+   "en": [
+    "Zamalek",
+    "Ismaily",
+    "Pyramids"
+   ]
+  }
  },
  {
   "id": "FBL-0047",
@@ -68147,7 +69059,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأهلي",
+    "الإسماعيلي",
+    "المصري"
+   ],
+   "en": [
+    "Al Ahly",
+    "Ismaily",
+    "Al Masry"
+   ]
+  }
  },
  {
   "id": "FBL-0048",
@@ -68173,7 +69097,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ركبية",
+    "حزام",
+    "رباط"
+   ],
+   "en": [
+    "knee pad",
+    "belt",
+    "bandage"
+   ]
+  }
  },
  {
   "id": "FBL-0049",
@@ -68197,7 +69133,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ساعة",
+    "رباط ضاغط",
+    "سوار"
+   ],
+   "en": [
+    "watch",
+    "compression band",
+    "bracelet"
+   ]
+  }
  },
  {
   "id": "FBL-0050",
@@ -68222,7 +69170,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرازيل",
+    "الأرجنتين",
+    "إسبانيا"
+   ],
+   "en": [
+    "Brazil",
+    "Argentina",
+    "Spain"
+   ]
+  }
  },
  {
   "id": "FBL-0051",
@@ -68246,7 +69206,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رايو فاليكانو",
+    "خيتافي",
+    "ريال سوسيداد"
+   ],
+   "en": [
+    "Rayo Vallecano",
+    "Getafe",
+    "Real Sociedad"
+   ]
+  }
  },
  {
   "id": "FBL-0052",
@@ -68268,7 +69240,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناني",
+    "نيلمار",
+    "نيستور"
+   ],
+   "en": [
+    "Nani",
+    "Nilmar",
+    "Nestor"
+   ]
+  }
  },
  {
   "id": "FBL-0053",
@@ -68294,7 +69278,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدرجات",
+    "غرفة الملابس",
+    "المقصورة"
+   ],
+   "en": [
+    "stands",
+    "dressing room",
+    "VIP box"
+   ]
+  }
  },
  {
   "id": "FBL-0054",
@@ -68314,7 +69310,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "إيطاليا",
+    "كوريا الجنوبية"
+   ],
+   "en": [
+    "France",
+    "Italy",
+    "South Korea"
+   ]
+  }
  },
  {
   "id": "FBL-0055",
@@ -68337,7 +69345,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كأس الرابطة",
+    "الدرع الخيرية",
+    "الدوري الممتاز"
+   ],
+   "en": [
+    "League Cup",
+    "Community Shield",
+    "Premier League"
+   ]
+  }
  },
  {
   "id": "FBL-0056",
@@ -68360,7 +69380,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أولد ترافورد",
+    "الإمارات",
+    "أنفيلد"
+   ],
+   "en": [
+    "Old Trafford",
+    "Emirates",
+    "Anfield"
+   ]
+  }
  },
  {
   "id": "FBL-0057",
@@ -68381,7 +69413,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "بلجيكا",
+    "البرتغال"
+   ],
+   "en": [
+    "Italy",
+    "Belgium",
+    "Portugal"
+   ]
+  }
  },
  {
   "id": "FBL-0058",
@@ -68401,7 +69445,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هولندا",
+    "ألمانيا",
+    "الأوروغواي"
+   ],
+   "en": [
+    "Netherlands",
+    "Germany",
+    "Uruguay"
+   ]
+  }
  },
  {
   "id": "FBL-0059",
@@ -68421,7 +69477,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "ألمانيا",
+    "البرتغال"
+   ],
+   "en": [
+    "France",
+    "Germany",
+    "Portugal"
+   ]
+  }
  },
  {
   "id": "FBL-0060",
@@ -68441,7 +69509,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألمانيا",
+    "تركيا",
+    "كوريا الجنوبية"
+   ],
+   "en": [
+    "Germany",
+    "Turkey",
+    "South Korea"
+   ]
+  }
  },
  {
   "id": "FBL-0061",
@@ -68461,7 +69541,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "جنوب أفريقيا",
+    "روسيا"
+   ],
+   "en": [
+    "Argentina",
+    "South Africa",
+    "Russia"
+   ]
+  }
  },
  {
   "id": "FBL-0062",
@@ -68481,7 +69573,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونس",
+    "السعودية",
+    "الجزائر"
+   ],
+   "en": [
+    "Tunisia",
+    "Saudi Arabia",
+    "Algeria"
+   ]
+  }
  },
  {
   "id": "FBL-0063",
@@ -68504,7 +69608,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونس",
+    "المغرب",
+    "قطر"
+   ],
+   "en": [
+    "Tunisia",
+    "Morocco",
+    "Qatar"
+   ]
+  }
  },
  {
   "id": "FBL-0064",
@@ -68527,7 +69643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "5",
+    "2"
+   ],
+   "en": [
+    "3",
+    "5",
+    "2"
+   ]
+  }
  },
  {
   "id": "FBL-0065",
@@ -68547,7 +69675,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كرواتيا",
+    "المغرب",
+    "البرازيل"
+   ],
+   "en": [
+    "Croatia",
+    "Morocco",
+    "Brazil"
+   ]
+  }
  },
  {
   "id": "FBL-0066",
@@ -68567,7 +69707,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنجلترا",
+    "فرنسا",
+    "ألمانيا"
+   ],
+   "en": [
+    "England",
+    "France",
+    "Germany"
+   ]
+  }
  },
  {
   "id": "FBL-0067",
@@ -68591,7 +69743,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيجيريا",
+    "جنوب أفريقيا",
+    "مصر"
+   ],
+   "en": [
+    "Nigeria",
+    "South Africa",
+    "Egypt"
+   ]
+  }
  },
  {
   "id": "FBL-0068",
@@ -68611,7 +69775,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردن",
+    "كوريا الجنوبية",
+    "اليابان"
+   ],
+   "en": [
+    "Jordan",
+    "South Korea",
+    "Japan"
+   ]
+  }
  },
  {
   "id": "FBL-0069",
@@ -68632,7 +69808,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العراق",
+    "فلسطين",
+    "الإمارات"
+   ],
+   "en": [
+    "Iraq",
+    "Palestine",
+    "UAE"
+   ]
+  }
  },
  {
   "id": "FBL-0070",
@@ -68653,7 +69841,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنفيلد",
+    "وايت هارت لين",
+    "ويمبلي"
+   ],
+   "en": [
+    "Anfield",
+    "White Hart Lane",
+    "Wembley"
+   ]
+  }
  },
  {
   "id": "FBL-0071",
@@ -68673,7 +69873,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أولد ترافورد",
+    "غوديسون بارك",
+    "ستامفورد بريدج"
+   ],
+   "en": [
+    "Old Trafford",
+    "Goodison Park",
+    "Stamford Bridge"
+   ]
+  }
  },
  {
   "id": "FBL-0072",
@@ -68694,7 +69906,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توتنهام",
+    "آرسنال",
+    "وست هام"
+   ],
+   "en": [
+    "Tottenham",
+    "Arsenal",
+    "West Ham"
+   ]
+  }
  },
  {
   "id": "FBL-0073",
@@ -68717,7 +69941,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مانشستر يونايتد",
+    "إيفرتون",
+    "بيرنلي"
+   ],
+   "en": [
+    "Manchester United",
+    "Everton",
+    "Burnley"
+   ]
+  }
  },
  {
   "id": "FBL-0074",
@@ -68742,7 +69978,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس إنريكي",
+    "تشافي",
+    "مورينيو"
+   ],
+   "en": [
+    "Luis Enrique",
+    "Xavi",
+    "Mourinho"
+   ]
+  }
  },
  {
   "id": "FBL-0075",
@@ -68768,7 +70016,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نسور قرطاج",
+    "أسود الأطلس",
+    "الخضر الصغار"
+   ],
+   "en": [
+    "Eagles of Carthage",
+    "Atlas Lions",
+    "Young Greens"
+   ]
+  }
  },
  {
   "id": "FBL-0076",
@@ -68789,7 +70049,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محاربو الصحراء",
+    "أسود الأطلس",
+    "فرسان المتوسط"
+   ],
+   "en": [
+    "Desert Warriors",
+    "Atlas Lions",
+    "Knights of the Med"
+   ]
+  }
  },
  {
   "id": "FBL-0077",
@@ -68810,7 +70082,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسود الأطلس",
+    "النشامى",
+    "الفراعنة"
+   ],
+   "en": [
+    "Atlas Lions",
+    "Al-Nashama",
+    "The Pharaohs"
+   ]
+  }
  },
  {
   "id": "FBL-0078",
@@ -68833,7 +70117,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الروسونيري",
+    "الماكينات",
+    "الديوك"
+   ],
+   "en": [
+    "Rossoneri",
+    "The Machines",
+    "The Roosters"
+   ]
+  }
  },
  {
   "id": "FBL-0079",
@@ -68857,7 +70153,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطيور",
+    "الأسود الثلاثة",
+    "الشياطين الحمر"
+   ],
+   "en": [
+    "The Birds",
+    "Three Lions",
+    "Red Devils"
+   ]
+  }
  },
  {
   "id": "FBL-0080",
@@ -68880,7 +70188,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيه سي ميلان",
+    "أتالانتا",
+    "لاتسيو"
+   ],
+   "en": [
+    "AC Milan",
+    "Atalanta",
+    "Lazio"
+   ]
+  }
  },
  {
   "id": "FBL-0081",
@@ -68902,7 +70222,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هنري",
+    "بيتي",
+    "ديشامب"
+   ],
+   "en": [
+    "Henry",
+    "Petit",
+    "Deschamps"
+   ]
+  }
  },
  {
   "id": "FBL-0082",
@@ -68924,7 +70256,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رونالدو نازاريو",
+    "ميسي",
+    "جوست فونتين"
+   ],
+   "en": [
+    "Ronaldo Nazario",
+    "Messi",
+    "Just Fontaine"
+   ]
+  }
  },
  {
   "id": "FBL-0083",
@@ -68945,7 +70289,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "32",
+    "40",
+    "64"
+   ],
+   "en": [
+    "32",
+    "40",
+    "64"
+   ]
+  }
  },
  {
   "id": "FBL-0084",
@@ -68965,7 +70321,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرازيل",
+    "إيطاليا",
+    "ألمانيا"
+   ],
+   "en": [
+    "Brazil",
+    "Italy",
+    "Germany"
+   ]
+  }
  },
  {
   "id": "FBL-0085",
@@ -68986,7 +70354,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألمانيا",
+    "البرازيل",
+    "إيطاليا"
+   ],
+   "en": [
+    "Germany",
+    "Brazil",
+    "Italy"
+   ]
+  }
  },
  {
   "id": "FBL-0086",
@@ -69012,7 +70392,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رونالدينيو",
+    "روماريو",
+    "ريفالدو"
+   ],
+   "en": [
+    "Ronaldinho",
+    "Romario",
+    "Rivaldo"
+   ]
+  }
  },
  {
   "id": "FBL-0087",
@@ -69034,7 +70426,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميلان",
+    "برشلونة",
+    "بايرن ميونخ"
+   ],
+   "en": [
+    "AC Milan",
+    "Barcelona",
+    "Bayern Munich"
+   ]
+  }
  },
  {
   "id": "FBL-0088",
@@ -69054,7 +70458,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغرب",
+    "تونس",
+    "الجزائر"
+   ],
+   "en": [
+    "Morocco",
+    "Tunisia",
+    "Algeria"
+   ]
+  }
  },
  {
   "id": "FBL-0089",
@@ -69074,7 +70490,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "السعودية",
+    "تونس"
+   ],
+   "en": [
+    "Algeria",
+    "Saudi Arabia",
+    "Tunisia"
+   ]
+  }
  },
  {
   "id": "FBL-0090",
@@ -69096,7 +70524,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سامباولي",
+    "ميسي",
+    "مارادونا"
+   ],
+   "en": [
+    "Sampaoli",
+    "Messi",
+    "Maradona"
+   ]
+  }
  },
  {
   "id": "FBL-0091",
@@ -69118,7 +70558,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رونار",
+    "حليلوزيتش",
+    "الزاكي"
+   ],
+   "en": [
+    "Renard",
+    "Halilhodzic",
+    "Zaki"
+   ]
+  }
  },
  {
   "id": "FBL-0092",
@@ -69138,7 +70590,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مانشستر يونايتد",
+    "تشيلسي",
+    "ليفربول"
+   ],
+   "en": [
+    "Manchester United",
+    "Chelsea",
+    "Liverpool"
+   ]
+  }
  },
  {
   "id": "FBL-0093",
@@ -69162,7 +70626,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تشافي",
+    "فيا",
+    "توريس"
+   ],
+   "en": [
+    "Xavi",
+    "Villa",
+    "Torres"
+   ]
+  }
  },
  {
   "id": "FBL-0094",
@@ -69189,7 +70665,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مولر",
+    "كلوزه",
+    "شورله"
+   ],
+   "en": [
+    "Muller",
+    "Klose",
+    "Schurrle"
+   ]
+  }
  },
  {
   "id": "FBL-0095",
@@ -69213,7 +70701,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البيت",
+    "خليفة الدولي",
+    "974"
+   ],
+   "en": [
+    "Al Bayt",
+    "Khalifa International",
+    "974"
+   ]
+  }
  },
  {
   "id": "FBL-0096",
@@ -69235,7 +70735,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيغنال إيدونا بارك",
+    "الأولمبي",
+    "فيلتنز أرينا"
+   ],
+   "en": [
+    "Signal Iduna Park",
+    "Olympiastadion",
+    "Veltins Arena"
+   ]
+  }
  },
  {
   "id": "FBL-0097",
@@ -69259,7 +70771,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيسكنز",
+    "فان باستن",
+    "رايكارد"
+   ],
+   "en": [
+    "Neeskens",
+    "Van Basten",
+    "Rijkaard"
+   ]
+  }
  },
  {
   "id": "FBL-0098",
@@ -69281,7 +70805,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوفون",
+    "كان",
+    "زوف"
+   ],
+   "en": [
+    "Buffon",
+    "Kahn",
+    "Zoff"
+   ]
+  }
  },
  {
   "id": "FBL-0099",
@@ -69304,7 +70840,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "45",
+    "15"
+   ],
+   "en": [
+    "20",
+    "45",
+    "15"
+   ]
+  }
  },
  {
   "id": "FBL-0100",
@@ -69326,7 +70874,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "12",
+    "16"
+   ],
+   "en": [
+    "9",
+    "12",
+    "16"
+   ]
+  }
  },
  {
   "id": "MOV-0031",
@@ -69348,7 +70908,19 @@
   },
   "type": "emoji",
   "image": "🐭👨‍🍳",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ستيوارت ليتل",
+    "المطبخ السحري",
+    "فأر المدينة"
+   ],
+   "en": [
+    "Stuart Little",
+    "Magic Kitchen",
+    "City Mouse"
+   ]
+  }
  },
  {
   "id": "MOV-0032",
@@ -69372,7 +70944,19 @@
   },
   "type": "emoji",
   "image": "🦖🏝️",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الديناصور",
+    "غودزيلا",
+    "العالم المفقود"
+   ],
+   "en": [
+    "Dinosaur",
+    "Godzilla",
+    "The Lost World"
+   ]
+  }
  },
  {
   "id": "MOV-0033",
@@ -69394,7 +70978,19 @@
   },
   "type": "emoji",
   "image": "🏎️🏁",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طائرات",
+    "السيارة السريعة",
+    "سباق الشوارع"
+   ],
+   "en": [
+    "Planes",
+    "Fast Car",
+    "Street Racing"
+   ]
+  }
  },
  {
   "id": "MOV-0034",
@@ -69416,7 +71012,19 @@
   },
   "type": "emoji",
   "image": "🐉🧒",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التنين الطائر",
+    "شريك",
+    "التنين الأخضر"
+   ],
+   "en": [
+    "Flying Dragon",
+    "Shrek",
+    "Green Dragon"
+   ]
+  }
  },
  {
   "id": "MOV-0035",
@@ -69439,7 +71047,19 @@
   },
   "type": "emoji",
   "image": "🏠🎈",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البالونات",
+    "السماء الزرقاء",
+    "رحلة العمر"
+   ],
+   "en": [
+    "The Balloons",
+    "Blue Sky",
+    "Trip of a Lifetime"
+   ]
+  }
  },
  {
   "id": "MOV-0036",
@@ -69464,7 +71084,19 @@
   },
   "type": "emoji",
   "image": "🧜‍♀️🐚",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موانا",
+    "الأميرة والبحر",
+    "فتاة المحيط"
+   ],
+   "en": [
+    "Moana",
+    "Princess of the Sea",
+    "Ocean Girl"
+   ]
+  }
  },
  {
   "id": "MOV-0037",
@@ -69485,7 +71117,19 @@
   },
   "type": "emoji",
   "image": "🌹🏰👹",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بياض الثلج",
+    "الأميرة والوحش",
+    "الجميلة النائمة"
+   ],
+   "en": [
+    "Snow White",
+    "The Princess and the Monster",
+    "Sleeping Beauty"
+   ]
+  }
  },
  {
   "id": "MOV-0038",
@@ -69505,7 +71149,19 @@
   },
   "type": "emoji",
   "image": "🛡️⭐",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرجل الحديدي",
+    "ثور",
+    "المنتقمون"
+   ],
+   "en": [
+    "Iron Man",
+    "Thor",
+    "The Avengers"
+   ]
+  }
  },
  {
   "id": "MOV-0039",
@@ -69528,7 +71184,19 @@
   },
   "type": "emoji",
   "image": "🐜🦸",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرجل العنكبوت",
+    "الدبور",
+    "حياة حشرة"
+   ],
+   "en": [
+    "Spider-Man",
+    "The Wasp",
+    "A Bug's Life"
+   ]
+  }
  },
  {
   "id": "MOV-0040",
@@ -69549,7 +71217,19 @@
   },
   "type": "emoji",
   "image": "👸🐸",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحورية الصغيرة",
+    "رابونزل",
+    "الضفدع الملك"
+   ],
+   "en": [
+    "The Little Mermaid",
+    "Tangled",
+    "The Frog King"
+   ]
+  }
  },
  {
   "id": "MOV-0041",
@@ -69570,7 +71250,19 @@
   },
   "type": "emoji",
   "image": "🌊🛶👧",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليلو وستيتش",
+    "الحورية الصغيرة",
+    "بوكاهونتاس"
+   ],
+   "en": [
+    "Lilo and Stitch",
+    "The Little Mermaid",
+    "Pocahontas"
+   ]
+  }
  },
  {
   "id": "MOV-0042",
@@ -69594,7 +71286,19 @@
   },
   "type": "emoji",
   "image": "🦍🏙️",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غودزيلا",
+    "جبل الغوريلا",
+    "طرزان"
+   ],
+   "en": [
+    "Godzilla",
+    "Gorilla Mountain",
+    "Tarzan"
+   ]
+  }
  },
  {
   "id": "MOV-0043",
@@ -69614,7 +71318,19 @@
   },
   "type": "emoji",
   "image": "🦌🌲",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملك الأسد",
+    "دامبو",
+    "الغزال الصغير"
+   ],
+   "en": [
+    "The Lion King",
+    "Dumbo",
+    "The Little Deer"
+   ]
+  }
  },
  {
   "id": "MOV-0044",
@@ -69637,7 +71353,19 @@
   },
   "type": "emoji",
   "image": "🍫🏭",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيت الحلوى",
+    "ماتيلدا",
+    "هانسل وغريتل"
+   ],
+   "en": [
+    "Candy House",
+    "Matilda",
+    "Hansel and Gretel"
+   ]
+  }
  },
  {
   "id": "MOV-0045",
@@ -69661,7 +71389,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دافي داك",
+    "أرنوب",
+    "روجر رابيت"
+   ],
+   "en": [
+    "Daffy Duck",
+    "Arnoub",
+    "Roger Rabbit"
+   ]
+  }
  },
  {
   "id": "MOV-0046",
@@ -69684,7 +71424,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باتمان",
+    "الرجل الحديدي",
+    "الوميض"
+   ],
+   "en": [
+    "Batman",
+    "Iron Man",
+    "The Flash"
+   ]
+  }
  },
  {
   "id": "MOV-0047",
@@ -69705,7 +71457,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلوتو",
+    "كابتن هادوك",
+    "بحار الأحلام"
+   ],
+   "en": [
+    "Bluto",
+    "Captain Haddock",
+    "Dream Sailor"
+   ]
+  }
  },
  {
   "id": "MOV-0048",
@@ -69728,7 +71492,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السنافر",
+    "الأقزام",
+    "الغرملنز"
+   ],
+   "en": [
+    "The Smurfs",
+    "The Dwarfs",
+    "Gremlins"
+   ]
+  }
  },
  {
   "id": "MOV-0049",
@@ -69752,7 +71528,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنوبي",
+    "بلوتو",
+    "غوفي"
+   ],
+   "en": [
+    "Snoopy",
+    "Pluto",
+    "Goofy"
+   ]
+  }
  },
  {
   "id": "MOV-0050",
@@ -69774,7 +71562,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طرزان",
+    "بيتر بان",
+    "بالو"
+   ],
+   "en": [
+    "Tarzan",
+    "Peter Pan",
+    "Baloo"
+   ]
+  }
  },
  {
   "id": "MOV-0051",
@@ -69795,7 +71595,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيتر بان",
+    "جيبيتو",
+    "البطة القبيحة"
+   ],
+   "en": [
+    "Peter Pan",
+    "Geppetto",
+    "Ugly Duckling"
+   ]
+  }
  },
  {
   "id": "MOV-0052",
@@ -69818,7 +71630,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كات وومن",
+    "سوبر غيرل",
+    "الأرملة السوداء"
+   ],
+   "en": [
+    "Catwoman",
+    "Supergirl",
+    "Black Widow"
+   ]
+  }
  },
  {
   "id": "MOV-0053",
@@ -69843,7 +71667,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائلة غريفين",
+    "عائلة فلينستون",
+    "عائلة آدامز"
+   ],
+   "en": [
+    "Family Guy",
+    "The Flintstones",
+    "The Addams Family"
+   ]
+  }
  },
  {
   "id": "MOV-0054",
@@ -69864,7 +71700,19 @@
   },
   "type": "emoji",
   "image": "🏴‍☠️⚓🦜",
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جزيرة الكنز",
+    "القبطان هوك",
+    "السفينة السوداء"
+   ],
+   "en": [
+    "Treasure Island",
+    "Captain Hook",
+    "The Black Ship"
+   ]
+  }
  },
  {
   "id": "MOV-0055",
@@ -69889,7 +71737,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائلة جيتسون",
+    "عائلة سيمبسون",
+    "عائلة كروود"
+   ],
+   "en": [
+    "The Jetsons",
+    "The Simpsons",
+    "The Croods"
+   ]
+  }
  },
  {
   "id": "MOV-0056",
@@ -69913,7 +71773,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سبيدي غونزاليس",
+    "وودي",
+    "تويتي"
+   ],
+   "en": [
+    "Speedy Gonzales",
+    "Woody",
+    "Tweety"
+   ]
+  }
  },
  {
   "id": "MOV-0057",
@@ -69935,7 +71807,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمام الهنا",
+    "مقالب غوار",
+    "عودة غوار"
+   ],
+   "en": [
+    "Hammam Al-Hana",
+    "Ghawar's Pranks",
+    "Return of Ghawar"
+   ]
+  }
  },
  {
   "id": "MOV-0058",
@@ -69959,7 +71843,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهاد قلعي",
+    "ياسر العظمة",
+    "أيمن زيدان"
+   ],
+   "en": [
+    "Nihad Qalai",
+    "Yasser Al-Azma",
+    "Ayman Zeidan"
+   ]
+  }
  },
  {
   "id": "MOV-0059",
@@ -69981,7 +71877,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خالتي قماشة",
+    "على الدنيا السلام",
+    "إلى أبي وأمي مع التحية"
+   ],
+   "en": [
+    "Khalti Qumasha",
+    "Ala Al-Dunya Al-Salam",
+    "To Mom and Dad"
+   ]
+  }
  },
  {
   "id": "MOV-0060",
@@ -70003,7 +71911,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيني وبينك",
+    "سيلفي",
+    "العاصوف"
+   ],
+   "en": [
+    "Baini Wa Bainak",
+    "Selfie",
+    "Al-Asouf"
+   ]
+  }
  },
  {
   "id": "MOV-0061",
@@ -70023,7 +71943,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سعاد حسني",
+    "شادية",
+    "مريم فخر الدين"
+   ],
+   "en": [
+    "Soad Hosny",
+    "Shadia",
+    "Mariam Fakhr Eddine"
+   ]
+  }
  },
  {
   "id": "MOV-0062",
@@ -70044,7 +71976,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمد هنيدي",
+    "أحمد حلمي",
+    "هاني رمزي"
+   ],
+   "en": [
+    "Mohamed Henedy",
+    "Ahmed Helmy",
+    "Hany Ramzy"
+   ]
+  }
  },
  {
   "id": "MOV-0063",
@@ -70065,7 +72009,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيف قابلت أمكم",
+    "نظرية الانفجار العظيم",
+    "ساينفيلد"
+   ],
+   "en": [
+    "How I Met Your Mother",
+    "The Big Bang Theory",
+    "Seinfeld"
+   ]
+  }
  },
  {
   "id": "MOV-0064",
@@ -70091,7 +72047,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النخبة",
+    "السجن",
+    "أرض الأحلام"
+   ],
+   "en": [
+    "Elite",
+    "Locked Up",
+    "Dreamland"
+   ]
+  }
  },
  {
   "id": "MOV-0065",
@@ -70113,7 +72081,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مملكة",
+    "أليس في بلاد العجائب",
+    "الجزيرة"
+   ],
+   "en": [
+    "Kingdom",
+    "Alice in Borderland",
+    "The Island"
+   ]
+  }
  },
  {
   "id": "MOV-0066",
@@ -70135,7 +72115,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ساروما",
+    "دمبلدور",
+    "ميرلين"
+   ],
+   "en": [
+    "Saruman",
+    "Dumbledore",
+    "Merlin"
+   ]
+  }
  },
  {
   "id": "MOV-0067",
@@ -70158,7 +72150,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دورمسترانغ",
+    "بوباتون",
+    "نارنيا"
+   ],
+   "en": [
+    "Durmstrang",
+    "Beauxbatons",
+    "Narnia"
+   ]
+  }
  },
  {
   "id": "MOV-0068",
@@ -70181,7 +72185,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دارث مول",
+    "كايلو رين",
+    "الإمبراطور"
+   ],
+   "en": [
+    "Darth Maul",
+    "Kylo Ren",
+    "The Emperor"
+   ]
+  }
  },
  {
   "id": "MOV-0069",
@@ -70202,7 +72218,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هالك",
+    "فيونا",
+    "غول المستنقع"
+   ],
+   "en": [
+    "Hulk",
+    "Fiona",
+    "Swamp Ogre"
+   ]
+  }
  },
  {
   "id": "MOV-0070",
@@ -70223,7 +72251,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دوري",
+    "جيل",
+    "بروس"
+   ],
+   "en": [
+    "Dory",
+    "Gill",
+    "Bruce"
+   ]
+  }
  },
  {
   "id": "MOV-0071",
@@ -70245,7 +72285,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باغيرا",
+    "كا",
+    "الملك لوي"
+   ],
+   "en": [
+    "Bagheera",
+    "Kaa",
+    "King Louie"
+   ]
+  }
  },
  {
   "id": "MOV-0072",
@@ -70265,7 +72317,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موفاسا",
+    "تيمون",
+    "رفيقي"
+   ],
+   "en": [
+    "Mufasa",
+    "Timon",
+    "Rafiki"
+   ]
+  }
  },
  {
   "id": "MOV-0073",
@@ -70286,7 +72350,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بومبا",
+    "زازو",
+    "رفيقي"
+   ],
+   "en": [
+    "Pumbaa",
+    "Zazu",
+    "Rafiki"
+   ]
+  }
  },
  {
   "id": "MOV-0074",
@@ -70306,7 +72382,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سفين",
+    "كريستوف",
+    "هانز"
+   ],
+   "en": [
+    "Sven",
+    "Kristoff",
+    "Hans"
+   ]
+  }
  },
  {
   "id": "MOV-0075",
@@ -70329,7 +72417,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحقق كيندايتشي",
+    "شارلوك هولمز",
+    "المفتش غادجيت"
+   ],
+   "en": [
+    "Kindaichi",
+    "Sherlock Holmes",
+    "Inspector Gadget"
+   ]
+  }
  },
  {
   "id": "MOV-0076",
@@ -70352,7 +72452,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناروتو",
+    "دراغون بول",
+    "بليتش"
+   ],
+   "en": [
+    "Naruto",
+    "Dragon Ball",
+    "Bleach"
+   ]
+  }
  },
  {
   "id": "MOV-0077",
@@ -70373,7 +72485,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سالي",
+    "ريمي",
+    "بيل وسبستيان"
+   ],
+   "en": [
+    "Sally",
+    "Remi",
+    "Belle and Sebastian"
+   ]
+  }
  },
  {
   "id": "MOV-0078",
@@ -70396,7 +72520,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غريندايزر",
+    "النسر الذهبي",
+    "ماوكلي"
+   ],
+   "en": [
+    "Grendizer",
+    "Golden Eagle",
+    "Mowgli"
+   ]
+  }
  },
  {
   "id": "MOV-0079",
@@ -70420,7 +72556,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنان",
+    "زهرة",
+    "ساندي بل"
+   ],
+   "en": [
+    "Sanan",
+    "Zahra",
+    "Sandy Bell"
+   ]
+  }
  },
  {
   "id": "MOV-0080",
@@ -70442,7 +72590,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكابتن ماجد",
+    "ابطال الملاعب",
+    "الهداف"
+   ],
+   "en": [
+    "Captain Majid",
+    "Stadium Heroes",
+    "The Scorer"
+   ]
+  }
  },
  {
   "id": "MOV-0081",
@@ -70464,7 +72624,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ستيفن سبيلبرغ",
+    "كريستوفر نولان",
+    "ريدلي سكوت"
+   ],
+   "en": [
+    "Steven Spielberg",
+    "Christopher Nolan",
+    "Ridley Scott"
+   ]
+  }
  },
  {
   "id": "MOV-0082",
@@ -70488,7 +72660,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيمس كاميرون",
+    "جورج لوكاس",
+    "بيتر جاكسون"
+   ],
+   "en": [
+    "James Cameron",
+    "George Lucas",
+    "Peter Jackson"
+   ]
+  }
  },
  {
   "id": "MOV-0083",
@@ -70508,7 +72692,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تايتانيك",
+    "المنتقمون نهاية اللعبة",
+    "حرب النجوم"
+   ],
+   "en": [
+    "Titanic",
+    "Avengers Endgame",
+    "Star Wars"
+   ]
+  }
  },
  {
   "id": "MOV-0084",
@@ -70529,7 +72725,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمد زكي",
+    "محمود عبد العزيز",
+    "نور الشريف"
+   ],
+   "en": [
+    "Ahmed Zaki",
+    "Mahmoud Abdel Aziz",
+    "Nour El-Sherif"
+   ]
+  }
  },
  {
   "id": "MOV-0085",
@@ -70551,7 +72759,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رشدي أباظة",
+    "أحمد مظهر",
+    "يحيى شاهين"
+   ],
+   "en": [
+    "Roshdy Abaza",
+    "Ahmed Mazhar",
+    "Yehia Shahin"
+   ]
+  }
  },
  {
   "id": "MOV-0086",
@@ -70573,7 +72793,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرسالة الخالدة",
+    "فجر الإسلام",
+    "صلاح الدين"
+   ],
+   "en": [
+    "The Eternal Message",
+    "Dawn of Islam",
+    "Saladin"
+   ]
+  }
  },
  {
   "id": "MOV-0087",
@@ -70595,7 +72827,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صلاح الدين",
+    "الرسالة",
+    "المجاهد"
+   ],
+   "en": [
+    "Saladin",
+    "The Message",
+    "The Mujahid"
+   ]
+  }
  },
  {
   "id": "MOV-0088",
@@ -70617,7 +72861,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر الشريف",
+    "مارلون براندو",
+    "أنتوني هوبكنز"
+   ],
+   "en": [
+    "Omar Sharif",
+    "Marlon Brando",
+    "Anthony Hopkins"
+   ]
+  }
  },
  {
   "id": "MOV-0089",
@@ -70637,7 +72893,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرحة",
+    "بنات عبد الرحمن",
+    "الحارة"
+   ],
+   "en": [
+    "Farha",
+    "Daughters of Abdul-Rahman",
+    "Al-Hara"
+   ]
+  }
  },
  {
   "id": "MOV-0090",
@@ -70660,7 +72928,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيث ليدجر",
+    "جاريد ليتو",
+    "جاك نيكلسون"
+   ],
+   "en": [
+    "Heath Ledger",
+    "Jared Leto",
+    "Jack Nicholson"
+   ]
+  }
  },
  {
   "id": "MOV-0091",
@@ -70682,7 +72962,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرجان",
+    "رفقة الخاتم",
+    "الهوبيت"
+   ],
+   "en": [
+    "The Two Towers",
+    "The Fellowship of the Ring",
+    "The Hobbit"
+   ]
+  }
  },
  {
   "id": "MOV-0092",
@@ -70703,7 +72995,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دريم ووركس",
+    "ديزني",
+    "بلو سكاي"
+   ],
+   "en": [
+    "DreamWorks",
+    "Disney",
+    "Blue Sky"
+   ]
+  }
  },
  {
   "id": "MOV-0093",
@@ -70727,7 +73031,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توي أنيميشن",
+    "مادهاوس",
+    "بيكسار"
+   ],
+   "en": [
+    "Toei Animation",
+    "Madhouse",
+    "Pixar"
+   ]
+  }
  },
  {
   "id": "MOV-0094",
@@ -70749,7 +73065,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماكوتو شينكاي",
+    "أكيرا كوروساوا",
+    "إيساو تاكاهاتا"
+   ],
+   "en": [
+    "Makoto Shinkai",
+    "Akira Kurosawa",
+    "Isao Takahata"
+   ]
+  }
  },
  {
   "id": "MOV-0095",
@@ -70771,7 +73099,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أولد بوي",
+    "قطار إلى بوسان",
+    "الأم"
+   ],
+   "en": [
+    "Oldboy",
+    "Train to Busan",
+    "Mother"
+   ]
+  }
  },
  {
   "id": "MOV-0096",
@@ -70793,7 +73133,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روبرت باتينسون",
+    "إيليا وود",
+    "روبرت غرينت"
+   ],
+   "en": [
+    "Robert Pattinson",
+    "Elijah Wood",
+    "Rupert Grint"
+   ]
+  }
  },
  {
   "id": "MOV-0097",
@@ -70819,7 +73171,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريس إيفانز",
+    "كريس هيمسوورث",
+    "مارك رافالو"
+   ],
+   "en": [
+    "Chris Evans",
+    "Chris Hemsworth",
+    "Mark Ruffalo"
+   ]
+  }
  },
  {
   "id": "MOV-0098",
@@ -70843,7 +73207,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بينوكيو",
+    "فانتازيا",
+    "سندريلا"
+   ],
+   "en": [
+    "Pinocchio",
+    "Fantasia",
+    "Cinderella"
+   ]
+  }
  },
  {
   "id": "MOV-0099",
@@ -70865,7 +73241,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "راس الغول",
+    "الجليلة",
+    "عودة أبو طالب"
+   ],
+   "en": [
+    "Ras Al-Ghoul",
+    "Al-Jalila",
+    "The Return of Abu Talib"
+   ]
+  }
  },
  {
   "id": "MOV-0100",
@@ -70888,7 +73276,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الراية البيضا",
+    "المال والبنون",
+    "أرابيسك"
+   ],
+   "en": [
+    "Al-Raya Al-Bayda",
+    "Al-Mal Wal-Banoon",
+    "Arabesque"
+   ]
+  }
  },
  {
   "id": "QUR-0031",
