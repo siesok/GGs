@@ -224,6 +224,13 @@
         },
         "hm": {
           ".read": "auth != null"
+        },
+        "pd": {
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && !data.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          ".read": "auth != null"
         }
       }
     },

@@ -178,11 +178,11 @@ function dashboard(u){
   ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,fbox,cbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
   const cls=x=>x.state==='finished'?'fin':(x.online>0?(x.state==='playing'?'live':'lob'):'dead');
   const CL={live:'🟢 جارية',lob:'🟡 في اللوبي',fin:'🏁 منتهية',dead:'⚪ متروكة'},ORDER={live:0,lob:1,fin:2,dead:3};
-  const MR={m:'🔪 مافيا',d:'🩺 طبيب',k:'🕵️ محقق',c:'👤 مواطن'},MPH={roles:'🎭 توزيع الأدوار',night:'🌙 ليلة',morning:'🌅 صباح',day:'☀️ نهار',vote:'🗳️ تصويت',result:'📋 نتيجة التصويت',end:'🏁 انتهت'};
+  const MR={m:'🔪 مافيا',d:'🩺 طبيب',k:'🕵️ محقق',c:'👤 مواطن',b:'👦 الولد',s:'🎓 العالم',n:'🎯 القناص'},MPH={roles:'🎭 توزيع الأدوار',night:'🌙 ليلة',morning:'🌅 صباح',day:'☀️ نهار',vote:'🗳️ تصويت',result:'📋 نتيجة التصويت',boy:'👦 الولد بيختار',end:'🏁 انتهت'};
   const isMaf=r=>!!(r&&r.meta&&r.meta.game==='mafia');
   const mPh=g=>!g||!g.ph?'—':(g.ph==='day'&&g.df?'⚖️ تبرير':MPH[g.ph]||g.ph)+(g.n&&g.ph!=='end'&&g.ph!=='roles'?' '+g.n:'');
   const mWin=g=>g&&g.win==='m'?'🔪 المافيا':g&&g.win==='c'?'🏙️ المدينة':'—';
-  const mStat=(g,uid)=>{if(!g||!g.al)return '';if(g.al[uid])return '❤️ عايش';const d=(g.dead||{})[uid]||{};return d.by==='w'?'🟥 طُرد بالإنذارات':d.by==='v'?'🗳️ طلع بالتصويت':'💀 انقتل'};
+  const mStat=(g,uid)=>{if(!g||!g.al)return '';if(g.al[uid])return '❤️ عايش';const d=(g.dead||{})[uid]||{};return d.by==='w'?'🟥 طُرد بالإنذارات':d.by==='v'?'🗳️ طلع بالتصويت':d.by==='sn'?'🎯 بطلقة القناص':d.by==='b'?'👦 أخده الولد معه':'💀 انقتل'};
   const info=(id,r)=>{
     const m=r.meta||{},pl=r.players||{},ps=Object.entries(pl),g=r.game,P=g&&g.part?g.part:ps.map(x=>x[0]);
     const top=ps.filter(x=>P.includes(x[0])).sort((p,q)=>(q[1].score||0)-(p[1].score||0));

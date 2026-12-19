@@ -111,7 +111,7 @@ import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.
 import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
 // ====== لعبة ٢: المافيا ======
-const MAFV=7;
+const MAFV=8;
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0;
@@ -137,7 +137,14 @@ function say(t){if(!VOICE||!window.speechSynthesis)return;try{speechSynthesis.ca
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 // ====== الأدوار ======
-const ROLE={m:{n:'مافيا',e:'🔪',t:'m',d:'كل ليلة بتختار مع باقي المافيا مين تقتلوا. بتفوزوا لما يصير عددكم قد عدد أهل المدينة.'},d:{n:'طبيب',e:'🩺',t:'c',d:'كل ليلة بتختار مين تنقذ من المافيا. بتقدر تنقذ حالك مرة وحدة باللعبة، وما بتقدر تنقذ نفس الشخص ليلتين ورا بعض.'},k:{n:'محقق',e:'🕵️',t:'c',d:'كل ليلة بتسأل عن لاعب، وبتعرف إذا كان مافيا أو لا.'},c:{n:'مواطن',e:'👤',t:'c',d:'ما عندك قدرة بالليل. بالنهار ناقش وصوّت حتى تطردوا المافيا.'}};
+const ROLE={m:{n:'مافيا',e:'🔪',t:'m',d:'كل ليلة بتختار مع باقي المافيا مين تقتلوا. بتفوزوا لما يصير عددكم قد عدد أهل المدينة.'},d:{n:'طبيب',e:'🩺',t:'c',d:'كل ليلة بتختار مين تنقذ من المافيا. بتقدر تنقذ حالك مرة وحدة باللعبة، وما بتقدر تنقذ نفس الشخص ليلتين ورا بعض.'},k:{n:'محقق',e:'🕵️',t:'c',d:'كل ليلة بتسأل عن لاعب، وبتعرف إذا كان مافيا أو لا.'},c:{n:'مواطن',e:'👤',t:'c',d:'ما عندك قدرة بالليل. بالنهار ناقش وصوّت حتى تطردوا المافيا.'},
+b:{n:'الولد',e:'👦',t:'c',d:'إنت من أهل المدينة. إذا طلعت بالتصويت بتقدر تاخد لاعب معك أو تطلع لحالك. إذا اغتالوك بالليل بتطلع لحالك.'},
+s:{n:'العالم',e:'🎓',t:'c',d:'إنت من أهل المدينة. بتقدر تعلن عن حالك بالنهار: صوتك بيصير بصوتين وبتطلع «🎓 العالم» على صورتك، بس المافيا بتعرفك وممكن تغتالك.'},
+n:{n:'القناص',e:'🎯',t:'c',d:'إنت من أهل المدينة. عندك طلقة وحدة باللعبة بالليل. إذا أصبت مافيا: بيموت وبتاخد 500 كوينز وبتكمّل. إذا أصبت بريء: بيموت وإنت بتطلع معه وبينخصم من محفظتك 100 كوينز.'}};
+// كروت المضيف: بتندفع لكل لعبة لما تبدأ، وبتشتغل بس إذا تحقق شرط عدد اللاعبين
+const MC={b:{p:100,min:8,c:'بدها 2 مافيا (8 لاعبين+)'},s:{p:150,min:10,c:'بدها 10 لاعبين+'},n:{p:200,min:12,c:'بدها 12 لاعب+'}},MCK=['b','s','n'],BOY_MS=20000;
+const cardsOn=(m,n)=>MCK.filter(k=>m&&m.cards&&m.cards[k]&&n>=MC[k].min);
+async function walletBal(){const w=(await get(ref(db,'users/'+UID+'/w'))).val()||{};return {e:w.e||0,s:w.s||0,a:w.a||0,b:(w.e||0)+(w.a||0)-(w.s||0)}}
 const mafN=n=>n<=7?1:n<=11?2:3;
 const NIGHT_MS=35000,VOTE_MS=35000,ROLES_MS=12000,ANN_MS=9000;
 
@@ -175,15 +182,20 @@ function homeScreen(){
     el('div','mu','الراوي'),seg([['auto','🤖 الجوال هو الراوي (المضيف بيلعب)'],['human','🎙️ أنا الراوي (ما بلعب)']],'auto',v=>st.nar=v),
     el('div','mu','وقت الحكي لكل لاعب بالنهار'),seg([[20,'20 ث'],[30,'30 ث'],[45,'45 ث'],[60,'60 ث']],30,v=>st.st=v),
     el('div','mu','لما حدا يموت أو يطلع'),seg([[true,'🔓 ينكشف دوره'],[false,'🔒 دوره بيضل سر لآخر اللعبة']],true,v=>st.rv=v),
-    el('div','mu','🎙️ الميكروفون بالنهار'),seg([[true,'🎙️ شغّال (كل واحد من مكانه)'],[false,'🙊 مطفي (قاعدين مع بعض)']],true,v=>st.mic=v),
-    btn('إنشاء غرفة ←',()=>createRoom(st)));
+    el('div','mu','🎙️ الميكروفون بالنهار'),seg([[true,'🎙️ شغّال (كل واحد من مكانه)'],[false,'🙊 مطفي (قاعدين مع بعض)']],true,v=>st.mic=v));
+  st.cards={};
+  if(ISREG){const cs=el('div','seg');MCK.forEach(k=>{const b=el('button','chip',ROLE[k].e+' '+ROLE[k].n+' · '+MC[k].p+' 🪙');b.type='button';b.onclick=()=>{st.cards[k]=!st.cards[k];b.classList.toggle('on',!!st.cards[k])};cs.append(b)});
+    const bl=el('div','mu');walletBal().then(w=>bl.textContent='رصيدك: '+w.b+' 🪙').catch(()=>{});
+    c.append(el('div','mu','🃏 كروت إضافية (بتندفع من كوينزك لكل لعبة، لما تبدأ اللعبة بس)'),cs,el('div','mu','👦 الولد: '+MC.b.c+' · 🎓 العالم: '+MC.s.c+' · 🎯 القناص: '+MC.n.c+'. إذا ما اكتمل العدد الكرت ما بيشتغل وما بتندفع حقه.'),bl)}
+  else c.append(el('div','mu','🃏 الكروت الإضافية (الولد، العالم، القناص) للمسجّلين بس.'));
+  c.append(btn('إنشاء غرفة ←',()=>createRoom(st)));
   const ji=el('input');ji.placeholder='رمز الغرفة (6 خانات)';ji.maxLength=6;ji.dir='ltr';ji.setAttribute('autocapitalize','off');
   const j=el('div','card');j.append(el('h2',null,'🔑 انضم بكود'),ji,btn('انضمام',()=>{const v=ji.value.trim().toLowerCase();if(!/^[a-z0-9]{6}$/.test(v)){toast('الرمز 6 خانات (أحرف إنجليزية وأرقام)');return}location.hash='room-'+v}));
   show(el('h1',null,'🕵️ المافيا'),how,c,j,btn('↩ رجوع للألعاب',()=>{location.href='index.html'},'btn ghost'));
 }
 async function createRoom(st){
   const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');
-  try{await set(ref(db,'rooms/'+id),{meta:{game:'mafia',mv:MAFV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),nar:st.nar,st:st.st,rv:st.rv,mic:st.mic,name:String(PROFILE.name||'').slice(0,14)},players:{[UID]:me()}});location.hash='room-'+id}
+  try{await set(ref(db,'rooms/'+id),{meta:{game:'mafia',mv:MAFV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),nar:st.nar,st:st.st,rv:st.rv,mic:st.mic,cards:MCK.some(k=>st.cards&&st.cards[k])?Object.fromEntries(MCK.filter(k=>st.cards[k]).map(k=>[k,true])):null,name:String(PROFILE.name||'').slice(0,14)},players:{[UID]:me()}});location.hash='room-'+id}
   catch(e){console.error(e);toast('تعذّر إنشاء الغرفة ['+((e&&e.code)||'خطأ')+']')}
 }
 
@@ -217,19 +229,22 @@ function watchMafia(){
   Object.keys(R.players||{}).forEach(u=>{if(u===UID||R.mchk[u])return;R.mchk[u]=1;get(rr('roles/'+u)).then(s=>{if(s.val()==='m'){R.mates[u]=true;R.vk=null;draw()}}).catch(()=>{})});
 }
 function onGame(o,g){
-  if(!g)return;if(R.gidSeen!==g.gid){R.gidSeen=g.gid;R.mates={};R.mchk={};R.nights={};R.allRoles=null;watchMafia()}
+  if(!g)return;if(R.gidSeen!==g.gid){R.gidSeen=g.gid;R.penDone=0;R.revSeen=null;R.mates={};R.mchk={};R.nights={};R.allRoles=null;watchMafia()}
   if(g.wk&&R.wkT!==g.wk.t){const first=R.wkT===undefined;R.wkT=g.wk.t;if(!first||sNow()-g.wk.t<8000){const d=(g.dead||{})[g.wk.u];const msg=d&&d.by==='w'?'🟥 '+pname(g.wk.u)+' أخد 3 إنذارات وطُرد من اللعبة'+(d.r?' — كان '+ROLE[d.r].e+' '+ROLE[d.r].n:''):'⚠️ إنذار لـ'+pname(g.wk.u)+' ('+g.wk.n+'/3)';toast(msg);say(msg.replace(/[⚠️🟥]/g,''));if(g.wk.u===UID)vib([200,100,200])}}
+  {const rv=Object.keys(g.rev||{}),prev=R.revSeen;R.revSeen=rv;if(prev)rv.filter(u=>!prev.includes(u)).forEach(u=>{toast('🎓 '+pname(u)+' أعلن إنه العالم! صوته صار بصوتين');say(pname(u)+' أعلن إنه العالم')})}
+  if(g.pen&&g.pen[UID]&&ISREG&&!R.penDone){R.penDone=1;(async()=>{try{if((await get(rr('pd/'+UID))).exists())return;const w=await walletBal(),a=Math.max(0,Math.min(g.pen[UID],w.b));if(a)await set(ref(db,'users/'+UID+'/w/s'),w.s+a);await set(rr('pd/'+UID),a);toast('🎯 أصبت بريء… انخصم من محفظتك '+a+' 🪙')}catch(e){console.error(e)}})()}
   const ph=g.ph,op=o&&o.ph,key=ph+(g.n||0)+'_'+(g.vr||0)+'_'+(g.rd||1);
   if(R.lastKey===key)return;R.lastKey=key;
   document.body.classList.toggle('night',ph==='night');
   const auto=R.meta&&R.meta.nar!=='human';
   if(ph==='roles'){say('تم توزيع الأدوار. شوف دورك وخبّيه.');vib(80)}
   if(ph==='night'){SFX.night();say('الليل. المدينة نامت. المافيا فتحت عيونها.')}
-  if(ph==='morning'){SFX.day();const sl=Object.keys(g.sil||{});if(sl.length)setTimeout(()=>say('زعيم المافيا سكّت '+sl.map(pname).join(' و ')),4500);if(g.kill){setTimeout(SFX.kill,500);say('صباح الخير. للأسف قتلت المافيا '+pname(g.kill))}else if(g.sv)say('صباح الخير. المافيا حاولت تغتال حدا، بس الطبيب حماه. ما حدا مات');else say('صباح الخير. ما حدا مات الليلة')}
+  if(ph==='morning'){SFX.day();const sl=Object.keys(g.sil||{});if(sl.length)setTimeout(()=>say('زعيم المافيا سكّت '+sl.map(pname).join(' و ')),4500);if(g.kill){setTimeout(SFX.kill,500);say('صباح الخير. للأسف قتلت المافيا '+pname(g.kill))}else if(g.sv)say('صباح الخير. المافيا حاولت تغتال حدا، بس الطبيب حماه. ما حدا مات');else say('صباح الخير. ما حدا مات الليلة');if(g.snk)setTimeout(()=>say('والقناص قنص '+pname(g.snk.t)+(g.snk.s?'، وطلع بريء، فالقناص طلع معه':'')),3000)}
   if(ph==='day'&&!g.df&&g.rd===2)say('الجولة الثانية من الكلام');
   if(ph==='day'&&g.df){SFX.vote();say((g.tie?'التصويت تعادل. ':'التصويت طلع على '+pname((g.ord||[])[0])+'. ')+'معه دقيقة يبرّر')}
   if(ph==='vote'){SFX.vote();say(g.lk?'التصويت مقفول على '+(g.tie||[]).map(pname).join(' و '):g.vr?'إعادة التصويت':'وقت التصويت. مين المافيا؟')}
-  if(ph==='result'){if(g.out)say((g.drw?'تعادل مرة ثانية، والقرعة طلّعت ':'المدينة طردت ')+pname(g.out));else say('ما حدا طلع')}
+  if(ph==='boy')say('المدينة طردت '+pname(g.out)+'، وطلع إنه الولد. عنده عشرين ثانية يختار مين ياخد معه');
+  if(ph==='result'){if(g.bt)say('والولد أخد معه '+pname(g.bt));else if(g.out)say((g.drw?'تعادل مرة ثانية، والقرعة طلّعت ':'المدينة طردت ')+pname(g.out));else say('ما حدا طلع')}
   if(ph==='end'){SFX.win();say(g.win==='m'?'المافيا فازت':'أهل المدينة فازوا');if(g.resId)tryClaim(g)}
   void auto;void op;
 }
@@ -315,7 +330,7 @@ function plTile(u,o){
   const b=el(o.pick?'button':'div','pl'+(o.pick?' pick':'')+(d?' dead':'')+(o.sel?' sel':'')+(o.spk?' spk':'')+(p.on===false?' off':''));if(o.pick)b.type='button';
   b.append(avEl(p.e,p.name),el('div','nm',p.name||'لاعب'));
   const rl=(g.roles&&g.roles[u])||(d&&d.r)||(o.showRole&&o.showRole[u]);
-  if(rl&&ROLE[rl])b.append(el('div','rt',ROLE[rl].e+' '+ROLE[rl].n));else if(d)b.append(el('div','rt','☠️'));
+  if(rl&&ROLE[rl])b.append(el('div','rt',ROLE[rl].e+' '+ROLE[rl].n));else if(d)b.append(el('div','rt','☠️'));else if((g.rev||{})[u])b.append(el('div','rt','🎓 العالم ×2'));
   else if(u===UID)b.append(el('div','rt','(إنت)'));
   if(o.mark)b.append(el('span','mk',o.mark));
   const wn=(g.wrn||{})[u];if(wn&&!d)b.append(el('span','wb','⚠️'+wn+'/3'));
@@ -325,15 +340,16 @@ function plTile(u,o){
   return b;
 }
 function myRoleCard(){if(!R.myRole||!ROLE[R.myRole])return null;const r=ROLE[R.myRole],c=el('div','card c');c.append(el('div','mu','دورك السري'),el('div','big',r.e+' '+r.n));
+  {const g=G();if(R.myRole==='s'&&amAlive()&&['day','vote','morning','result'].includes(g.ph)){if((g.rev||{})[UID])c.append(el('div','tag','🎓 أعلنت إنك العالم: صوتك بصوتين'));else c.append(btn('📢 أعلن إني العالم (صوتي بصير بصوتين)',async()=>{if(!confirm('متأكد؟ الكل رح يعرف إنك العالم، والمافيا ممكن تغتالك.'))return;try{await set(rr('nact/rv/'+UID),'1');toast('📢 تم! استنى المضيف يثبّتها')}catch(e){toast('تعذّر')}},'btn'))}}
   if(R.myRole==='m'){const ms=Object.keys(R.mates||{});c.append(el('div','mu',ms.length?'🔪 باقي المافيا: '+ms.map(pname).join('، '):'إنت المافيا الوحيد'))}return c}
 function header(){const g=G(),h=el('div','row');const t=el('div','tmr');t.id='tmr';
-  const ph={roles:'🎭 توزيع الأدوار',night:'🌙 الليل '+(g.n||''),morning:'🌅 الصباح',day:g.df?'⚖️ حق التبرير':'☀️ النهار '+(g.n||''),vote:g.lk?'🔒 تصويت على المتعادلين':g.vr?'🗳️ إعادة التصويت':'🗳️ التصويت',result:'⚖️ النتيجة',end:'🏁 انتهت اللعبة'}[g.ph]||'';
+  const ph={roles:'🎭 توزيع الأدوار',night:'🌙 الليل '+(g.n||''),morning:'🌅 الصباح',day:g.df?'⚖️ حق التبرير':'☀️ النهار '+(g.n||''),vote:g.lk?'🔒 تصويت على المتعادلين':g.vr?'🗳️ إعادة التصويت':'🗳️ التصويت',result:'⚖️ النتيجة',boy:'👦 الولد',end:'🏁 انتهت اللعبة'}[g.ph]||'';
   const l=el('div');l.append(el('div','big',ph),el('div','mu c','غرفة '+R.id+(R.meta&&R.meta.nar==='human'?' · 🎙️ راوي: '+pname(R.meta.host):' · 🤖 راوي تلقائي')));h.append(l,t);return h}
 function draw(){
   if(!R.meta||!R.players)return;
   const m=R.meta,g=R.game;
   if(m.state==='lobby'||!g){drawLobby();return}
-  const k=[g.ph,g.n,g.vr||0,g.rd||1,g.pb||0,g.si,g.spk,JSON.stringify(g.al||{}),R.myRole,(R.votes||{})[UID],Object.keys(R.mates||{}).length,JSON.stringify(R.priv||{}),g.resId||'',isHost(),m.nochat?1:0,JSON.stringify(g.wrn||{})].join('|');
+  const k=[g.ph,g.n,g.vr||0,g.rd||1,g.pb||0,g.si,g.spk,JSON.stringify(g.al||{}),R.myRole,(R.votes||{})[UID],Object.keys(R.mates||{}).length,JSON.stringify(R.priv||{}),g.resId||'',isHost(),m.nochat?1:0,JSON.stringify(g.wrn||{}),JSON.stringify(g.rev||{})].join('|');
   if(R.vk===k&&R.view){updView();return}
   R.vk=k;R.view={};
   const parts=[header()];
@@ -343,6 +359,7 @@ function draw(){
   else if(g.ph==='day')parts.push(...vDay());
   else if(g.ph==='vote')parts.push(...vVote());
   else if(g.ph==='result')parts.push(...vResult());
+  else if(g.ph==='boy')parts.push(...vBoy());
   else if(g.ph==='end')parts.push(...vEnd());
   if(isNar()&&g.ph!=='end')parts.push(vNarrator());
   if(isHost()&&micOn()&&g.ph!=='end')parts.push(hmButton());
@@ -353,15 +370,15 @@ function draw(){
 function vVoiceToggle(){const b=btn(VOICE?'🔊 صوت الراوي: شغّال':'🔇 صوت الراوي: طافي',()=>{VOICE=!VOICE;localStorage.setItem('mf_voice',VOICE?'1':'0');b.textContent=VOICE?'🔊 صوت الراوي: شغّال':'🔇 صوت الراوي: طافي'},'btn ghost');return b}
 function drawLobby(){
   const m=R.meta,P=R.players,host=isHost();R.vk=null;
-  const ids=Object.keys(P).sort((a,b)=>(P[a].j||0)-(P[b].j||0)),play=ids.filter(u=>!(m.nar==='human'&&u===m.host)&&P[u].on!==false);
+  const ids=Object.keys(P).sort((a,b)=>(P[a].j||0)-(P[b].j||0)),play=ids.filter(u=>!(m.nar==='human'&&u===m.host)&&P[u].on!==false),play_n=()=>play.length;
   const link=location.origin+location.pathname+'#room-'+R.id;
   const c=el('div','card c');c.append(el('div','mu','رمز الغرفة'),el('div','code',R.id),btn('📤 شارك الرابط',async()=>{try{if(navigator.share)await navigator.share({title:'المافيا',text:'تعال العب مافيا معنا 🕵️',url:link});else{await navigator.clipboard.writeText(link);toast('انسخ الرابط ✓')}}catch(e){}},'btn ghost'));
   const s=el('div','card');s.append(el('div','tags'));s.firstChild.append(el('span','tag',m.nar==='human'?'🎙️ راوي: '+pname(m.host):'🤖 راوي تلقائي'),el('span','tag','🗣️ '+m.st+' ث لكل لاعب'),el('span','tag',m.rv?'🔓 الدور ينكشف بالموت':'🔒 الأدوار سر لآخر اللعبة'));
-  s.firstChild.append(el('span','tag',m.mic===false?'🙊 بدون ميكروفون':'🎙️ ميكروفون شغّال'));if(m.mic!==false)s.append(btn(AU.ok?'✅ الميكروفون جاهز':'🎙️ اسمح بالميكروفون (مرة وحدة)',async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());AU.ok=true;toast('✅ تمام! الميكروفون جاهز');drawLobby()}catch(e){toast('الجوال ما سمح بالميكروفون. افتح إعدادات المتصفح واسمح للموقع')}},'btn ghost'));
+  s.firstChild.append(el('span','tag',m.mic===false?'🙊 بدون ميكروفون':'🎙️ ميكروفون شغّال'));MCK.filter(k=>m.cards&&m.cards[k]).forEach(k=>s.firstChild.append(el('span','tag','🃏 '+ROLE[k].e+' '+ROLE[k].n+(play_n()>=MC[k].min?' ✓':' ('+MC[k].c+')'))));if(m.mic!==false)s.append(btn(AU.ok?'✅ الميكروفون جاهز':'🎙️ اسمح بالميكروفون (مرة وحدة)',async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());AU.ok=true;toast('✅ تمام! الميكروفون جاهز');drawLobby()}catch(e){toast('الجوال ما سمح بالميكروفون. افتح إعدادات المتصفح واسمح للموقع')}},'btn ghost'));
   const gr=el('div','grid');ids.forEach(u=>{const t=plTile(u,{mark:u===m.host?(m.nar==='human'?'🎙️':'👑'):''});gr.append(t)});
   const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبين ('+play.length+(ids.length>play.length?' متصل من '+ids.length:'')+')'),gr);if(ids.some(u=>P[u].on===false))pc.append(el('div','mu c','اللي مكتوب عليه «📴 مش متصل» طلع من الصفحة أو انقطع عنده النت، وبيرجع لحاله أول ما يفتح الصفحة.'));
   const n=play.length,mf=mafN(n);
-  const info=el('div','mu c',n>=5?'الأدوار: '+mf+' 🔪 مافيا · 1 🩺 طبيب · 1 🕵️ محقق · '+(n-mf-2)+' 👤 مواطن':'لازم 5 لاعبين على الأقل (باقي '+(5-n)+')');
+  const info=el('div','mu c',n>=5?'الأدوار: '+mf+' 🔪 مافيا · 1 🩺 طبيب · 1 🕵️ محقق'+cardsOn(m,n).map(k=>' · 1 '+ROLE[k].e+' '+ROLE[k].n).join('')+' · '+(n-mf-2-cardsOn(m,n).length)+' 👤 مواطن'+(cardsOn(m,n).length?' · 🃏 الكروت بتكلّف المضيف '+cardsOn(m,n).reduce((a,k)=>a+MC[k].p,0)+' 🪙':''):'لازم 5 لاعبين على الأقل (باقي '+(5-n)+')');
   const parts=[el('h1',null,'🕵️ المافيا'),c,s,pc,info];
   if(host){const b=btn('▶️ ابدأ اللعبة',startGame);b.disabled=n<5;parts.push(b)}else parts.push(el('p','mu c','⏳ ننتظر المضيف يبدأ…'));
   if(host&&m.mic!==false)parts.push(hmButton());
@@ -402,10 +419,13 @@ function vNight(){
   }else if(role==='k'){
     const tg=al.filter(u=>u!==UID);
     box.append(el('h2',null,'🕵️ مين بدك تحقق فيه؟'),targetGrid(tg,mine,pick),vDetHist());
+  }else if(role==='n'&&!(R.priv||{}).ns){
+    const tg=al.filter(u=>u!==UID);
+    box.append(el('h2',null,'🎯 القناص: بدك تقنص حدا الليلة؟'),el('div','mu','عندك طلقة وحدة باللعبة. إذا أصبت مافيا: بيموت وبتاخد 500 🪙 وبتكمّل. إذا أصبت بريء: بيموت وإنت بتطلع معه وبينخصم منك 100 🪙.'),targetGrid(tg,mine,pick),btn('🙅 مش الليلة',()=>pick('-'),'btn ghost'));
   }else{
-    box.append(el('div','role','😴'),el('div','big','إنت نايم'),el('p','mu c','غمّض عيونك… المافيا عم تختار ضحيتها.'));
+    box.append(el('div','role','😴'),el('div','big','إنت نايم'),el('p','mu c',role==='n'?'🎯 استخدمت طلقتك. غمّض عيونك…':'غمّض عيونك… المافيا عم تختار ضحيتها.'));
   }
-  if(mine&&role!=='c')box.append(el('p','mu c','✓ اخترت '+pname(mine)+' (بتقدر تغيّر لحد ما يخلص الوقت)'));
+  if(mine&&['m','d','k','n'].includes(role))box.append(el('p','mu c','✓ '+(mine==='-'?'مش رح تقنص الليلة':'اخترت '+pname(mine))+' (بتقدر تغيّر لحد ما يخلص الوقت)'));
   return [box,myRoleCard()];
 }
 function vDetHist(){const pv=R.priv||{},d=el('div','hist');Object.keys(pv).filter(k=>/^r\d+$/.test(k)).sort((a,b)=>+a.slice(1)-+b.slice(1)).forEach(k=>{const x=pv[k];d.append(el('div',null,'الليلة '+k.slice(1)+': '+pname(x.t)+(x.m?' 🔪 مافيا!':' ✅ مش مافيا')))});return d.childElementCount?d:el('div')}
@@ -418,7 +438,9 @@ function vMorning(){
   if(g.kill){const d=(g.dead||{})[g.kill];c.append(el('div','role','💀'),el('div','ann','للأسف، المافيا قتلت '+pname(g.kill)+(d&&d.r?' — كان '+ROLE[d.r].e+' '+ROLE[d.r].n:'')))}
   else if(g.sv)c.append(el('div','role','🩺'),el('div','ann','🔪 المافيا حاولت تغتال حدا الليلة… بس 🩺 الطبيب حماه حماية صحيحة! ما حدا مات 🙏'));
   else c.append(el('div','role','🌅'),el('div','ann','صباح الخير! ما حدا مات الليلة 🙏'));
+  if(g.snk){const t=g.snk.t,dt=(g.dead||{})[t],ds=g.snk.s&&(g.dead||{})[g.snk.s];c.append(el('div','ann','🎯 القناص قنص '+pname(t)+(dt&&dt.r?' — كان '+ROLE[dt.r].e+' '+ROLE[dt.r].n:'')+(g.snk.s?' … وطلع بريء، فالقناص '+pname(g.snk.s)+' طلع معه 😬':' 💥')))}
   const out=[c];
+  if(g.snk&&(g.snk.t===UID||g.snk.s===UID)&&g.kill!==UID)out.push(el('div','card c','☠️ إنت طلعت من اللعبة. بتضل تتفرج بس ما بتحكي ولا بتصوّت.'));
   const pv=R.priv||{},r=pv['r'+g.n];if(R.myRole==='k'&&r)out.push(el('div','card c','🕵️ نتيجة تحقيقك: '+pname(r.t)+(r.m?' 🔪 مافيا!':' ✅ مش مافيا')));
   if(g.kill===UID)out.push(el('div','card c','☠️ إنت متت. بتضل تتفرج بس ما بتحكي ولا بتصوّت.'));
   if(g.win)out.push(el('div','card c big',g.win==='m'?'🔪 المافيا فازت!':'🎉 أهل المدينة فازوا!'));
@@ -459,10 +481,20 @@ function vResult(){
   const g=G(),c=el('div','card c');
   if(g.out){const d=(g.dead||{})[g.out];c.append(el('div','role',g.drw?'🎲':'⚖️'),el('div','ann',(g.drw?'تعادل مرة ثانية… والقرعة طلّعت ':'المدينة طردت ')+pname(g.out)+(d&&d.r?' — كان '+ROLE[d.r].e+' '+ROLE[d.r].n:'')))}
   else c.append(el('div','role','🤷'),el('div','ann','أغلب المدينة ما بدها تطرد حدا… ما حدا طلع'));
+  if(g.out&&g.bt){const d=(g.dead||{})[g.bt];c.append(el('div','ann','👦 والولد أخد معه '+pname(g.bt)+(d&&d.r?' — كان '+ROLE[d.r].e+' '+ROLE[d.r].n:'')))}
+  else if(g.out&&((g.dead||{})[g.out]||{}).r==='b')c.append(el('div','mu','👦 الولد طلع لحاله'));
   const out=[c];
-  if(g.vt){const t=el('div','card');t.append(el('h2',null,'📊 الأصوات'));Object.entries(g.vt).sort((a,b)=>b[1]-a[1]).forEach(([u,k])=>t.append(el('div',null,(u==='-'?'🤷 ما صوّتوا':pname(u))+': '+k)));out.push(t)}
+  if(g.vt){const t=el('div','card');t.append(el('h2',null,'📊 الأصوات'+(Object.keys(g.rev||{}).length?' (🎓 صوت العالم بصوتين)':'')));Object.entries(g.vt).sort((a,b)=>b[1]-a[1]).forEach(([u,k])=>t.append(el('div',null,(u==='-'?'🤷 ما صوّتوا':pname(u))+': '+k)));out.push(t)}
   if(g.win)out.push(el('div','card c big',g.win==='m'?'🔪 المافيا فازت!':'🎉 أهل المدينة فازوا!'));
   out.push(aliveGrid(),myRoleCard());return out;
+}
+function vBoy(){
+  const g=G(),c=el('div','card c');
+  if(g.out===UID){const pick=async u=>{try{await set(rr('nact/b'+g.n+'/'+UID),u);SFX.tick();vib(30)}catch(e){toast('تعذّر')}};
+    c.append(el('div','role','👦'),el('div','big','إنت الولد! مين بدك تاخد معك؟'),el('p','mu','معك 20 ثانية. فيك تختار أي لاعب عايش يطلع معك، أو تطلع لحالك.'));
+    return [c,(()=>{const x=el('div','card');x.append(targetGrid(alive(),null,pick),btn('🚶 بطلع لحالي',()=>pick('-'),'btn ghost'));return x})()]}
+  c.append(el('div','role','👦'),el('div','ann','المدينة طردت '+pname(g.out)+' — وطلع إنه 👦 الولد!'),el('p','mu','عم يختار إذا بدو ياخد حدا معه…'));
+  return [c,aliveGrid(),myRoleCard()];
 }
 function vEnd(){
   const g=G(),c=el('div','card c');const iw=R.myRole&&ROLE[R.myRole]&&ROLE[R.myRole].t===g.win;
@@ -493,7 +525,7 @@ function updView(){
   const g=G(),t=document.getElementById('tmr');
   if(t){const l=Math.max(0,Math.ceil(((g.end||0)-sNow())/1000));t.textContent=g.ph==='end'?'':l;t.classList.toggle('low',l<=5&&g.ph!=='end')}
   const tiles=R.view&&R.view.tiles;
-  if(tiles&&g.ph==='vote'){const cnt={};Object.entries(R.votes||{}).forEach(([v,x])=>{if(alive().includes(v))cnt[x]=(cnt[x]||0)+1});Object.entries(tiles).forEach(([u,t])=>{const v=t.querySelector('.vc');if(v)v.textContent=cnt[u]?String(cnt[u]):''})}
+  if(tiles&&g.ph==='vote'){const cnt={};Object.entries(R.votes||{}).forEach(([v,x])=>{if(alive().includes(v))cnt[x]=(cnt[x]||0)+((g.rev||{})[v]?2:1)});Object.entries(tiles).forEach(([u,t])=>{const v=t.querySelector('.vc');if(v)v.textContent=cnt[u]?String(cnt[u]):''})}
   if(tiles&&g.ph==='night'&&R.myRole==='m'){Object.entries(tiles).forEach(([u,t])=>{let mk=t.querySelector('.mk');const who=Object.entries(R.mpick||{}).filter(([,x])=>x===u).map(([m])=>pname(m));if(who.length){if(!mk){mk=el('span','mk');t.append(mk)}mk.textContent='🔪';t.title=who.join('، ')}else if(mk)mk.remove()})}
   if(g.ph==='day'&&R.view&&R.view.at){const H=R.hear||{};Object.entries(R.view.at).forEach(([u,t])=>{let b=t.querySelector('.hr');if(H[u]!==undefined&&u!==g.spk){if(!b){b=el('span','hr');t.append(b)}b.className='hr'+(H[u]?'':' no');b.textContent=H[u]?'👂 سامع':'🔇 مش سامع'}else if(b)b.remove()});
     const hc=document.getElementById('hcnt');if(hc){const n=alive().filter(u=>u!==g.spk).length,ls=Object.keys(H).filter(u=>u!==g.spk&&alive().includes(u)),k=ls.filter(u=>H[u]).length,d=ls.filter(u=>!H[u]).length;hc.textContent='👂 '+k+' من '+n+' سامعينك'+(d?' · 🔇 '+d+' مش سامعين (رح يوصلهم التسجيل)':'')}
@@ -512,19 +544,26 @@ async function hs(){try{return (await get(rr('hs'))).val()||{}}catch(e){return {
 async function startGame(){
   const m=R.meta,P=R.players,ids=Object.keys(P).filter(u=>!(m.nar==='human'&&u===m.host)&&P[u].on!==false);
   if(ids.length<5){toast('لازم 5 لاعبين على الأقل');return}
-  const sh=shuffle(ids.slice()),mf=mafN(ids.length),roles={};sh.forEach((u,i)=>{roles[u]=i<mf?'m':i===mf?'d':i===mf+1?'k':'c'});
+  const ca=ISREG?cardsOn(m,ids.length):[],cost=ca.reduce((a,k)=>a+MC[k].p,0);
+  if(cost){let w;try{w=await walletBal()}catch(e){toast('تعذّر قراءة رصيدك');return}
+    if(w.b<cost){toast('رصيدك ما بيكفي للكروت: بدك '+cost+' 🪙 ومعك '+w.b+' 🪙');return}
+    try{await set(ref(db,'users/'+UID+'/w/s'),w.s+cost)}catch(e){console.error(e);toast('تعذّر دفع حق الكروت');return}}
+  const sh=shuffle(ids.slice()),mf=mafN(ids.length),roles={};sh.forEach((u,i)=>{roles[u]=i<mf?'m':i===mf?'d':i===mf+1?'k':(ca[i-mf-2]||'c')});
   const al={};ids.forEach(u=>al[u]=true);const gid=Math.random().toString(36).slice(2,10);
   const ms=sh.slice(0,mf),sk=mf>=2?ms[Math.floor(Math.random()*mf)]:null,pv={};if(sk)ms.forEach(u=>pv[u]={sk});
-  const upd={'roles':roles,'hs':sk?{st:{},sk}:{st:{}},'nact':null,'vote':null,'hear':null,'rtc':null,'vm':null,'priv':sk?pv:null,'meta/state':'playing',
-    'game':{gid,ph:'roles',n:1,end:sNow()+ROLES_MS,al,np:ids.length,cs:sNow()}};
+  const upd={'pd':null,'roles':roles,'hs':sk?{st:{},sk}:{st:{}},'nact':null,'vote':null,'hear':null,'rtc':null,'vm':null,'priv':sk?pv:null,'meta/state':'playing',
+    'game':{gid,ph:'roles',n:1,end:sNow()+ROLES_MS,al,np:ids.length,cs:sNow(),ca:ca.length?ca:null}};
   try{await update(rr(),upd);R.allRoles=roles;R.rolesFor=gid}catch(e){console.error(e);toast('تعذّر بدء اللعبة ['+((e&&e.code)||'خطأ')+']')}
 }
-async function newRound(){try{await update(rr(),{'game':null,'roles':null,'hs':null,'nact':null,'vote':null,'hear':null,'rtc':null,'vm':null,'priv':null,'meta/state':'lobby'});R.mates={};R.mchk={};R.nights={};R.allRoles=null;R.lastKey=null}catch(e){toast('تعذّر')}}
+async function newRound(){try{await update(rr(),{'game':null,'pd':null,'roles':null,'hs':null,'nact':null,'vote':null,'hear':null,'rtc':null,'vm':null,'priv':null,'meta/state':'lobby'});R.mates={};R.mchk={};R.nights={};R.allRoles=null;R.lastKey=null}catch(e){toast('تعذّر')}}
 function winOf(al,roles){const a=Object.keys(al).filter(u=>al[u]),m=a.filter(u=>roles[u]==='m').length;if(m===0)return 'c';if(m>=a.length-m)return 'm';return null}
 async function hostTick(){
   if(!isHost()||!R.game||R.busy)return;if(!R.allRoles&&R.game.ph!=='end'&&!R.rl){R.rl=1;loadRoles().then(()=>{R.rl=0;R.vk=null;draw()})}const g=R.game,now=sNow();let due=now>=(g.end||0)||R.force;R.force=false;
   if(g.ph==='end')return;
   R.busy=true;
+  if(!R.rvSub){R.rvSub=1;R.subs.push(onValue(rr('nact/rv'),s=>{R.rvq=s.val()||{}},()=>{}))}
+  try{const rv=R.rvq||{},rs=R.allRoles||{},gr=g.rev||{},nw=Object.keys(rv).filter(u=>rs[u]==='s'&&g.al&&g.al[u]&&!gr[u]&&['day','vote','morning','result'].includes(g.ph));
+    if(nw.length){const u2={};nw.forEach(u=>u2['game/rev/'+u]=true);await update(rr(),u2)}}catch(e){console.error(e)}
   try{
     if(g.ph==='roles'&&due)await goDay(g,1);
     else if(g.ph==='night'){if(due||await nightDone(g))await resolveNight(g)}
@@ -536,15 +575,16 @@ async function hostTick(){
           if(deaf.length){const sl=g.df?DEF_MS:(R.meta.st||30)*1000,el2=Math.min(sl,Math.max(3000,now-(g.ss||now)));await update(rr('game'),{pb:1,end:now+el2+PB_EXTRA+2500})}
           else await nextSpeaker(g)}}}
     else if(g.ph==='vote'){if(due||await allVoted(g))await resolveVote(g)}
+    else if(g.ph==='boy'){let go=due;if(!go){try{go=!!(await get(rr('nact/b'+g.n+'/'+g.out))).val()}catch(e){}}if(go)await resolveBoy(g)}
     else if(g.ph==='result'&&due){if(g.win)await finish(g);else await goNight(g,g.n)}
   }catch(e){console.error(e)}
   R.busy=false;
 }
-async function goNight(g,n){try{await update(rr(),{rtc:null,vm:null,hear:null})}catch(e){}await update(rr('game'),{pb:null,ph:'night',n,end:sNow()+NIGHT_MS,kill:null,sv:null,out:null,vt:null,spk:null,ord:null,si:null,vr:null,tie:null,drw:null,df:null,lk:null,jd:null,sil:null,rd:null})}
+async function goNight(g,n){try{await update(rr(),{rtc:null,vm:null,hear:null})}catch(e){}await update(rr('game'),{pb:null,ph:'night',n,end:sNow()+NIGHT_MS,kill:null,sv:null,snk:null,bt:null,out:null,vt:null,spk:null,ord:null,si:null,vr:null,tie:null,drw:null,df:null,lk:null,jd:null,sil:null,rd:null})}
 async function nightDone(g){
   const roles=await loadRoles(),al=alive(),acts=(await get(rr('nact/'+g.n))).val()||{};
-  if(!al.filter(u=>roles[u]&&roles[u]!=='c').every(u=>acts[u]))return false;
-  const H=await hs();if(H.sk&&al.includes(H.sk)){const x=(await get(rr('nact/'+g.n+'s/'+H.sk))).val();if(!x)return false}
+  const H=await hs();
+  if(!al.filter(u=>['m','d','k'].includes(roles[u])||(roles[u]==='n'&&!H.ns)).every(u=>acts[u]))return false;if(H.sk&&al.includes(H.sk)){const x=(await get(rr('nact/'+g.n+'s/'+H.sk))).val();if(!x)return false}
   return true;
 }
 async function resolveNight(g){
@@ -561,9 +601,14 @@ async function resolveNight(g){
   if(target&&save===target&&doc){upd['hs/st/'+doc+'/s']=((st[doc]||{}).s||0)+1}
   if(det){const t=acts[det];if(t&&al.includes(t)&&t!==det){const isM=roles[t]==='m';upd['priv/'+det+'/r'+g.n]={t,m:isM};if(isM)upd['hs/st/'+det+'/f']=((st[det]||{}).f||0)+1}}
   const al2=Object.assign({},g.al);if(kill)al2[kill]=false;
+  let snk=null;const sn=al.find(u=>roles[u]==='n');
+  if(sn&&!H.ns){const t=acts[sn];if(t&&t!=='-'&&al.includes(t)&&t!==sn){upd['hs/ns']=true;upd['priv/'+sn+'/ns']=true;
+    if(roles[t]==='m'){snk={t};upd['hs/st/'+sn+'/sm']=((st[sn]||{}).sm||0)+1}else{snk={t,s:sn};upd['game/pen/'+sn]=100}
+    [t,snk.s].filter(Boolean).forEach(u=>{if(al2[u]!==false||u===kill){al2[u]=false;if(u!==kill)upd['game/dead/'+u]={r:R.meta.rv?roles[u]:null,by:'sn',n:g.n}}})}}
+  upd['game/snk']=snk;
   upd['game/ph']='morning';upd['game/end']=sNow()+ANN_MS;upd['game/kill']=kill;upd['game/sv']=target&&!kill?true:null;upd['hs/kr/'+g.n]=kr;upd['game/al']=al2;
   if(kill){upd['game/dead/'+kill]={r:R.meta.rv?roles[kill]:null,by:'n',n:g.n};upd['hs/kc']=(H.kc||0)+1}
-  upd['game/sil']=null;if(H.sk&&al.includes(H.sk)){let t=null;try{t=(await get(rr('nact/'+g.n+'s/'+H.sk))).val()}catch(e){}if(t&&t!=='-'&&al.includes(t)&&t!==kill)upd['game/sil']={[t]:true}}
+  upd['game/sil']=null;if(H.sk&&al.includes(H.sk)){let t=null;try{t=(await get(rr('nact/'+g.n+'s/'+H.sk))).val()}catch(e){}if(t&&t!=='-'&&al.includes(t)&&al2[t])upd['game/sil']={[t]:true}}
   const w=winOf(al2,roles);upd['game/win']=w||null;
   await update(rr(),upd);
 }
@@ -584,7 +629,7 @@ async function allVoted(g){const v=(await get(rr('vote/'+VK(g)))).val()||{};retu
 async function resolveVote(g){
   const roles=await loadRoles(),al=alive(),v=(await get(rr('vote/'+VK(g)))).val()||{},H=await hs(),st=H.st||{};
   const cand=g.lk?(g.tie||[]).filter(u=>al.includes(u)):al;
-  const cnt={};al.forEach(u=>{const t=v[u];if(t&&((t==='-'&&!g.lk)||cand.includes(t)))cnt[t]=(cnt[t]||0)+1});
+  const cnt={},rev=g.rev||{};al.forEach(u=>{const t=v[u];if(t&&((t==='-'&&!g.lk)||cand.includes(t)))cnt[t]=(cnt[t]||0)+(rev[u]?2:1)});
   const mx=Math.max(0,...cand.map(u=>cnt[u]||0)),top=cand.filter(u=>(cnt[u]||0)===mx&&mx>0);
   let out=null,drw=false;const jd=g.jd||{},sil=g.sil||{},P=R.players||{};
   const toDef=async(list,tie)=>{const ord=list.filter(u=>!jd[u]&&!sil[u]).sort((a,b)=>((P[a]||{}).j||0)-((P[b]||{}).j||0)),vr=(g.vr||0)+1,jd2=Object.assign({},jd);ord.forEach(u=>jd2[u]=true);
@@ -600,12 +645,20 @@ async function resolveVote(g){
     if(roles[out]==='m')al.forEach(u=>{if(v[u]===out&&roles[u]!=='m')upd['hs/st/'+u+'/v']=((st[u]||{}).v||0)+1})}
   upd['game/ph']='result';upd['game/end']=sNow()+ANN_MS;upd['game/out']=out;upd['game/vt']=Object.keys(cnt).length?cnt:null;upd['game/al']=al2;
   const w=winOf(al2,roles);upd['game/win']=w||null;
+  if(out&&roles[out]==='b'){upd['game/ph']='boy';upd['game/end']=sNow()+BOY_MS;upd['game/win']=null;upd['game/dead/'+out].r='b'}
+  await update(rr(),upd);
+}
+async function resolveBoy(g){
+  const roles=await loadRoles(),al=alive();let t=null;try{t=(await get(rr('nact/b'+g.n+'/'+g.out))).val()}catch(e){}
+  const upd={},al2=Object.assign({},g.al);
+  if(t&&t!=='-'&&al.includes(t)){al2[t]=false;upd['game/dead/'+t]={r:R.meta.rv?roles[t]:null,by:'b',n:g.n};upd['game/bt']=t}
+  upd['game/al']=al2;upd['game/ph']='result';upd['game/end']=sNow()+ANN_MS;upd['game/win']=winOf(al2,roles)||null;
   await update(rr(),upd);
 }
 async function finish(g){
   const roles=await loadRoles(),H=await hs(),st=H.st||{},P=R.players||{},ids=Object.keys(roles),n=ids.length,w=g.win,coins={},p={};let reg=0;
   ids.forEach(u=>{const pl=P[u]||{};const win=ROLE[roles[u]]&&ROLE[roles[u]].t===w;let c=0;
-    if(n>=5&&pl.rg){reg++;const s=st[u]||{};c=(win?20:4)*n+((s.s||0)*6+(s.f||0)*6+(s.v||0)*4)*n+(roles[u]==='m'?(H.kc||0)*10*n:0);c=Math.min(20000,c)}
+    if(n>=5&&pl.rg){reg++;const s=st[u]||{};c=(win?20:4)*n+((s.s||0)*6+(s.f||0)*6+(s.v||0)*4)*n+(roles[u]==='m'?(H.kc||0)*10*n:0)+(s.sm||0)*500;c=Math.min(20000,c)}
     if(c>0)coins[u]=c;p[u]={k:win?1:2,s:0,c:c}});
   const upd={'rtc':null,'vm':null,'game/pb':null,'game/ph':'end','game/roles':roles,'game/coins':Object.keys(coins).length?coins:null,'game/end':sNow(),'meta/state':'done'};
   if(Object.keys(coins).length){const rid=push(ref(db,'results')).key;upd['game/resId']=rid;
