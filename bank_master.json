@@ -32545,7 +32545,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "113",
+    "115",
+    "112"
+   ],
+   "en": [
+    "113",
+    "115",
+    "112"
+   ]
+  }
  },
  {
   "id": "QUR-0002",
@@ -32568,7 +32580,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الإخلاص",
+    "الناس"
+   ],
+   "en": [
+    "Al-Baqarah",
+    "Al-Ikhlas",
+    "An-Nas"
+   ]
+  }
  },
  {
   "id": "QUR-0003",
@@ -32592,7 +32616,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفلق",
+    "الإخلاص",
+    "المسد"
+   ],
+   "en": [
+    "Al-Falaq",
+    "Al-Ikhlas",
+    "Al-Masad"
+   ]
+  }
  },
  {
   "id": "QUR-0004",
@@ -32615,7 +32651,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آل عمران",
+    "النساء",
+    "الأعراف"
+   ],
+   "en": [
+    "Al Imran",
+    "An-Nisa",
+    "Al-A'raf"
+   ]
+  }
  },
  {
   "id": "QUR-0005",
@@ -32638,7 +32686,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60",
+    "114",
+    "40"
+   ],
+   "en": [
+    "60",
+    "114",
+    "40"
+   ]
+  }
  },
  {
   "id": "QUR-0006",
@@ -32661,7 +32721,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "5",
+    "8"
+   ],
+   "en": [
+    "6",
+    "5",
+    "8"
+   ]
+  }
  },
  {
   "id": "QUR-0007",
@@ -32681,7 +32753,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شعبان",
+    "رجب",
+    "ذو الحجة"
+   ],
+   "en": [
+    "Shaaban",
+    "Rajab",
+    "Dhu al-Hijjah"
+   ]
+  }
  },
  {
   "id": "QUR-0008",
@@ -32704,7 +32788,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميكائيل",
+    "إسرافيل",
+    "مالك"
+   ],
+   "en": [
+    "Mikail",
+    "Israfil",
+    "Malik"
+   ]
+  }
  },
  {
   "id": "QUR-0009",
@@ -32726,7 +32822,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بسم",
+    "قل",
+    "الحمد"
+   ],
+   "en": [
+    "Bismi",
+    "Qul",
+    "Al-Hamd"
+   ]
+  }
  },
  {
   "id": "QUR-0010",
@@ -32748,7 +32856,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غار ثور",
+    "غار الكهف",
+    "غار أحد"
+   ],
+   "en": [
+    "Thawr",
+    "Cave of Kahf",
+    "Uhud cave"
+   ]
+  }
  },
  {
   "id": "QUR-0011",
@@ -32772,7 +32892,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرحمن",
+    "الملك",
+    "الكهف"
+   ],
+   "en": [
+    "Ar-Rahman",
+    "Al-Mulk",
+    "Al-Kahf"
+   ]
+  }
  },
  {
   "id": "QUR-0012",
@@ -32797,7 +32929,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنفال",
+    "النمل",
+    "الفاتحة"
+   ],
+   "en": [
+    "Al-Anfal",
+    "An-Naml",
+    "Al-Fatiha"
+   ]
+  }
  },
  {
   "id": "QUR-0013",
@@ -32820,7 +32964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آل عمران",
+    "النساء",
+    "يس"
+   ],
+   "en": [
+    "Al Imran",
+    "An-Nisa",
+    "Yasin"
+   ]
+  }
  },
  {
   "id": "QUR-0014",
@@ -32843,7 +32999,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكافرون",
+    "الفاتحة",
+    "الكوثر"
+   ],
+   "en": [
+    "Al-Kafirun",
+    "Al-Fatiha",
+    "Al-Kawthar"
+   ]
+  }
  },
  {
   "id": "QUR-0015",
@@ -32866,7 +33034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مريم",
+    "يوسف",
+    "الأنبياء"
+   ],
+   "en": [
+    "Maryam",
+    "Yusuf",
+    "Al-Anbiya"
+   ]
+  }
  },
  {
   "id": "QUR-0016",
@@ -32888,7 +33068,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هود",
+    "يونس",
+    "القصص"
+   ],
+   "en": [
+    "Hud",
+    "Yunus",
+    "Al-Qasas"
+   ]
+  }
  },
  {
   "id": "QUR-0017",
@@ -32910,7 +33102,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النساء",
+    "آل عمران",
+    "المجادلة"
+   ],
+   "en": [
+    "An-Nisa",
+    "Al Imran",
+    "Al-Mujadila"
+   ]
+  }
  },
  {
   "id": "QUR-0018",
@@ -32933,7 +33137,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمل",
+    "العنكبوت",
+    "العاديات"
+   ],
+   "en": [
+    "An-Naml",
+    "Al-Ankabut",
+    "Al-Adiyat"
+   ]
+  }
  },
  {
   "id": "QUR-0019",
@@ -32956,7 +33172,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحل",
+    "سبأ",
+    "ص"
+   ],
+   "en": [
+    "An-Nahl",
+    "Saba",
+    "Sad"
+   ]
+  }
  },
  {
   "id": "QUR-0020",
@@ -32979,7 +33207,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قريش",
+    "البروج",
+    "البقرة"
+   ],
+   "en": [
+    "Quraysh",
+    "Al-Buruj",
+    "Al-Baqarah"
+   ]
+  }
  },
  {
   "id": "QUR-0021",
@@ -33001,7 +33241,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "موسى",
+    "أيوب"
+   ],
+   "en": [
+    "Yusuf",
+    "Musa",
+    "Ayyub"
+   ]
+  }
  },
  {
   "id": "QUR-0022",
@@ -33023,7 +33275,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هارون",
+    "عيسى",
+    "نوح"
+   ],
+   "en": [
+    "Harun",
+    "Isa",
+    "Nuh"
+   ]
+  }
  },
  {
   "id": "QUR-0023",
@@ -33045,7 +33309,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسماعيل",
+    "لوط",
+    "نوح"
+   ],
+   "en": [
+    "Ismail",
+    "Lut",
+    "Nuh"
+   ]
+  }
  },
  {
   "id": "QUR-0024",
@@ -33068,7 +33344,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داود",
+    "زكريا",
+    "يحيى"
+   ],
+   "en": [
+    "Dawud",
+    "Zakariya",
+    "Yahya"
+   ]
+  }
  },
  {
   "id": "QUR-0025",
@@ -33091,7 +33379,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإنجيل",
+    "الزبور",
+    "صحف إبراهيم"
+   ],
+   "en": [
+    "Gospel",
+    "Psalms",
+    "Scrolls of Ibrahim"
+   ]
+  }
  },
  {
   "id": "QUR-0026",
@@ -33115,7 +33415,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوراة",
+    "الزبور",
+    "صحف موسى"
+   ],
+   "en": [
+    "Torah",
+    "Psalms",
+    "Scrolls of Musa"
+   ]
+  }
  },
  {
   "id": "QUR-0027",
@@ -33138,7 +33450,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوراة",
+    "الإنجيل",
+    "صحف إبراهيم"
+   ],
+   "en": [
+    "Torah",
+    "Gospel",
+    "Scrolls of Ibrahim"
+   ]
+  }
  },
  {
   "id": "QUR-0028",
@@ -33163,7 +33487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبل عرفات",
+    "جبل أحد",
+    "جبل الرحمة"
+   ],
+   "en": [
+    "Mount Arafat",
+    "Mount Uhud",
+    "Mount of Mercy"
+   ]
+  }
  },
  {
   "id": "QUR-0029",
@@ -33185,7 +33521,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "عيسى",
+    "نوح"
+   ],
+   "en": [
+    "Musa",
+    "Isa",
+    "Nuh"
+   ]
+  }
  },
  {
   "id": "QUR-0030",
@@ -33208,7 +33556,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "27",
+    "30"
+   ],
+   "en": [
+    "24",
+    "27",
+    "30"
+   ]
+  }
  },
  {
   "id": "SUN-0001",
@@ -33231,7 +33591,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "4",
+    "7"
+   ],
+   "en": [
+    "6",
+    "4",
+    "7"
+   ]
+  }
  },
  {
   "id": "SUN-0002",
@@ -33254,7 +33626,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "7",
+    "4"
+   ],
+   "en": [
+    "5",
+    "7",
+    "4"
+   ]
+  }
  },
  {
   "id": "SUN-0003",
@@ -33277,7 +33661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "3"
+   ],
+   "en": [
+    "4",
+    "6",
+    "3"
+   ]
+  }
  },
  {
   "id": "SUN-0004",
@@ -33301,7 +33697,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "4",
+    "1"
+   ],
+   "en": [
+    "3",
+    "4",
+    "1"
+   ]
+  }
  },
  {
   "id": "SUN-0005",
@@ -33324,7 +33732,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "4",
+    "5"
+   ],
+   "en": [
+    "2",
+    "4",
+    "5"
+   ]
+  }
  },
  {
   "id": "SUN-0006",
@@ -33347,7 +33767,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "2",
+    "6"
+   ],
+   "en": [
+    "3",
+    "2",
+    "6"
+   ]
+  }
  },
  {
   "id": "SUN-0007",
@@ -33370,7 +33802,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "2",
+    "5"
+   ],
+   "en": [
+    "3",
+    "2",
+    "5"
+   ]
+  }
  },
  {
   "id": "SUN-0008",
@@ -33393,7 +33837,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الظهر",
+    "العيد",
+    "الضحى"
+   ],
+   "en": [
+    "Dhuhr",
+    "Eid",
+    "Duha"
+   ]
+  }
  },
  {
   "id": "SUN-0009",
@@ -33415,7 +33871,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القيام",
+    "الوتر",
+    "التهجد"
+   ],
+   "en": [
+    "Qiyam",
+    "Witr",
+    "Tahajjud"
+   ]
+  }
  },
  {
   "id": "SUN-0010",
@@ -33437,7 +33905,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عيد الأضحى",
+    "المولد النبوي",
+    "رأس السنة الهجرية"
+   ],
+   "en": [
+    "Eid al-Adha",
+    "Mawlid",
+    "Islamic New Year"
+   ]
+  }
  },
  {
   "id": "SUN-0011",
@@ -33459,7 +33939,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عيد الفطر",
+    "يوم التروية",
+    "يوم عاشوراء"
+   ],
+   "en": [
+    "Eid al-Fitr",
+    "Day of Tarwiyah",
+    "Ashura"
+   ]
+  }
  },
  {
   "id": "SUN-0012",
@@ -33483,7 +33975,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليلة الإسراء",
+    "ليلة النصف من شعبان",
+    "ليلة العيد"
+   ],
+   "en": [
+    "Night of Isra",
+    "Mid-Shaaban night",
+    "Eid night"
+   ]
+  }
  },
  {
   "id": "SUN-0013",
@@ -33509,7 +34013,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبل النور",
+    "جبل ثور",
+    "جبل أحد"
+   ],
+   "en": [
+    "Mount Nour",
+    "Mount Thawr",
+    "Mount Uhud"
+   ]
+  }
  },
  {
   "id": "SUN-0014",
@@ -33532,7 +34048,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "5",
+    "9"
+   ],
+   "en": [
+    "3",
+    "5",
+    "9"
+   ]
+  }
  },
  {
   "id": "SUN-0015",
@@ -33555,7 +34083,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "3",
+    "9"
+   ],
+   "en": [
+    "5",
+    "3",
+    "9"
+   ]
+  }
  },
  {
   "id": "SUN-0016",
@@ -33579,7 +34119,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسجد الأقصى",
+    "المسجد النبوي",
+    "جبل عرفة"
+   ],
+   "en": [
+    "Al-Aqsa Mosque",
+    "Prophet's Mosque",
+    "Mount Arafat"
+   ]
+  }
  },
  {
   "id": "SUN-0017",
@@ -33601,7 +34153,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الله بن أم مكتوم",
+    "أبو محذورة",
+    "عبد الله بن زيد"
+   ],
+   "en": [
+    "Ibn Umm Maktum",
+    "Abu Mahdhura",
+    "Abdullah ibn Zayd"
+   ]
+  }
  },
  {
   "id": "SUN-0018",
@@ -33623,7 +34187,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الله بن عمر",
+    "أنس بن مالك",
+    "عائشة"
+   ],
+   "en": [
+    "Ibn Umar",
+    "Anas ibn Malik",
+    "Aisha"
+   ]
+  }
  },
  {
   "id": "SUN-0019",
@@ -33645,7 +34221,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صحيح مسلم",
+    "موطأ مالك",
+    "سنن الترمذي"
+   ],
+   "en": [
+    "Sahih Muslim",
+    "Muwatta Malik",
+    "Sunan al-Tirmidhi"
+   ]
+  }
  },
  {
   "id": "SUN-0020",
@@ -33667,7 +34255,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صحيح البخاري",
+    "سنن أبي داود",
+    "سنن النسائي"
+   ],
+   "en": [
+    "Sahih al-Bukhari",
+    "Sunan Abi Dawud",
+    "Sunan al-Nasa'i"
+   ]
+  }
  },
  {
   "id": "SUN-0021",
@@ -33689,7 +34289,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القصواء",
+    "الرفرف",
+    "دلدل"
+   ],
+   "en": [
+    "Al-Qaswa",
+    "Rafraf",
+    "Duldul"
+   ]
+  }
  },
  {
   "id": "SUN-0022",
@@ -33714,7 +34326,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهجرة",
+    "المعراج",
+    "الفتح"
+   ],
+   "en": [
+    "Hijra",
+    "Mi'raj",
+    "Conquest"
+   ]
+  }
  },
  {
   "id": "SUN-0023",
@@ -33738,7 +34362,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مرحبا",
+    "صباح الخير",
+    "أهلاً وسهلاً"
+   ],
+   "en": [
+    "Marhaba",
+    "Good morning",
+    "Ahlan wa sahlan"
+   ]
+  }
  },
  {
   "id": "SUN-0024",
@@ -33759,7 +34395,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمد لله",
+    "سبحان الله",
+    "الله أكبر"
+   ],
+   "en": [
+    "Alhamdulillah",
+    "Subhanallah",
+    "Allahu Akbar"
+   ]
+  }
  },
  {
   "id": "SUN-0025",
@@ -33784,7 +34432,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "10",
+    "2"
+   ],
+   "en": [
+    "5",
+    "10",
+    "2"
+   ]
+  }
  },
  {
   "id": "SUN-0026",
@@ -33807,7 +34467,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإفطار",
+    "الغبوق",
+    "العشاء"
+   ],
+   "en": [
+    "Iftar",
+    "evening meal",
+    "dinner"
+   ]
+  }
  },
  {
   "id": "SUN-0027",
@@ -33830,7 +34502,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السحور",
+    "الغداء",
+    "القيلولة"
+   ],
+   "en": [
+    "Suhur",
+    "lunch",
+    "siesta"
+   ]
+  }
  },
  {
   "id": "SUN-0028",
@@ -33852,7 +34536,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العمرة",
+    "الاعتكاف",
+    "الزكاة"
+   ],
+   "en": [
+    "Umrah",
+    "I'tikaf",
+    "Zakat"
+   ]
+  }
  },
  {
   "id": "SUN-0029",
@@ -33874,7 +34570,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحج",
+    "الاعتكاف",
+    "الزيارة"
+   ],
+   "en": [
+    "Hajj",
+    "I'tikaf",
+    "Ziyarah"
+   ]
+  }
  },
  {
   "id": "SUN-0030",
@@ -33897,7 +34605,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغسل",
+    "التيمم",
+    "الاستنجاء"
+   ],
+   "en": [
+    "ghusl",
+    "tayammum",
+    "istinja"
+   ]
+  }
  },
  {
   "id": "SIR-0001",
@@ -33919,7 +34639,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد المطلب",
+    "أبو طالب",
+    "عبد مناف"
+   ],
+   "en": [
+    "Abd al-Muttalib",
+    "Abu Talib",
+    "Abd Manaf"
+   ]
+  }
  },
  {
   "id": "SIR-0002",
@@ -33942,7 +34674,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حليمة",
+    "خديجة",
+    "فاطمة بنت أسد"
+   ],
+   "en": [
+    "Halimah",
+    "Khadijah",
+    "Fatimah bint Asad"
+   ]
+  }
  },
  {
   "id": "SIR-0003",
@@ -33964,7 +34708,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو طالب",
+    "العباس",
+    "عبد الله"
+   ],
+   "en": [
+    "Abu Talib",
+    "al-Abbas",
+    "Abdullah"
+   ]
+  }
  },
  {
   "id": "SIR-0004",
@@ -33985,7 +34741,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العباس",
+    "حمزة",
+    "أبو لهب"
+   ],
+   "en": [
+    "al-Abbas",
+    "Hamza",
+    "Abu Lahab"
+   ]
+  }
  },
  {
   "id": "SIR-0005",
@@ -34008,7 +34776,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائشة",
+    "سودة",
+    "حفصة"
+   ],
+   "en": [
+    "Aisha",
+    "Sawda",
+    "Hafsa"
+   ]
+  }
  },
  {
   "id": "SIR-0006",
@@ -34030,7 +34810,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": [
+    "Umar",
+    "Uthman",
+    "Ali"
+   ]
+  }
  },
  {
   "id": "SIR-0007",
@@ -34052,7 +34844,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زيد بن حارثة",
+    "الزبير بن العوام",
+    "عبد الله بن عباس"
+   ],
+   "en": [
+    "Zayd ibn Haritha",
+    "al-Zubayr",
+    "Ibn Abbas"
+   ]
+  }
  },
  {
   "id": "SIR-0008",
@@ -34075,7 +34879,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عام الحزن",
+    "عام الفتح",
+    "عام الوفود"
+   ],
+   "en": [
+    "Year of Sorrow",
+    "Year of Conquest",
+    "Year of Delegations"
+   ]
+  }
  },
  {
   "id": "SIR-0009",
@@ -34098,7 +34914,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خديجة",
+    "أم عمارة",
+    "أسماء"
+   ],
+   "en": [
+    "Khadijah",
+    "Umm Umara",
+    "Asma"
+   ]
+  }
  },
  {
   "id": "SIR-0010",
@@ -34121,7 +34949,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليمن",
+    "الشام",
+    "الطائف"
+   ],
+   "en": [
+    "Yemen",
+    "Levant",
+    "Taif"
+   ]
+  }
  },
  {
   "id": "SIR-0011",
@@ -34143,7 +34983,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحد",
+    "الخندق",
+    "حنين"
+   ],
+   "en": [
+    "Uhud",
+    "Trench",
+    "Hunayn"
+   ]
+  }
  },
  {
   "id": "SIR-0012",
@@ -34170,7 +35022,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحد",
+    "بدر",
+    "تبوك"
+   ],
+   "en": [
+    "Uhud",
+    "Badr",
+    "Tabuk"
+   ]
+  }
  },
  {
   "id": "SIR-0013",
@@ -34192,7 +35056,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بدر",
+    "حنين",
+    "الخندق"
+   ],
+   "en": [
+    "Badr",
+    "Hunayn",
+    "Trench"
+   ]
+  }
  },
  {
   "id": "SIR-0014",
@@ -34215,7 +35091,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسجد النبوي",
+    "مسجد القبلتين",
+    "مسجد الجمعة"
+   ],
+   "en": [
+    "Prophet's Mosque",
+    "Masjid al-Qiblatayn",
+    "Masjid al-Jumu'ah"
+   ]
+  }
  },
  {
   "id": "SIR-0015",
@@ -34237,7 +35125,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "علي بن أبي طالب",
+    "زيد بن حارثة"
+   ],
+   "en": [
+    "Umar",
+    "Ali",
+    "Zayd ibn Haritha"
+   ]
+  }
  },
  {
   "id": "SIR-0016",
@@ -34259,7 +35159,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غار حراء",
+    "غار الكهف",
+    "غار أحد"
+   ],
+   "en": [
+    "Hira",
+    "Cave of Kahf",
+    "Uhud cave"
+   ]
+  }
  },
  {
   "id": "SIR-0017",
@@ -34282,7 +35194,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البراق",
+    "دلدل",
+    "عفير"
+   ],
+   "en": [
+    "Buraq",
+    "Duldul",
+    "Ufayr"
+   ]
+  }
  },
  {
   "id": "SIR-0018",
@@ -34308,7 +35232,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "7",
+    "10"
+   ],
+   "en": [
+    "6",
+    "7",
+    "10"
+   ]
+  }
  },
  {
   "id": "SIR-0019",
@@ -34331,7 +35267,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مكة",
+    "الطائف",
+    "القدس"
+   ],
+   "en": [
+    "Makkah",
+    "Taif",
+    "Jerusalem"
+   ]
+  }
  },
  {
   "id": "SIR-0020",
@@ -34355,7 +35303,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60",
+    "65",
+    "70"
+   ],
+   "en": [
+    "60",
+    "65",
+    "70"
+   ]
+  }
  },
  {
   "id": "SIR-0021",
@@ -34378,7 +35338,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زينب",
+    "رقية",
+    "أم كلثوم"
+   ],
+   "en": [
+    "Zaynab",
+    "Ruqayyah",
+    "Umm Kulthum"
+   ]
+  }
  },
  {
   "id": "SIR-0022",
@@ -34401,7 +35373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاطمة بنت أسد",
+    "أم سلمة",
+    "سودة"
+   ],
+   "en": [
+    "Fatimah bint Asad",
+    "Umm Salamah",
+    "Sawda"
+   ]
+  }
  },
  {
   "id": "SIR-0023",
@@ -34423,7 +35407,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "حمزة",
+    "الزبير"
+   ],
+   "en": [
+    "Umar",
+    "Hamza",
+    "al-Zubayr"
+   ]
+  }
  },
  {
   "id": "SIR-0024",
@@ -34446,7 +35442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "عثمان",
+    "علي"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Uthman",
+    "Ali"
+   ]
+  }
  },
  {
   "id": "SIR-0025",
@@ -34469,7 +35477,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علي",
+    "أبو بكر",
+    "الزبير"
+   ],
+   "en": [
+    "Ali",
+    "Abu Bakr",
+    "al-Zubayr"
+   ]
+  }
  },
  {
   "id": "SIR-0026",
@@ -34492,7 +35512,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علي",
+    "العباس",
+    "خالد بن الوليد"
+   ],
+   "en": [
+    "Ali",
+    "al-Abbas",
+    "Khalid"
+   ]
+  }
  },
  {
   "id": "SIR-0027",
@@ -34515,7 +35547,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صلح خيبر",
+    "عهد المدينة",
+    "حلف الفضول"
+   ],
+   "en": [
+    "Treaty of Khaybar",
+    "Charter of Madinah",
+    "Hilf al-Fudul"
+   ]
+  }
  },
  {
   "id": "SIR-0028",
@@ -34538,7 +35582,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "سعد بن أبي وقاص",
+    "عبد الرحمن بن عوف"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Sa'd ibn Abi Waqqas",
+    "Abd al-Rahman ibn Awf"
+   ]
+  }
  },
  {
   "id": "SIR-0029",
@@ -34562,7 +35618,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مسجد قباء",
+    "مسجد القبلتين",
+    "المسجد الحرام"
+   ],
+   "en": [
+    "Quba Mosque",
+    "Masjid al-Qiblatayn",
+    "Masjid al-Haram"
+   ]
+  }
  },
  {
   "id": "SIR-0030",
@@ -34585,7 +35653,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "5",
+    "2"
+   ],
+   "en": [
+    "3",
+    "5",
+    "2"
+   ]
+  }
  },
  {
   "id": "APP-0001",
@@ -74911,7 +75991,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإخلاص",
+    "الفلق",
+    "قريش"
+   ],
+   "en": [
+    "Al-Ikhlas",
+    "Al-Falaq",
+    "Quraysh"
+   ]
+  }
  },
  {
   "id": "QUR-0032",
@@ -74935,7 +76027,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإخلاص",
+    "الكوثر",
+    "العصر"
+   ],
+   "en": [
+    "Al-Ikhlas",
+    "Al-Kawthar",
+    "Al-Asr"
+   ]
+  }
  },
  {
   "id": "QUR-0033",
@@ -74957,7 +76061,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاستعاذة",
+    "الحوقلة",
+    "التهليل"
+   ],
+   "en": [
+    "isti'adha",
+    "hawqala",
+    "tahlil"
+   ]
+  }
  },
  {
   "id": "QUR-0034",
@@ -74982,7 +76098,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البسملة",
+    "الحمدلة",
+    "الاستغفار"
+   ],
+   "en": [
+    "basmala",
+    "hamdala",
+    "istighfar"
+   ]
+  }
  },
  {
   "id": "QUR-0035",
@@ -75006,7 +76134,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنعام",
+    "الفيل",
+    "العاديات"
+   ],
+   "en": [
+    "Al-An'am",
+    "Al-Fil",
+    "Al-Adiyat"
+   ]
+  }
  },
  {
   "id": "QUR-0036",
@@ -75029,7 +76169,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحل",
+    "النمل",
+    "الفيل"
+   ],
+   "en": [
+    "An-Nahl",
+    "An-Naml",
+    "Al-Fil"
+   ]
+  }
  },
  {
   "id": "QUR-0037",
@@ -75052,7 +76204,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطارق",
+    "الحجر",
+    "الصافات"
+   ],
+   "en": [
+    "At-Tariq",
+    "Al-Hijr",
+    "As-Saffat"
+   ]
+  }
  },
  {
   "id": "QUR-0038",
@@ -75076,7 +76240,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلد",
+    "الليل",
+    "الضحى"
+   ],
+   "en": [
+    "Al-Balad",
+    "Al-Layl",
+    "Ad-Duha"
+   ]
+  }
  },
  {
   "id": "QUR-0039",
@@ -75100,7 +76276,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القدر",
+    "الفجر",
+    "العصر"
+   ],
+   "en": [
+    "Al-Qadr",
+    "Al-Fajr",
+    "Al-Asr"
+   ]
+  }
  },
  {
   "id": "QUR-0040",
@@ -75123,7 +76311,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضحى",
+    "القمر",
+    "الفجر"
+   ],
+   "en": [
+    "Ad-Duha",
+    "Al-Qamar",
+    "Al-Fajr"
+   ]
+  }
  },
  {
   "id": "QUR-0041",
@@ -75146,7 +76346,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشمس",
+    "النجم",
+    "البروج"
+   ],
+   "en": [
+    "Ash-Shams",
+    "An-Najm",
+    "Al-Buruj"
+   ]
+  }
  },
  {
   "id": "QUR-0042",
@@ -75169,7 +76381,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضحى",
+    "الليل",
+    "العصر"
+   ],
+   "en": [
+    "Ad-Duha",
+    "Al-Layl",
+    "Al-Asr"
+   ]
+  }
  },
  {
   "id": "QUR-0043",
@@ -75191,7 +76415,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الناس",
+    "الإخلاص",
+    "الكافرون"
+   ],
+   "en": [
+    "An-Nas",
+    "Al-Ikhlas",
+    "Al-Kafirun"
+   ]
+  }
  },
  {
   "id": "QUR-0044",
@@ -75215,7 +76451,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإخلاص",
+    "الفلق",
+    "الناس"
+   ],
+   "en": [
+    "Al-Ikhlas",
+    "Al-Falaq",
+    "An-Nas"
+   ]
+  }
  },
  {
   "id": "QUR-0045",
@@ -75238,7 +76486,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفتح",
+    "الكوثر",
+    "الفيل"
+   ],
+   "en": [
+    "Al-Fath",
+    "Al-Kawthar",
+    "Al-Fil"
+   ]
+  }
  },
  {
   "id": "QUR-0046",
@@ -75264,7 +76524,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهمزة",
+    "الفيل",
+    "الكوثر"
+   ],
+   "en": [
+    "Al-Humazah",
+    "Al-Fil",
+    "Al-Kawthar"
+   ]
+  }
  },
  {
   "id": "QUR-0047",
@@ -75286,7 +76558,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل",
+    "الماعون",
+    "الكوثر"
+   ],
+   "en": [
+    "Al-Fil",
+    "Al-Ma'un",
+    "Al-Kawthar"
+   ]
+  }
  },
  {
   "id": "QUR-0048",
@@ -75308,7 +76592,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضحى",
+    "العاديات",
+    "التين"
+   ],
+   "en": [
+    "Ad-Duha",
+    "Al-Adiyat",
+    "At-Tin"
+   ]
+  }
  },
  {
   "id": "QUR-0049",
@@ -75331,7 +76627,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قارئ",
+    "مرتل",
+    "مفسر"
+   ],
+   "en": [
+    "reciter",
+    "chanter",
+    "exegete"
+   ]
+  }
  },
  {
   "id": "QUR-0050",
@@ -75356,7 +76664,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جزء تبارك",
+    "جزء قد سمع",
+    "جزء الأحقاف"
+   ],
+   "en": [
+    "Juz Tabarak",
+    "Juz Qad Sami",
+    "Juz Al-Ahqaf"
+   ]
+  }
  },
  {
   "id": "QUR-0051",
@@ -75376,7 +76696,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ربع",
+    "جزء",
+    "ثمن"
+   ],
+   "en": [
+    "rub'",
+    "juz",
+    "thumn"
+   ]
+  }
  },
  {
   "id": "QUR-0052",
@@ -75399,7 +76731,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "120",
+    "240"
+   ],
+   "en": [
+    "30",
+    "120",
+    "240"
+   ]
+  }
  },
  {
   "id": "QUR-0053",
@@ -75423,7 +76767,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آية الكرسي",
+    "آية النور",
+    "آية المواريث"
+   ],
+   "en": [
+    "Ayat al-Kursi",
+    "Ayat an-Nur",
+    "Inheritance verse"
+   ]
+  }
  },
  {
   "id": "QUR-0054",
@@ -75446,7 +76802,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الواقعة",
+    "المرسلات",
+    "القمر"
+   ],
+   "en": [
+    "Al-Waqi'ah",
+    "Al-Mursalat",
+    "Al-Qamar"
+   ]
+  }
  },
  {
   "id": "QUR-0055",
@@ -75469,7 +76837,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يس",
+    "الملك",
+    "السجدة"
+   ],
+   "en": [
+    "Yasin",
+    "Al-Mulk",
+    "As-Sajdah"
+   ]
+  }
  },
  {
   "id": "QUR-0056",
@@ -75492,7 +76872,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنفال",
+    "الحشر",
+    "الفتح"
+   ],
+   "en": [
+    "Al-Anfal",
+    "Al-Hashr",
+    "Al-Fath"
+   ]
+  }
  },
  {
   "id": "QUR-0057",
@@ -75515,7 +76907,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "طه",
+    "الأعراف"
+   ],
+   "en": [
+    "Al-Baqarah",
+    "Taha",
+    "Al-A'raf"
+   ]
+  }
  },
  {
   "id": "QUR-0058",
@@ -75538,7 +76942,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمل",
+    "الأحقاف",
+    "الحجر"
+   ],
+   "en": [
+    "An-Naml",
+    "Al-Ahqaf",
+    "Al-Hijr"
+   ]
+  }
  },
  {
   "id": "QUR-0059",
@@ -75561,7 +76977,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النور",
+    "الأحزاب",
+    "الحشر"
+   ],
+   "en": [
+    "An-Nur",
+    "Al-Ahzab",
+    "Al-Hashr"
+   ]
+  }
  },
  {
   "id": "QUR-0060",
@@ -75585,7 +77013,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آل عمران",
+    "الأنعام",
+    "النساء"
+   ],
+   "en": [
+    "Al Imran",
+    "Al-An'am",
+    "An-Nisa"
+   ]
+  }
  },
  {
   "id": "QUR-0061",
@@ -75609,7 +77049,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المائدة",
+    "النور",
+    "الطلاق"
+   ],
+   "en": [
+    "Al-Ma'idah",
+    "An-Nur",
+    "At-Talaq"
+   ]
+  }
  },
  {
   "id": "QUR-0062",
@@ -75632,7 +77084,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغاشية",
+    "العلق",
+    "الشرح"
+   ],
+   "en": [
+    "Al-Ghashiyah",
+    "Al-Alaq",
+    "Ash-Sharh"
+   ]
+  }
  },
  {
   "id": "QUR-0063",
@@ -75657,7 +77121,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضحى",
+    "العلق",
+    "الأعلى"
+   ],
+   "en": [
+    "Ad-Duha",
+    "Al-Alaq",
+    "Al-A'la"
+   ]
+  }
  },
  {
   "id": "QUR-0064",
@@ -75679,7 +77155,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدخان",
+    "العلق",
+    "البينة"
+   ],
+   "en": [
+    "Ad-Dukhan",
+    "Al-Alaq",
+    "Al-Bayyinah"
+   ]
+  }
  },
  {
   "id": "QUR-0065",
@@ -75701,7 +77189,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العصر",
+    "الهمزة",
+    "القارعة"
+   ],
+   "en": [
+    "Al-Asr",
+    "Al-Humazah",
+    "Al-Qari'ah"
+   ]
+  }
  },
  {
   "id": "QUR-0066",
@@ -75725,7 +77225,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القارعة",
+    "الانفطار",
+    "الواقعة"
+   ],
+   "en": [
+    "Al-Qari'ah",
+    "Al-Infitar",
+    "Al-Waqi'ah"
+   ]
+  }
  },
  {
   "id": "QUR-0067",
@@ -75746,7 +77258,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النازعات",
+    "التكوير",
+    "المطففين"
+   ],
+   "en": [
+    "An-Nazi'at",
+    "At-Takwir",
+    "Al-Mutaffifin"
+   ]
+  }
  },
  {
   "id": "QUR-0068",
@@ -75770,7 +77294,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرقان",
+    "الحديد",
+    "القلم"
+   ],
+   "en": [
+    "Al-Furqan",
+    "Al-Hadid",
+    "Al-Qalam"
+   ]
+  }
  },
  {
   "id": "QUR-0069",
@@ -75794,7 +77330,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النازعات",
+    "المرسلات",
+    "عبس"
+   ],
+   "en": [
+    "An-Nazi'at",
+    "Al-Mursalat",
+    "Abasa"
+   ]
+  }
  },
  {
   "id": "QUR-0070",
@@ -75817,7 +77365,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشرح",
+    "الليل",
+    "الفجر"
+   ],
+   "en": [
+    "Ash-Sharh",
+    "Al-Layl",
+    "Al-Fajr"
+   ]
+  }
  },
  {
   "id": "QUR-0071",
@@ -75839,7 +77399,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسد",
+    "التكاثر",
+    "الماعون"
+   ],
+   "en": [
+    "Al-Masad",
+    "At-Takathur",
+    "Al-Ma'un"
+   ]
+  }
  },
  {
   "id": "QUR-0072",
@@ -75862,7 +77434,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوثر",
+    "قريش",
+    "الهمزة"
+   ],
+   "en": [
+    "Al-Kawthar",
+    "Quraysh",
+    "Al-Humazah"
+   ]
+  }
  },
  {
   "id": "QUR-0073",
@@ -75885,7 +77469,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحاقة",
+    "الواقعة",
+    "الزلزلة"
+   ],
+   "en": [
+    "Al-Haqqah",
+    "Al-Waqi'ah",
+    "Az-Zalzalah"
+   ]
+  }
  },
  {
   "id": "QUR-0074",
@@ -75907,7 +77503,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النازعات",
+    "الذاريات",
+    "المرسلات"
+   ],
+   "en": [
+    "An-Nazi'at",
+    "Adh-Dhariyat",
+    "Al-Mursalat"
+   ]
+  }
  },
  {
   "id": "QUR-0075",
@@ -75931,7 +77539,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدنية",
+    "المفصل",
+    "المثاني"
+   ],
+   "en": [
+    "Madani",
+    "Mufassal",
+    "Mathani"
+   ]
+  }
  },
  {
   "id": "QUR-0076",
@@ -75955,7 +77575,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكية",
+    "الطوال",
+    "المئون"
+   ],
+   "en": [
+    "Makki",
+    "Tiwal",
+    "Mi'un"
+   ]
+  }
  },
  {
   "id": "QUR-0077",
@@ -75977,7 +77609,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التفسير",
+    "الفقه",
+    "علم القراءات"
+   ],
+   "en": [
+    "tafsir",
+    "fiqh",
+    "qira'at"
+   ]
+  }
  },
  {
   "id": "QUR-0078",
@@ -76000,7 +77644,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التجويد",
+    "الحديث",
+    "الفقه"
+   ],
+   "en": [
+    "tajweed",
+    "hadith",
+    "fiqh"
+   ]
+  }
  },
  {
   "id": "QUR-0079",
@@ -76023,7 +77679,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوبة",
+    "الفاتحة",
+    "البقرة"
+   ],
+   "en": [
+    "At-Tawbah",
+    "Al-Fatiha",
+    "Al-Baqarah"
+   ]
+  }
  },
  {
   "id": "QUR-0080",
@@ -76048,7 +77716,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سجود السهو",
+    "سجود الشكر",
+    "سجود الصلاة"
+   ],
+   "en": [
+    "prostration of forgetfulness",
+    "prostration of gratitude",
+    "prayer prostration"
+   ]
+  }
  },
  {
   "id": "QUR-0081",
@@ -76071,7 +77751,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "عمر بن الخطاب",
+    "علي بن أبي طالب"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Umar",
+    "Ali"
+   ]
+  }
  },
  {
   "id": "QUR-0082",
@@ -76093,7 +77785,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": [
+    "Umar",
+    "Uthman",
+    "Ali"
+   ]
+  }
  },
  {
   "id": "QUR-0083",
@@ -76115,7 +77819,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبي بن كعب",
+    "عبد الله بن مسعود",
+    "معاذ بن جبل"
+   ],
+   "en": [
+    "Ubayy ibn Ka'b",
+    "Abdullah ibn Mas'ud",
+    "Mu'adh ibn Jabal"
+   ]
+  }
  },
  {
   "id": "QUR-0084",
@@ -76138,7 +77854,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإخلاص",
+    "الحشر",
+    "الرحمن"
+   ],
+   "en": [
+    "Al-Ikhlas",
+    "Al-Hashr",
+    "Ar-Rahman"
+   ]
+  }
  },
  {
   "id": "QUR-0085",
@@ -76161,7 +77889,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "بلال",
+    "عمر"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Bilal",
+    "Umar"
+   ]
+  }
  },
  {
   "id": "QUR-0086",
@@ -76185,7 +77925,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "34",
+    "36",
+    "40"
+   ],
+   "en": [
+    "34",
+    "36",
+    "40"
+   ]
+  }
  },
  {
   "id": "QUR-0087",
@@ -76205,7 +77957,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "285",
+    "176",
+    "300"
+   ],
+   "en": [
+    "285",
+    "176",
+    "300"
+   ]
+  }
  },
  {
   "id": "QUR-0088",
@@ -76228,7 +77992,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "5",
+    "2"
+   ],
+   "en": [
+    "4",
+    "5",
+    "2"
+   ]
+  }
  },
  {
   "id": "QUR-0089",
@@ -76251,7 +78027,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "17",
+    "19",
+    "20"
+   ],
+   "en": [
+    "17",
+    "19",
+    "20"
+   ]
+  }
  },
  {
   "id": "QUR-0090",
@@ -76275,7 +78063,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "35",
+    "38",
+    "40"
+   ],
+   "en": [
+    "35",
+    "38",
+    "40"
+   ]
+  }
  },
  {
   "id": "QUR-0091",
@@ -76299,7 +78099,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "66",
+    "68",
+    "70"
+   ],
+   "en": [
+    "66",
+    "68",
+    "70"
+   ]
+  }
  },
  {
   "id": "QUR-0092",
@@ -76324,7 +78136,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المنافقون",
+    "الأحزاب",
+    "النور"
+   ],
+   "en": [
+    "Al-Munafiqun",
+    "Al-Ahzab",
+    "An-Nur"
+   ]
+  }
  },
  {
   "id": "QUR-0093",
@@ -76346,7 +78170,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأحزاب",
+    "الأنفال",
+    "الفتح"
+   ],
+   "en": [
+    "Al-Ahzab",
+    "Al-Anfal",
+    "Al-Fath"
+   ]
+  }
  },
  {
   "id": "QUR-0094",
@@ -76369,7 +78205,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرحمن",
+    "الأنعام",
+    "النمل"
+   ],
+   "en": [
+    "Ar-Rahman",
+    "Al-An'am",
+    "An-Naml"
+   ]
+  }
  },
  {
   "id": "QUR-0095",
@@ -76393,7 +78241,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الأحزاب",
+    "الفرقان"
+   ],
+   "en": [
+    "Al-Baqarah",
+    "Al-Ahzab",
+    "Al-Furqan"
+   ]
+  }
  },
  {
   "id": "QUR-0096",
@@ -76416,7 +78276,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكهف",
+    "مريم",
+    "الإسراء"
+   ],
+   "en": [
+    "Al-Kahf",
+    "Maryam",
+    "Al-Isra"
+   ]
+  }
  },
  {
   "id": "QUR-0097",
@@ -76439,7 +78311,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النور",
+    "الفرقان",
+    "الحج"
+   ],
+   "en": [
+    "An-Nur",
+    "Al-Furqan",
+    "Al-Hajj"
+   ]
+  }
  },
  {
   "id": "QUR-0098",
@@ -76462,7 +78346,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لقمان",
+    "البقرة",
+    "الأنعام"
+   ],
+   "en": [
+    "Luqman",
+    "Al-Baqarah",
+    "Al-An'am"
+   ]
+  }
  },
  {
   "id": "QUR-0099",
@@ -76485,7 +78381,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العلق",
+    "البلد",
+    "العصر"
+   ],
+   "en": [
+    "Al-Alaq",
+    "Al-Balad",
+    "Al-Asr"
+   ]
+  }
  },
  {
   "id": "QUR-0100",
@@ -76508,7 +78416,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "7",
+    "9"
+   ],
+   "en": [
+    "5",
+    "7",
+    "9"
+   ]
+  }
  },
  {
   "id": "SUN-0031",
@@ -76531,7 +78451,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "2",
+    "5"
+   ],
+   "en": [
+    "3",
+    "2",
+    "5"
+   ]
+  }
  },
  {
   "id": "SUN-0032",
@@ -76554,7 +78486,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإقامة",
+    "التكبير",
+    "الخطبة"
+   ],
+   "en": [
+    "iqama",
+    "takbir",
+    "sermon"
+   ]
+  }
  },
  {
   "id": "SUN-0033",
@@ -76575,7 +78519,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأذان",
+    "التكبير",
+    "التسليم"
+   ],
+   "en": [
+    "adhan",
+    "takbir",
+    "taslim"
+   ]
+  }
  },
  {
   "id": "SUN-0034",
@@ -76600,7 +78556,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرمل المبلول",
+    "الحجارة المغسولة",
+    "الملح"
+   ],
+   "en": [
+    "wet sand",
+    "washed stones",
+    "salt"
+   ]
+  }
  },
  {
   "id": "SUN-0035",
@@ -76621,7 +78589,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوضوء",
+    "الغسل",
+    "الاستنجاء"
+   ],
+   "en": [
+    "wudu",
+    "ghusl",
+    "istinja"
+   ]
+  }
  },
  {
   "id": "SUN-0036",
@@ -76644,7 +78624,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاعتكاف",
+    "الزكاة",
+    "الإمساك عن الكلام"
+   ],
+   "en": [
+    "i'tikaf",
+    "zakat",
+    "silence"
+   ]
+  }
  },
  {
   "id": "SUN-0037",
@@ -76670,7 +78662,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زكاة المال",
+    "الأضحية",
+    "الكفارة"
+   ],
+   "en": [
+    "Zakat al-Mal",
+    "udhiyah",
+    "kaffarah"
+   ]
+  }
  },
  {
   "id": "SUN-0038",
@@ -76694,7 +78698,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقيقة",
+    "الهدي",
+    "الفدية"
+   ],
+   "en": [
+    "aqiqah",
+    "hady",
+    "fidyah"
+   ]
+  }
  },
  {
   "id": "SUN-0039",
@@ -76717,7 +78733,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يرحمك الله",
+    "سبحان الله",
+    "أستغفر الله"
+   ],
+   "en": [
+    "Yarhamuk Allah",
+    "Subhanallah",
+    "Astaghfirullah"
+   ]
+  }
  },
  {
   "id": "SUN-0040",
@@ -76739,7 +78767,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمد لله",
+    "يهديكم الله",
+    "صحة"
+   ],
+   "en": [
+    "Alhamdulillah",
+    "Yahdikum Allah",
+    "Bless you"
+   ]
+  }
  },
  {
   "id": "SUN-0041",
@@ -76764,7 +78804,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "1",
+    "4"
+   ],
+   "en": [
+    "2",
+    "1",
+    "4"
+   ]
+  }
  },
  {
   "id": "SUN-0042",
@@ -76786,7 +78838,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المصلى",
+    "الزاوية",
+    "الكتّاب"
+   ],
+   "en": [
+    "musalla",
+    "zawiya",
+    "kuttab"
+   ]
+  }
  },
  {
   "id": "SUN-0043",
@@ -76807,7 +78871,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القبة",
+    "المحراب",
+    "المنبر"
+   ],
+   "en": [
+    "dome",
+    "mihrab",
+    "minbar"
+   ]
+  }
  },
  {
   "id": "SUN-0044",
@@ -76827,7 +78903,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المنبر",
+    "الرواق",
+    "المئذنة"
+   ],
+   "en": [
+    "minbar",
+    "arcade",
+    "minaret"
+   ]
+  }
  },
  {
   "id": "SUN-0045",
@@ -76848,7 +78936,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحراب",
+    "الرواق",
+    "السدة"
+   ],
+   "en": [
+    "mihrab",
+    "arcade",
+    "gallery"
+   ]
+  }
  },
  {
   "id": "SUN-0046",
@@ -76868,7 +78968,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المؤذن",
+    "الخطيب",
+    "الواعظ"
+   ],
+   "en": [
+    "muezzin",
+    "preacher",
+    "sermonizer"
+   ]
+  }
  },
  {
   "id": "SUN-0047",
@@ -76891,7 +79003,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاستفتاح",
+    "التشهد",
+    "الاستخارة"
+   ],
+   "en": [
+    "istiftah",
+    "tashahhud",
+    "istikhara"
+   ]
+  }
  },
  {
   "id": "SUN-0048",
@@ -76913,7 +79037,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشفع",
+    "الضحى",
+    "التهجد"
+   ],
+   "en": [
+    "shaf'",
+    "Duha",
+    "Tahajjud"
+   ]
+  }
  },
  {
   "id": "SUN-0049",
@@ -76937,7 +79073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجلباب",
+    "الكفن",
+    "الثوب الأبيض"
+   ],
+   "en": [
+    "jilbab",
+    "shroud",
+    "white thobe"
+   ]
+  }
  },
  {
   "id": "SUN-0050",
@@ -76959,7 +79107,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوثر",
+    "سلسبيل",
+    "ماء المطر"
+   ],
+   "en": [
+    "Kawthar",
+    "Salsabil",
+    "rainwater"
+   ]
+  }
  },
  {
   "id": "SUN-0051",
@@ -76985,7 +79145,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سبحان الله",
+    "الحمد لله",
+    "إن شاء الله"
+   ],
+   "en": [
+    "Subhanallah",
+    "Alhamdulillah",
+    "Insha'Allah"
+   ]
+  }
  },
  {
   "id": "SUN-0052",
@@ -77008,7 +79180,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "3",
+    "6"
+   ],
+   "en": [
+    "4",
+    "3",
+    "6"
+   ]
+  }
  },
  {
   "id": "SUN-0053",
@@ -77031,7 +79215,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "3",
+    "1"
+   ],
+   "en": [
+    "4",
+    "3",
+    "1"
+   ]
+  }
  },
  {
   "id": "SUN-0054",
@@ -77054,7 +79250,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاستسقاء",
+    "الحاجة",
+    "التوبة"
+   ],
+   "en": [
+    "istisqa",
+    "hajah prayer",
+    "repentance prayer"
+   ]
+  }
  },
  {
   "id": "SUN-0055",
@@ -77078,7 +79286,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاستخارة",
+    "الكسوف",
+    "الخسوف"
+   ],
+   "en": [
+    "istikhara",
+    "solar eclipse",
+    "lunar eclipse"
+   ]
+  }
  },
  {
   "id": "SUN-0056",
@@ -77103,7 +79323,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاستسقاء",
+    "الخوف",
+    "الحاجة"
+   ],
+   "en": [
+    "istisqa",
+    "fear prayer",
+    "hajah prayer"
+   ]
+  }
  },
  {
   "id": "SUN-0057",
@@ -77128,7 +79360,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغائب",
+    "الخوف",
+    "الاستسقاء"
+   ],
+   "en": [
+    "absentee prayer",
+    "fear prayer",
+    "istisqa"
+   ]
+  }
  },
  {
   "id": "SUN-0058",
@@ -77151,7 +79395,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "5",
+    "6"
+   ],
+   "en": [
+    "3",
+    "5",
+    "6"
+   ]
+  }
  },
  {
   "id": "SUN-0059",
@@ -77178,7 +79434,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "2",
+    "4"
+   ],
+   "en": [
+    "1",
+    "2",
+    "4"
+   ]
+  }
  },
  {
   "id": "SUN-0060",
@@ -77201,7 +79469,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طواف القدوم",
+    "طواف الإفاضة",
+    "طواف التطوع"
+   ],
+   "en": [
+    "tawaf al-qudum",
+    "tawaf al-ifadah",
+    "voluntary tawaf"
+   ]
+  }
  },
  {
   "id": "SUN-0061",
@@ -77227,7 +79507,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعي",
+    "الإفاضة",
+    "التحلل"
+   ],
+   "en": [
+    "sa'y",
+    "ifadah",
+    "tahallul"
+   ]
+  }
  },
  {
   "id": "SUN-0062",
@@ -77250,7 +79542,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "3",
+    "9"
+   ],
+   "en": [
+    "5",
+    "3",
+    "9"
+   ]
+  }
  },
  {
   "id": "SUN-0063",
@@ -77271,7 +79575,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منى",
+    "عرفة",
+    "التنعيم"
+   ],
+   "en": [
+    "Mina",
+    "Arafah",
+    "Tan'im"
+   ]
+  }
  },
  {
   "id": "SUN-0064",
@@ -77291,7 +79607,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مزدلفة",
+    "عرفة",
+    "الجعرانة"
+   ],
+   "en": [
+    "Muzdalifah",
+    "Arafah",
+    "Ji'ranah"
+   ]
+  }
  },
  {
   "id": "SUN-0065",
@@ -77316,7 +79644,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوم التروية",
+    "يوم النحر",
+    "يوم القر"
+   ],
+   "en": [
+    "Day of Tarwiyah",
+    "Day of Sacrifice",
+    "Day of Qarr"
+   ]
+  }
  },
  {
   "id": "SUN-0066",
@@ -77339,7 +79679,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوم عرفة",
+    "يوم النحر",
+    "يوم النفر"
+   ],
+   "en": [
+    "Day of Arafah",
+    "Day of Sacrifice",
+    "Day of Nafr"
+   ]
+  }
  },
  {
   "id": "SUN-0067",
@@ -77360,7 +79712,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التكبير",
+    "التهليل",
+    "التسبيح"
+   ],
+   "en": [
+    "takbir",
+    "tahlil",
+    "tasbih"
+   ]
+  }
  },
  {
   "id": "SUN-0068",
@@ -77384,7 +79748,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأيام البيض",
+    "الأيام المعلومات",
+    "العشر الأواخر"
+   ],
+   "en": [
+    "white days",
+    "known days",
+    "last ten days"
+   ]
+  }
  },
  {
   "id": "SUN-0069",
@@ -77407,7 +79783,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تاسوعاء",
+    "يوم عرفة",
+    "رأس السنة"
+   ],
+   "en": [
+    "Tasu'a",
+    "Day of Arafah",
+    "New Year"
+   ]
+  }
  },
  {
   "id": "SUN-0070",
@@ -77431,7 +79819,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "10",
+    "7"
+   ],
+   "en": [
+    "3",
+    "10",
+    "7"
+   ]
+  }
  },
  {
   "id": "SUN-0071",
@@ -77454,7 +79854,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمعة والسبت",
+    "الأحد والأربعاء",
+    "الثلاثاء والجمعة"
+   ],
+   "en": [
+    "Friday and Saturday",
+    "Sunday and Wednesday",
+    "Tuesday and Friday"
+   ]
+  }
  },
  {
   "id": "SUN-0072",
@@ -77477,7 +79889,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفجر",
+    "الظهر",
+    "المغرب"
+   ],
+   "en": [
+    "Fajr",
+    "Dhuhr",
+    "Maghrib"
+   ]
+  }
  },
  {
   "id": "SUN-0073",
@@ -77501,7 +79925,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشافعي",
+    "أبو حنيفة",
+    "البخاري"
+   ],
+   "en": [
+    "al-Shafi'i",
+    "Abu Hanifa",
+    "al-Bukhari"
+   ]
+  }
  },
  {
   "id": "SUN-0074",
@@ -77527,7 +79963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مالك بن أنس",
+    "الشافعي",
+    "أبو داود"
+   ],
+   "en": [
+    "Malik",
+    "al-Shafi'i",
+    "Abu Dawud"
+   ]
+  }
  },
  {
   "id": "SUN-0075",
@@ -77553,7 +80001,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رياض الصالحين",
+    "الأذكار",
+    "بلوغ المرام"
+   ],
+   "en": [
+    "Riyad as-Salihin",
+    "Al-Adhkar",
+    "Bulugh al-Maram"
+   ]
+  }
  },
  {
   "id": "SUN-0076",
@@ -77576,7 +80036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رياض الجنة",
+    "رياض الأنوار",
+    "رياض المؤمنين"
+   ],
+   "en": [
+    "Riyad al-Jannah",
+    "Riyad al-Anwar",
+    "Riyad al-Mu'minin"
+   ]
+  }
  },
  {
   "id": "SUN-0077",
@@ -77600,7 +80072,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "34",
+    "10",
+    "100"
+   ],
+   "en": [
+    "34",
+    "10",
+    "100"
+   ]
+  }
  },
  {
   "id": "SUN-0078",
@@ -77623,7 +80107,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زكاة المال",
+    "الكفارة",
+    "الهدية"
+   ],
+   "en": [
+    "zakat",
+    "kaffarah",
+    "gift"
+   ]
+  }
  },
  {
   "id": "SUN-0079",
@@ -77649,7 +80145,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سجود التلاوة",
+    "سجود الشكر",
+    "السجود الطويل"
+   ],
+   "en": [
+    "prostration of recitation",
+    "prostration of gratitude",
+    "long prostration"
+   ]
+  }
  },
  {
   "id": "SUN-0080",
@@ -77672,7 +80180,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "SUN-0081",
@@ -77698,7 +80218,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بني الإسلام على خمس",
+    "الدين النصيحة",
+    "من حسن إسلام المرء"
+   ],
+   "en": [
+    "Islam is built on five",
+    "Religion is sincerity",
+    "Leaving what doesn't concern you"
+   ]
+  }
  },
  {
   "id": "SUN-0082",
@@ -77720,7 +80252,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التمتع",
+    "الإفراد",
+    "الإحصار"
+   ],
+   "en": [
+    "tamattu",
+    "ifrad",
+    "ihsar"
+   ]
+  }
  },
  {
   "id": "SUN-0083",
@@ -77743,7 +80287,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القران",
+    "الإفراد",
+    "الإحصار"
+   ],
+   "en": [
+    "qiran",
+    "ifrad",
+    "ihsar"
+   ]
+  }
  },
  {
   "id": "SUN-0084",
@@ -77765,7 +80321,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القران",
+    "التمتع",
+    "العمرة المفردة"
+   ],
+   "en": [
+    "qiran",
+    "tamattu",
+    "single umrah"
+   ]
+  }
  },
  {
   "id": "SUN-0085",
@@ -77788,7 +80356,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو داود",
+    "النسائي",
+    "ابن ماجه"
+   ],
+   "en": [
+    "Abu Dawud",
+    "al-Nasa'i",
+    "Ibn Majah"
+   ]
+  }
  },
  {
   "id": "SUN-0086",
@@ -77812,7 +80392,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مالك",
+    "أبو حنيفة",
+    "أحمد بن حنبل"
+   ],
+   "en": [
+    "Malik",
+    "Abu Hanifa",
+    "Ahmad ibn Hanbal"
+   ]
+  }
  },
  {
   "id": "SUN-0087",
@@ -77835,7 +80427,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مالك",
+    "الشافعي",
+    "أحمد بن حنبل"
+   ],
+   "en": [
+    "Malik",
+    "al-Shafi'i",
+    "Ahmad ibn Hanbal"
+   ]
+  }
  },
  {
   "id": "SUN-0088",
@@ -77860,7 +80464,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجحفة",
+    "قرن المنازل",
+    "يلملم"
+   ],
+   "en": [
+    "Al-Juhfa",
+    "Qarn al-Manazil",
+    "Yalamlam"
+   ]
+  }
  },
  {
   "id": "SUN-0089",
@@ -77883,7 +80499,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذو الحليفة",
+    "يلملم",
+    "ذات عرق"
+   ],
+   "en": [
+    "Dhul Hulayfah",
+    "Yalamlam",
+    "Dhat Irq"
+   ]
+  }
  },
  {
   "id": "SUN-0090",
@@ -77908,7 +80536,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذات عرق",
+    "الجحفة",
+    "يلملم"
+   ],
+   "en": [
+    "Dhat Irq",
+    "Al-Juhfa",
+    "Yalamlam"
+   ]
+  }
  },
  {
   "id": "SUN-0091",
@@ -77930,7 +80570,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قرن المنازل",
+    "ذات عرق",
+    "الجحفة"
+   ],
+   "en": [
+    "Qarn al-Manazil",
+    "Dhat Irq",
+    "Al-Juhfa"
+   ]
+  }
  },
  {
   "id": "SUN-0092",
@@ -77955,7 +80607,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملتزم",
+    "الميزاب",
+    "الشاذروان"
+   ],
+   "en": [
+    "Multazam",
+    "Mizab",
+    "Shadharwan"
+   ]
+  }
  },
  {
   "id": "SUN-0093",
@@ -77978,7 +80642,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحجر الأسود",
+    "الملتزم",
+    "الصفا"
+   ],
+   "en": [
+    "Black Stone",
+    "Multazam",
+    "Safa"
+   ]
+  }
  },
  {
   "id": "SUN-0094",
@@ -78001,7 +80677,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الركن الشامي",
+    "الركن العراقي",
+    "الملتزم"
+   ],
+   "en": [
+    "Shami corner",
+    "Iraqi corner",
+    "Multazam"
+   ]
+  }
  },
  {
   "id": "SUN-0095",
@@ -78022,7 +80710,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحول",
+    "الخمس",
+    "العشر"
+   ],
+   "en": [
+    "hawl",
+    "khums",
+    "ushr"
+   ]
+  }
  },
  {
   "id": "SUN-0096",
@@ -78043,7 +80743,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النصاب",
+    "الشهر",
+    "الموسم"
+   ],
+   "en": [
+    "nisab",
+    "month",
+    "season"
+   ]
+  }
  },
  {
   "id": "SUN-0097",
@@ -78066,7 +80778,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "7",
+    "10"
+   ],
+   "en": [
+    "6",
+    "7",
+    "10"
+   ]
+  }
  },
  {
   "id": "SUN-0098",
@@ -78088,7 +80812,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنة الوضوء",
+    "صلاة الحاجة",
+    "سنة الظهر"
+   ],
+   "en": [
+    "wudu prayer",
+    "hajah prayer",
+    "Dhuhr sunnah"
+   ]
+  }
  },
  {
   "id": "SUN-0099",
@@ -78113,7 +80849,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التهجد",
+    "الوتر",
+    "تحية المسجد"
+   ],
+   "en": [
+    "Tahajjud",
+    "Witr",
+    "Tahiyyat al-masjid"
+   ]
+  }
  },
  {
   "id": "SUN-0100",
@@ -78135,7 +80883,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرباط",
+    "الخلوة",
+    "التهجد"
+   ],
+   "en": [
+    "ribat",
+    "seclusion",
+    "tahajjud"
+   ]
+  }
  },
  {
   "id": "SIR-0031",
@@ -78156,7 +80916,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمعة",
+    "الخميس",
+    "الأحد"
+   ],
+   "en": [
+    "Friday",
+    "Thursday",
+    "Sunday"
+   ]
+  }
  },
  {
   "id": "SIR-0032",
@@ -78181,7 +80953,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أهل العقبة",
+    "أهل الشجرة",
+    "أهل الصفة"
+   ],
+   "en": [
+    "people of Aqabah",
+    "people of the Tree",
+    "people of Suffah"
+   ]
+  }
  },
  {
   "id": "SIR-0033",
@@ -78203,7 +80987,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المهاجرون",
+    "الحواريون",
+    "الأعراب"
+   ],
+   "en": [
+    "Muhajirun",
+    "Hawariyyun",
+    "Bedouins"
+   ]
+  }
  },
  {
   "id": "SIR-0034",
@@ -78226,7 +81022,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنصار",
+    "التابعون",
+    "الأعراب"
+   ],
+   "en": [
+    "Ansar",
+    "Tabi'un",
+    "Bedouins"
+   ]
+  }
  },
  {
   "id": "SIR-0035",
@@ -78250,7 +81058,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبل ثور",
+    "جبل أحد",
+    "جبل عرفات"
+   ],
+   "en": [
+    "Mount Thawr",
+    "Mount Uhud",
+    "Mount Arafat"
+   ]
+  }
  },
  {
   "id": "SIR-0036",
@@ -78273,7 +81093,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصحابيات",
+    "نساء المهاجرين",
+    "أمهات الصحابة"
+   ],
+   "en": [
+    "female companions",
+    "women of the Muhajirun",
+    "mothers of the companions"
+   ]
+  }
  },
  {
   "id": "SIR-0037",
@@ -78299,7 +81131,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزراعة",
+    "الحدادة",
+    "صيد السمك"
+   ],
+   "en": [
+    "farming",
+    "blacksmithing",
+    "fishing"
+   ]
+  }
  },
  {
   "id": "SIR-0038",
@@ -78323,7 +81167,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخياطة",
+    "الزراعة",
+    "الطب"
+   ],
+   "en": [
+    "sewing",
+    "farming",
+    "medicine"
+   ]
+  }
  },
  {
   "id": "SIR-0039",
@@ -78346,7 +81202,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حفصة",
+    "سودة",
+    "أم سلمة"
+   ],
+   "en": [
+    "Hafsa",
+    "Sawda",
+    "Umm Salamah"
+   ]
+  }
  },
  {
   "id": "SIR-0040",
@@ -78368,7 +81236,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائشة",
+    "زينب",
+    "أم حبيبة"
+   ],
+   "en": [
+    "Aisha",
+    "Zaynab",
+    "Umm Habibah"
+   ]
+  }
  },
  {
   "id": "SIR-0041",
@@ -78394,7 +81274,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاسم وعبد الله",
+    "زيد وأسامة",
+    "محمد والعباس"
+   ],
+   "en": [
+    "al-Qasim and Abdullah",
+    "Zayd and Usama",
+    "Muhammad and al-Abbas"
+   ]
+  }
  },
  {
   "id": "SIR-0042",
@@ -78416,7 +81308,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفاروق",
+    "ذو النورين",
+    "أسد الله"
+   ],
+   "en": [
+    "al-Faruq",
+    "Dhu al-Nurayn",
+    "Lion of Allah"
+   ]
+  }
  },
  {
   "id": "SIR-0043",
@@ -78438,7 +81342,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "زيد بن حارثة",
+    "عمر"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Zayd ibn Haritha",
+    "Umar"
+   ]
+  }
  },
  {
   "id": "SIR-0044",
@@ -78461,7 +81377,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائشة",
+    "أم سلمة",
+    "أم كلثوم"
+   ],
+   "en": [
+    "Aisha",
+    "Umm Salamah",
+    "Umm Kulthum"
+   ]
+  }
  },
  {
   "id": "SIR-0045",
@@ -78481,7 +81409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو جهل",
+    "أبو سفيان",
+    "العباس"
+   ],
+   "en": [
+    "Abu Jahl",
+    "Abu Sufyan",
+    "al-Abbas"
+   ]
+  }
  },
  {
   "id": "SIR-0046",
@@ -78502,7 +81442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شوال",
+    "رجب",
+    "محرم"
+   ],
+   "en": [
+    "Shawwal",
+    "Rajab",
+    "Muharram"
+   ]
+  }
  },
  {
   "id": "SIR-0047",
@@ -78525,7 +81477,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإسراء",
+    "الفتح",
+    "العقبة"
+   ],
+   "en": [
+    "Isra",
+    "Conquest",
+    "Aqabah"
+   ]
+  }
  },
  {
   "id": "SIR-0048",
@@ -78548,7 +81512,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الميلادي",
+    "الفارسي",
+    "الروماني"
+   ],
+   "en": [
+    "Gregorian",
+    "Persian",
+    "Roman"
+   ]
+  }
  },
  {
   "id": "SIR-0049",
@@ -78573,7 +81549,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسجد النبوي",
+    "المسجد الأقصى",
+    "مسجد قباء"
+   ],
+   "en": [
+    "Prophet's Mosque",
+    "Al-Aqsa",
+    "Quba"
+   ]
+  }
  },
  {
   "id": "SIR-0050",
@@ -78596,7 +81584,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسجد الحرام",
+    "المسجد النبوي",
+    "مسجد قباء"
+   ],
+   "en": [
+    "Masjid al-Haram",
+    "Prophet's Mosque",
+    "Quba"
+   ]
+  }
  },
  {
   "id": "SIR-0051",
@@ -78619,7 +81619,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "25",
+    "30",
+    "45"
+   ],
+   "en": [
+    "25",
+    "30",
+    "45"
+   ]
+  }
  },
  {
   "id": "SIR-0052",
@@ -78642,7 +81654,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطائف",
+    "خيبر",
+    "المدينة"
+   ],
+   "en": [
+    "Taif",
+    "Khaybar",
+    "Madinah"
+   ]
+  }
  },
  {
   "id": "SIR-0053",
@@ -78665,7 +81689,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصفا والمروة",
+    "جبل عرفات",
+    "مسجد قباء"
+   ],
+   "en": [
+    "Safa and Marwa",
+    "Mount Arafat",
+    "Quba Mosque"
+   ]
+  }
  },
  {
   "id": "SIR-0054",
@@ -78688,7 +81724,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "13",
+    "8",
+    "12"
+   ],
+   "en": [
+    "13",
+    "8",
+    "12"
+   ]
+  }
  },
  {
   "id": "SIR-0055",
@@ -78708,7 +81756,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رمضان",
+    "صفر",
+    "ربيع الأول"
+   ],
+   "en": [
+    "Ramadan",
+    "Safar",
+    "Rabi al-Awwal"
+   ]
+  }
  },
  {
   "id": "SIR-0056",
@@ -78731,7 +81791,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذو القعدة",
+    "شعبان",
+    "محرم"
+   ],
+   "en": [
+    "Dhul-Qadah",
+    "Shaaban",
+    "Muharram"
+   ]
+  }
  },
  {
   "id": "SIR-0057",
@@ -78753,7 +81825,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رمضان",
+    "ربيع الآخر",
+    "رجب"
+   ],
+   "en": [
+    "Ramadan",
+    "Rabi al-Akhir",
+    "Rajab"
+   ]
+  }
  },
  {
   "id": "SIR-0058",
@@ -78776,7 +81860,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "عمر",
+    "حذيفة بن اليمان"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Umar",
+    "Hudhayfah"
+   ]
+  }
  },
  {
   "id": "SIR-0059",
@@ -78797,7 +81893,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاسم",
+    "عبد الله",
+    "زيد"
+   ],
+   "en": [
+    "al-Qasim",
+    "Abdullah",
+    "Zayd"
+   ]
+  }
  },
  {
   "id": "SIR-0060",
@@ -78820,7 +81928,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "عثمان",
+    "علي"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Uthman",
+    "Ali"
+   ]
+  }
  },
  {
   "id": "SIR-0061",
@@ -78843,7 +81963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "12",
+    "15"
+   ],
+   "en": [
+    "10",
+    "12",
+    "15"
+   ]
+  }
  },
  {
   "id": "SIR-0062",
@@ -78866,7 +81998,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عام الفيل",
+    "عام الوفود",
+    "عام الرمادة"
+   ],
+   "en": [
+    "Year of the Elephant",
+    "Year of Delegations",
+    "Year of Ashes"
+   ]
+  }
  },
  {
   "id": "SIR-0063",
@@ -78889,7 +82033,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حليمة السعدية",
+    "ثويبة",
+    "سمية"
+   ],
+   "en": [
+    "Halimah",
+    "Thuwaybah",
+    "Sumayyah"
+   ]
+  }
  },
  {
   "id": "SIR-0064",
@@ -78913,7 +82069,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "8",
+    "10"
+   ],
+   "en": [
+    "4",
+    "8",
+    "10"
+   ]
+  }
  },
  {
   "id": "SIR-0065",
@@ -78937,7 +82105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بنو أمية",
+    "بنو مخزوم",
+    "بنو زهرة"
+   ],
+   "en": [
+    "Banu Umayyah",
+    "Banu Makhzum",
+    "Banu Zuhrah"
+   ]
+  }
  },
  {
   "id": "SIR-0066",
@@ -78959,7 +82139,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بدر",
+    "الخندق",
+    "مؤتة"
+   ],
+   "en": [
+    "Badr",
+    "Trench",
+    "Mu'tah"
+   ]
+  }
  },
  {
   "id": "SIR-0067",
@@ -78981,7 +82173,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خالد بن الوليد",
+    "عكرمة بن أبي جهل",
+    "أبو سفيان"
+   ],
+   "en": [
+    "Khalid",
+    "Ikrimah",
+    "Abu Sufyan"
+   ]
+  }
  },
  {
   "id": "SIR-0068",
@@ -79005,7 +82209,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقبة",
+    "بيعة النساء",
+    "بيعة الحرب"
+   ],
+   "en": [
+    "Aqabah",
+    "Pledge of Women",
+    "Pledge of War"
+   ]
+  }
  },
  {
   "id": "SIR-0069",
@@ -79029,7 +82245,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرضوان",
+    "الشجرة",
+    "الحديبية"
+   ],
+   "en": [
+    "Ridwan",
+    "the Tree",
+    "Hudaybiyyah"
+   ]
+  }
  },
  {
   "id": "SIR-0070",
@@ -79052,7 +82280,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطائف",
+    "تبوك",
+    "مؤتة"
+   ],
+   "en": [
+    "Taif",
+    "Tabuk",
+    "Mu'tah"
+   ]
+  }
  },
  {
   "id": "SIR-0071",
@@ -79074,7 +82314,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مؤتة",
+    "حنين",
+    "خيبر"
+   ],
+   "en": [
+    "Mu'tah",
+    "Hunayn",
+    "Khaybar"
+   ]
+  }
  },
  {
   "id": "SIR-0072",
@@ -79097,7 +82349,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بني قريظة",
+    "بني النضير",
+    "تبوك"
+   ],
+   "en": [
+    "Banu Qurayzah",
+    "Banu Nadir",
+    "Tabuk"
+   ]
+  }
  },
  {
   "id": "SIR-0073",
@@ -79119,7 +82383,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "عمر",
+    "الزبير"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Umar",
+    "al-Zubayr"
+   ]
+  }
  },
  {
   "id": "SIR-0074",
@@ -79143,7 +82419,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تبوك",
+    "اليرموك",
+    "حنين"
+   ],
+   "en": [
+    "Tabuk",
+    "Yarmouk",
+    "Hunayn"
+   ]
+  }
  },
  {
   "id": "SIR-0075",
@@ -79168,7 +82456,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمزة",
+    "زيد بن حارثة",
+    "عبد الله بن رواحة"
+   ],
+   "en": [
+    "Hamza",
+    "Zayd ibn Haritha",
+    "Abdullah ibn Rawahah"
+   ]
+  }
  },
  {
   "id": "SIR-0076",
@@ -79191,7 +82491,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمرة القضاء",
+    "عمرة الجعرانة",
+    "عمرة الحديبية"
+   ],
+   "en": [
+    "Umrat al-Qada",
+    "Umrah of Ji'ranah",
+    "Umrah of Hudaybiyyah"
+   ]
+  }
  },
  {
   "id": "SIR-0077",
@@ -79213,7 +82525,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هرقل",
+    "المقوقس",
+    "كسرى"
+   ],
+   "en": [
+    "Heraclius",
+    "al-Muqawqis",
+    "Chosroes"
+   ]
+  }
  },
  {
   "id": "SIR-0078",
@@ -79236,7 +82560,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإسراء",
+    "المعراج",
+    "الهجرة"
+   ],
+   "en": [
+    "Isra",
+    "Mi'raj",
+    "Hijrah"
+   ]
+  }
  },
  {
   "id": "SIR-0079",
@@ -79258,7 +82594,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سعد بن معاذ",
+    "سعد بن عبادة",
+    "أبي بن كعب"
+   ],
+   "en": [
+    "Sa'd ibn Mu'adh",
+    "Sa'd ibn Ubadah",
+    "Ubayy ibn Ka'b"
+   ]
+  }
  },
  {
   "id": "SIR-0080",
@@ -79283,7 +82631,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خولة بنت الأزور",
+    "الخنساء",
+    "أسماء بنت أبي بكر"
+   ],
+   "en": [
+    "Khawla bint al-Azwar",
+    "al-Khansa",
+    "Asma bint Abi Bakr"
+   ]
+  }
  },
  {
   "id": "SIR-0081",
@@ -79307,7 +82667,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "30",
+    "40"
+   ],
+   "en": [
+    "20",
+    "30",
+    "40"
+   ]
+  }
  },
  {
   "id": "SIR-0082",
@@ -79331,7 +82703,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سراقة بن مالك",
+    "عبد الله بن أبي بكر",
+    "عبد الله بن مسعود"
+   ],
+   "en": [
+    "Suraqa ibn Malik",
+    "Abdullah ibn Abi Bakr",
+    "Ibn Mas'ud"
+   ]
+  }
  },
  {
   "id": "SIR-0083",
@@ -79354,7 +82738,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حفصة",
+    "زينب بنت جحش",
+    "أم سلمة"
+   ],
+   "en": [
+    "Hafsa",
+    "Zaynab bint Jahsh",
+    "Umm Salamah"
+   ]
+  }
  },
  {
   "id": "SIR-0084",
@@ -79377,7 +82773,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صفية",
+    "جويرية",
+    "زينب بنت جحش"
+   ],
+   "en": [
+    "Safiyyah",
+    "Juwayriyah",
+    "Zaynab bint Jahsh"
+   ]
+  }
  },
  {
   "id": "SIR-0085",
@@ -79404,7 +82812,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1000",
+    "700",
+    "3000"
+   ],
+   "en": [
+    "1000",
+    "700",
+    "3000"
+   ]
+  }
  },
  {
   "id": "SIR-0086",
@@ -79425,7 +82845,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الله",
+    "إبراهيم",
+    "الحسن"
+   ],
+   "en": [
+    "Abdullah",
+    "Ibrahim",
+    "al-Hasan"
+   ]
+  }
  },
  {
   "id": "SIR-0087",
@@ -79446,7 +82878,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رقية",
+    "فاطمة",
+    "أم كلثوم"
+   ],
+   "en": [
+    "Ruqayyah",
+    "Fatimah",
+    "Umm Kulthum"
+   ]
+  }
  },
  {
   "id": "SIR-0088",
@@ -79469,7 +82913,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دمشق",
+    "غزة",
+    "القدس"
+   ],
+   "en": [
+    "Damascus",
+    "Gaza",
+    "Jerusalem"
+   ]
+  }
  },
  {
   "id": "SIR-0089",
@@ -79492,7 +82948,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جعفر بن أبي طالب",
+    "عبد الله بن مسعود",
+    "معاذ بن جبل"
+   ],
+   "en": [
+    "Ja'far",
+    "Ibn Mas'ud",
+    "Mu'adh ibn Jabal"
+   ]
+  }
  },
  {
   "id": "SIR-0090",
@@ -79515,7 +82983,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40",
+    "120",
+    "20"
+   ],
+   "en": [
+    "40",
+    "120",
+    "20"
+   ]
+  }
  },
  {
   "id": "SIR-0091",
@@ -79537,7 +83017,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو جهل",
+    "عتبة بن ربيعة",
+    "أمية بن خلف"
+   ],
+   "en": [
+    "Abu Jahl",
+    "Utbah ibn Rabi'ah",
+    "Umayyah ibn Khalaf"
+   ]
+  }
  },
  {
   "id": "SIR-0092",
@@ -79562,7 +83054,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "SIR-0093",
@@ -79587,7 +83091,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "6",
+    "7"
+   ],
+   "en": [
+    "3",
+    "6",
+    "7"
+   ]
+  }
  },
  {
   "id": "SIR-0094",
@@ -79612,7 +83128,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "9",
+    "12"
+   ],
+   "en": [
+    "10",
+    "9",
+    "12"
+   ]
+  }
  },
  {
   "id": "SIR-0095",
@@ -79635,7 +83163,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمرو بن العاص",
+    "حاطب بن أبي بلتعة",
+    "عبد الله بن حذافة"
+   ],
+   "en": [
+    "Amr ibn al-As",
+    "Hatib",
+    "Abdullah ibn Hudhafah"
+   ]
+  }
  },
  {
   "id": "SIR-0096",
@@ -79656,7 +83196,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النجاشي",
+    "كسرى",
+    "المقوقس"
+   ],
+   "en": [
+    "Negus",
+    "Chosroes",
+    "al-Muqawqis"
+   ]
+  }
  },
  {
   "id": "SIR-0097",
@@ -79681,7 +83233,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قيصر",
+    "هرقل",
+    "النجاشي"
+   ],
+   "en": [
+    "Caesar",
+    "Heraclius",
+    "Negus"
+   ]
+  }
  },
  {
   "id": "SIR-0098",
@@ -79702,7 +83266,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النجاشي",
+    "هرقل",
+    "المنذر بن ساوى"
+   ],
+   "en": [
+    "Negus",
+    "Heraclius",
+    "al-Mundhir ibn Sawa"
+   ]
+  }
  },
  {
   "id": "SIR-0099",
@@ -79725,7 +83301,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسامة بن زيد",
+    "أنس بن مالك",
+    "بلال"
+   ],
+   "en": [
+    "Usama ibn Zayd",
+    "Anas ibn Malik",
+    "Bilal"
+   ]
+  }
  },
  {
   "id": "SIR-0100",
@@ -79747,7 +83335,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلال",
+    "عبد الله بن أم مكتوم",
+    "أبو محذورة"
+   ],
+   "en": [
+    "Bilal",
+    "Ibn Umm Maktum",
+    "Abu Mahdhura"
+   ]
+  }
  },
  {
   "id": "APP-0031",
