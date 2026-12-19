@@ -59034,7 +59034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تسلا",
+    "فاراداي",
+    "بنجامين فرانكلين"
+   ],
+   "en": [
+    "Tesla",
+    "Faraday",
+    "Benjamin Franklin"
+   ]
+  }
  },
  {
   "id": "FIG-0002",
@@ -59057,7 +59069,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غاليليو",
+    "أينشتاين",
+    "كبلر"
+   ],
+   "en": [
+    "Galileo",
+    "Einstein",
+    "Kepler"
+   ]
+  }
  },
  {
   "id": "FIG-0003",
@@ -59081,7 +59105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوتن",
+    "نيلز بور",
+    "ستيفن هوكينغ"
+   ],
+   "en": [
+    "Newton",
+    "Niels Bohr",
+    "Stephen Hawking"
+   ]
+  }
  },
  {
   "id": "FIG-0004",
@@ -59106,7 +59142,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إديسون",
+    "ماركوني",
+    "صموئيل مورس"
+   ],
+   "en": [
+    "Edison",
+    "Marconi",
+    "Samuel Morse"
+   ]
+  }
  },
  {
   "id": "FIG-0005",
@@ -59130,7 +59178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باز ألدرين",
+    "يوري غاغارين",
+    "مايكل كولينز"
+   ],
+   "en": [
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "Michael Collins"
+   ]
+  }
  },
  {
   "id": "FIG-0006",
@@ -59152,7 +59212,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبراهام لينكولن",
+    "توماس جيفرسون",
+    "جون آدامز"
+   ],
+   "en": [
+    "Abraham Lincoln",
+    "Thomas Jefferson",
+    "John Adams"
+   ]
+  }
  },
  {
   "id": "FIG-0007",
@@ -59177,7 +59249,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مايكل أنجلو",
+    "رافائيل",
+    "بوتيتشيلي"
+   ],
+   "en": [
+    "Michelangelo",
+    "Raphael",
+    "Botticelli"
+   ]
+  }
  },
  {
   "id": "FIG-0008",
@@ -59201,7 +59285,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان القانوني",
+    "مراد الثاني",
+    "بايزيد الأول"
+   ],
+   "en": [
+    "Suleiman the Magnificent",
+    "Murad II",
+    "Bayezid I"
+   ]
+  }
  },
  {
   "id": "FIG-0009",
@@ -59224,7 +59320,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نور الدين زنكي",
+    "الظاهر بيبرس",
+    "قطز"
+   ],
+   "en": [
+    "Nur ad-Din Zengi",
+    "Baibars",
+    "Qutuz"
+   ]
+  }
  },
  {
   "id": "FIG-0010",
@@ -59247,7 +59355,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": [
+    "Umar ibn al-Khattab",
+    "Uthman ibn Affan",
+    "Ali ibn Abi Talib"
+   ]
+  }
  },
  {
   "id": "FIG-0011",
@@ -59271,7 +59391,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر الصديق",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Uthman ibn Affan",
+    "Ali ibn Abi Talib"
+   ]
+  }
  },
  {
   "id": "FIG-0012",
@@ -59294,7 +59426,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمزة بن عبد المطلب",
+    "علي بن أبي طالب",
+    "أبو عبيدة بن الجراح"
+   ],
+   "en": [
+    "Hamza ibn Abd al-Muttalib",
+    "Ali ibn Abi Talib",
+    "Abu Ubayda"
+   ]
+  }
  },
  {
   "id": "FIG-0013",
@@ -59319,7 +59463,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملك فيصل",
+    "الملك سعود",
+    "الملك خالد"
+   ],
+   "en": [
+    "King Faisal",
+    "King Saud",
+    "King Khalid"
+   ]
+  }
  },
  {
   "id": "FIG-0014",
@@ -59342,7 +59498,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناني",
+    "برونو فرنانديز",
+    "جواو فيليكس"
+   ],
+   "en": [
+    "Nani",
+    "Bruno Fernandes",
+    "Joao Felix"
+   ]
+  }
  },
  {
   "id": "FIG-0015",
@@ -59363,7 +59531,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفلاطون",
+    "سقراط",
+    "فيثاغورس"
+   ],
+   "en": [
+    "Plato",
+    "Socrates",
+    "Pythagoras"
+   ]
+  }
  },
  {
   "id": "FIG-0016",
@@ -59385,7 +59565,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تشارلز ديكنز",
+    "كريستوفر مارلو",
+    "أوسكار وايلد"
+   ],
+   "en": [
+    "Charles Dickens",
+    "Christopher Marlowe",
+    "Oscar Wilde"
+   ]
+  }
  },
  {
   "id": "FIG-0017",
@@ -59409,7 +59601,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس باستور",
+    "جوناس سالك",
+    "روبرت كوخ"
+   ],
+   "en": [
+    "Louis Pasteur",
+    "Jonas Salk",
+    "Robert Koch"
+   ]
+  }
  },
  {
   "id": "FIG-0018",
@@ -59432,7 +59636,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روزاليند فرانكلين",
+    "فلورنس نايتنغيل",
+    "إيرين جوليو كوري"
+   ],
+   "en": [
+    "Rosalind Franklin",
+    "Florence Nightingale",
+    "Irene Joliot-Curie"
+   ]
+  }
  },
  {
   "id": "FIG-0019",
@@ -59456,7 +59672,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج واشنطن",
+    "توماس جيفرسون",
+    "فرانكلين روزفلت"
+   ],
+   "en": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Franklin Roosevelt"
+   ]
+  }
  },
  {
   "id": "FIG-0020",
@@ -59478,7 +59706,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديزموند توتو",
+    "ستيف بيكو",
+    "ثابو مبيكي"
+   ],
+   "en": [
+    "Desmond Tutu",
+    "Steve Biko",
+    "Thabo Mbeki"
+   ]
+  }
  },
  {
   "id": "FIG-0021",
@@ -59501,7 +59741,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهرو",
+    "طاغور",
+    "محمد علي جناح"
+   ],
+   "en": [
+    "Nehru",
+    "Tagore",
+    "Muhammad Ali Jinnah"
+   ]
+  }
  },
  {
   "id": "FIG-0022",
@@ -59525,7 +59777,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عصمت إينونو",
+    "جلال بايار",
+    "عدنان مندريس"
+   ],
+   "en": [
+    "Ismet Inonu",
+    "Celal Bayar",
+    "Adnan Menderes"
+   ]
+  }
  },
  {
   "id": "FIG-0023",
@@ -59547,7 +59811,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكندي",
+    "البيروني",
+    "عمر الخيام"
+   ],
+   "en": [
+    "Al-Kindi",
+    "Al-Biruni",
+    "Omar Khayyam"
+   ]
+  }
  },
  {
   "id": "FIG-0024",
@@ -59569,7 +59845,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرازي",
+    "ابن النفيس",
+    "الزهراوي"
+   ],
+   "en": [
+    "Al-Razi",
+    "Ibn al-Nafis",
+    "Al-Zahrawi"
+   ]
+  }
  },
  {
   "id": "FIG-0025",
@@ -59590,7 +59878,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ستيف جوبز",
+    "لاري إليسون",
+    "ستيف بالمر"
+   ],
+   "en": [
+    "Steve Jobs",
+    "Larry Ellison",
+    "Steve Ballmer"
+   ]
+  }
  },
  {
   "id": "FIG-0026",
@@ -59613,7 +59913,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيلون ماسك",
+    "لاري بيج",
+    "جاك ما"
+   ],
+   "en": [
+    "Elon Musk",
+    "Larry Page",
+    "Jack Ma"
+   ]
+  }
  },
  {
   "id": "FIG-0027",
@@ -59636,7 +59948,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيل غيتس",
+    "تيم كوك",
+    "ستيف بالمر"
+   ],
+   "en": [
+    "Bill Gates",
+    "Tim Cook",
+    "Steve Ballmer"
+   ]
+  }
  },
  {
   "id": "FIG-0028",
@@ -59660,7 +59984,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جاك دورسي",
+    "لاري بيج",
+    "إيفان شبيغل"
+   ],
+   "en": [
+    "Jack Dorsey",
+    "Larry Page",
+    "Evan Spiegel"
+   ]
+  }
  },
  {
   "id": "FIG-0029",
@@ -59681,7 +60017,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إلفيس بريسلي",
+    "برينس",
+    "جاستن تيمبرليك"
+   ],
+   "en": [
+    "Elvis Presley",
+    "Prince",
+    "Justin Timberlake"
+   ]
+  }
  },
  {
   "id": "FIG-0030",
@@ -59704,7 +60052,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيروز",
+    "وردة الجزائرية",
+    "شادية"
+   ],
+   "en": [
+    "Fairuz",
+    "Warda",
+    "Shadia"
+   ]
+  }
  },
  {
   "id": "FIG-0031",
@@ -59725,7 +60085,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صباح",
+    "ماجدة الرومي",
+    "نجوى كرم"
+   ],
+   "en": [
+    "Sabah",
+    "Majida El Roumi",
+    "Najwa Karam"
+   ]
+  }
  },
  {
   "id": "FIG-0032",
@@ -59747,7 +60119,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حافظ إبراهيم",
+    "المتنبي",
+    "نزار قباني"
+   ],
+   "en": [
+    "Hafez Ibrahim",
+    "Al-Mutanabbi",
+    "Nizar Qabbani"
+   ]
+  }
  },
  {
   "id": "FIG-0033",
@@ -59769,7 +60153,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبيد بن ربيعة",
+    "الخنساء",
+    "النابغة الذبياني"
+   ],
+   "en": [
+    "Labid ibn Rabia",
+    "Al-Khansa",
+    "Al-Nabigha"
+   ]
+  }
  },
  {
   "id": "FIG-0034",
@@ -59794,7 +60190,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تولكين",
+    "أغاثا كريستي",
+    "رولد دال"
+   ],
+   "en": [
+    "Tolkien",
+    "Agatha Christie",
+    "Roald Dahl"
+   ]
+  }
  },
  {
   "id": "FIG-0035",
@@ -59816,7 +60224,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ويلينغتون",
+    "لويس السادس عشر",
+    "شارلمان"
+   ],
+   "en": [
+    "Wellington",
+    "Louis XVI",
+    "Charlemagne"
+   ]
+  }
  },
  {
   "id": "FIG-0036",
@@ -59838,7 +60258,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عقبة بن نافع",
+    "عبد الرحمن الداخل",
+    "حسان بن النعمان"
+   ],
+   "en": [
+    "Uqba ibn Nafi",
+    "Abd al-Rahman I",
+    "Hassan ibn al-Numan"
+   ]
+  }
  },
  {
   "id": "FIG-0037",
@@ -59861,7 +60293,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أتيلا",
+    "ألب أرسلان",
+    "طغرل بك"
+   ],
+   "en": [
+    "Attila",
+    "Alp Arslan",
+    "Tughril Beg"
+   ]
+  }
  },
  {
   "id": "FIG-0038",
@@ -59886,7 +60330,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملكة فيكتوريا",
+    "ماري الثانية",
+    "الملكة آن"
+   ],
+   "en": [
+    "Queen Victoria",
+    "Mary II",
+    "Queen Anne"
+   ]
+  }
  },
  {
   "id": "FIG-0039",
@@ -59909,7 +60365,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ويليام كاكستون",
+    "دافنشي",
+    "بنجامين فرانكلين"
+   ],
+   "en": [
+    "William Caxton",
+    "Da Vinci",
+    "Benjamin Franklin"
+   ]
+  }
  },
  {
   "id": "FIG-0040",
@@ -59931,7 +60399,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلفادور دالي",
+    "خوان ميرو",
+    "فرانثيسكو غويا"
+   ],
+   "en": [
+    "Salvador Dali",
+    "Joan Miro",
+    "Francisco Goya"
+   ]
+  }
  },
  {
   "id": "FIG-0041",
@@ -59953,7 +60433,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لامارك",
+    "غريغور مندل",
+    "نيوتن"
+   ],
+   "en": [
+    "Lamarck",
+    "Gregor Mendel",
+    "Newton"
+   ]
+  }
  },
  {
   "id": "FIG-0042",
@@ -59978,7 +60470,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مايك تايسون",
+    "جو فريزر",
+    "جورج فورمان"
+   ],
+   "en": [
+    "Mike Tyson",
+    "Joe Frazier",
+    "George Foreman"
+   ]
+  }
  },
  {
   "id": "FIG-0043",
@@ -60000,7 +60504,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن أم مكتوم",
+    "أبو محذورة",
+    "عمار بن ياسر"
+   ],
+   "en": [
+    "Ibn Umm Maktum",
+    "Abu Mahdhura",
+    "Ammar ibn Yasir"
+   ]
+  }
  },
  {
   "id": "FIG-0044",
@@ -60023,7 +60539,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علي بن أبي طالب",
+    "أبو بكر الصديق",
+    "عمر بن الخطاب"
+   ],
+   "en": [
+    "Ali ibn Abi Talib",
+    "Abu Bakr",
+    "Umar ibn al-Khattab"
+   ]
+  }
  },
  {
   "id": "FIG-0045",
@@ -60046,7 +60574,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو هريرة",
+    "أبو ذر الغفاري",
+    "أبو بكر الصديق"
+   ],
+   "en": [
+    "Abu Hurayra",
+    "Abu Dharr",
+    "Abu Bakr"
+   ]
+  }
  },
  {
   "id": "FIG-0046",
@@ -60067,7 +60607,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن رشد",
+    "الطبري",
+    "ابن بطوطة"
+   ],
+   "en": [
+    "Ibn Rushd",
+    "Al-Tabari",
+    "Ibn Battuta"
+   ]
+  }
  },
  {
   "id": "FIG-0047",
@@ -60089,7 +60641,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الملك بن مروان",
+    "يزيد بن معاوية",
+    "أبو سفيان"
+   ],
+   "en": [
+    "Abd al-Malik ibn Marwan",
+    "Yazid ibn Muawiya",
+    "Abu Sufyan"
+   ]
+  }
  },
  {
   "id": "FIG-0048",
@@ -60111,7 +60675,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو جعفر المنصور",
+    "هارون الرشيد",
+    "المهدي"
+   ],
+   "en": [
+    "Al-Mansur",
+    "Harun al-Rashid",
+    "Al-Mahdi"
+   ]
+  }
  },
  {
   "id": "FIG-0049",
@@ -60133,7 +60709,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هارون الرشيد",
+    "أبو العباس السفاح",
+    "المأمون"
+   ],
+   "en": [
+    "Harun al-Rashid",
+    "Al-Saffah",
+    "Al-Mamun"
+   ]
+  }
  },
  {
   "id": "FIG-0050",
@@ -60155,7 +60743,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قلاوون",
+    "صلاح الدين",
+    "نور الدين زنكي"
+   ],
+   "en": [
+    "Qalawun",
+    "Saladin",
+    "Nur ad-Din Zengi"
+   ]
+  }
  },
  {
   "id": "FIG-0051",
@@ -60177,7 +60777,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطز",
+    "قلاوون",
+    "الناصر محمد"
+   ],
+   "en": [
+    "Qutuz",
+    "Qalawun",
+    "Al-Nasir Muhammad"
+   ]
+  }
  },
  {
   "id": "FIG-0052",
@@ -60198,7 +60810,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن سينا",
+    "الرازي",
+    "الزهراوي"
+   ],
+   "en": [
+    "Ibn Sina",
+    "Al-Razi",
+    "Al-Zahrawi"
+   ]
+  }
  },
  {
   "id": "FIG-0053",
@@ -60220,7 +60844,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكندي",
+    "البيروني",
+    "الفارابي"
+   ],
+   "en": [
+    "Al-Kindi",
+    "Al-Biruni",
+    "Al-Farabi"
+   ]
+  }
  },
  {
   "id": "FIG-0054",
@@ -60240,7 +60876,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن جبير",
+    "الإدريسي",
+    "ابن فضلان"
+   ],
+   "en": [
+    "Ibn Jubayr",
+    "Al-Idrisi",
+    "Ibn Fadlan"
+   ]
+  }
  },
  {
   "id": "FIG-0055",
@@ -60262,7 +60910,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرازي",
+    "الكندي",
+    "ابن سينا"
+   ],
+   "en": [
+    "Al-Razi",
+    "Al-Kindi",
+    "Ibn Sina"
+   ]
+  }
  },
  {
   "id": "FIG-0056",
@@ -60286,7 +60946,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن سينا",
+    "الزهراوي",
+    "ابن النفيس"
+   ],
+   "en": [
+    "Ibn Sina",
+    "Al-Zahrawi",
+    "Ibn al-Nafis"
+   ]
+  }
  },
  {
   "id": "FIG-0057",
@@ -60310,7 +60982,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أرطغرل",
+    "أورخان",
+    "مراد الأول"
+   ],
+   "en": [
+    "Ertugrul",
+    "Orhan",
+    "Murad I"
+   ]
+  }
  },
  {
   "id": "FIG-0058",
@@ -60333,7 +61017,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمد الفاتح",
+    "سليم الأول",
+    "عبد الحميد الثاني"
+   ],
+   "en": [
+    "Mehmed the Conqueror",
+    "Selim I",
+    "Abdul Hamid II"
+   ]
+  }
  },
  {
   "id": "FIG-0059",
@@ -60356,7 +61052,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنور السادات",
+    "محمد نجيب",
+    "حسني مبارك"
+   ],
+   "en": [
+    "Anwar Sadat",
+    "Muhammad Naguib",
+    "Hosni Mubarak"
+   ]
+  }
  },
  {
   "id": "FIG-0060",
@@ -60378,7 +61086,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جمال عبد الناصر",
+    "أنور السادات",
+    "الملك فاروق"
+   ],
+   "en": [
+    "Gamal Abdel Nasser",
+    "Anwar Sadat",
+    "King Farouk"
+   ]
+  }
  },
  {
   "id": "FIG-0061",
@@ -60401,7 +61121,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيليب بيتان",
+    "جورج بومبيدو",
+    "فرانسوا ميتران"
+   ],
+   "en": [
+    "Philippe Petain",
+    "Georges Pompidou",
+    "Francois Mitterrand"
+   ]
+  }
  },
  {
   "id": "FIG-0062",
@@ -60423,7 +61155,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيفيل تشامبرلين",
+    "كليمنت أتلي",
+    "مارغريت ثاتشر"
+   ],
+   "en": [
+    "Neville Chamberlain",
+    "Clement Attlee",
+    "Margaret Thatcher"
+   ]
+  }
  },
  {
   "id": "FIG-0063",
@@ -60446,7 +61190,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسوليني",
+    "هيملر",
+    "غوبلز"
+   ],
+   "en": [
+    "Mussolini",
+    "Himmler",
+    "Goebbels"
+   ]
+  }
  },
  {
   "id": "FIG-0064",
@@ -60468,7 +61224,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غاليليو",
+    "كبلر",
+    "تيكو براهي"
+   ],
+   "en": [
+    "Galileo",
+    "Kepler",
+    "Tycho Brahe"
+   ]
+  }
  },
  {
   "id": "FIG-0065",
@@ -60491,7 +61259,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوبرنيكوس",
+    "جوردانو برونو",
+    "كبلر"
+   ],
+   "en": [
+    "Copernicus",
+    "Giordano Bruno",
+    "Kepler"
+   ]
+  }
  },
  {
   "id": "FIG-0066",
@@ -60514,7 +61294,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غاليليو",
+    "كوبرنيكوس",
+    "تيكو براهي"
+   ],
+   "en": [
+    "Galileo",
+    "Copernicus",
+    "Tycho Brahe"
+   ]
+  }
  },
  {
   "id": "FIG-0067",
@@ -60537,7 +61329,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إديسون",
+    "فاراداي",
+    "ماكس بلانك"
+   ],
+   "en": [
+    "Edison",
+    "Faraday",
+    "Max Planck"
+   ]
+  }
  },
  {
   "id": "FIG-0068",
@@ -60559,7 +61363,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إديسون",
+    "فاراداي",
+    "ماركوني"
+   ],
+   "en": [
+    "Edison",
+    "Faraday",
+    "Marconi"
+   ]
+  }
  },
  {
   "id": "FIG-0069",
@@ -60582,7 +61398,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إديسون",
+    "فولتا",
+    "غراهام بيل"
+   ],
+   "en": [
+    "Edison",
+    "Volta",
+    "Graham Bell"
+   ]
+  }
  },
  {
   "id": "FIG-0070",
@@ -60605,7 +61433,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دانتي",
+    "بوكاتشيو",
+    "بترارك"
+   ],
+   "en": [
+    "Dante",
+    "Boccaccio",
+    "Petrarch"
+   ]
+  }
  },
  {
   "id": "FIG-0071",
@@ -60627,7 +61467,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كانط",
+    "سبينوزا",
+    "باسكال"
+   ],
+   "en": [
+    "Kant",
+    "Spinoza",
+    "Pascal"
+   ]
+  }
  },
  {
   "id": "FIG-0072",
@@ -60647,7 +61499,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أرسطو",
+    "فيثاغورس",
+    "هيراقليطس"
+   ],
+   "en": [
+    "Aristotle",
+    "Pythagoras",
+    "Heraclitus"
+   ]
+  }
  },
  {
   "id": "FIG-0073",
@@ -60668,7 +61532,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوفوكليس",
+    "هسيود",
+    "فيرجيل"
+   ],
+   "en": [
+    "Sophocles",
+    "Hesiod",
+    "Virgil"
+   ]
+  }
  },
  {
   "id": "FIG-0074",
@@ -60691,7 +61567,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رامبرانت",
+    "فيرمير",
+    "موندريان"
+   ],
+   "en": [
+    "Rembrandt",
+    "Vermeer",
+    "Mondrian"
+   ]
+  }
  },
  {
   "id": "FIG-0075",
@@ -60713,7 +61601,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باخ",
+    "موتسارت",
+    "برامز"
+   ],
+   "en": [
+    "Bach",
+    "Mozart",
+    "Brahms"
+   ]
+  }
  },
  {
   "id": "FIG-0076",
@@ -60736,7 +61636,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هايدن",
+    "شوبرت",
+    "بيتهوفن"
+   ],
+   "en": [
+    "Haydn",
+    "Schubert",
+    "Beethoven"
+   ]
+  }
  },
  {
   "id": "FIG-0077",
@@ -60758,7 +61670,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طه حسين",
+    "توفيق الحكيم",
+    "يوسف إدريس"
+   ],
+   "en": [
+    "Taha Hussein",
+    "Tawfiq al-Hakim",
+    "Yusuf Idris"
+   ]
+  }
  },
  {
   "id": "FIG-0078",
@@ -60782,7 +61706,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورخيس",
+    "إيزابيل الليندي",
+    "ماريو فارغاس يوسا"
+   ],
+   "en": [
+    "Borges",
+    "Isabel Allende",
+    "Mario Vargas Llosa"
+   ]
+  }
  },
  {
   "id": "FIG-0079",
@@ -60804,7 +61740,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إدوارد جينر",
+    "روبرت كوخ",
+    "ألكسندر فلمنج"
+   ],
+   "en": [
+    "Edward Jenner",
+    "Robert Koch",
+    "Alexander Fleming"
+   ]
+  }
  },
  {
   "id": "FIG-0080",
@@ -60825,7 +61773,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أرسطو",
+    "سقراط",
+    "فيثاغورس"
+   ],
+   "en": [
+    "Aristotle",
+    "Socrates",
+    "Pythagoras"
+   ]
+  }
  },
  {
   "id": "FIG-0081",
@@ -60847,7 +61807,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المعز لدين الله",
+    "جوهر الصقلي",
+    "الحاكم بأمر الله"
+   ],
+   "en": [
+    "Al-Muizz",
+    "Jawhar al-Siqilli",
+    "Al-Hakim"
+   ]
+  }
  },
  {
   "id": "FIG-0082",
@@ -60868,7 +61840,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قتيبة بن مسلم",
+    "موسى بن نصير",
+    "محمود الغزنوي"
+   ],
+   "en": [
+    "Qutayba ibn Muslim",
+    "Musa ibn Nusayr",
+    "Mahmud of Ghazni"
+   ]
+  }
  },
  {
   "id": "FIG-0083",
@@ -60888,7 +61872,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمد شوقي",
+    "محمود سامي البارودي",
+    "خليل مطران"
+   ],
+   "en": [
+    "Ahmed Shawqi",
+    "Mahmoud Sami al-Baroudi",
+    "Khalil Mutran"
+   ]
+  }
  },
  {
   "id": "FIG-0084",
@@ -60910,7 +61906,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن زهر",
+    "ابن رشد",
+    "الرازي"
+   ],
+   "en": [
+    "Ibn Zuhr",
+    "Ibn Rushd",
+    "Al-Razi"
+   ]
+  }
  },
  {
   "id": "FIG-0085",
@@ -60932,7 +61940,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن طفيل",
+    "ابن باجة",
+    "الفارابي"
+   ],
+   "en": [
+    "Ibn Tufayl",
+    "Ibn Bajja",
+    "Al-Farabi"
+   ]
+  }
  },
  {
   "id": "FIG-0086",
@@ -60954,7 +61974,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آلان تورنغ",
+    "جورج بول",
+    "جون فون نيومان"
+   ],
+   "en": [
+    "Alan Turing",
+    "George Boole",
+    "John von Neumann"
+   ]
+  }
  },
  {
   "id": "FIG-0087",
@@ -60977,7 +62009,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غريس هوبر",
+    "ماري كوري",
+    "هيدي لامار"
+   ],
+   "en": [
+    "Grace Hopper",
+    "Marie Curie",
+    "Hedy Lamarr"
+   ]
+  }
  },
  {
   "id": "FIG-0088",
@@ -61000,7 +62044,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لافوازييه",
+    "دالتون",
+    "بافلوف"
+   ],
+   "en": [
+    "Lavoisier",
+    "Dalton",
+    "Pavlov"
+   ]
+  }
  },
  {
   "id": "FIG-0089",
@@ -61024,7 +62080,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رذرفورد",
+    "نيلز بور",
+    "تشادويك"
+   ],
+   "en": [
+    "Rutherford",
+    "Niels Bohr",
+    "Chadwick"
+   ]
+  }
  },
  {
   "id": "FIG-0090",
@@ -61048,7 +62116,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماكس بلانك",
+    "هاينريش هيرتز",
+    "بيكريل"
+   ],
+   "en": [
+    "Max Planck",
+    "Heinrich Hertz",
+    "Becquerel"
+   ]
+  }
  },
  {
   "id": "FIG-0091",
@@ -61071,7 +62151,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بترارك",
+    "بوكاتشيو",
+    "ميكافيلي"
+   ],
+   "en": [
+    "Petrarch",
+    "Boccaccio",
+    "Machiavelli"
+   ]
+  }
  },
  {
   "id": "FIG-0092",
@@ -61092,7 +62184,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هملقار",
+    "سكيبيو",
+    "ماسينيسا"
+   ],
+   "en": [
+    "Hamilcar",
+    "Scipio",
+    "Masinissa"
+   ]
+  }
  },
  {
   "id": "FIG-0093",
@@ -61115,7 +62219,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيرون",
+    "تيبيريوس",
+    "كاليغولا"
+   ],
+   "en": [
+    "Nero",
+    "Tiberius",
+    "Caligula"
+   ]
+  }
  },
  {
   "id": "FIG-0094",
@@ -61135,7 +62251,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولومبوس",
+    "ماجلان",
+    "أمريكو فسبوتشي"
+   ],
+   "en": [
+    "Columbus",
+    "Magellan",
+    "Amerigo Vespucci"
+   ]
+  }
  },
  {
   "id": "FIG-0095",
@@ -61159,7 +62287,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيري رئيس",
+    "طورغود رئيس",
+    "كمال رئيس"
+   ],
+   "en": [
+    "Piri Reis",
+    "Turgut Reis",
+    "Kemal Reis"
+   ]
+  }
  },
  {
   "id": "FIG-0096",
@@ -61181,7 +62321,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد القدير خان",
+    "محمد إقبال",
+    "سليم الزمان صديقي"
+   ],
+   "en": [
+    "Abdul Qadeer Khan",
+    "Muhammad Iqbal",
+    "Salimuzzaman Siddiqui"
+   ]
+  }
  },
  {
   "id": "FIG-0097",
@@ -61203,7 +62355,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مجدي يعقوب",
+    "فاروق الباز",
+    "مصطفى السيد"
+   ],
+   "en": [
+    "Magdi Yacoub",
+    "Farouk El-Baz",
+    "Mostafa El-Sayed"
+   ]
+  }
  },
  {
   "id": "FIG-0098",
@@ -61225,7 +62389,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كانط",
+    "هيغل",
+    "شوبنهاور"
+   ],
+   "en": [
+    "Kant",
+    "Hegel",
+    "Schopenhauer"
+   ]
+  }
  },
  {
   "id": "FIG-0099",
@@ -61247,7 +62423,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تولستوي",
+    "تشيخوف",
+    "بوشكين"
+   ],
+   "en": [
+    "Tolstoy",
+    "Chekhov",
+    "Pushkin"
+   ]
+  }
  },
  {
   "id": "FIG-0100",
@@ -61269,7 +62457,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أكبر",
+    "همايون",
+    "شاه جهان"
+   ],
+   "en": [
+    "Akbar",
+    "Humayun",
+    "Shah Jahan"
+   ]
+  }
  },
  {
   "id": "BDY-0001",
@@ -61290,7 +62490,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "208",
+    "212",
+    "196"
+   ],
+   "en": [
+    "208",
+    "212",
+    "196"
+   ]
+  }
  },
  {
   "id": "BDY-0002",
@@ -61313,7 +62525,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "7"
+   ],
+   "en": [
+    "4",
+    "6",
+    "7"
+   ]
+  }
  },
  {
   "id": "BDY-0003",
@@ -61334,7 +62558,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "الأمعاء",
+    "الدماغ"
+   ],
+   "en": [
+    "liver",
+    "intestines",
+    "brain"
+   ]
+  }
  },
  {
   "id": "BDY-0004",
@@ -61355,7 +62591,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرئتان",
+    "الكبد",
+    "الكلى"
+   ],
+   "en": [
+    "lungs",
+    "liver",
+    "kidneys"
+   ]
+  }
  },
  {
   "id": "BDY-0005",
@@ -61377,7 +62625,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "النخاع الشوكي",
+    "الأعصاب"
+   ],
+   "en": [
+    "heart",
+    "spinal cord",
+    "nerves"
+   ]
+  }
  },
  {
   "id": "BDY-0006",
@@ -61401,7 +62661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "6"
+   ],
+   "en": [
+    "2",
+    "3",
+    "6"
+   ]
+  }
  },
  {
   "id": "BDY-0007",
@@ -61424,7 +62696,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "الحجاب الحاجز",
+    "القصبة الهوائية"
+   ],
+   "en": [
+    "heart",
+    "diaphragm",
+    "trachea"
+   ]
+  }
  },
  {
   "id": "BDY-0008",
@@ -61448,7 +62732,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "المثانة",
+    "الطحال"
+   ],
+   "en": [
+    "liver",
+    "bladder",
+    "spleen"
+   ]
+  }
  },
  {
   "id": "BDY-0009",
@@ -61469,7 +62765,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرئتان",
+    "الأمعاء الدقيقة",
+    "المعدة"
+   ],
+   "en": [
+    "lungs",
+    "small intestine",
+    "stomach"
+   ]
+  }
  },
  {
   "id": "BDY-0010",
@@ -61492,7 +62800,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عظمة الساق",
+    "عظمة العضد",
+    "عظمة الحوض"
+   ],
+   "en": [
+    "shin bone",
+    "humerus",
+    "pelvis"
+   ]
+  }
  },
  {
   "id": "BDY-0011",
@@ -61514,7 +62834,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "30",
+    "36"
+   ],
+   "en": [
+    "28",
+    "30",
+    "36"
+   ]
+  }
  },
  {
   "id": "BDY-0012",
@@ -61536,7 +62868,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "16",
+    "28"
+   ],
+   "en": [
+    "24",
+    "16",
+    "28"
+   ]
+  }
  },
  {
   "id": "BDY-0013",
@@ -61560,7 +62904,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأذن",
+    "الأنف",
+    "الجلد"
+   ],
+   "en": [
+    "ears",
+    "nose",
+    "skin"
+   ]
+  }
  },
  {
   "id": "BDY-0014",
@@ -61581,7 +62937,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللسان",
+    "الأذن",
+    "الفم"
+   ],
+   "en": [
+    "tongue",
+    "ears",
+    "mouth"
+   ]
+  }
  },
  {
   "id": "BDY-0015",
@@ -61602,7 +62970,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنف",
+    "الشفتان",
+    "الأسنان"
+   ],
+   "en": [
+    "nose",
+    "lips",
+    "teeth"
+   ]
+  }
  },
  {
   "id": "BDY-0016",
@@ -61626,7 +63006,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العين",
+    "الأنف",
+    "الجلد"
+   ],
+   "en": [
+    "eyes",
+    "nose",
+    "skin"
+   ]
+  }
  },
  {
   "id": "BDY-0017",
@@ -61646,7 +63038,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلازما",
+    "اللمف",
+    "العصارة الصفراوية"
+   ],
+   "en": [
+    "plasma",
+    "lymph",
+    "bile"
+   ]
+  }
  },
  {
   "id": "BDY-0018",
@@ -61669,7 +63073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "12",
+    "9"
+   ],
+   "en": [
+    "8",
+    "12",
+    "9"
+   ]
+  }
  },
  {
   "id": "BDY-0019",
@@ -61690,7 +63106,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النيتروجين",
+    "الهيدروجين",
+    "ثاني أكسيد الكربون"
+   ],
+   "en": [
+    "nitrogen",
+    "hydrogen",
+    "carbon dioxide"
+   ]
+  }
  },
  {
   "id": "BDY-0020",
@@ -61712,7 +63140,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأكسجين",
+    "النيتروجين",
+    "أول أكسيد الكربون"
+   ],
+   "en": [
+    "oxygen",
+    "nitrogen",
+    "carbon monoxide"
+   ]
+  }
  },
  {
   "id": "BDY-0021",
@@ -61734,7 +63174,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحبل الشوكي",
+    "العينان",
+    "الأذن الداخلية"
+   ],
+   "en": [
+    "spinal cord",
+    "eyes",
+    "inner ear"
+   ]
+  }
  },
  {
   "id": "BDY-0022",
@@ -61757,7 +63209,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "المريء",
+    "الأبهر"
+   ],
+   "en": [
+    "heart",
+    "esophagus",
+    "aorta"
+   ]
+  }
  },
  {
   "id": "BDY-0023",
@@ -61781,7 +63245,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "BDY-0024",
@@ -61805,7 +63281,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "BDY-0025",
@@ -61826,7 +63314,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكلى",
+    "المرارة",
+    "الحالب"
+   ],
+   "en": [
+    "kidneys",
+    "gallbladder",
+    "ureter"
+   ]
+  }
  },
  {
   "id": "BDY-0026",
@@ -61848,7 +63348,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القصبة الهوائية",
+    "الحنجرة",
+    "الاثنا عشر"
+   ],
+   "en": [
+    "trachea",
+    "larynx",
+    "duodenum"
+   ]
+  }
  },
  {
   "id": "BDY-0027",
@@ -61871,7 +63383,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريء",
+    "الأبهر",
+    "الوريد الرئوي"
+   ],
+   "en": [
+    "esophagus",
+    "aorta",
+    "pulmonary vein"
+   ]
+  }
  },
  {
   "id": "BDY-0028",
@@ -61894,7 +63418,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتامين أ",
+    "فيتامين سي",
+    "فيتامين ك"
+   ],
+   "en": [
+    "vitamin A",
+    "vitamin C",
+    "vitamin K"
+   ]
+  }
  },
  {
   "id": "BDY-0029",
@@ -61918,7 +63454,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتامين د",
+    "فيتامين ب12",
+    "فيتامين أ"
+   ],
+   "en": [
+    "vitamin D",
+    "vitamin B12",
+    "vitamin A"
+   ]
+  }
  },
  {
   "id": "BDY-0030",
@@ -61939,7 +63487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحديد",
+    "الصوديوم",
+    "الزنك"
+   ],
+   "en": [
+    "iron",
+    "sodium",
+    "zinc"
+   ]
+  }
  },
  {
   "id": "BDY-0031",
@@ -61960,7 +63520,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحدقة",
+    "الشبكية",
+    "القرنية"
+   ],
+   "en": [
+    "pupil",
+    "retina",
+    "cornea"
+   ]
+  }
  },
  {
   "id": "BDY-0032",
@@ -61982,7 +63554,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "36",
+    "38",
+    "35"
+   ],
+   "en": [
+    "36",
+    "38",
+    "35"
+   ]
+  }
  },
  {
   "id": "BDY-0033",
@@ -62004,7 +63588,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "المرارة",
+    "الطحال"
+   ],
+   "en": [
+    "liver",
+    "gallbladder",
+    "spleen"
+   ]
+  }
  },
  {
   "id": "BDY-0034",
@@ -62028,7 +63624,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريات الدم البيضاء",
+    "الصفائح الدموية",
+    "البلازما"
+   ],
+   "en": [
+    "white blood cells",
+    "platelets",
+    "plasma"
+   ]
+  }
  },
  {
   "id": "BDY-0035",
@@ -62050,7 +63658,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البصر",
+    "الشم",
+    "السمع"
+   ],
+   "en": [
+    "sight",
+    "smell",
+    "hearing"
+   ]
+  }
  },
  {
   "id": "BDY-0036",
@@ -62072,7 +63692,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المعدة",
+    "المريء",
+    "الأمعاء الدقيقة"
+   ],
+   "en": [
+    "stomach",
+    "esophagus",
+    "small intestine"
+   ]
+  }
  },
  {
   "id": "BDY-0037",
@@ -62093,7 +63725,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمعاء الدقيقة",
+    "الاثنا عشر",
+    "الكبد"
+   ],
+   "en": [
+    "small intestine",
+    "duodenum",
+    "liver"
+   ]
+  }
  },
  {
   "id": "BDY-0038",
@@ -62116,7 +63760,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجهاز التنفسي",
+    "الجهاز العصبي",
+    "الجهاز اللمفاوي"
+   ],
+   "en": [
+    "respiratory system",
+    "nervous system",
+    "lymphatic system"
+   ]
+  }
  },
  {
   "id": "BDY-0039",
@@ -62138,7 +63794,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأوردة",
+    "الشعيرات الدموية",
+    "الأوعية اللمفاوية"
+   ],
+   "en": [
+    "veins",
+    "capillaries",
+    "lymph vessels"
+   ]
+  }
  },
  {
   "id": "BDY-0040",
@@ -62160,7 +63828,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العضلة الصدرية",
+    "عضلات البطن",
+    "العضلات الوربية"
+   ],
+   "en": [
+    "chest muscle",
+    "abdominal muscles",
+    "intercostal muscles"
+   ]
+  }
  },
  {
   "id": "BDY-0041",
@@ -62184,7 +63864,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الترقوة",
+    "لوح الكتف",
+    "العمود الفقري"
+   ],
+   "en": [
+    "collarbone",
+    "shoulder blade",
+    "spine"
+   ]
+  }
  },
  {
   "id": "BDY-0042",
@@ -62207,7 +63899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أزرق",
+    "بنفسجي",
+    "أصفر"
+   ],
+   "en": [
+    "blue",
+    "purple",
+    "yellow"
+   ]
+  }
  },
  {
   "id": "BDY-0043",
@@ -62229,7 +63933,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الورك",
+    "الكاحل",
+    "المرفق"
+   ],
+   "en": [
+    "hip",
+    "ankle",
+    "elbow"
+   ]
+  }
  },
  {
   "id": "BDY-0044",
@@ -62251,7 +63967,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتف",
+    "الرسغ",
+    "الركبة"
+   ],
+   "en": [
+    "shoulder",
+    "wrist",
+    "knee"
+   ]
+  }
  },
  {
   "id": "BDY-0045",
@@ -62273,7 +64001,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "النخاع الشوكي",
+    "الكبد"
+   ],
+   "en": [
+    "heart",
+    "spinal cord",
+    "liver"
+   ]
+  }
  },
  {
   "id": "BDY-0046",
@@ -62296,7 +64036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "11",
+    "14"
+   ],
+   "en": [
+    "10",
+    "11",
+    "14"
+   ]
+  }
  },
  {
   "id": "BDY-0047",
@@ -62319,7 +64071,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشظية",
+    "الظنبوب",
+    "العصعص"
+   ],
+   "en": [
+    "fibula",
+    "tibia",
+    "coccyx"
+   ]
+  }
  },
  {
   "id": "BDY-0048",
@@ -62340,7 +64104,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيموغلوبين",
+    "الكيراتين",
+    "الكولاجين"
+   ],
+   "en": [
+    "hemoglobin",
+    "keratin",
+    "collagen"
+   ]
+  }
  },
  {
   "id": "BDY-0049",
@@ -62363,7 +64139,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المطرقة",
+    "السندان",
+    "العصعص"
+   ],
+   "en": [
+    "malleus",
+    "incus",
+    "coccyx"
+   ]
+  }
  },
  {
   "id": "BDY-0050",
@@ -62386,7 +64174,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العضلة الصدرية الكبرى",
+    "العضلة الظهرية العريضة",
+    "العضلة الدالية"
+   ],
+   "en": [
+    "pectoralis major",
+    "latissimus dorsi",
+    "deltoid"
+   ]
+  }
  },
  {
   "id": "BDY-0051",
@@ -62408,7 +64208,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغدة الدرقية",
+    "الغدة الكظرية",
+    "الغدة الصنوبرية"
+   ],
+   "en": [
+    "thyroid",
+    "adrenal",
+    "pineal"
+   ]
+  }
  },
  {
   "id": "BDY-0052",
@@ -62430,7 +64242,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغدة جار الدرقية",
+    "الغدة الزعترية",
+    "الغدة النخامية"
+   ],
+   "en": [
+    "parathyroid",
+    "thymus",
+    "pituitary"
+   ]
+  }
  },
  {
   "id": "BDY-0053",
@@ -62455,7 +64279,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخلايا الدبقية",
+    "الخلايا الظهارية",
+    "الخلايا العضلية"
+   ],
+   "en": [
+    "glial cells",
+    "epithelial cells",
+    "muscle cells"
+   ]
+  }
  },
  {
   "id": "BDY-0054",
@@ -62476,7 +64312,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المخ",
+    "جذع الدماغ",
+    "الحصين"
+   ],
+   "en": [
+    "cerebrum",
+    "brainstem",
+    "hippocampus"
+   ]
+  }
  },
  {
   "id": "BDY-0055",
@@ -62499,7 +64347,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "البنكرياس",
+    "الطحال"
+   ],
+   "en": [
+    "liver",
+    "pancreas",
+    "spleen"
+   ]
+  }
  },
  {
   "id": "BDY-0056",
@@ -62520,7 +64380,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريات الدم الحمراء",
+    "كريات الدم البيضاء",
+    "البلازما"
+   ],
+   "en": [
+    "red blood cells",
+    "white blood cells",
+    "plasma"
+   ]
+  }
  },
  {
   "id": "BDY-0057",
@@ -62543,7 +64415,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريات الدم الحمراء",
+    "الصفائح الدموية",
+    "البلازما"
+   ],
+   "en": [
+    "red blood cells",
+    "platelets",
+    "plasma"
+   ]
+  }
  },
  {
   "id": "BDY-0058",
@@ -62567,7 +64451,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشريان الرئوي",
+    "الوريد الأجوف",
+    "الشريان السباتي"
+   ],
+   "en": [
+    "pulmonary artery",
+    "vena cava",
+    "carotid artery"
+   ]
+  }
  },
  {
   "id": "BDY-0059",
@@ -62590,7 +64486,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشرايين",
+    "الشعيرات الدموية",
+    "الأوعية اللمفاوية"
+   ],
+   "en": [
+    "arteries",
+    "capillaries",
+    "lymph vessels"
+   ]
+  }
  },
  {
   "id": "BDY-0060",
@@ -62613,7 +64521,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القزحية",
+    "القرنية",
+    "العدسة"
+   ],
+   "en": [
+    "iris",
+    "cornea",
+    "lens"
+   ]
+  }
  },
  {
   "id": "BDY-0061",
@@ -62634,7 +64554,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القزحية",
+    "العدسة",
+    "الشبكية"
+   ],
+   "en": [
+    "iris",
+    "lens",
+    "retina"
+   ]
+  }
  },
  {
   "id": "BDY-0062",
@@ -62656,7 +64588,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العاج",
+    "العظم",
+    "الملاط"
+   ],
+   "en": [
+    "dentin",
+    "bone",
+    "cementum"
+   ]
+  }
  },
  {
   "id": "BDY-0063",
@@ -62680,7 +64624,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "O سالب",
+    "A موجب",
+    "B موجب"
+   ],
+   "en": [
+    "O negative",
+    "A positive",
+    "B positive"
+   ]
+  }
  },
  {
   "id": "BDY-0064",
@@ -62703,7 +64659,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "7",
+    "10"
+   ],
+   "en": [
+    "3",
+    "7",
+    "10"
+   ]
+  }
  },
  {
   "id": "BDY-0065",
@@ -62727,7 +64695,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتامين د",
+    "فيتامين ب1",
+    "فيتامين ك"
+   ],
+   "en": [
+    "vitamin D",
+    "vitamin B1",
+    "vitamin K"
+   ]
+  }
  },
  {
   "id": "BDY-0066",
@@ -62749,7 +64729,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتامين أ",
+    "فيتامين سي",
+    "فيتامين ب12"
+   ],
+   "en": [
+    "vitamin A",
+    "vitamin C",
+    "vitamin B12"
+   ]
+  }
  },
  {
   "id": "BDY-0067",
@@ -62772,7 +64764,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيموفيليا",
+    "السكري",
+    "النقرس"
+   ],
+   "en": [
+    "hemophilia",
+    "diabetes",
+    "gout"
+   ]
+  }
  },
  {
   "id": "BDY-0068",
@@ -62793,7 +64797,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكالسيوم",
+    "الزنك",
+    "النحاس"
+   ],
+   "en": [
+    "calcium",
+    "zinc",
+    "copper"
+   ]
+  }
  },
  {
   "id": "BDY-0069",
@@ -62816,7 +64832,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النواة",
+    "الرايبوسوم",
+    "جهاز غولجي"
+   ],
+   "en": [
+    "nucleus",
+    "ribosome",
+    "Golgi apparatus"
+   ]
+  }
  },
  {
   "id": "BDY-0070",
@@ -62838,7 +64866,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "44",
+    "48",
+    "23"
+   ],
+   "en": [
+    "44",
+    "48",
+    "23"
+   ]
+  }
  },
  {
   "id": "BDY-0071",
@@ -62861,7 +64901,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البروتين",
+    "السيتوبلازم",
+    "الإنزيمات"
+   ],
+   "en": [
+    "protein",
+    "cytoplasm",
+    "enzymes"
+   ]
+  }
  },
  {
   "id": "BDY-0072",
@@ -62885,7 +64937,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمعاء الدقيقة",
+    "المعدة",
+    "المستقيم"
+   ],
+   "en": [
+    "small intestine",
+    "stomach",
+    "rectum"
+   ]
+  }
  },
  {
   "id": "BDY-0073",
@@ -62908,7 +64972,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجهاز العصبي",
+    "الجهاز اللمفاوي",
+    "الجهاز الهضمي"
+   ],
+   "en": [
+    "nervous system",
+    "lymphatic system",
+    "digestive system"
+   ]
+  }
  },
  {
   "id": "BDY-0074",
@@ -62931,7 +65007,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلعوم",
+    "القصبة الهوائية",
+    "الفم"
+   ],
+   "en": [
+    "pharynx",
+    "trachea",
+    "mouth"
+   ]
+  }
  },
  {
   "id": "BDY-0075",
@@ -62952,7 +65040,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبد",
+    "البنكرياس",
+    "المعدة"
+   ],
+   "en": [
+    "liver",
+    "pancreas",
+    "stomach"
+   ]
+  }
  },
  {
   "id": "BDY-0076",
@@ -62976,7 +65076,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العصبون",
+    "الحويصلة الهوائية",
+    "الخلية الكبدية"
+   ],
+   "en": [
+    "neuron",
+    "alveolus",
+    "liver cell"
+   ]
+  }
  },
  {
   "id": "BDY-0077",
@@ -62999,7 +65111,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القوقعة",
+    "عظمة الركاب",
+    "قناة استاكيوس"
+   ],
+   "en": [
+    "cochlea",
+    "stapes",
+    "Eustachian tube"
+   ]
+  }
  },
  {
   "id": "BDY-0078",
@@ -63022,7 +65146,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المضادات الحيوية",
+    "الهرمونات",
+    "الإنزيمات"
+   ],
+   "en": [
+    "antibiotics",
+    "hormones",
+    "enzymes"
+   ]
+  }
  },
  {
   "id": "BDY-0079",
@@ -63043,7 +65179,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثيروكسين",
+    "الميلاتونين",
+    "الإستروجين"
+   ],
+   "en": [
+    "thyroxine",
+    "melatonin",
+    "estrogen"
+   ]
+  }
  },
  {
   "id": "BDY-0080",
@@ -63067,7 +65215,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المخيخ",
+    "جذع الدماغ",
+    "النخاع المستطيل"
+   ],
+   "en": [
+    "cerebellum",
+    "brainstem",
+    "medulla"
+   ]
+  }
  },
  {
   "id": "BDY-0081",
@@ -63089,7 +65249,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العضلة الهدبية",
+    "عضلة الجفن",
+    "عضلة شد الطبلة"
+   ],
+   "en": [
+    "ciliary muscle",
+    "eyelid muscle",
+    "tensor tympani"
+   ]
+  }
  },
  {
   "id": "BDY-0082",
@@ -63110,7 +65282,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "28",
+    "30"
+   ],
+   "en": [
+    "24",
+    "28",
+    "30"
+   ]
+  }
  },
  {
   "id": "BDY-0083",
@@ -63131,7 +65315,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "26",
+    "30"
+   ],
+   "en": [
+    "24",
+    "26",
+    "30"
+   ]
+  }
  },
  {
   "id": "BDY-0084",
@@ -63154,7 +65350,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "6",
+    "8"
+   ],
+   "en": [
+    "5",
+    "6",
+    "8"
+   ]
+  }
  },
  {
   "id": "BDY-0085",
@@ -63177,7 +65385,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "7"
+   ],
+   "en": [
+    "4",
+    "6",
+    "7"
+   ]
+  }
  },
  {
   "id": "BDY-0086",
@@ -63201,7 +65421,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكيراتين",
+    "الكولاجين",
+    "الميلانين"
+   ],
+   "en": [
+    "keratin",
+    "collagen",
+    "melanin"
+   ]
+  }
  },
  {
   "id": "BDY-0087",
@@ -63222,7 +65454,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكولاجين",
+    "الميلانين",
+    "الإيلاستين"
+   ],
+   "en": [
+    "collagen",
+    "melanin",
+    "elastin"
+   ]
+  }
  },
  {
   "id": "BDY-0088",
@@ -63243,7 +65487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيروتونين",
+    "الكورتيزول",
+    "الدوبامين"
+   ],
+   "en": [
+    "serotonin",
+    "cortisol",
+    "dopamine"
+   ]
+  }
  },
  {
   "id": "BDY-0089",
@@ -63266,7 +65522,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الميلاتونين",
+    "الأنسولين",
+    "الثيروكسين"
+   ],
+   "en": [
+    "melatonin",
+    "insulin",
+    "thyroxine"
+   ]
+  }
  },
  {
   "id": "BDY-0090",
@@ -63288,7 +65556,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنسولين",
+    "السوماتوستاتين",
+    "الكورتيزول"
+   ],
+   "en": [
+    "insulin",
+    "somatostatin",
+    "cortisol"
+   ]
+  }
  },
  {
   "id": "BDY-0091",
@@ -63311,7 +65591,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "الكلى",
+    "الرئتان"
+   ],
+   "en": [
+    "heart",
+    "kidneys",
+    "lungs"
+   ]
+  }
  },
  {
   "id": "BDY-0092",
@@ -63335,7 +65627,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطحال",
+    "الغدة الدرقية",
+    "الغدة النخامية"
+   ],
+   "en": [
+    "spleen",
+    "thyroid",
+    "pituitary"
+   ]
+  }
  },
  {
   "id": "BDY-0093",
@@ -63357,7 +65661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العصب البصري",
+    "العصب المبهم",
+    "العصب الزندي"
+   ],
+   "en": [
+    "optic nerve",
+    "vagus nerve",
+    "ulnar nerve"
+   ]
+  }
  },
  {
   "id": "BDY-0094",
@@ -63379,7 +65695,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإحليل",
+    "الشريان الكلوي",
+    "الوريد الكلوي"
+   ],
+   "en": [
+    "urethra",
+    "renal artery",
+    "renal vein"
+   ]
+  }
  },
  {
   "id": "BDY-0095",
@@ -63402,7 +65730,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحالب",
+    "الشريان الكلوي",
+    "القولون"
+   ],
+   "en": [
+    "ureter",
+    "renal artery",
+    "colon"
+   ]
+  }
  },
  {
   "id": "BDY-0096",
@@ -63425,7 +65765,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المخيخ",
+    "اللوزة الدماغية",
+    "الوطاء"
+   ],
+   "en": [
+    "cerebellum",
+    "amygdala",
+    "hypothalamus"
+   ]
+  }
  },
  {
   "id": "BDY-0097",
@@ -63448,7 +65800,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البريتون",
+    "غشاء الجنب",
+    "السحايا"
+   ],
+   "en": [
+    "peritoneum",
+    "pleura",
+    "meninges"
+   ]
+  }
  },
  {
   "id": "BDY-0098",
@@ -63471,7 +65835,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "12"
+   ],
+   "en": [
+    "4",
+    "6",
+    "12"
+   ]
+  }
  },
  {
   "id": "BDY-0099",
@@ -63494,7 +65870,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المخاريط",
+    "الخلايا العقدية",
+    "الخلايا ثنائية القطب"
+   ],
+   "en": [
+    "cones",
+    "ganglion cells",
+    "bipolar cells"
+   ]
+  }
  },
  {
   "id": "BDY-0100",
@@ -63517,7 +65905,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفك العلوي",
+    "عظم الوجنة",
+    "عظم الأنف"
+   ],
+   "en": [
+    "maxilla",
+    "cheekbone",
+    "nasal bone"
+   ]
+  }
  },
  {
   "id": "ABH-0001",
@@ -63539,7 +65939,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مهر",
+    "حوار",
+    "خشف"
+   ],
+   "en": [
+    "foal",
+    "calf",
+    "fawn"
+   ]
+  }
  },
  {
   "id": "ABH-0002",
@@ -63561,7 +65973,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شبل",
+    "هريرة",
+    "خرنق"
+   ],
+   "en": [
+    "cub",
+    "kitten",
+    "kit"
+   ]
+  }
  },
  {
   "id": "ABH-0003",
@@ -63583,7 +66007,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمل",
+    "مهر",
+    "جدي"
+   ],
+   "en": [
+    "lamb",
+    "foal",
+    "kid"
+   ]
+  }
  },
  {
   "id": "ABH-0004",
@@ -63604,7 +66040,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جدي",
+    "عجل",
+    "مهر"
+   ],
+   "en": [
+    "kid",
+    "calf",
+    "foal"
+   ]
+  }
  },
  {
   "id": "ABH-0005",
@@ -63625,7 +66073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمل",
+    "عجل",
+    "حوار"
+   ],
+   "en": [
+    "lamb",
+    "calf",
+    "camel calf"
+   ]
+  }
  },
  {
   "id": "ABH-0006",
@@ -63648,7 +66108,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جحش",
+    "عجل",
+    "حوار"
+   ],
+   "en": [
+    "donkey foal",
+    "calf",
+    "camel calf"
+   ]
+  }
  },
  {
   "id": "ABH-0007",
@@ -63670,7 +66142,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زغلول",
+    "بطيط",
+    "رأل"
+   ],
+   "en": [
+    "squab",
+    "duckling",
+    "ostrich chick"
+   ]
+  }
  },
  {
   "id": "ABH-0008",
@@ -63692,7 +66176,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مهر",
+    "عجل",
+    "حوار"
+   ],
+   "en": [
+    "colt",
+    "calf",
+    "camel calf"
+   ]
+  }
  },
  {
   "id": "ABH-0009",
@@ -63714,7 +66210,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جحش",
+    "عجل",
+    "مهر"
+   ],
+   "en": [
+    "donkey foal",
+    "cow calf",
+    "colt"
+   ]
+  }
  },
  {
   "id": "ABH-0010",
@@ -63739,7 +66247,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جرو",
+    "خرنق",
+    "شبل"
+   ],
+   "en": [
+    "puppy",
+    "bunny",
+    "cub"
+   ]
+  }
  },
  {
   "id": "ABH-0011",
@@ -63762,7 +66282,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يرقة",
+    "زريعة",
+    "دعموص النحل"
+   ],
+   "en": [
+    "larva",
+    "fry",
+    "bee grub"
+   ]
+  }
  },
  {
   "id": "ABH-0012",
@@ -63784,7 +66316,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جرو",
+    "هريرة",
+    "خشف"
+   ],
+   "en": [
+    "puppy",
+    "kitten",
+    "fawn"
+   ]
+  }
  },
  {
   "id": "ABH-0013",
@@ -63807,7 +66351,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جحش",
+    "خرنق",
+    "حوار"
+   ],
+   "en": [
+    "donkey foal",
+    "bunny",
+    "camel calf"
+   ]
+  }
  },
  {
   "id": "ABH-0014",
@@ -63831,7 +66387,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شبل",
+    "هريرة",
+    "خشف"
+   ],
+   "en": [
+    "fawn",
+    "kitten",
+    "foal"
+   ]
+  }
  },
  {
   "id": "ABH-0015",
@@ -63855,7 +66423,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عواء",
+    "زمجرة",
+    "نهيق"
+   ],
+   "en": [
+    "howl",
+    "growl",
+    "bray"
+   ]
+  }
  },
  {
   "id": "ABH-0016",
@@ -63880,7 +66460,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نباح",
+    "خرخرة",
+    "عواء"
+   ],
+   "en": [
+    "bark",
+    "purr",
+    "howl"
+   ]
+  }
  },
  {
   "id": "ABH-0017",
@@ -63905,7 +66497,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عواء",
+    "زمجرة",
+    "مواء"
+   ],
+   "en": [
+    "howl",
+    "growl",
+    "meow"
+   ]
+  }
  },
  {
   "id": "ABH-0018",
@@ -63929,7 +66533,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثغاء",
+    "رغاء",
+    "نهيق"
+   ],
+   "en": [
+    "bleat",
+    "groan",
+    "bray"
+   ]
+  }
  },
  {
   "id": "ABH-0019",
@@ -63953,7 +66569,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهيق",
+    "خوار",
+    "رغاء"
+   ],
+   "en": [
+    "bray",
+    "moo",
+    "groan"
+   ]
+  }
  },
  {
   "id": "ABH-0020",
@@ -63977,7 +66605,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صهيل",
+    "خوار",
+    "رغاء"
+   ],
+   "en": [
+    "neigh",
+    "moo",
+    "groan"
+   ]
+  }
  },
  {
   "id": "ABH-0021",
@@ -64003,7 +66643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قوقأة",
+    "هديل",
+    "نعيق"
+   ],
+   "en": [
+    "cluck",
+    "coo",
+    "caw"
+   ]
+  }
  },
  {
   "id": "ABH-0022",
@@ -64029,7 +66681,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صياح",
+    "هديل",
+    "نعيق"
+   ],
+   "en": [
+    "crow",
+    "coo",
+    "caw"
+   ]
+  }
  },
  {
   "id": "ABH-0023",
@@ -64056,7 +66720,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خوار",
+    "رغاء",
+    "بغام"
+   ],
+   "en": [
+    "moo",
+    "groan",
+    "bellow"
+   ]
+  }
  },
  {
   "id": "ABH-0024",
@@ -64079,7 +66755,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نباح",
+    "زئير",
+    "زمجرة"
+   ],
+   "en": [
+    "bark",
+    "roar",
+    "growl"
+   ]
+  }
  },
  {
   "id": "ABH-0025",
@@ -64104,7 +66792,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نعيق",
+    "فحيح",
+    "صرير"
+   ],
+   "en": [
+    "caw",
+    "hiss",
+    "chirp"
+   ]
+  }
  },
  {
   "id": "ABH-0026",
@@ -64127,7 +66827,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نعيب",
+    "هديل",
+    "صياح"
+   ],
+   "en": [
+    "hoot",
+    "coo",
+    "crow"
+   ]
+  }
  },
  {
   "id": "ABH-0027",
@@ -64151,7 +66863,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تغريد",
+    "نعيق",
+    "قوقأة"
+   ],
+   "en": [
+    "chirp",
+    "caw",
+    "cluck"
+   ]
+  }
  },
  {
   "id": "ABH-0028",
@@ -64175,7 +66899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صرير",
+    "طنين",
+    "نقيق"
+   ],
+   "en": [
+    "squeak",
+    "buzz",
+    "croak"
+   ]
+  }
  },
  {
   "id": "ABH-0029",
@@ -64199,7 +66935,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فحيح",
+    "صرير",
+    "نقيق"
+   ],
+   "en": [
+    "hiss",
+    "chirp",
+    "croak"
+   ]
+  }
  },
  {
   "id": "ABH-0030",
@@ -64223,7 +66971,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وجار",
+    "وكر",
+    "جحر"
+   ],
+   "en": [
+    "fox hole",
+    "eyrie",
+    "burrow"
+   ]
+  }
  },
  {
   "id": "ABH-0031",
@@ -64246,7 +67006,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عش",
+    "قرية",
+    "وكر"
+   ],
+   "en": [
+    "nest",
+    "colony",
+    "eyrie"
+   ]
+  }
  },
  {
   "id": "ABH-0032",
@@ -64268,7 +67040,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وكر",
+    "قن",
+    "جحر"
+   ],
+   "en": [
+    "eyrie",
+    "coop",
+    "burrow"
+   ]
+  }
  },
  {
   "id": "ABH-0033",
@@ -64294,7 +67078,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خلية",
+    "عش",
+    "جحر"
+   ],
+   "en": [
+    "hive",
+    "nest",
+    "burrow"
+   ]
+  }
  },
  {
   "id": "ABH-0034",
@@ -64320,7 +67116,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسطبل",
+    "حظيرة",
+    "برج"
+   ],
+   "en": [
+    "stable",
+    "barn",
+    "loft"
+   ]
+  }
  },
  {
   "id": "ABH-0035",
@@ -64345,7 +67153,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حظيرة",
+    "زريبة",
+    "قن"
+   ],
+   "en": [
+    "barn",
+    "pen",
+    "coop"
+   ]
+  }
  },
  {
   "id": "ABH-0036",
@@ -64370,7 +67190,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسطبل",
+    "قن",
+    "مربط"
+   ],
+   "en": [
+    "stable",
+    "coop",
+    "tether"
+   ]
+  }
  },
  {
   "id": "ABH-0037",
@@ -64396,7 +67228,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عرين",
+    "وكر",
+    "عش"
+   ],
+   "en": [
+    "lair",
+    "eyrie",
+    "nest"
+   ]
+  }
  },
  {
   "id": "ABH-0038",
@@ -64421,7 +67265,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وجار",
+    "عرين",
+    "وكر"
+   ],
+   "en": [
+    "lair",
+    "den",
+    "eyrie"
+   ]
+  }
  },
  {
   "id": "ABH-0039",
@@ -64445,7 +67301,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "درع",
+    "جحر",
+    "غلاف"
+   ],
+   "en": [
+    "armor",
+    "burrow",
+    "case"
+   ]
+  }
  },
  {
   "id": "ABH-0040",
@@ -64472,7 +67340,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خلية",
+    "جحر",
+    "وكر"
+   ],
+   "en": [
+    "hive",
+    "burrow",
+    "eyrie"
+   ]
+  }
  },
  {
   "id": "ABH-0041",
@@ -64496,7 +67376,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قن",
+    "برج",
+    "جحر"
+   ],
+   "en": [
+    "coop",
+    "loft",
+    "burrow"
+   ]
+  }
  },
  {
   "id": "ABH-0042",
@@ -64520,7 +67412,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الجمل",
+    "الحمار"
+   ],
+   "en": [
+    "cow",
+    "camel",
+    "donkey"
+   ]
+  }
  },
  {
   "id": "ABH-0043",
@@ -64543,7 +67447,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطيع",
+    "قافلة",
+    "زمرة"
+   ],
+   "en": [
+    "herd",
+    "caravan",
+    "pride"
+   ]
+  }
  },
  {
   "id": "ABH-0044",
@@ -64567,7 +67483,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سرب",
+    "قافلة",
+    "زمرة"
+   ],
+   "en": [
+    "swarm",
+    "caravan",
+    "pride"
+   ]
+  }
  },
  {
   "id": "ABH-0045",
@@ -64591,7 +67519,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جحش",
+    "حوار",
+    "عجل"
+   ],
+   "en": [
+    "donkey foal",
+    "camel calf",
+    "calf"
+   ]
+  }
  },
  {
   "id": "ABH-0046",
@@ -64617,7 +67557,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جدي",
+    "حمل",
+    "خرنق"
+   ],
+   "en": [
+    "lamb",
+    "foal",
+    "bunny"
+   ]
+  }
  },
  {
   "id": "ABH-0047",
@@ -64642,7 +67594,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خشف",
+    "جرو",
+    "شبل"
+   ],
+   "en": [
+    "fawn",
+    "puppy",
+    "cub"
+   ]
+  }
  },
  {
   "id": "ABH-0048",
@@ -64665,7 +67629,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شبل",
+    "عجل",
+    "جرو"
+   ],
+   "en": [
+    "cub",
+    "calf",
+    "pup"
+   ]
+  }
  },
  {
   "id": "ABH-0049",
@@ -64690,7 +67666,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطيط",
+    "رأل",
+    "كتكوت"
+   ],
+   "en": [
+    "duckling",
+    "ostrich chick",
+    "gosling"
+   ]
+  }
  },
  {
   "id": "ABH-0050",
@@ -64714,7 +67702,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شرغوف",
+    "دعموص",
+    "فرخ"
+   ],
+   "en": [
+    "tadpole",
+    "wriggler",
+    "hatchling"
+   ]
+  }
  },
  {
   "id": "ABH-0051",
@@ -64739,7 +67739,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شرغوف",
+    "زريعة",
+    "حورية"
+   ],
+   "en": [
+    "tadpole",
+    "fry",
+    "nymph"
+   ]
+  }
  },
  {
   "id": "ABH-0052",
@@ -64764,7 +67776,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كتكوت",
+    "زغلول",
+    "رأل"
+   ],
+   "en": [
+    "chick",
+    "squab",
+    "ostrich chick"
+   ]
+  }
  },
  {
   "id": "ABH-0053",
@@ -64788,7 +67812,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطيط",
+    "زغلول",
+    "كتكوت"
+   ],
+   "en": [
+    "duckling",
+    "squab",
+    "chick"
+   ]
+  }
  },
  {
   "id": "ABH-0054",
@@ -64812,7 +67848,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطيط",
+    "زغلول",
+    "رأل"
+   ],
+   "en": [
+    "duckling",
+    "squab",
+    "ostrich chick"
+   ]
+  }
  },
  {
   "id": "ABH-0055",
@@ -64836,7 +67884,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شبل",
+    "جحش",
+    "حوار"
+   ],
+   "en": [
+    "cub",
+    "donkey foal",
+    "camel calf"
+   ]
+  }
  },
  {
   "id": "ABH-0056",
@@ -64860,7 +67920,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مهر",
+    "خشف",
+    "حوار"
+   ],
+   "en": [
+    "foal",
+    "fawn",
+    "camel calf"
+   ]
+  }
  },
  {
   "id": "ABH-0057",
@@ -64883,7 +67955,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زريعة",
+    "جرو",
+    "شرغوف"
+   ],
+   "en": [
+    "fry",
+    "pup",
+    "tadpole"
+   ]
+  }
  },
  {
   "id": "ABH-0058",
@@ -64906,7 +67990,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نمرة",
+    "فرس",
+    "أتان"
+   ],
+   "en": [
+    "tigress",
+    "mare",
+    "jenny"
+   ]
+  }
  },
  {
   "id": "ABH-0059",
@@ -64929,7 +68025,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أتان",
+    "ناقة",
+    "نعجة"
+   ],
+   "en": [
+    "jenny",
+    "she-camel",
+    "ewe"
+   ]
+  }
  },
  {
   "id": "ABH-0060",
@@ -64951,7 +68059,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أتان",
+    "فرس",
+    "نعجة"
+   ],
+   "en": [
+    "jenny",
+    "mare",
+    "ewe"
+   ]
+  }
  },
  {
   "id": "ABH-0061",
@@ -64974,7 +68094,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كبش",
+    "تيس",
+    "جحش"
+   ],
+   "en": [
+    "ram",
+    "billy goat",
+    "donkey foal"
+   ]
+  }
  },
  {
   "id": "ABH-0062",
@@ -64998,7 +68130,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيس",
+    "ثور",
+    "ديك"
+   ],
+   "en": [
+    "billy goat",
+    "bull",
+    "rooster"
+   ]
+  }
  },
  {
   "id": "ABH-0063",
@@ -65020,7 +68164,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناقة",
+    "أتان",
+    "فرس"
+   ],
+   "en": [
+    "she-camel",
+    "jenny",
+    "mare"
+   ]
+  }
  },
  {
   "id": "ABH-0064",
@@ -65043,7 +68199,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كبش",
+    "ثور",
+    "جحش"
+   ],
+   "en": [
+    "ram",
+    "bull",
+    "donkey foal"
+   ]
+  }
  },
  {
   "id": "ABH-0065",
@@ -65069,7 +68237,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خوار",
+    "رغاء",
+    "نهيق"
+   ],
+   "en": [
+    "moo",
+    "groan",
+    "bray"
+   ]
+  }
  },
  {
   "id": "ABH-0066",
@@ -65095,7 +68275,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خوار",
+    "ثغاء",
+    "نهيق"
+   ],
+   "en": [
+    "moo",
+    "baa",
+    "bray"
+   ]
+  }
  },
  {
   "id": "ABH-0067",
@@ -65120,7 +68312,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مواء",
+    "فحيح",
+    "نباح"
+   ],
+   "en": [
+    "meow",
+    "hiss",
+    "bark"
+   ]
+  }
  },
  {
   "id": "ABH-0068",
@@ -65147,7 +68351,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هديل",
+    "نعيق",
+    "قوقأة"
+   ],
+   "en": [
+    "coo",
+    "caw",
+    "cluck"
+   ]
+  }
  },
  {
   "id": "ABH-0069",
@@ -65173,7 +68389,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قوقأة",
+    "هديل",
+    "نقيق"
+   ],
+   "en": [
+    "cluck",
+    "coo",
+    "croak"
+   ]
+  }
  },
  {
   "id": "ABH-0070",
@@ -65198,7 +68426,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عواء",
+    "خوار",
+    "فحيح"
+   ],
+   "en": [
+    "howl",
+    "moo",
+    "hiss"
+   ]
+  }
  },
  {
   "id": "ABH-0071",
@@ -65223,7 +68463,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زئير",
+    "خوار",
+    "رغاء"
+   ],
+   "en": [
+    "roar",
+    "moo",
+    "groan"
+   ]
+  }
  },
  {
   "id": "ABH-0072",
@@ -65249,7 +68501,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وجار",
+    "جحر",
+    "عش"
+   ],
+   "en": [
+    "fox hole",
+    "burrow",
+    "nest"
+   ]
+  }
  },
  {
   "id": "ABH-0073",
@@ -65277,7 +68541,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قن",
+    "عش",
+    "وكر"
+   ],
+   "en": [
+    "chicken run",
+    "nest",
+    "eyrie"
+   ]
+  }
  },
  {
   "id": "ABH-0074",
@@ -65303,7 +68579,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عش",
+    "جحر",
+    "وجار"
+   ],
+   "en": [
+    "nest",
+    "burrow",
+    "fox den"
+   ]
+  }
  },
  {
   "id": "ABH-0075",
@@ -65328,7 +68616,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وجار",
+    "عش",
+    "قن"
+   ],
+   "en": [
+    "fox den",
+    "nest",
+    "coop"
+   ]
+  }
  },
  {
   "id": "ABH-0076",
@@ -65354,7 +68654,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بركة",
+    "قفص",
+    "خزان ماء"
+   ],
+   "en": [
+    "pond",
+    "cage",
+    "water tank"
+   ]
+  }
  },
  {
   "id": "ABH-0077",
@@ -65379,7 +68691,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غلاف",
+    "جحر",
+    "عش"
+   ],
+   "en": [
+    "case",
+    "burrow",
+    "nest"
+   ]
+  }
  },
  {
   "id": "ABH-0078",
@@ -65403,7 +68727,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خلية",
+    "قرية",
+    "وكر"
+   ],
+   "en": [
+    "hive",
+    "colony",
+    "eyrie"
+   ]
+  }
  },
  {
   "id": "ABH-0079",
@@ -65428,7 +68764,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطيع",
+    "قافلة",
+    "زمرة"
+   ],
+   "en": [
+    "herd",
+    "caravan",
+    "pride"
+   ]
+  }
  },
  {
   "id": "ABH-0080",
@@ -65454,7 +68802,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سرب",
+    "موكب",
+    "زمرة"
+   ],
+   "en": [
+    "flock",
+    "procession",
+    "pride"
+   ]
+  }
  },
  {
   "id": "ABH-0081",
@@ -65477,7 +68837,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جحش",
+    "جرو",
+    "خرنق"
+   ],
+   "en": [
+    "donkey foal",
+    "pup",
+    "bunny"
+   ]
+  }
  },
  {
   "id": "ABH-0082",
@@ -65502,7 +68874,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرس",
+    "نعجة",
+    "ناقة"
+   ],
+   "en": [
+    "mare",
+    "ewe",
+    "she-camel"
+   ]
+  }
  },
  {
   "id": "ABH-0083",
@@ -65526,7 +68910,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زغلول",
+    "بطيط",
+    "خشف"
+   ],
+   "en": [
+    "squab",
+    "duckling",
+    "fawn"
+   ]
+  }
  },
  {
   "id": "ABH-0084",
@@ -65551,7 +68947,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زغلول",
+    "رأل",
+    "بطيط"
+   ],
+   "en": [
+    "squab",
+    "ostrich chick",
+    "duckling"
+   ]
+  }
  },
  {
   "id": "ABH-0085",
@@ -65575,7 +68983,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رأل",
+    "بطيط",
+    "زغلول"
+   ],
+   "en": [
+    "ostrich chick",
+    "duckling",
+    "squab"
+   ]
+  }
  },
  {
   "id": "ABH-0086",
@@ -65598,7 +69018,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبؤة",
+    "فهدة",
+    "ذئبة"
+   ],
+   "en": [
+    "lioness",
+    "she-leopard",
+    "she-wolf"
+   ]
+  }
  },
  {
   "id": "ABH-0087",
@@ -65623,7 +69055,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نعيق",
+    "هديل",
+    "صفير"
+   ],
+   "en": [
+    "caw",
+    "coo",
+    "whistle"
+   ]
+  }
  },
  {
   "id": "ABH-0088",
@@ -65649,7 +69093,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهيق",
+    "خوار",
+    "ثغاء"
+   ],
+   "en": [
+    "bray",
+    "moo",
+    "bleat"
+   ]
+  }
  },
  {
   "id": "ABH-0089",
@@ -65674,7 +69130,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فحيح",
+    "طنين",
+    "صرير"
+   ],
+   "en": [
+    "hiss",
+    "buzz",
+    "squeak"
+   ]
+  }
  },
  {
   "id": "ABH-0090",
@@ -65697,7 +69165,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وكر",
+    "جحر",
+    "عش"
+   ],
+   "en": [
+    "eyrie",
+    "burrow",
+    "nest"
+   ]
+  }
  },
  {
   "id": "ABH-0091",
@@ -65723,7 +69203,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قرية الدبابير",
+    "خلية النحل",
+    "عش الطيور"
+   ],
+   "en": [
+    "wasp nest",
+    "beehive",
+    "bird nest"
+   ]
+  }
  },
  {
   "id": "ABH-0092",
@@ -65746,7 +69238,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زريعة",
+    "جرو",
+    "شبل"
+   ],
+   "en": [
+    "fry",
+    "pup",
+    "cub"
+   ]
+  }
  },
  {
   "id": "ABH-0093",
@@ -65770,7 +69274,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زمرة",
+    "سرب",
+    "قافلة"
+   ],
+   "en": [
+    "pride",
+    "flock",
+    "caravan"
+   ]
+  }
  },
  {
   "id": "ABH-0094",
@@ -65794,7 +69310,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سرب",
+    "قافلة",
+    "عصابة"
+   ],
+   "en": [
+    "flock",
+    "caravan",
+    "gang"
+   ]
+  }
  },
  {
   "id": "ABH-0095",
@@ -65819,7 +69347,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثغاء",
+    "رغاء",
+    "صهيل"
+   ],
+   "en": [
+    "baa",
+    "groan",
+    "neigh"
+   ]
+  }
  },
  {
   "id": "ABH-0096",
@@ -65845,7 +69385,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طنين",
+    "فحيح",
+    "نقيق"
+   ],
+   "en": [
+    "buzz",
+    "hiss",
+    "croak"
+   ]
+  }
  },
  {
   "id": "ABH-0097",
@@ -65870,7 +69422,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طنين",
+    "فحيح",
+    "مواء"
+   ],
+   "en": [
+    "buzz",
+    "hiss",
+    "meow"
+   ]
+  }
  },
  {
   "id": "ABH-0098",
@@ -65896,7 +69460,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عش",
+    "وكر",
+    "جحر"
+   ],
+   "en": [
+    "nest",
+    "eyrie",
+    "burrow"
+   ]
+  }
  },
  {
   "id": "ABH-0099",
@@ -65922,7 +69498,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وكر",
+    "عش",
+    "قن"
+   ],
+   "en": [
+    "eyrie",
+    "nest",
+    "coop"
+   ]
+  }
  },
  {
   "id": "ABH-0100",
@@ -65945,7 +69533,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زغلول",
+    "شبل",
+    "فرخ"
+   ],
+   "en": [
+    "squab",
+    "cub",
+    "chick"
+   ]
+  }
  },
  {
   "id": "FSH-0001",
@@ -65965,7 +69565,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميلانو",
+    "نيويورك",
+    "لندن"
+   ],
+   "en": [
+    "Milan",
+    "New York",
+    "London"
+   ]
+  }
  },
  {
   "id": "FSH-0002",
@@ -65987,7 +69599,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديور",
+    "لانفان",
+    "جيفنشي"
+   ],
+   "en": [
+    "Dior",
+    "Lanvin",
+    "Givenchy"
+   ]
+  }
  },
  {
   "id": "FSH-0003",
@@ -66008,7 +69632,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أديداس",
+    "بوما",
+    "ريبوك"
+   ],
+   "en": [
+    "Adidas",
+    "Puma",
+    "Reebok"
+   ]
+  }
  },
  {
   "id": "FSH-0004",
@@ -66029,7 +69665,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نايكي",
+    "بوما",
+    "ريبوك"
+   ],
+   "en": [
+    "Nike",
+    "Puma",
+    "Reebok"
+   ]
+  }
  },
  {
   "id": "FSH-0005",
@@ -66050,7 +69698,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسود",
+    "ذهبي",
+    "وردي"
+   ],
+   "en": [
+    "black",
+    "gold",
+    "pink"
+   ]
+  }
  },
  {
   "id": "FSH-0006",
@@ -66073,7 +69733,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزمرد",
+    "الياقوت",
+    "اللؤلؤ"
+   ],
+   "en": [
+    "emerald",
+    "ruby",
+    "pearl"
+   ]
+  }
  },
  {
   "id": "FSH-0007",
@@ -66097,7 +69769,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلاشر",
+    "طلاء الأظافر",
+    "كريم الأساس"
+   ],
+   "en": [
+    "blush",
+    "nail polish",
+    "foundation"
+   ]
+  }
  },
  {
   "id": "FSH-0008",
@@ -66118,7 +69802,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكحل",
+    "ظلال العيون",
+    "البرايمر"
+   ],
+   "en": [
+    "kohl",
+    "eyeshadow",
+    "primer"
+   ]
+  }
  },
  {
   "id": "FSH-0009",
@@ -66144,7 +69840,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مزيل الطلاء",
+    "أحمر الشفاه",
+    "البلاشر"
+   ],
+   "en": [
+    "nail polish remover",
+    "lipstick",
+    "blush"
+   ]
+  }
  },
  {
   "id": "FSH-0010",
@@ -66170,7 +69878,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البشت",
+    "الشروال",
+    "القفطان"
+   ],
+   "en": [
+    "bisht",
+    "sirwal",
+    "kaftan"
+   ]
+  }
  },
  {
   "id": "FSH-0011",
@@ -66194,7 +69914,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقال",
+    "الطاقية",
+    "العمامة"
+   ],
+   "en": [
+    "agal",
+    "skullcap",
+    "turban"
+   ]
+  }
  },
  {
   "id": "FSH-0012",
@@ -66215,7 +69947,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهانبوك",
+    "التشيباو",
+    "الآو داي"
+   ],
+   "en": [
+    "hanbok",
+    "qipao",
+    "ao dai"
+   ]
+  }
  },
  {
   "id": "FSH-0013",
@@ -66237,7 +69981,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكيمونو",
+    "الهانبوك",
+    "القفطان"
+   ],
+   "en": [
+    "kimono",
+    "hanbok",
+    "kaftan"
+   ]
+  }
  },
  {
   "id": "FSH-0014",
@@ -66260,7 +70016,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتان",
+    "الجبردين",
+    "الكوردروي"
+   ],
+   "en": [
+    "linen",
+    "gabardine",
+    "corduroy"
+   ]
+  }
  },
  {
   "id": "FSH-0015",
@@ -66281,7 +70049,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القطن",
+    "الكتان",
+    "الصوف"
+   ],
+   "en": [
+    "cotton",
+    "linen",
+    "wool"
+   ]
+  }
  },
  {
   "id": "FSH-0016",
@@ -66304,7 +70084,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموكاسين",
+    "البوت",
+    "الحذاء الرياضي"
+   ],
+   "en": [
+    "moccasin",
+    "boot",
+    "sneaker"
+   ]
+  }
  },
  {
   "id": "FSH-0017",
@@ -66328,7 +70120,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمالات",
+    "منديل الجيب",
+    "أزرار الأكمام"
+   ],
+   "en": [
+    "suspenders",
+    "pocket square",
+    "cufflinks"
+   ]
+  }
  },
  {
   "id": "FSH-0018",
@@ -66350,7 +70154,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النظارة الطبية",
+    "نظارة القراءة",
+    "العدسات اللاصقة"
+   ],
+   "en": [
+    "prescription glasses",
+    "reading glasses",
+    "contact lenses"
+   ]
+  }
  },
  {
   "id": "FSH-0019",
@@ -66371,7 +70187,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوميغا",
+    "باتيك فيليب",
+    "تاغ هوير"
+   ],
+   "en": [
+    "Omega",
+    "Patek Philippe",
+    "TAG Heuer"
+   ]
+  }
  },
  {
   "id": "FSH-0020",
@@ -66394,7 +70222,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فندي",
+    "برادا",
+    "فيرساتشي"
+   ],
+   "en": [
+    "Fendi",
+    "Prada",
+    "Versace"
+   ]
+  }
  },
  {
   "id": "FSH-0021",
@@ -66418,7 +70258,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوتشي",
+    "شانيل",
+    "هيرميس"
+   ],
+   "en": [
+    "Gucci",
+    "Chanel",
+    "Hermes"
+   ]
+  }
  },
  {
   "id": "FSH-0022",
@@ -66439,7 +70291,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "H&M",
+    "يونيكلو",
+    "برايمارك"
+   ],
+   "en": [
+    "H&M",
+    "Uniqlo",
+    "Primark"
+   ]
+  }
  },
  {
   "id": "FSH-0023",
@@ -66463,7 +70327,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زارا",
+    "مانغو",
+    "يونيكلو"
+   ],
+   "en": [
+    "Zara",
+    "Mango",
+    "Uniqlo"
+   ]
+  }
  },
  {
   "id": "FSH-0024",
@@ -66488,7 +70364,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديزل",
+    "جاب",
+    "كالفن كلاين"
+   ],
+   "en": [
+    "Diesel",
+    "Gap",
+    "Calvin Klein"
+   ]
+  }
  },
  {
   "id": "FSH-0025",
@@ -66512,7 +70400,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المرطب",
+    "التونر",
+    "السيروم"
+   ],
+   "en": [
+    "moisturizer",
+    "toner",
+    "serum"
+   ]
+  }
  },
  {
   "id": "FSH-0026",
@@ -66535,7 +70435,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التونر",
+    "المقشر",
+    "البرايمر"
+   ],
+   "en": [
+    "toner",
+    "exfoliator",
+    "primer"
+   ]
+  }
  },
  {
   "id": "FSH-0027",
@@ -66558,7 +70470,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسك",
+    "العنبر",
+    "الزعفران"
+   ],
+   "en": [
+    "musk",
+    "ambergris",
+    "saffron"
+   ]
+  }
  },
  {
   "id": "FSH-0028",
@@ -66580,7 +70504,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكركم",
+    "النيلة",
+    "الزعفران"
+   ],
+   "en": [
+    "turmeric",
+    "indigo",
+    "saffron"
+   ]
+  }
  },
  {
   "id": "FSH-0029",
@@ -66605,7 +70541,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مكواة الشعر",
+    "مجعد الشعر",
+    "ماكينة الحلاقة"
+   ],
+   "en": [
+    "hair straightener",
+    "curling iron",
+    "shaver"
+   ]
+  }
  },
  {
   "id": "FSH-0030",
@@ -66626,7 +70574,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البلسم",
+    "زيت الشعر",
+    "السيروم"
+   ],
+   "en": [
+    "conditioner",
+    "hair oil",
+    "serum"
+   ]
+  }
  },
  {
   "id": "FSH-0031",
@@ -66648,7 +70608,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمر",
+    "وردي",
+    "ذهبي"
+   ],
+   "en": [
+    "red",
+    "pink",
+    "gold"
+   ]
+  }
  },
  {
   "id": "FSH-0032",
@@ -66672,7 +70644,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الياسمين",
+    "الفل",
+    "اللافندر"
+   ],
+   "en": [
+    "jasmine",
+    "arabian jasmine",
+    "lavender"
+   ]
+  }
  },
  {
   "id": "FSH-0033",
@@ -66696,7 +70680,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهايلايتر",
+    "أحمر الشفاه",
+    "كريم الأساس"
+   ],
+   "en": [
+    "highlighter",
+    "lipstick",
+    "foundation"
+   ]
+  }
  },
  {
   "id": "FSH-0034",
@@ -66719,7 +70715,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قلم الكحل",
+    "قلم الشفاه",
+    "الماسكارا"
+   ],
+   "en": [
+    "eyeliner pencil",
+    "lip liner",
+    "mascara"
+   ]
+  }
  },
  {
   "id": "FSH-0035",
@@ -66740,7 +70748,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشادور",
+    "الملحفة",
+    "البرقع"
+   ],
+   "en": [
+    "chador",
+    "milhafa",
+    "burqa"
+   ]
+  }
  },
  {
   "id": "FSH-0036",
@@ -66761,7 +70781,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكيمونو",
+    "التشيباو",
+    "الآو داي"
+   ],
+   "en": [
+    "kimono",
+    "qipao",
+    "ao dai"
+   ]
+  }
  },
  {
   "id": "FSH-0037",
@@ -66782,7 +70814,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساري",
+    "السارونغ",
+    "التوجا"
+   ],
+   "en": [
+    "sari",
+    "sarong",
+    "toga"
+   ]
+  }
  },
  {
   "id": "FSH-0038",
@@ -66806,7 +70850,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فستان الكوكتيل",
+    "التنورة",
+    "الفستان الصيفي"
+   ],
+   "en": [
+    "cocktail dress",
+    "skirt",
+    "sundress"
+   ]
+  }
  },
  {
   "id": "FSH-0039",
@@ -66827,7 +70883,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتان",
+    "البوليستر",
+    "الحرير"
+   ],
+   "en": [
+    "linen",
+    "polyester",
+    "silk"
+   ]
+  }
  },
  {
   "id": "FSH-0040",
@@ -66852,7 +70920,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الباليرينا",
+    "الموكاسين",
+    "الصندل"
+   ],
+   "en": [
+    "ballerina flats",
+    "moccasins",
+    "sandals"
+   ]
+  }
  },
  {
   "id": "FSH-0041",
@@ -66876,7 +70956,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرايمر",
+    "البلاشر",
+    "الهايلايتر"
+   ],
+   "en": [
+    "primer",
+    "blush",
+    "highlighter"
+   ]
+  }
  },
  {
   "id": "FSH-0042",
@@ -66901,7 +70993,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملقط الحواجب",
+    "مكواة الشعر",
+    "فرشاة الرموش"
+   ],
+   "en": [
+    "tweezers",
+    "hair straightener",
+    "lash brush"
+   ]
+  }
  },
  {
   "id": "FSH-0043",
@@ -66924,7 +71028,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روما",
+    "فلورنسا",
+    "البندقية"
+   ],
+   "en": [
+    "Rome",
+    "Florence",
+    "Venice"
+   ]
+  }
  },
  {
   "id": "FSH-0044",
@@ -66948,7 +71064,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حقيبة اليد",
+    "حقيبة الخصر",
+    "حقيبة الكتف"
+   ],
+   "en": [
+    "handbag",
+    "waist bag",
+    "shoulder bag"
+   ]
+  }
  },
  {
   "id": "FSH-0045",
@@ -66974,7 +71102,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مجعد الشعر",
+    "ماكينة الحلاقة",
+    "ماكينة إزالة الشعر"
+   ],
+   "en": [
+    "curling iron",
+    "shaver",
+    "epilator"
+   ]
+  }
  },
  {
   "id": "FSH-0046",
@@ -66996,7 +71136,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيف سان لوران",
+    "بيير بالمان",
+    "هوبير دو جيفنشي"
+   ],
+   "en": [
+    "Yves Saint Laurent",
+    "Pierre Balmain",
+    "Hubert de Givenchy"
+   ]
+  }
  },
  {
   "id": "FSH-0047",
@@ -67019,7 +71171,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إلسا سكياباريلي",
+    "جان لانفان",
+    "مادلين فيونيه"
+   ],
+   "en": [
+    "Elsa Schiaparelli",
+    "Jeanne Lanvin",
+    "Madeleine Vionnet"
+   ]
+  }
  },
  {
   "id": "FSH-0048",
@@ -67041,7 +71205,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماريو برادا",
+    "جياني فيرساتشي",
+    "جورجيو أرماني"
+   ],
+   "en": [
+    "Mario Prada",
+    "Gianni Versace",
+    "Giorgio Armani"
+   ]
+  }
  },
  {
   "id": "FSH-0049",
@@ -67065,7 +71241,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دوناتيلا فيرساتشي",
+    "جورجيو أرماني",
+    "فالنتينو"
+   ],
+   "en": [
+    "Donatella Versace",
+    "Giorgio Armani",
+    "Valentino"
+   ]
+  }
  },
  {
   "id": "FSH-0050",
@@ -67086,7 +71274,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "إسبانيا",
+    "سويسرا"
+   ],
+   "en": [
+    "France",
+    "Spain",
+    "Switzerland"
+   ]
+  }
  },
  {
   "id": "FSH-0051",
@@ -67106,7 +71306,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "سويسرا",
+    "بلجيكا"
+   ],
+   "en": [
+    "Italy",
+    "Switzerland",
+    "Belgium"
+   ]
+  }
  },
  {
   "id": "FSH-0052",
@@ -67128,7 +71340,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساتان",
+    "الشيفون",
+    "الكريب"
+   ],
+   "en": [
+    "satin",
+    "chiffon",
+    "crepe"
+   ]
+  }
  },
  {
   "id": "FSH-0053",
@@ -67150,7 +71374,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموهير",
+    "الألباكا",
+    "الأنجورا"
+   ],
+   "en": [
+    "mohair",
+    "alpaca",
+    "angora"
+   ]
+  }
  },
  {
   "id": "FSH-0054",
@@ -67173,7 +71409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكعكة",
+    "ذيل الحصان",
+    "الغرة"
+   ],
+   "en": [
+    "bun",
+    "ponytail",
+    "bangs"
+   ]
+  }
  },
  {
   "id": "FSH-0055",
@@ -67196,7 +71444,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتامين سي",
+    "فيتامين هـ",
+    "فيتامين ب3"
+   ],
+   "en": [
+    "vitamin C",
+    "vitamin E",
+    "vitamin B3"
+   ]
+  }
  },
  {
   "id": "FSH-0056",
@@ -67218,7 +71478,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيلر",
+    "الميزوثيرابي",
+    "البلازما"
+   ],
+   "en": [
+    "filler",
+    "mesotherapy",
+    "PRP"
+   ]
+  }
  },
  {
   "id": "FSH-0057",
@@ -67245,7 +71517,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوكو مدموازيل",
+    "شانيل شانس",
+    "بلو دو شانيل"
+   ],
+   "en": [
+    "Coco Mademoiselle",
+    "Chanel Chance",
+    "Bleu de Chanel"
+   ]
+  }
  },
  {
   "id": "FSH-0058",
@@ -67266,7 +71550,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكونسيلر",
+    "البودرة",
+    "مثبت المكياج"
+   ],
+   "en": [
+    "concealer",
+    "powder",
+    "setting spray"
+   ]
+  }
  },
  {
   "id": "FSH-0059",
@@ -67289,7 +71585,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكندورة",
+    "الدشداشة",
+    "الغترة"
+   ],
+   "en": [
+    "kandura",
+    "dishdasha",
+    "ghutra"
+   ]
+  }
  },
  {
   "id": "FSH-0060",
@@ -67312,7 +71620,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البيزلي",
+    "الهاوندستوث",
+    "البوكليه"
+   ],
+   "en": [
+    "paisley",
+    "houndstooth",
+    "boucle"
+   ]
+  }
  },
  {
   "id": "FSH-0061",
@@ -67333,7 +71653,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القطن",
+    "الحرير",
+    "الجوت"
+   ],
+   "en": [
+    "cotton",
+    "silk",
+    "jute"
+   ]
+  }
  },
  {
   "id": "FSH-0062",
@@ -67355,7 +71687,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلو دو شانيل",
+    "أكوا دي جيو",
+    "إيروس"
+   ],
+   "en": [
+    "Bleu de Chanel",
+    "Acqua di Gio",
+    "Eros"
+   ]
+  }
  },
  {
   "id": "FSH-0063",
@@ -67379,7 +71723,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لاكوست",
+    "تومي هيلفيغر",
+    "فريد بيري"
+   ],
+   "en": [
+    "Lacoste",
+    "Tommy Hilfiger",
+    "Fred Perry"
+   ]
+  }
  },
  {
   "id": "FSH-0064",
@@ -67404,7 +71760,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الماسكارا",
+    "ظلال العيون",
+    "قلم الحواجب"
+   ],
+   "en": [
+    "mascara",
+    "eyeshadow",
+    "eyebrow pencil"
+   ]
+  }
  },
  {
   "id": "FSH-0065",
@@ -67425,7 +71793,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الياقوت",
+    "الفيروز",
+    "الجمشت"
+   ],
+   "en": [
+    "ruby",
+    "turquoise",
+    "amethyst"
+   ]
+  }
  },
  {
   "id": "FSH-0066",
@@ -67447,7 +71827,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزمرد",
+    "الياقوت الأزرق",
+    "الجمشت"
+   ],
+   "en": [
+    "emerald",
+    "sapphire",
+    "amethyst"
+   ]
+  }
  },
  {
   "id": "FSH-0067",
@@ -67469,7 +71861,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفضة",
+    "الذهب الأبيض",
+    "التيتانيوم"
+   ],
+   "en": [
+    "silver",
+    "white gold",
+    "titanium"
+   ]
+  }
  },
  {
   "id": "FSH-0068",
@@ -67491,7 +71895,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "18",
+    "21",
+    "22"
+   ],
+   "en": [
+    "18",
+    "21",
+    "22"
+   ]
+  }
  },
  {
   "id": "FSH-0069",
@@ -67514,7 +71930,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المرجان",
+    "الكهرمان",
+    "العقيق"
+   ],
+   "en": [
+    "coral",
+    "amber",
+    "agate"
+   ]
+  }
  },
  {
   "id": "FSH-0070",
@@ -67539,7 +71967,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التونر",
+    "المرطب",
+    "السيروم"
+   ],
+   "en": [
+    "toner",
+    "moisturizer",
+    "serum"
+   ]
+  }
  },
  {
   "id": "FSH-0071",
@@ -67563,7 +72003,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهايلايت",
+    "الكيراتين",
+    "البروتين"
+   ],
+   "en": [
+    "highlights",
+    "keratin",
+    "protein treatment"
+   ]
+  }
  },
  {
   "id": "FSH-0072",
@@ -67584,7 +72036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نايكي",
+    "بوما",
+    "ريبوك"
+   ],
+   "en": [
+    "Nike",
+    "Puma",
+    "Reebok"
+   ]
+  }
  },
  {
   "id": "FSH-0073",
@@ -67607,7 +72071,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البليزر",
+    "الكارديغان",
+    "الصديري"
+   ],
+   "en": [
+    "blazer",
+    "cardigan",
+    "vest"
+   ]
+  }
  },
  {
   "id": "FSH-0074",
@@ -67629,7 +72105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوشاح",
+    "الحمالات",
+    "الشريطة"
+   ],
+   "en": [
+    "sash",
+    "suspenders",
+    "ribbon"
+   ]
+  }
  },
  {
   "id": "FSH-0075",
@@ -67652,7 +72140,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكيمونو",
+    "الهانبوك",
+    "التشيباو"
+   ],
+   "en": [
+    "kimono",
+    "hanbok",
+    "qipao"
+   ]
+  }
  },
  {
   "id": "FSH-0076",
@@ -67678,7 +72178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغرة",
+    "الضفيرة",
+    "ربطة الشعر"
+   ],
+   "en": [
+    "bangs",
+    "braid",
+    "hair tie"
+   ]
+  }
  },
  {
   "id": "FSH-0077",
@@ -67699,7 +72211,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوتشي",
+    "فيرساتشي",
+    "فندي"
+   ],
+   "en": [
+    "Gucci",
+    "Versace",
+    "Fendi"
+   ]
+  }
  },
  {
   "id": "FSH-0078",
@@ -67720,7 +72244,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساتان",
+    "الكريب",
+    "الجبردين"
+   ],
+   "en": [
+    "satin",
+    "crepe",
+    "gabardine"
+   ]
+  }
  },
  {
   "id": "FSH-0079",
@@ -67743,7 +72279,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجلد اللامع",
+    "الجلد الصناعي",
+    "المخمل"
+   ],
+   "en": [
+    "patent leather",
+    "faux leather",
+    "velvet"
+   ]
+  }
  },
  {
   "id": "FSH-0080",
@@ -67768,7 +72316,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضفيرة",
+    "ذيل الحصان",
+    "الغرة"
+   ],
+   "en": [
+    "braid",
+    "ponytail",
+    "bangs"
+   ]
+  }
  },
  {
   "id": "FSH-0081",
@@ -67788,7 +72348,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "بلجيكا",
+    "الجزائر"
+   ],
+   "en": [
+    "Italy",
+    "Belgium",
+    "Algeria"
+   ]
+  }
  },
  {
   "id": "FSH-0082",
@@ -67811,7 +72383,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توم فورد",
+    "مارك جاكوبس",
+    "جون غاليانو"
+   ],
+   "en": [
+    "Tom Ford",
+    "Marc Jacobs",
+    "John Galliano"
+   ]
+  }
  },
  {
   "id": "FSH-0083",
@@ -67834,7 +72418,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيوغو بوس",
+    "جياني فيرساتشي",
+    "فالنتينو"
+   ],
+   "en": [
+    "Hugo Boss",
+    "Gianni Versace",
+    "Valentino"
+   ]
+  }
  },
  {
   "id": "FSH-0084",
@@ -67857,7 +72453,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورجيو أرماني",
+    "روبرتو كافالي",
+    "دومينيكو دولتشي"
+   ],
+   "en": [
+    "Giorgio Armani",
+    "Roberto Cavalli",
+    "Domenico Dolce"
+   ]
+  }
  },
  {
   "id": "FSH-0085",
@@ -67879,7 +72487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ستيلا مكارتني",
+    "ماري كوانت",
+    "ألكسندر ماكوين"
+   ],
+   "en": [
+    "Stella McCartney",
+    "Mary Quant",
+    "Alexander McQueen"
+   ]
+  }
  },
  {
   "id": "FSH-0086",
@@ -67902,7 +72522,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس فويتون",
+    "شانيل",
+    "ديور"
+   ],
+   "en": [
+    "Louis Vuitton",
+    "Chanel",
+    "Dior"
+   ]
+  }
  },
  {
   "id": "FSH-0087",
@@ -67929,7 +72561,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أزرق كحلي",
+    "أخضر نعناعي",
+    "بنفسجي فاتح"
+   ],
+   "en": [
+    "navy blue",
+    "mint green",
+    "lilac"
+   ]
+  }
  },
  {
   "id": "FSH-0088",
@@ -67950,7 +72594,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورجيو أرماني",
+    "فالنتينو",
+    "كارولينا هيريرا"
+   ],
+   "en": [
+    "Giorgio Armani",
+    "Valentino",
+    "Carolina Herrera"
+   ]
+  }
  },
  {
   "id": "FSH-0089",
@@ -67971,7 +72627,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فالنتينو",
+    "كارولينا هيريرا",
+    "فيرا وانغ"
+   ],
+   "en": [
+    "Valentino",
+    "Carolina Herrera",
+    "Vera Wang"
+   ]
+  }
  },
  {
   "id": "FSH-0090",
@@ -67992,7 +72660,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيفاني",
+    "بولغري",
+    "فان كليف"
+   ],
+   "en": [
+    "Tiffany",
+    "Bulgari",
+    "Van Cleef"
+   ]
+  }
  },
  {
   "id": "FSH-0091",
@@ -68013,7 +72693,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "البرتغال",
+    "المكسيك"
+   ],
+   "en": [
+    "Italy",
+    "Portugal",
+    "Mexico"
+   ]
+  }
  },
  {
   "id": "FSH-0092",
@@ -68037,7 +72729,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزمرد",
+    "الجمشت",
+    "العقيق"
+   ],
+   "en": [
+    "emerald",
+    "amethyst",
+    "agate"
+   ]
+  }
  },
  {
   "id": "FSH-0093",
@@ -68059,7 +72763,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيفيان ويستوود",
+    "ستيلا مكارتني",
+    "زاندرا رودز"
+   ],
+   "en": [
+    "Vivienne Westwood",
+    "Stella McCartney",
+    "Zandra Rhodes"
+   ]
+  }
  },
  {
   "id": "FSH-0094",
@@ -68081,7 +72797,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رالف لورين",
+    "تومي هيلفيغر",
+    "مارك جاكوبس"
+   ],
+   "en": [
+    "Ralph Lauren",
+    "Tommy Hilfiger",
+    "Marc Jacobs"
+   ]
+  }
  },
  {
   "id": "FSH-0095",
@@ -68104,7 +72832,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دونا كاران",
+    "كارولينا هيريرا",
+    "فيرا وانغ"
+   ],
+   "en": [
+    "Donna Karan",
+    "Carolina Herrera",
+    "Vera Wang"
+   ]
+  }
  },
  {
   "id": "FSH-0096",
@@ -68127,7 +72867,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفستان الأحمر",
+    "فستان التويد",
+    "البدلة النسائية"
+   ],
+   "en": [
+    "red dress",
+    "tweed dress",
+    "women's suit"
+   ]
+  }
  },
  {
   "id": "FSH-0097",
@@ -68150,7 +72902,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارلين مونرو",
+    "غريس كيلي",
+    "إليزابيث تايلور"
+   ],
+   "en": [
+    "Marilyn Monroe",
+    "Grace Kelly",
+    "Elizabeth Taylor"
+   ]
+  }
  },
  {
   "id": "FSH-0098",
@@ -68172,7 +72936,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوس أنجلوس",
+    "ميامي",
+    "شيكاغو"
+   ],
+   "en": [
+    "Los Angeles",
+    "Miami",
+    "Chicago"
+   ]
+  }
  },
  {
   "id": "FSH-0099",
@@ -68196,7 +72972,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مقص الخياطة",
+    "المقص الدوار",
+    "مقص التطريز"
+   ],
+   "en": [
+    "sewing scissors",
+    "rotary cutter",
+    "embroidery scissors"
+   ]
+  }
  },
  {
   "id": "FSH-0100",
@@ -68218,7 +73006,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيف سان لوران",
+    "بيير كاردان",
+    "هوبير دو جيفنشي"
+   ],
+   "en": [
+    "Yves Saint Laurent",
+    "Pierre Cardin",
+    "Hubert de Givenchy"
+   ]
+  }
  },
  {
   "id": "ENG-0031",
