@@ -27317,7 +27317,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "72",
+    "60",
+    "69"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0002",
@@ -27335,7 +27343,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "141",
+    "145",
+    "133"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0003",
@@ -27353,7 +27369,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "27",
+    "26",
+    "24"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0004",
@@ -27371,7 +27395,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "92",
+    "89",
+    "91"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0005",
@@ -27389,7 +27421,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "132",
+    "120",
+    "140"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0006",
@@ -27407,7 +27447,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "91",
+    "80",
+    "79"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0007",
@@ -27425,7 +27473,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "42",
+    "39",
+    "31"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0008",
@@ -27443,7 +27499,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "74",
+    "78",
+    "86"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0009",
@@ -27461,7 +27525,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "81",
+    "70",
+    "69"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0010",
@@ -27479,7 +27551,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "52",
+    "61",
+    "53"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0011",
@@ -27497,7 +27577,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "124",
+    "133",
+    "144"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0012",
@@ -27515,7 +27603,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "90",
+    "79",
+    "87"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0013",
@@ -27533,7 +27629,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "43",
+    "55",
+    "51"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0014",
@@ -27551,7 +27655,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "160",
+    "171",
+    "168"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0015",
@@ -27569,7 +27681,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "92",
+    "93",
+    "90"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0016",
@@ -27587,7 +27707,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "147",
+    "159",
+    "155"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0017",
@@ -27605,7 +27733,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "56",
+    "67",
+    "76"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0018",
@@ -27623,7 +27759,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "42",
+    "53",
+    "44"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0019",
@@ -27641,7 +27785,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "99",
+    "108"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0020",
@@ -27659,7 +27811,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "101",
+    "110",
+    "90"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0021",
@@ -27677,7 +27837,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "107",
+    "99",
+    "96"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0022",
@@ -27695,7 +27863,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "96",
+    "97",
+    "100"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0023",
@@ -27713,7 +27889,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "18",
+    "17"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0024",
@@ -27731,7 +27915,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "42",
+    "30",
+    "33"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0025",
@@ -27749,7 +27941,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "17",
+    "15"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0026",
@@ -27767,7 +27967,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "15",
+    "17",
+    "26"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0027",
@@ -27785,7 +27993,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "20",
+    "11"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0028",
@@ -27803,7 +28019,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7",
+    "6",
+    "3"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0029",
@@ -27821,7 +28045,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "5",
+    "1"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0030",
@@ -27839,7 +28071,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "12",
+    "20"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0031",
@@ -27857,7 +28097,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "39",
+    "27"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0032",
@@ -27875,7 +28123,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "25",
+    "24",
+    "27"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0033",
@@ -27893,7 +28149,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "33",
+    "29"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0034",
@@ -27911,7 +28175,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "43",
+    "44",
+    "41"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0035",
@@ -27929,7 +28201,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "45",
+    "25",
+    "34"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0036",
@@ -27947,7 +28227,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "51",
+    "39",
+    "42"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0037",
@@ -27965,7 +28253,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40",
+    "52",
+    "51"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0038",
@@ -27983,7 +28279,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "18",
+    "29"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0039",
@@ -28001,7 +28305,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "11",
+    "14",
+    "2"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0040",
@@ -28019,7 +28331,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "34",
+    "35",
+    "46"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0041",
@@ -28037,7 +28357,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "93",
+    "73",
+    "84"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0042",
@@ -28055,7 +28383,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "16",
+    "4",
+    "13"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0043",
@@ -28073,7 +28409,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "46",
+    "45",
+    "37"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0044",
@@ -28091,7 +28435,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "48",
+    "59",
+    "51"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0045",
@@ -28109,7 +28461,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "17",
+    "51",
+    "24"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0046",
@@ -28127,7 +28487,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "96",
+    "86",
+    "77"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0047",
@@ -28145,7 +28513,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "94",
+    "82",
+    "91"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0048",
@@ -28163,7 +28539,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "27",
+    "46",
+    "34"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0049",
@@ -28181,7 +28565,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "137",
+    "125",
+    "133"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0050",
@@ -28199,7 +28591,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "26",
+    "22",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0051",
@@ -28217,7 +28617,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "74",
+    "54",
+    "66"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0052",
@@ -28235,7 +28643,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "63",
+    "62",
+    "80"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0053",
@@ -28253,7 +28669,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "32",
+    "40",
+    "33"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0054",
@@ -28271,7 +28695,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40",
+    "25",
+    "32"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0055",
@@ -28289,7 +28721,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "138",
+    "119",
+    "134"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0056",
@@ -28307,7 +28747,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "44",
+    "64",
+    "36"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0057",
@@ -28325,7 +28773,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "99",
+    "86",
+    "80"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0058",
@@ -28343,7 +28799,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "45",
+    "40",
+    "26"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0059",
@@ -28361,7 +28825,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "110",
+    "130",
+    "112"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0060",
@@ -28379,7 +28851,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "160",
+    "147",
+    "166"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0061",
@@ -28397,7 +28877,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "36",
+    "52",
+    "49"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0062",
@@ -28415,7 +28903,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "28",
+    "40"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0063",
@@ -28433,7 +28929,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60",
+    "57",
+    "45"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0064",
@@ -28451,7 +28955,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "8",
+    "20"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0065",
@@ -28469,7 +28981,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "34",
+    "33",
+    "48"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0066",
@@ -28487,7 +29007,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40",
+    "63",
+    "21"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0067",
@@ -28505,7 +29033,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "11",
+    "13"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0068",
@@ -28523,7 +29059,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "7",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0069",
@@ -28541,7 +29085,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "9",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0070",
@@ -28559,7 +29111,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "5",
+    "2"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0071",
@@ -28577,7 +29137,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "1",
+    "4"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0072",
@@ -28595,7 +29163,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "5",
+    "4"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0073",
@@ -28613,7 +29189,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "11",
+    "7"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0074",
@@ -28631,7 +29215,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "1",
+    "2"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0075",
@@ -28649,7 +29241,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "10",
+    "9"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0076",
@@ -28667,7 +29267,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "4",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0077",
@@ -28685,7 +29293,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "4",
+    "3"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0078",
@@ -28703,7 +29319,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "5",
+    "6"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0079",
@@ -28721,7 +29345,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "8",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0080",
@@ -28739,7 +29371,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7",
+    "6",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0081",
@@ -28757,7 +29397,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "8",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0082",
@@ -28775,7 +29423,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "8",
+    "14"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0083",
@@ -28793,7 +29449,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7",
+    "16",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0084",
@@ -28811,7 +29475,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "11",
+    "18",
+    "8"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0085",
@@ -28829,7 +29501,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "20",
+    "11"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0086",
@@ -28847,7 +29527,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "22",
+    "12",
+    "13"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0087",
@@ -28865,7 +29553,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "13",
+    "24",
+    "11"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0088",
@@ -28883,7 +29579,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "14",
+    "26",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0089",
@@ -28901,7 +29605,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0090",
@@ -28919,7 +29631,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "5",
+    "6"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0091",
@@ -28937,7 +29657,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "3",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0092",
@@ -28955,7 +29683,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "4",
+    "6"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0093",
@@ -28973,7 +29709,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0094",
@@ -28991,7 +29735,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "132",
+    "156",
+    "169"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0095",
@@ -29009,7 +29761,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "20",
+    "30"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0096",
@@ -29027,7 +29787,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "22",
+    "100",
+    "132"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0097",
@@ -29045,7 +29813,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "20",
+    "8"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0098",
@@ -29063,7 +29839,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "72",
+    "16",
+    "49"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0099",
@@ -29081,7 +29865,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "56",
+    "64",
+    "14"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MTH-0100",
@@ -29099,7 +29891,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "240",
+    "196"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0001",
@@ -29117,7 +29917,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "1000",
+    "60"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0002",
@@ -29135,7 +29943,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "10000",
+    "500"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0003",
@@ -29153,7 +29969,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "10000",
+    "500"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0004",
@@ -29171,7 +29995,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "10000",
+    "500"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0005",
@@ -29189,7 +30021,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "30",
+    "24"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0006",
@@ -29207,7 +30047,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "30",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0007",
@@ -29225,7 +30073,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "1000",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0008",
@@ -29243,7 +30099,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "10000",
+    "500"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0009",
@@ -29261,7 +30125,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "48",
+    "54",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0010",
@@ -29279,7 +30151,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "29",
+    "30",
+    "27"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0011",
@@ -29297,7 +30177,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "20",
+    "36"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0012",
@@ -29315,7 +30203,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "144",
+    "120",
+    "180"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0013",
@@ -29333,7 +30229,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "360",
+    "6000",
+    "3000"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0014",
@@ -29351,7 +30255,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "180",
+    "120",
+    "220"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0015",
@@ -29369,7 +30281,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3000",
+    "180",
+    "330"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0016",
@@ -29387,7 +30307,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "300",
+    "50",
+    "5000"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0017",
@@ -29405,7 +30333,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7000",
+    "770",
+    "630"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0018",
@@ -29423,7 +30359,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "200",
+    "20000",
+    "120"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0019",
@@ -29441,7 +30385,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3960",
+    "400",
+    "240"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0020",
@@ -29459,7 +30411,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "360",
+    "6060",
+    "5940"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0021",
@@ -29477,7 +30437,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "540",
+    "8910",
+    "90000"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0022",
@@ -29495,7 +30463,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3030",
+    "300",
+    "180"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0023",
@@ -29513,7 +30489,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "80000",
+    "8080",
+    "800"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0024",
@@ -29531,7 +30515,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "1200",
+    "140"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0025",
@@ -29549,7 +30541,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3000",
+    "350",
+    "30"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0026",
@@ -29567,7 +30567,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "9",
+    "15"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0027",
@@ -29585,7 +30593,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40",
+    "108",
+    "88"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0028",
@@ -29603,7 +30619,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "17",
+    "65",
+    "70"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0029",
@@ -29621,7 +30645,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "59",
+    "14"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0030",
@@ -29639,7 +30671,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "96",
+    "77",
+    "38"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0031",
@@ -29657,7 +30697,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "26",
+    "27",
+    "40"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0032",
@@ -29675,7 +30723,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "26",
+    "13",
+    "40"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0033",
@@ -29693,7 +30749,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "38",
+    "19"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0034",
@@ -29711,7 +30775,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "36",
+    "64",
+    "18"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0035",
@@ -29729,7 +30801,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "25",
+    "42",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0036",
@@ -29747,7 +30827,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "4",
+    "6"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0037",
@@ -29765,7 +30853,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "8",
+    "25"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0038",
@@ -29783,7 +30879,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "182",
+    "26",
+    "52"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0039",
@@ -29801,7 +30905,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "64",
+    "36",
+    "14"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0040",
@@ -29819,7 +30931,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "84",
+    "54"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0041",
@@ -29837,7 +30957,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "14",
+    "38",
+    "40"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0042",
@@ -29855,7 +30983,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "37",
+    "13",
+    "24"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0043",
@@ -29873,7 +31009,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "38",
+    "16"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0044",
@@ -29891,7 +31035,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "32",
+    "22"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0045",
@@ -29909,7 +31061,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "62",
+    "140"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0046",
@@ -29927,7 +31087,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "24",
+    "29"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0047",
@@ -29945,7 +31113,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "42",
+    "84",
+    "19"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0048",
@@ -29963,7 +31139,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "64",
+    "56",
+    "30"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0049",
@@ -29981,7 +31165,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "16",
+    "8",
+    "6"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0050",
@@ -29999,7 +31191,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "169",
+    "56",
+    "26"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0051",
@@ -30017,7 +31217,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "36",
+    "18",
+    "20"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0052",
@@ -30035,7 +31243,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "160",
+    "90",
+    "100"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0053",
@@ -30053,7 +31269,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "27",
+    "64",
+    "16"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0054",
@@ -30071,7 +31295,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "65",
+    "50",
+    "110"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0055",
@@ -30089,7 +31321,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "145",
+    "160",
+    "35"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0056",
@@ -30107,7 +31347,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "55",
+    "120",
+    "22"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0057",
@@ -30125,7 +31373,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "70",
+    "150",
+    "85"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0058",
@@ -30143,7 +31399,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "30",
+    "64"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0059",
@@ -30161,7 +31425,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "130",
+    "25",
+    "150"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0060",
@@ -30179,7 +31451,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "68",
+    "125",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0061",
@@ -30199,7 +31479,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "2",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0062",
@@ -30219,7 +31507,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "8",
+    "7"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0063",
@@ -30239,7 +31535,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "7",
+    "9"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0064",
@@ -30259,7 +31563,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "8",
+    "9"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0065",
@@ -30280,7 +31592,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مسدس",
+    "مربع",
+    "مثمن"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0066",
@@ -30299,7 +31619,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مسبع",
+    "مسدس",
+    "مخمس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0067",
@@ -30318,7 +31646,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "180",
+    "45",
+    "100"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0068",
@@ -30336,7 +31672,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "360",
+    "90",
+    "270"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0069",
@@ -30354,7 +31698,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "90",
+    "360",
+    "270"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0070",
@@ -30374,7 +31726,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "8",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0071",
@@ -30393,7 +31753,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "6",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0072",
@@ -30413,7 +31781,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "12",
+    "4"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0073",
@@ -30432,7 +31808,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مستطيل",
+    "معين",
+    "متوازي أضلاع"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0074",
@@ -30451,7 +31835,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مثمن",
+    "مسدس",
+    "نصف دائرة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0075",
@@ -30471,7 +31863,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "5",
+    "8"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0076",
@@ -30489,7 +31889,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "75",
+    "60",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0077",
@@ -30507,7 +31915,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "11",
+    "5",
+    "18"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0078",
@@ -30525,7 +31941,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "35",
+    "42",
+    "60"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0079",
@@ -30543,7 +31967,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "80",
+    "20",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0080",
@@ -30561,7 +31993,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "53",
+    "96",
+    "24"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0081",
@@ -30579,7 +32019,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "125",
+    "40",
+    "136"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0082",
@@ -30597,7 +32045,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "17",
+    "48"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0083",
@@ -30615,7 +32071,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "10",
+    "54"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0084",
@@ -30633,7 +32097,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "216",
+    "10",
+    "12"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0085",
@@ -30651,7 +32123,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "32",
+    "10"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0086",
@@ -30669,7 +32149,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "50",
+    "240",
+    "205"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0087",
@@ -30687,7 +32175,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "36",
+    "24"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0088",
@@ -30705,7 +32201,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "51",
+    "90",
+    "22"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0089",
@@ -30723,7 +32227,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "75",
+    "12",
+    "30"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0090",
@@ -30741,7 +32253,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "10",
+    "60"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0091",
@@ -30759,7 +32279,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "130",
+    "175",
+    "62"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0092",
@@ -30777,7 +32305,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "170",
+    "75",
+    "155"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0093",
@@ -30795,7 +32331,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "55",
+    "25"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0094",
@@ -30813,7 +32357,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "120",
+    "75",
+    "20"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0095",
@@ -30831,7 +32383,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "16",
+    "10",
+    "72"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0096",
@@ -30849,7 +32409,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "76",
+    "12",
+    "8"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0097",
@@ -30867,7 +32435,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "144",
+    "125",
+    "60"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0098",
@@ -30885,7 +32461,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "21",
+    "32"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0099",
@@ -30903,7 +32487,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "155",
+    "50",
+    "300"
+   ],
+   "en": []
+  }
  },
  {
   "id": "MSR-0100",
@@ -30921,7 +32513,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "36",
+    "9"
+   ],
+   "en": []
+  }
  },
  {
   "id": "QUR-0001",
