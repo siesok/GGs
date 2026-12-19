@@ -274,7 +274,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .tile.due{animation:whlglow 1.4s infinite}
 @keyframes whlglow{50%{box-shadow:0 0 22px #facc15}}
 .pill.shp{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:800;animation:shp 2s infinite}
-.peekb{margin-top:10px;width:100%;background:#0ea5e9;color:#fff}.qcand.neg{color:#ff8a8a}.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.qopt{padding:14px 8px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;transition:transform .12s,background .2s}.qopt:active{transform:scale(.96)}.qopt.sel{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}.qopt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.qopt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.qopt.gone{opacity:.25;text-decoration:line-through;pointer-events:none}.qopt:disabled{cursor:default}.qcand{grid-column:1/-1;text-align:center;font-size:1.35rem;font-weight:900;padding:10px;border-radius:14px;background:var(--bd)}.qopts .fb{grid-column:1/-1}.qopts.tf .qopt{font-size:1.2rem;padding:18px 8px}
+.shpop{position:fixed;left:0;right:0;margin:0 auto;bottom:90px;z-index:9999;background:#111827;border:2px solid #38bdf8;border-radius:16px;padding:12px 14px;text-align:center;font-weight:800;box-shadow:0 0 24px #38bdf8;width:min(92vw,360px);animation:pop .3s}.shpop .btn{margin-top:8px;width:100%;background:#0ea5e9;color:#fff;font-size:1.1rem}.peekb{margin-top:10px;width:100%;background:#0ea5e9;color:#fff}.qcand.neg{color:#ff8a8a}.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.qopt{padding:14px 8px;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;transition:transform .12s,background .2s}.qopt:active{transform:scale(.96)}.qopt.sel{border-color:var(--ac);box-shadow:0 0 0 3px var(--glow)}.qopt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.qopt.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.qopt.gone{opacity:.25;text-decoration:line-through;pointer-events:none}.qopt:disabled{cursor:default}.qcand{grid-column:1/-1;text-align:center;font-size:1.35rem;font-weight:900;padding:10px;border-radius:14px;background:var(--bd)}.qopts .fb{grid-column:1/-1}.qopts.tf .qopt{font-size:1.2rem;padding:18px 8px}
 .pill.tmr{background:#ef4444;color:#fff;font-weight:800}.pill.tmb{background:#3b82f6;color:#fff;font-weight:800}
 .warfx{position:fixed;inset:0;z-index:9999;pointer-events:none;display:flex;flex-direction:column;overflow:hidden}
 .warfx .wr,.warfx .wb{flex:0 0 50%;transition:flex-basis .3s ease-in-out;display:flex;align-items:center;justify-content:center;font-size:58px}
@@ -656,6 +656,9 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 هاي البطاقة بتستخدمها خلال السؤال: بيطلعلك زر «غششني» على السؤال|Use this card during the question: a «Peek» button appears on the question
 شوف الإجابة|see the answer
 استنى لحد ما يبين السؤال|Wait until the question appears
+هاجمك بـ|attacked you with 
+صدّ الهجمة|Block the attack
+صدّيت الهجمة! رجعتلك نقاطك|Attack blocked! Your points are back
 بكفيكم نص|Half Time
 وقت السؤال القادم يصير النص لكل اللاعبين ما عداك.|The next question's time is halved for everyone but you.
 مكافأة|Bonus
@@ -948,7 +951,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=23;
+const APPV=24;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2132,16 +2135,31 @@ function resolveCards(g){
   return {fx,upd,rested,specQ};
 }
 const POINTC=new Set(['steal','gift','grab','quake','match','split','zero','shield','phil','swap','trap','more','drain','carry']);
+function shHits(g){const o={};Object.entries(g.hit||{}).forEach(([v,a])=>{(Array.isArray(a)?a:Object.values(a||{})).forEach(h=>{if(h&&typeof h.t==='number')(o[v]=o[v]||[]).push(h)})});Object.entries(g.rh||{}).forEach(([v,h])=>{if(h&&typeof h.t==='number')(o[v]=o[v]||[]).push(h)});return o}
+function shieldWatch(){
+  const g=R.game,mc=R.myCard,pop=document.getElementById('shpop');
+  const key=g?g.gid+'_'+g.qi:'',hs=(g&&g.phase==='result'&&mc&&mc.c==='shield'&&!mc.u&&R.shUsed!==key)?((shHits(g)[UID])||[]).filter(h=>sNow()<h.t+5000):[];
+  if(!hs.length){if(pop)pop.remove();return}
+  const h=hs.sort((a,b)=>b.t-a.t)[0],left=Math.max(1,Math.ceil((h.t+5000-sNow())/1000));
+  if(pop){const c=pop.querySelector('.shc');if(c)c.textContent=left;return}
+  const nmA=(R.players&&R.players[h.a]&&R.players[h.a].name)||tr('لاعب'),cn=(CARDS[h.k]&&CARDS[h.k].n)||h.k;
+  const d=el('div','shpop');d.id='shpop';d.append(el('div',null,'⚠️ '+nmA+' '+tr('هاجمك بـ')+'«'+tr(cn)+'»!'));
+  const b=el('button','btn','🛡️ '+tr('صدّ الهجمة')+' ');b.type='button';b.append(el('span','shc',String(left)));
+  b.onclick=async()=>{b.disabled=true;try{await set(rr('act/'+key+'/'+UID),{c:'shield',t:serverTimestamp(),r:1});R.shUsed=key;d.remove();boom('shield');toast('🛡️ '+tr('صدّيت الهجمة! رجعتلك نقاطك'))}catch(e){console.error(e);d.remove();R.shUsed=key;toast('تعذّر تفعيل البطاقة ['+((e&&e.code)||'خطأ')+']')}};
+  d.append(b);document.body.append(d);sfx('card');try{navigator.vibrate&&navigator.vibrate([80,40,80])}catch(e){}
+}
+setInterval(()=>{try{shieldWatch()}catch(e){}},300);
 function applyNow(){
   const g=R.game;if(!isHost()||!g||g.phase!=='result'||typeof g.resAt!=='number')return;
   const key=g.gid+'_'+g.qi;if(R.actKey!==key)return;R.appl=R.appl||{};
   const cd=R.cardsData||{},cd2=R.cd2||{},P=part();
   const L=[...Object.entries(R.acts||{}).map(([u,a])=>[u,a,1]),...Object.entries(R.acts2||{}).map(([u,a])=>[u,a,2])].filter(([u,a,sl])=>{const c=sl===1?cd[u]:cd2[u];return a&&POINTC.has(a.c)&&typeof a.t==='number'&&P.includes(u)&&c&&c.c===a.c&&!c.u&&!R.appl[key+sl+u]&&!(TARGETED.has(a.c)&&!a.tg)}).sort((x,y)=>x[1].t-y[1].t);
+  {const rm={};Object.entries(R.acts||{}).forEach(([u,a])=>{if(a&&a.c==='rest'&&typeof a.tg==='string'&&a.tg!==u&&P.includes(a.tg)&&P.includes(u)&&foe(g,a.tg,u)&&cd[u]&&cd[u].c==='rest'&&!cd[u].u&&!R.appl[key+'R'+u]){R.appl[key+'R'+u]=1;rm['game/rh/'+a.tg]={a:u,k:'rest',t:sNow()}}});if(Object.keys(rm).length)update(rr(),rm).catch(e=>console.error(e))}
   if(!L.length)return;
   const sc={};P.forEach(u=>sc[u]=(R.players[u]&&R.players[u].score)||0);const init=Object.assign({},sc);
   const upd={},sh=Object.assign({},g.sh||{}),hit=JSON.parse(JSON.stringify(g.hit||{})),ev=[],done=[];
   const nm=u=>(R.players[u]&&R.players[u].name)||'لاعب',shd=x=>(sh[x]||-1)>=g.qi+1,late3=g.qi+1>=g.qs.length-3,pos=x=>Math.max(0,sc[x]||0);
-  const addHit=(v,k,by,n)=>{if(n>0)(hit[v]=hit[v]||[]).push({k:k,a:by,n:n})};
+  const addHit=(v,k,by,n)=>{if(n>0)(hit[v]=hit[v]||[]).push({k:k,a:by,n:n,t:sNow()})};
   const trap=JSON.parse(JSON.stringify(g.trap||{})),drn=JSON.parse(JSON.stringify(g.drn||{})),qsN=g.qs.slice();let xq=g.xq?JSON.parse(JSON.stringify(g.xq)):null,drnCh=false;
   const trapd=(x,att)=>{const T=trap[x];if(!T||T.q<g.qi+1||x===att)return false;const n=Math.min(T.n,pos(att));sc[att]-=n;sc[x]+=n;tpd=true;ev.push({id:'trapd',a:att,v:x,an:nm(att),vn:nm(x),n:n});return true};
   let tpd=false,nCard=0;
@@ -2150,7 +2168,7 @@ function applyNow(){
     if(sl===2&&g.kind==='playoff')return;
     const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true;R.appl[key+sl+u]=1;done.push(key+sl+u)};
     const c=a.c,t=a.tg;
-    if(c==='shield'){sh[u]=g.qi+3;upd['game/sh/'+u]=g.qi+3;let back=0;(hit[u]||[]).forEach(h=>{back+=h.n;sc[u]+=h.n;if(h.k!=='quake'&&sc[h.a]!==undefined)sc[h.a]-=h.n});delete hit[u];use();ev.push({id:'shield',u:u,by:nm(u),n:back});return}
+    if(c==='shield'){const sv=a.r?Math.max(sh[u]||-1,g.qi+1):g.qi+3;sh[u]=sv;upd['game/sh/'+u]=sv;if(drn[u]){const k2=drn[u].filter(d=>d.q!==g.qi);if(k2.length!==drn[u].length){drn[u]=k2;drnCh=true}}let back=0;(hit[u]||[]).forEach(h=>{back+=h.n;sc[u]+=h.n;if(h.k!=='quake'&&sc[h.a]!==undefined)sc[h.a]-=h.n});delete hit[u];use();ev.push({id:'shield',u:u,by:nm(u),n:back});return}
     if(c==='steal'){if(!P.includes(t)||t===u){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}if(trapd(t,u)){use();return}const n=Math.min(100,pos(t));sc[t]-=n;sc[u]+=n;addHit(t,'steal',u,n);use();ev.push({id:'steal',by:nm(u)});return}
     if(c==='gift'){if(!P.includes(t)||t===u){use();return}const n=Math.min([100,150,200][lv-1],pos(u));sc[u]-=n;sc[t]+=n;use();ev.push({id:'gift',by:nm(u),to:nm(t)});return}
     if(c==='grab'){const n=[25,35,50][lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(trapd(x,u))return;const k=Math.min(n,pos(x));sc[x]-=k;sc[u]+=k;addHit(x,'grab',u,k)});use();ev.push({id:'grab',by:nm(u)});return}
@@ -2164,7 +2182,7 @@ function applyNow(){
       const d=sc[x]-sc[y];sc[x]-=d;sc[y]+=d;if(d>0)addHit(x,'swap',y,d);else if(d<0)addHit(y,'swap',x,-d);use();ev.push({id:'swap',by:nm(u),fr:nm(x),to:nm(y)});return}
     if(c==='trap'){trap[u]={q:g.qi+3,n:[100,150,200][lv-1]};upd['game/trap/'+u]=trap[u];use();return}
     if(c==='drain'){if(!P.includes(t)||t===u||!foe(g,t,u)){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}if(trapd(t,u)){use();return}
-      (drn[t]=drn[t]||[]).push({a:u,c:100});drnCh=true;use();ev.push({id:'drain',by:nm(u),to:nm(t)});return}
+      (drn[t]=drn[t]||[]).push({a:u,c:100,q:g.qi});(hit[t]=hit[t]||[]).push({k:'drain',a:u,n:0,t:sNow()});drnCh=true;use();ev.push({id:'drain',by:nm(u),to:nm(t)});return}
     if(c==='more'){if(g.elim)return;for(let i=0;i<2;i++){const nq=freshQ(Object.assign({},g,{qs:qsN}));if(nq){upd['game/qs/'+qsN.length]=nq;upd['qmem/'+qk(nq.q,nq.i)]=true;qsN.push(nq)}}
       xq=xq||{s:g.qs.length,m:{}};xq.m[u]=[0,5,10][lv-1];upd['game/xq']=xq;use();ev.push({id:'more',by:nm(u)});return}
     if(c==='carry'){if(g.elim||g.war)return;upd['game/carry/'+u]=lv;use();ev.push({id:'carry',by:nm(u)});return}
@@ -2223,6 +2241,7 @@ function supervise(){
     if(isQuick()&&act.length&&c&&c.qk===g.gid+'_'+g.qi){const wr=new Set(Object.entries(c.gs).filter(([id])=>R.vd[id]===false).map(([,v])=>v.u));if(act.every(u=>(R.sv&&R.sv[u])||wr.has(u))){endQ();return}}if(c&&c.qk===g.gid+'_'+g.qi)Object.entries(c.gs).forEach(([id,v])=>{if(R.vd[id]===undefined)judge(id,v,g,c.q,c.qk,P)});
   }else if(typeof g.resAt==='number'){
     applyNow();const now=sNow();if(now-brk(g)<7000)return;if(typeof g.rx==='number'&&now<g.rx+600)return;
+    {const cdd=R.cardsData||{},hs=shHits(g);if(Object.keys(hs).some(v=>cdd[v]&&cdd[v].c==='shield'&&!cdd[v].u&&hs[v].some(h=>now<h.t+5600)))return}
     if([...Object.values(R.acts||{}),...Object.values(R.acts2||{})].some(a=>a&&TARGETED.has(a.c)&&!a.tg&&typeof a.t==='number'&&now<a.t+(TWO.has(a.c)?8600:5600)))return;
     nextQ();
   }
@@ -2444,7 +2463,7 @@ async function nextQ(){
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
     if(dud&&g.fx)['dbl','bon'].forEach(k=>{if(g.fx[k])r.fx[k]=Object.assign({},g.fx[k],r.fx[k]||{})});
-    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/cev':null,'game/sev':null,'game/rx':null,'game/rested':r.rested.length?r.rested:null},r.upd);
+    const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/rh':null,'game/cev':null,'game/sev':null,'game/rx':null,'game/rested':r.rested.length?r.rested:null},r.upd);
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
     if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qk(nq.q,nq.i)]=true}
