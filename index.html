@@ -752,7 +752,7 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 إنت بالخطر! ركّز 🔥|You are in danger! Focus 🔥
 المهددون: |At risk: 
 ⚔️ حرب|⚔️ War
-فريقان أحمر وأزرق. بكل سؤال الفريق اللي مجموع نقاط لاعبيه أعلى بياخد نقطة، والفريق الأكثر نقاطاً بيفوز.|Two teams, red and blue. Each question the team with the higher total points scores a point, and the team with the most points wins.
+فريقان أحمر وأزرق. بكل سؤال الفريق اللي معدّل نقاط لاعبيه أعلى بياخد نقطة (المعدّل = مجموع نقاط الفريق ÷ عدد لاعبيه)، وإذا تساوى المعدّل بياخدها الأسرع بمعدّل وقت الإجابة. الفريق الأكثر نقاطاً بيفوز.|Two teams, red and blue. Each question the team with the higher average points per player scores a point (average = team points ÷ team size); if the averages tie, the faster team by average answer time takes it. The team with the most points wins.
 ⚔️ اختر فريقك|⚔️ Choose your team
 الأحمر|Red
 الأزرق|Blue
@@ -763,6 +763,10 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 نقاط الفرق: |Team points: 
 هو الفائز!|wins!
 مجموع النقاط: |Total points: 
+ث|s
+معدّل النقاط للاعب: |Average points per player: 
+معدّل النقاط للاعب بهالسؤال|Average points per player this question
+تعادل بالمعدّل، وكسبها الأسرع: معدّل الوقت |Averages tied, the faster team took it: average time 
 `.split('\n').map(l=>{const i=l.lastIndexOf('|');return [l.slice(0,i).replace(/§NL§/g,'\n'),l.slice(i+1).replace(/§NL§/g,'\n')]}).sort((a,b)=>b[0].length-a[0].length);
 function tr(s){if(LANG!=='en'||typeof s!=='string')return s;for(const [a,e] of DICT){if(s.includes(a))s=s.split(a).join(e)}return s}
 let PREFS={th:'auto',lg:'ar',inv:false,fun:true};
@@ -890,7 +894,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=16;
+const APPV=17;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2293,9 +2297,10 @@ async function endQ(){
     const isDud=(o.length===0&&(g.duds||0)<4);
     upd['game/dud']=isDud?true:null;
     if(g.war&&!isDud){
-      let sr=0,sb=0;Object.entries(last).forEach(([u,p])=>{const t=g.war.tm[u];if(t==='r')sr+=p;else if(t==='b')sb+=p});
-      const w=sr>sb?'r':sb>sr?'b':'';
-      upd['game/war/q']={r:sr,b:sb,w};if(w)upd['game/war/'+w]=((g.war[w])||0)+1;
+      const W=g.war,full=(g.secs||20)*1000,tav=t=>{const m=Object.keys(W.tm).filter(u=>W.tm[u]===t&&R.players[u]&&R.players[u].on!==false);if(!m.length)return [0,full];let p=0,ms=0;m.forEach(u=>{p+=last[u]||0;ms+=typeof sol[u]==='number'?Math.min(full,Math.max(0,sol[u]-showAtFor(g,u))):full});return [Math.round(p/m.length),Math.round(ms/m.length)]};
+      const [ar,tr_]=tav('r'),[ab,tb]=tav('b'),w=ar>ab?'r':ab>ar?'b':tr_<tb?'r':tb<tr_?'b':'';
+      upd['game/war/q']={r:ar,b:ab,tr:tr_,tb,w,sp:(w&&ar===ab)?1:null};if(w)upd['game/war/'+w]=((W[w])||0)+1;
+      upd['game/war/ts']={r:((W.ts&&W.ts.r)||0)+tr_,b:((W.ts&&W.ts.b)||0)+tb};
     }else if(g.war)upd['game/war/q']=null;
     if(g.elim){
       const E=g.elim,gp=Object.assign({},E.gp||{});
@@ -2395,7 +2400,8 @@ function drawResult(){
   }
   if(g.war){
     const q=g.war.q,wc=el('div','card msg '+(q&&q.w&&q.w===teamOf(g,UID)?'up':q&&q.w?'down':'same'));
-    if(q)wc.append(el('div','mt','⚔️ '+TEAM.r[0]+' '+q.r+'  —  '+q.b+' '+TEAM.b[0]),el('div','mt',q.w?(TEAM[q.w][0]+' '+tr('الفريق')+' '+tr(TEAM[q.w][1])+' '+tr('كسب نقطة!')):tr('تعادل بين الفريقين')));
+    if(q){wc.append(el('div','mu c',tr('معدّل النقاط للاعب بهالسؤال')),el('div','mt','⚔️ '+TEAM.r[0]+' '+q.r+'  —  '+q.b+' '+TEAM.b[0]),el('div','mt',q.w?(TEAM[q.w][0]+' '+tr('الفريق')+' '+tr(TEAM[q.w][1])+' '+tr('كسب نقطة!')):tr('تعادل بين الفريقين')));
+      if(q.sp)wc.append(el('div','mu c','⏱️ '+tr('تعادل بالمعدّل، وكسبها الأسرع: معدّل الوقت ')+TEAM.r[0]+' '+(q.tr/1000).toFixed(1)+tr('ث')+' · '+TEAM.b[0]+' '+(q.tb/1000).toFixed(1)+tr('ث')))}
     wc.append(el('div','mu c',tr('نقاط الفرق: ')+TEAM.r[0]+' '+(g.war.r||0)+' · '+TEAM.b[0]+' '+(g.war.b||0)));items.push(wc);
     if(q&&q.w&&q.w===teamOf(g,UID)){setTimeout(()=>{confetti(20);sfx('ping')},200)}
   }
@@ -2478,10 +2484,11 @@ function drawFinal(){
     items.push(el('h1',null,'🏅 المتأهلون للنهائي'),el('p','c',q2.map(x=>x[1].name).join(' و ')),boardRows(false));
     items.push(host?btn('ابدأ النهائي ▶️',()=>launch({part:q2.map(x=>x[0]),kind:'playoff',stage:2,n:5})):el('p','mu c','بانتظار المضيف لبدء النهائي…'));
   }else if(g.war){
-    const W=g.war;let sr=0,sb=0;ps.forEach(([u,p])=>{const t=teamOf(g,u);if(t==='r')sr+=p.score||0;else if(t==='b')sb+=p.score||0});
-    const wt=(W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':'';
+    const W=g.war;let sr=0,sb=0,nr=0,nb=0;ps.forEach(([u,p])=>{const t=teamOf(g,u);if(t==='r'){sr+=p.score||0;nr++}else if(t==='b'){sb+=p.score||0;nb++}});
+    sr=nr?Math.round(sr/nr):0;sb=nb?Math.round(sb/nb):0;const tr_=(W.ts&&W.ts.r)||0,tb=(W.ts&&W.ts.b)||0;
+    const wt=(W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':tr_&&tb&&tr_<tb?'r':tr_&&tb&&tb<tr_?'b':'';
     const w=el('div','win');w.append(el('span',null,'🏆'),document.createTextNode(wt?(tr('الفريق ')+tr(TEAM[wt][1])+' '+TEAM[wt][0]+' '+tr('هو الفائز!')):tr('تعادل بين الفريقين')));
-    const sc=el('div','card c');sc.append(el('h2',null,TEAM.r[0]+' '+(W.r||0)+'  —  '+(W.b||0)+' '+TEAM.b[0]),el('div','mu',tr('مجموع النقاط: ')+TEAM.r[0]+' '+sr+' · '+TEAM.b[0]+' '+sb));
+    const sc=el('div','card c');sc.append(el('h2',null,TEAM.r[0]+' '+(W.r||0)+'  —  '+(W.b||0)+' '+TEAM.b[0]),el('div','mu',tr('معدّل النقاط للاعب: ')+TEAM.r[0]+' '+sr+' · '+TEAM.b[0]+' '+sb));
     items.push(w,sc,boardRows(false));if(wt&&wt===teamOf(g,UID)){sfx('win');confetti(90)}else sfx('lose');
     if(host){const o=el('div','card opts');o.append(el('h2',null,'ماذا تريد الآن؟'),btn('🔁 إعادة بنفس الفئات',()=>launch({})),btn('🎲 إعادة بفئات جديدة',()=>{R.regame=true;ROOM={name:R.meta.name};setup()}));items.push(o)}else items.push(el('p','mu c','بانتظار قرار المضيف…'));
   }else{
