@@ -166,7 +166,7 @@ function dashboard(u){
     try{await set(ref(db,'config/cards'),{mode:cmode.checked?'manual':'auto',list:ids.join(',')});L_('بطاقات اليوم: '+(cmode.checked?ids.join(','):'عشوائي'));cst.style.color='var(--ok)';cst.textContent='تم الحفظ ✓ (يطبَّق على الغرف الجديدة)'}catch(e){cst.style.color='var(--bad)';cst.textContent='تعذّر الحفظ: '+(e.code||e.message)}});
   cbox.append(el('h2',null,'🃏 بطاقات الأساسية اليوم'),el('p','mu','بالوضع العشوائي تظهر 4 بطاقات من العشر كل يوم (بتوقيت الأردن) بنفس الاختيار لكل اللاعبين. وبالوضع اليدوي تختار 1 إلى 4.'),csw,...cks.map(x=>x[0]),csave,cst);
   get(ref(db,'config/cards')).then(x=>{const v=x.val();if(v){cmode.checked=v.mode==='manual';const l=String(v.list||'').split(',');cks.forEach(([_,c])=>c.checked=l.includes(c.dataset.id))}}).catch(()=>{});
-  const FLG=[['guest','👤 السماح بالدخول كضيف'],['chat','💬 دردشة اللوبي'],['store','🛒 المتجر'],['elim','💥 نمط الاستبعاد'],['war','⚔️ نمط الحرب'],['special','🃏 البطاقات الخاصة'],['msgs','🗨️ باقات الرسائل'],['vet','🏅 أفضلية المخضرم']];
+  const FLG=[['guest','👤 السماح بالدخول كضيف'],['chat','💬 دردشة اللوبي'],['store','🛒 المتجر'],['elim','💥 نمط الاستبعاد'],['war','⚔️ نمط الحرب'],['quick','⚡ نمط ع السريع'],['special','🃏 البطاقات الخاصة'],['msgs','🗨️ باقات الرسائل'],['vet','🏅 أفضلية المخضرم']];
   const fbox=el('div','card'),fst=el('div','status'),fin={},cm=el('input');
   cm.type='number';cm.min=0;cm.max=10;cm.step=0.1;cm.value=1;
   fbox.append(el('h2',null,'🎛️ مفاتيح التطبيق'),el('p','mu','إيقاف أي ميزة بيطبَّق عند فتح اللاعبين التطبيق من جديد. الدخول كضيف: لما توقفه، الضيف بيرجع لشاشة التسجيل مع تنبيه، وزر الضيف بيختفي عنده 24 ساعة.'));
