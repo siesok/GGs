@@ -37736,7 +37736,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفولت",
+    "الأوم",
+    "الواط"
+   ],
+   "en": [
+    "volt",
+    "ohm",
+    "watt"
+   ]
+  }
  },
  {
   "id": "ELC-0002",
@@ -37758,7 +37770,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمبير",
+    "الأوم",
+    "الواط"
+   ],
+   "en": [
+    "ampere",
+    "ohm",
+    "watt"
+   ]
+  }
  },
  {
   "id": "ELC-0003",
@@ -37779,7 +37803,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفولت",
+    "الأمبير",
+    "الفاراد"
+   ],
+   "en": [
+    "volt",
+    "ampere",
+    "farad"
+   ]
+  }
  },
  {
   "id": "ELC-0004",
@@ -37801,7 +37837,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجول",
+    "الفولت",
+    "الأمبير"
+   ],
+   "en": [
+    "joule",
+    "volt",
+    "ampere"
+   ]
+  }
  },
  {
   "id": "ELC-0005",
@@ -37824,7 +37872,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفولتميتر",
+    "الأوميتر",
+    "الواطميتر"
+   ],
+   "en": [
+    "voltmeter",
+    "ohmmeter",
+    "wattmeter"
+   ]
+  }
  },
  {
   "id": "ELC-0006",
@@ -37845,7 +37905,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأميتر",
+    "الأوميتر",
+    "الجلفانومتر"
+   ],
+   "en": [
+    "ammeter",
+    "ohmmeter",
+    "galvanometer"
+   ]
+  }
  },
  {
   "id": "ELC-0007",
@@ -37866,7 +37938,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأميتر",
+    "الفولتميتر",
+    "الواطميتر"
+   ],
+   "en": [
+    "ammeter",
+    "voltmeter",
+    "wattmeter"
+   ]
+  }
  },
  {
   "id": "ELC-0008",
@@ -37890,7 +37974,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأوسيلوسكوب",
+    "الجلفانومتر",
+    "الواطميتر"
+   ],
+   "en": [
+    "oscilloscope",
+    "galvanometer",
+    "wattmeter"
+   ]
+  }
  },
  {
   "id": "ELC-0009",
@@ -37912,7 +38008,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العازل",
+    "شبه الموصل",
+    "المقاوم"
+   ],
+   "en": [
+    "insulator",
+    "semiconductor",
+    "resistor"
+   ]
+  }
  },
  {
   "id": "ELC-0010",
@@ -37934,7 +38042,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموصل",
+    "شبه الموصل",
+    "المكثف"
+   ],
+   "en": [
+    "conductor",
+    "semiconductor",
+    "capacitor"
+   ]
+  }
  },
  {
   "id": "ELC-0011",
@@ -37955,7 +38075,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الألمنيوم",
+    "الحديد",
+    "الفضة"
+   ],
+   "en": [
+    "aluminum",
+    "iron",
+    "silver"
+   ]
+  }
  },
  {
   "id": "ELC-0012",
@@ -37976,7 +38108,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القدرة",
+    "الشحنة",
+    "التردد"
+   ],
+   "en": [
+    "power",
+    "charge",
+    "frequency"
+   ]
+  }
  },
  {
   "id": "ELC-0013",
@@ -37999,7 +38143,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المولد",
+    "المقوم",
+    "المكثف"
+   ],
+   "en": [
+    "generator",
+    "rectifier",
+    "capacitor"
+   ]
+  }
  },
  {
   "id": "ELC-0014",
@@ -38026,7 +38182,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المفتاح",
+    "المحول",
+    "المكثف"
+   ],
+   "en": [
+    "switch",
+    "transformer",
+    "capacitor"
+   ]
+  }
  },
  {
   "id": "ELC-0015",
@@ -38053,7 +38221,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحايد",
+    "الطور",
+    "الفاز"
+   ],
+   "en": [
+    "neutral",
+    "phase",
+    "live"
+   ]
+  }
  },
  {
   "id": "ELC-0016",
@@ -38077,7 +38257,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المولد",
+    "المحول",
+    "المقوم"
+   ],
+   "en": [
+    "generator",
+    "transformer",
+    "rectifier"
+   ]
+  }
  },
  {
   "id": "ELC-0017",
@@ -38101,7 +38293,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحرك",
+    "المحول",
+    "البطارية"
+   ],
+   "en": [
+    "motor",
+    "transformer",
+    "battery"
+   ]
+  }
  },
  {
   "id": "ELC-0018",
@@ -38123,7 +38327,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "110",
+    "380",
+    "240"
+   ],
+   "en": [
+    "110",
+    "380",
+    "240"
+   ]
+  }
  },
  {
   "id": "ELC-0019",
@@ -38145,7 +38361,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60",
+    "100",
+    "220"
+   ],
+   "en": [
+    "60",
+    "100",
+    "220"
+   ]
+  }
  },
  {
   "id": "ELC-0020",
@@ -38169,7 +38397,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المتناوب",
+    "الثلاثي الطور",
+    "النبضي"
+   ],
+   "en": [
+    "alternating",
+    "three-phase",
+    "pulsed"
+   ]
+  }
  },
  {
   "id": "ELC-0021",
@@ -38195,7 +38435,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المستمر",
+    "الساكن",
+    "النبضي"
+   ],
+   "en": [
+    "direct",
+    "static",
+    "pulsed"
+   ]
+  }
  },
  {
   "id": "ELC-0022",
@@ -38218,7 +38470,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقاومة",
+    "الملف",
+    "الدايود"
+   ],
+   "en": [
+    "resistor",
+    "inductor",
+    "diode"
+   ]
+  }
  },
  {
   "id": "ELC-0023",
@@ -38240,7 +38504,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكثف",
+    "المقاومة",
+    "الملف"
+   ],
+   "en": [
+    "capacitor",
+    "resistor",
+    "inductor"
+   ]
+  }
  },
  {
   "id": "ELC-0024",
@@ -38264,7 +38540,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفلورسنت",
+    "الهالوجين",
+    "التنجستن"
+   ],
+   "en": [
+    "fluorescent",
+    "halogen",
+    "tungsten"
+   ]
+  }
  },
  {
   "id": "ELC-0025",
@@ -38287,7 +38575,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوازي",
+    "المختلطة",
+    "النجمية"
+   ],
+   "en": [
+    "parallel",
+    "mixed",
+    "star"
+   ]
+  }
  },
  {
   "id": "ELC-0026",
@@ -38310,7 +38610,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوالي",
+    "المختلطة",
+    "المثلثية"
+   ],
+   "en": [
+    "series",
+    "mixed",
+    "delta"
+   ]
+  }
  },
  {
   "id": "ELC-0027",
@@ -38337,7 +38649,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطاريات",
+    "المولدات",
+    "التوربينات"
+   ],
+   "en": [
+    "batteries",
+    "generators",
+    "turbines"
+   ]
+  }
  },
  {
   "id": "ELC-0028",
@@ -38362,7 +38686,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الواط",
+    "الأمبير ساعة",
+    "الفولت"
+   ],
+   "en": [
+    "watt",
+    "ampere-hour",
+    "volt"
+   ]
+  }
  },
  {
   "id": "ELC-0029",
@@ -38384,7 +38720,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحديد",
+    "الرصاص",
+    "الزنك"
+   ],
+   "en": [
+    "iron",
+    "lead",
+    "zinc"
+   ]
+  }
  },
  {
   "id": "ELC-0030",
@@ -38409,7 +38757,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمل الزائد",
+    "التسرب الأرضي",
+    "انخفاض الجهد"
+   ],
+   "en": [
+    "overload",
+    "earth leakage",
+    "voltage drop"
+   ]
+  }
  },
  {
   "id": "DEN-0001",
@@ -38432,7 +38792,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "30",
+    "36"
+   ],
+   "en": [
+    "28",
+    "30",
+    "36"
+   ]
+  }
  },
  {
   "id": "DEN-0002",
@@ -38454,7 +38826,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "16",
+    "28"
+   ],
+   "en": [
+    "24",
+    "16",
+    "28"
+   ]
+  }
  },
  {
   "id": "DEN-0003",
@@ -38475,7 +38859,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العاج",
+    "اللب",
+    "الملاط"
+   ],
+   "en": [
+    "dentin",
+    "pulp",
+    "cementum"
+   ]
+  }
  },
  {
   "id": "DEN-0004",
@@ -38497,7 +38893,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المينا",
+    "اللب",
+    "الملاط"
+   ],
+   "en": [
+    "enamel",
+    "pulp",
+    "cementum"
+   ]
+  }
  },
  {
   "id": "DEN-0005",
@@ -38520,7 +38928,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العاج",
+    "المينا",
+    "الملاط"
+   ],
+   "en": [
+    "dentin",
+    "enamel",
+    "cementum"
+   ]
+  }
  },
  {
   "id": "DEN-0006",
@@ -38544,7 +38964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القواطع",
+    "الضواحك",
+    "الأضراس"
+   ],
+   "en": [
+    "incisors",
+    "premolars",
+    "molars"
+   ]
+  }
  },
  {
   "id": "DEN-0007",
@@ -38567,7 +38999,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنياب",
+    "الضواحك",
+    "الأضراس"
+   ],
+   "en": [
+    "canines",
+    "premolars",
+    "molars"
+   ]
+  }
  },
  {
   "id": "DEN-0008",
@@ -38590,7 +39034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القواطع",
+    "الأنياب",
+    "الضواحك"
+   ],
+   "en": [
+    "incisors",
+    "canines",
+    "premolars"
+   ]
+  }
  },
  {
   "id": "DEN-0009",
@@ -38613,7 +39069,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضرس الأول",
+    "الناب",
+    "الضاحك الثاني"
+   ],
+   "en": [
+    "first molar",
+    "canine",
+    "second premolar"
+   ]
+  }
  },
  {
   "id": "DEN-0010",
@@ -38639,7 +39107,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التهاب اللثة",
+    "الجير",
+    "التصبغ"
+   ],
+   "en": [
+    "gingivitis",
+    "tartar",
+    "staining"
+   ]
+  }
  },
  {
   "id": "DEN-0011",
@@ -38664,7 +39144,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحشوة",
+    "التنظيف",
+    "التبييض"
+   ],
+   "en": [
+    "filling",
+    "scaling",
+    "whitening"
+   ]
+  }
  },
  {
   "id": "DEN-0012",
@@ -38690,7 +39182,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجسر",
+    "الحشوة",
+    "الفينير"
+   ],
+   "en": [
+    "bridge",
+    "filling",
+    "veneer"
+   ]
+  }
  },
  {
   "id": "DEN-0013",
@@ -38715,7 +39219,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطقم",
+    "الجسر",
+    "الواقي الليلي"
+   ],
+   "en": [
+    "dentures",
+    "bridge",
+    "night guard"
+   ]
+  }
  },
  {
   "id": "DEN-0014",
@@ -38739,7 +39255,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكالسيوم",
+    "الحديد",
+    "الزنك"
+   ],
+   "en": [
+    "calcium",
+    "iron",
+    "zinc"
+   ]
+  }
  },
  {
   "id": "DEN-0015",
@@ -38762,7 +39290,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحنك",
+    "اللسان",
+    "الشفة"
+   ],
+   "en": [
+    "palate",
+    "tongue",
+    "lip"
+   ]
+  }
  },
  {
   "id": "DEN-0016",
@@ -38787,7 +39327,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المينا",
+    "التسوس",
+    "التصبغ"
+   ],
+   "en": [
+    "enamel",
+    "decay",
+    "stain"
+   ]
+  }
  },
  {
   "id": "DEN-0017",
@@ -38814,7 +39366,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التبييض",
+    "الحشو",
+    "التلميع فقط"
+   ],
+   "en": [
+    "whitening",
+    "filling",
+    "polishing only"
+   ]
+  }
  },
  {
   "id": "DEN-0018",
@@ -38841,7 +39405,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المضاد الحيوي",
+    "المسكن",
+    "المعقم"
+   ],
+   "en": [
+    "antibiotic",
+    "painkiller",
+    "antiseptic"
+   ]
+  }
  },
  {
   "id": "DEN-0019",
@@ -38867,7 +39443,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجسر",
+    "التاج",
+    "الطقم"
+   ],
+   "en": [
+    "bridge",
+    "crown",
+    "dentures"
+   ]
+  }
  },
  {
   "id": "DEN-0020",
@@ -38892,7 +39480,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "DEN-0021",
@@ -38916,7 +39516,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "5",
+    "10"
+   ],
+   "en": [
+    "1",
+    "5",
+    "10"
+   ]
+  }
  },
  {
   "id": "DEN-0022",
@@ -38939,7 +39551,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خيط الحرير",
+    "الخلة",
+    "السلك"
+   ],
+   "en": [
+    "silk thread",
+    "toothpick",
+    "wire"
+   ]
+  }
  },
  {
   "id": "DEN-0023",
@@ -38963,7 +39587,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "4",
+    "3"
+   ],
+   "en": [
+    "1",
+    "4",
+    "3"
+   ]
+  }
  },
  {
   "id": "DEN-0024",
@@ -38989,7 +39625,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأملغم",
+    "السيراميك",
+    "الذهب"
+   ],
+   "en": [
+    "amalgam",
+    "ceramic",
+    "gold"
+   ]
+  }
  },
  {
   "id": "DEN-0025",
@@ -39015,7 +39663,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكومبوزيت",
+    "السيراميك",
+    "الزجاج الأيوني"
+   ],
+   "en": [
+    "composite",
+    "ceramic",
+    "glass ionomer"
+   ]
+  }
  },
  {
   "id": "DEN-0026",
@@ -39042,7 +39702,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجسر",
+    "التاج",
+    "الزرعة"
+   ],
+   "en": [
+    "bridge",
+    "crown",
+    "implant"
+   ]
+  }
  },
  {
   "id": "DEN-0027",
@@ -39067,7 +39739,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرنين",
+    "التحليل",
+    "التخطيط"
+   ],
+   "en": [
+    "MRI",
+    "lab test",
+    "ECG"
+   ]
+  }
  },
  {
   "id": "DEN-0028",
@@ -39091,7 +39775,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحفار",
+    "المرآة",
+    "المسبار"
+   ],
+   "en": [
+    "drill",
+    "mirror",
+    "probe"
+   ]
+  }
  },
  {
   "id": "DEN-0029",
@@ -39117,7 +39813,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحشو",
+    "التقويم",
+    "التلبيس"
+   ],
+   "en": [
+    "filling",
+    "orthodontics",
+    "capping"
+   ]
+  }
  },
  {
   "id": "DEN-0030",
@@ -39142,7 +39850,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللبني",
+    "ضرس العقل",
+    "السن المطمور"
+   ],
+   "en": [
+    "baby tooth",
+    "wisdom tooth",
+    "impacted tooth"
+   ]
+  }
  },
  {
   "id": "NUR-0001",
@@ -39169,7 +39889,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السماعة",
+    "مقياس الحرارة",
+    "جهاز السكر"
+   ],
+   "en": [
+    "stethoscope",
+    "thermometer",
+    "glucometer"
+   ]
+  }
  },
  {
   "id": "NUR-0002",
@@ -39192,7 +39924,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز الضغط",
+    "المنظار",
+    "مقياس الحرارة"
+   ],
+   "en": [
+    "sphygmomanometer",
+    "otoscope",
+    "thermometer"
+   ]
+  }
  },
  {
   "id": "NUR-0003",
@@ -39214,7 +39958,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "36",
+    "38",
+    "35"
+   ],
+   "en": [
+    "36",
+    "38",
+    "35"
+   ]
+  }
  },
  {
   "id": "NUR-0004",
@@ -39240,7 +39996,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز الضغط",
+    "جهاز السكر",
+    "مقياس الحرارة"
+   ],
+   "en": [
+    "blood pressure monitor",
+    "glucometer",
+    "thermometer"
+   ]
+  }
  },
  {
   "id": "NUR-0005",
@@ -39267,7 +40035,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عضلية",
+    "تحت الجلد",
+    "داخل الجلد"
+   ],
+   "en": [
+    "intramuscular",
+    "subcutaneous",
+    "intradermal"
+   ]
+  }
  },
  {
   "id": "NUR-0006",
@@ -39294,7 +40074,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وريدية",
+    "تحت الجلد",
+    "داخل الجلد"
+   ],
+   "en": [
+    "intravenous",
+    "subcutaneous",
+    "intradermal"
+   ]
+  }
  },
  {
   "id": "NUR-0007",
@@ -39322,7 +40114,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محلول الجلوكوز",
+    "البلازما",
+    "محلول رينغر"
+   ],
+   "en": [
+    "glucose solution",
+    "plasma",
+    "Ringer's solution"
+   ]
+  }
  },
  {
   "id": "NUR-0008",
@@ -39348,7 +40152,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبس الكمامة",
+    "تعقيم الأسرة",
+    "التهوية"
+   ],
+   "en": [
+    "wearing masks",
+    "disinfecting beds",
+    "ventilation"
+   ]
+  }
  },
  {
   "id": "NUR-0009",
@@ -39370,7 +40186,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "30",
+    "60"
+   ],
+   "en": [
+    "10",
+    "30",
+    "60"
+   ]
+  }
  },
  {
   "id": "NUR-0010",
@@ -39394,7 +40222,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماري كوري",
+    "كلارا بارتون",
+    "ماري سيكول"
+   ],
+   "en": [
+    "Marie Curie",
+    "Clara Barton",
+    "Mary Seacole"
+   ]
+  }
  },
  {
   "id": "NUR-0011",
@@ -39420,7 +40260,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكانيولا",
+    "القطارة",
+    "الوخاز"
+   ],
+   "en": [
+    "cannula",
+    "dropper",
+    "lancet"
+   ]
+  }
  },
  {
   "id": "NUR-0012",
@@ -39446,7 +40298,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللاصق",
+    "الرباط الضاغط",
+    "القطن"
+   ],
+   "en": [
+    "plaster",
+    "elastic bandage",
+    "cotton"
+   ]
+  }
  },
  {
   "id": "NUR-0013",
@@ -39471,7 +40335,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الديتول",
+    "الكحول",
+    "الميكروكروم"
+   ],
+   "en": [
+    "Dettol",
+    "alcohol",
+    "Mercurochrome"
+   ]
+  }
  },
  {
   "id": "NUR-0014",
@@ -39493,7 +40369,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضغط",
+    "فقر الدم",
+    "الكوليسترول"
+   ],
+   "en": [
+    "hypertension",
+    "anemia",
+    "cholesterol"
+   ]
+  }
  },
  {
   "id": "NUR-0015",
@@ -39519,7 +40407,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز الضغط",
+    "مقياس الأكسجين",
+    "مقياس الحرارة"
+   ],
+   "en": [
+    "blood pressure monitor",
+    "pulse oximeter",
+    "thermometer"
+   ]
+  }
  },
  {
   "id": "NUR-0016",
@@ -39544,7 +40444,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثلج",
+    "رفع الطرف",
+    "الماء البارد"
+   ],
+   "en": [
+    "ice",
+    "elevation",
+    "cold water"
+   ]
+  }
  },
  {
   "id": "NUR-0017",
@@ -39567,7 +40479,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "aed",
+    "icu",
+    "ecg"
+   ],
+   "en": [
+    "AED",
+    "ICU",
+    "ECG"
+   ]
+  }
  },
  {
   "id": "NUR-0018",
@@ -39594,7 +40518,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز التنفس",
+    "المونيتور",
+    "جهاز تخطيط القلب"
+   ],
+   "en": [
+    "ventilator",
+    "monitor",
+    "ECG machine"
+   ]
+  }
  },
  {
   "id": "NUR-0019",
@@ -39619,7 +40555,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطوارئ",
+    "الإنعاش",
+    "الجراحة"
+   ],
+   "en": [
+    "emergency",
+    "resuscitation",
+    "surgery"
+   ]
+  }
  },
  {
   "id": "NUR-0020",
@@ -39644,7 +40592,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العناية المركزة",
+    "العيادات الخارجية",
+    "الاستقبال"
+   ],
+   "en": [
+    "intensive care",
+    "outpatient clinics",
+    "reception"
+   ]
+  }
  },
  {
   "id": "NUR-0021",
@@ -39672,7 +40632,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوصفة الطبية",
+    "التقرير الطبي",
+    "الإحالة"
+   ],
+   "en": [
+    "prescription",
+    "medical report",
+    "referral"
+   ]
+  }
  },
  {
   "id": "NUR-0022",
@@ -39696,7 +40668,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "1"
+   ],
+   "en": [
+    "4",
+    "6",
+    "1"
+   ]
+  }
  },
  {
   "id": "NUR-0023",
@@ -39723,7 +40707,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدمامل",
+    "الأكزيما",
+    "الحروق"
+   ],
+   "en": [
+    "boils",
+    "eczema",
+    "burns"
+   ]
+  }
  },
  {
   "id": "NUR-0024",
@@ -39750,7 +40746,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ab",
+    "a",
+    "b"
+   ],
+   "en": [
+    "AB",
+    "A",
+    "B"
+   ]
+  }
  },
  {
   "id": "NUR-0025",
@@ -39776,7 +40784,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "o",
+    "a",
+    "b"
+   ],
+   "en": [
+    "O",
+    "A",
+    "B"
+   ]
+  }
  },
  {
   "id": "NUR-0026",
@@ -39801,7 +40821,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البخار",
+    "الأمبو",
+    "الكمامة"
+   ],
+   "en": [
+    "nebulizer",
+    "Ambu bag",
+    "face mask"
+   ]
+  }
  },
  {
   "id": "NUR-0027",
@@ -39824,7 +40856,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصيدلي",
+    "فني المختبر",
+    "المسعف"
+   ],
+   "en": [
+    "pharmacist",
+    "lab technician",
+    "paramedic"
+   ]
+  }
  },
  {
   "id": "NUR-0028",
@@ -39852,7 +40896,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المضادات الحيوية",
+    "الفيتامينات",
+    "المسكنات"
+   ],
+   "en": [
+    "antibiotics",
+    "vitamins",
+    "painkillers"
+   ]
+  }
  },
  {
   "id": "NUR-0029",
@@ -39877,7 +40933,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "انخفاض ضغط الدم",
+    "السكري",
+    "تسارع القلب"
+   ],
+   "en": [
+    "low blood pressure",
+    "diabetes",
+    "tachycardia"
+   ]
+  }
  },
  {
   "id": "NUR-0030",
@@ -39900,7 +40968,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "6",
+    "8"
+   ],
+   "en": [
+    "3",
+    "6",
+    "8"
+   ]
+  }
  },
  {
   "id": "MET-0001",
@@ -39921,7 +41001,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العجل",
+    "الجدي",
+    "الماعز"
+   ],
+   "en": [
+    "veal",
+    "kid",
+    "goat"
+   ]
+  }
  },
  {
   "id": "MET-0002",
@@ -39944,7 +41036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمل",
+    "الجدي",
+    "الثور"
+   ],
+   "en": [
+    "lamb",
+    "kid",
+    "ox"
+   ]
+  }
  },
  {
   "id": "MET-0003",
@@ -39970,7 +41074,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضأن",
+    "الحمل",
+    "العجل"
+   ],
+   "en": [
+    "lamb",
+    "veal",
+    "venison"
+   ]
+  }
  },
  {
   "id": "MET-0004",
@@ -39995,7 +41111,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحاشي البقري",
+    "الضأن",
+    "الغزال"
+   ],
+   "en": [
+    "beef",
+    "mutton",
+    "venison"
+   ]
+  }
  },
  {
   "id": "MET-0005",
@@ -40021,7 +41149,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيرلوين",
+    "الريب آي",
+    "الكتف"
+   ],
+   "en": [
+    "sirloin",
+    "ribeye",
+    "shoulder"
+   ]
+  }
  },
  {
   "id": "MET-0006",
@@ -40046,7 +41186,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورترهاوس",
+    "ريب آي",
+    "تي آي"
+   ],
+   "en": [
+    "porterhouse",
+    "ribeye",
+    "tomahawk"
+   ]
+  }
  },
  {
   "id": "MET-0007",
@@ -40071,7 +41223,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفتة بالصينية",
+    "الشاورما",
+    "الشيش طاووق"
+   ],
+   "en": [
+    "kofta tray",
+    "shawarma",
+    "shish tawook"
+   ]
+  }
  },
  {
   "id": "MET-0008",
@@ -40101,7 +41265,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفتة",
+    "الشيش طاووق",
+    "الشاورما"
+   ],
+   "en": [
+    "kofta",
+    "shish tawook",
+    "shawarma"
+   ]
+  }
  },
  {
   "id": "MET-0009",
@@ -40126,7 +41302,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القديد",
+    "المرتديلا",
+    "السجق"
+   ],
+   "en": [
+    "jerky",
+    "mortadella",
+    "sausage"
+   ]
+  }
  },
  {
   "id": "MET-0010",
@@ -40148,7 +41336,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطحال",
+    "الكلى",
+    "القلب"
+   ],
+   "en": [
+    "spleen",
+    "kidney",
+    "heart"
+   ]
+  }
  },
  {
   "id": "MET-0011",
@@ -40174,7 +41374,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشحم",
+    "الدهن",
+    "الكرشة"
+   ],
+   "en": [
+    "suet",
+    "fat",
+    "tripe"
+   ]
+  }
  },
  {
   "id": "MET-0012",
@@ -40197,7 +41409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإوز",
+    "البط",
+    "الدجاج"
+   ],
+   "en": [
+    "goose",
+    "duck",
+    "chicken"
+   ]
+  }
  },
  {
   "id": "MET-0013",
@@ -40224,7 +41448,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبسة",
+    "المضغوط",
+    "الزربيان"
+   ],
+   "en": [
+    "kabsa",
+    "madhghout",
+    "zurbian"
+   ]
+  }
  },
  {
   "id": "MET-0014",
@@ -40252,7 +41488,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لحم العجل",
+    "لحم الضأن",
+    "لحم الماعز"
+   ],
+   "en": [
+    "veal",
+    "mutton",
+    "goat"
+   ]
+  }
  },
  {
   "id": "MET-0015",
@@ -40277,7 +41525,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الماعز",
+    "العجل",
+    "الجمل"
+   ],
+   "en": [
+    "goat",
+    "calf",
+    "camel"
+   ]
+  }
  },
  {
   "id": "MET-0016",
@@ -40303,7 +41563,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجاموس",
+    "الثور البري",
+    "الجمل"
+   ],
+   "en": [
+    "buffalo",
+    "bison",
+    "camel"
+   ]
+  }
  },
  {
   "id": "MET-0017",
@@ -40331,7 +41603,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموزات",
+    "الكستليتة",
+    "الفخذ"
+   ],
+   "en": [
+    "shanks",
+    "cutlets",
+    "leg"
+   ]
+  }
  },
  {
   "id": "MET-0018",
@@ -40359,7 +41643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقدد",
+    "المكعبات",
+    "الشرائح"
+   ],
+   "en": [
+    "jerky",
+    "cubes",
+    "slices"
+   ]
+  }
  },
  {
   "id": "MET-0019",
@@ -40388,7 +41684,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأطراف",
+    "العظام",
+    "الشحوم"
+   ],
+   "en": [
+    "extremities",
+    "bones",
+    "fat"
+   ]
+  }
  },
  {
   "id": "MET-0020",
@@ -40412,7 +41720,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفخذ",
+    "الجناح",
+    "الرقبة"
+   ],
+   "en": [
+    "thigh",
+    "wing",
+    "neck"
+   ]
+  }
  },
  {
   "id": "MET-0021",
@@ -40437,7 +41757,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نجتس",
+    "ستربس",
+    "ثايز"
+   ],
+   "en": [
+    "nuggets",
+    "strips",
+    "thighs"
+   ]
+  }
  },
  {
   "id": "MET-0022",
@@ -40463,7 +41795,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهوت دوغ",
+    "الكلوب ساندويتش",
+    "الشاورما"
+   ],
+   "en": [
+    "hot dog",
+    "club sandwich",
+    "shawarma"
+   ]
+  }
  },
  {
   "id": "MET-0023",
@@ -40491,7 +41835,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمل",
+    "الدجاج",
+    "الغزال"
+   ],
+   "en": [
+    "camel",
+    "chicken",
+    "deer"
+   ]
+  }
  },
  {
   "id": "MET-0024",
@@ -40514,7 +41870,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التراوت",
+    "التونة",
+    "الماكريل"
+   ],
+   "en": [
+    "trout",
+    "tuna",
+    "mackerel"
+   ]
+  }
  },
  {
   "id": "MET-0025",
@@ -40541,7 +41909,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكركند",
+    "السلطعون",
+    "الحبار"
+   ],
+   "en": [
+    "lobster",
+    "crab",
+    "squid"
+   ]
+  }
  },
  {
   "id": "MET-0026",
@@ -40568,7 +41948,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشيش طاووق",
+    "الدجاج البلدي",
+    "الدجاج المحمر"
+   ],
+   "en": [
+    "shish tawook",
+    "free-range chicken",
+    "roast chicken"
+   ]
+  }
  },
  {
   "id": "MET-0027",
@@ -40592,7 +41984,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإوز",
+    "الديك الرومي",
+    "الحمام"
+   ],
+   "en": [
+    "goose",
+    "turkey",
+    "pigeon"
+   ]
+  }
  },
  {
   "id": "MET-0028",
@@ -40617,7 +42021,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيرلوين",
+    "تي بون",
+    "فيليه"
+   ],
+   "en": [
+    "sirloin",
+    "T-bone",
+    "fillet"
+   ]
+  }
  },
  {
   "id": "MET-0029",
@@ -40640,7 +42056,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنغوس",
+    "كوبي",
+    "هيرفورد"
+   ],
+   "en": [
+    "Angus",
+    "Kobe",
+    "Hereford"
+   ]
+  }
  },
  {
   "id": "MET-0030",
@@ -40665,7 +42093,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللحوم البيضاء",
+    "اللحوم الحمراء",
+    "الدواجن"
+   ],
+   "en": [
+    "white meat",
+    "red meat",
+    "poultry"
+   ]
+  }
  },
  {
   "id": "CAR-0001",
@@ -88933,7 +90373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المفتاح",
+    "القابس",
+    "العداد"
+   ],
+   "en": [
+    "switch",
+    "plug",
+    "meter"
+   ]
+  }
  },
  {
   "id": "ELC-0032",
@@ -88958,7 +90410,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقبس",
+    "القاطع",
+    "المشترك"
+   ],
+   "en": [
+    "socket",
+    "breaker",
+    "power strip"
+   ]
+  }
  },
  {
   "id": "ELC-0033",
@@ -88980,7 +90444,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقبس",
+    "الفيوز",
+    "المحول"
+   ],
+   "en": [
+    "socket",
+    "fuse",
+    "adapter"
+   ]
+  }
  },
  {
   "id": "ELC-0034",
@@ -89008,7 +90484,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحول",
+    "الشاحن",
+    "القاطع"
+   ],
+   "en": [
+    "adapter",
+    "charger",
+    "breaker"
+   ]
+  }
  },
  {
   "id": "ELC-0035",
@@ -89033,7 +90521,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاطع",
+    "الطبلون",
+    "المحول"
+   ],
+   "en": [
+    "breaker",
+    "distribution board",
+    "transformer"
+   ]
+  }
  },
  {
   "id": "ELC-0036",
@@ -89056,7 +90556,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكيف",
+    "الثريا",
+    "المدفأة"
+   ],
+   "en": [
+    "air conditioner",
+    "chandelier",
+    "heater"
+   ]
+  }
  },
  {
   "id": "ELC-0037",
@@ -89080,7 +90592,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إديسون",
+    "تسلا",
+    "فاراداي"
+   ],
+   "en": [
+    "Edison",
+    "Tesla",
+    "Faraday"
+   ]
+  }
  },
  {
   "id": "ELC-0038",
@@ -89107,7 +90631,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمل الزائد",
+    "الماس الكهربائي",
+    "تذبذب الجهد"
+   ],
+   "en": [
+    "overload",
+    "short circuit",
+    "voltage flicker"
+   ]
+  }
  },
  {
   "id": "ELC-0039",
@@ -89130,7 +90666,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هوائي الإرسال",
+    "سلك الأرضي",
+    "عمود الإنارة"
+   ],
+   "en": [
+    "antenna",
+    "earth wire",
+    "lamp post"
+   ]
+  }
  },
  {
   "id": "ELC-0040",
@@ -89150,7 +90698,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موجبة",
+    "متعادلة",
+    "متغيرة"
+   ],
+   "en": [
+    "positive",
+    "neutral",
+    "variable"
+   ]
+  }
  },
  {
   "id": "ELC-0041",
@@ -89172,7 +90732,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تتجاذب",
+    "لا تتأثر",
+    "تتعادل"
+   ],
+   "en": [
+    "attract",
+    "no effect",
+    "neutralize"
+   ]
+  }
  },
  {
   "id": "ELC-0042",
@@ -89197,7 +90769,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكهرباء المتناوبة",
+    "الكهرباء المستمرة",
+    "المغناطيسية"
+   ],
+   "en": [
+    "alternating electricity",
+    "direct electricity",
+    "magnetism"
+   ]
+  }
  },
  {
   "id": "ELC-0043",
@@ -89222,7 +90806,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القابس",
+    "الكابل",
+    "الباور بانك"
+   ],
+   "en": [
+    "plug",
+    "cable",
+    "power bank"
+   ]
+  }
  },
  {
   "id": "ELC-0044",
@@ -89246,7 +90842,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطاقة الشمسية",
+    "الطاقة الحرارية",
+    "طاقة المد والجزر"
+   ],
+   "en": [
+    "solar power",
+    "thermal power",
+    "tidal power"
+   ]
+  }
  },
  {
   "id": "ELC-0045",
@@ -89271,7 +90879,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطاقة الحرارية",
+    "طاقة المد والجزر",
+    "الطاقة الحيوية"
+   ],
+   "en": [
+    "thermal power",
+    "tidal power",
+    "bioenergy"
+   ]
+  }
  },
  {
   "id": "ELC-0046",
@@ -89295,7 +90915,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحاس",
+    "الألمنيوم",
+    "الحديد"
+   ],
+   "en": [
+    "copper",
+    "aluminum",
+    "iron"
+   ]
+  }
  },
  {
   "id": "ELC-0047",
@@ -89315,7 +90947,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موصل",
+    "شبه موصل",
+    "موصل جيد"
+   ],
+   "en": [
+    "conductor",
+    "semiconductor",
+    "good conductor"
+   ]
+  }
  },
  {
   "id": "ELC-0048",
@@ -89335,7 +90979,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عازل",
+    "شبه موصل",
+    "عازل جيد"
+   ],
+   "en": [
+    "insulator",
+    "semiconductor",
+    "good insulator"
+   ]
+  }
  },
  {
   "id": "ELC-0049",
@@ -89361,7 +91017,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطارية القلمية",
+    "البطارية المربعة",
+    "بطارية الليثيوم الكبيرة"
+   ],
+   "en": [
+    "AA battery",
+    "9V battery",
+    "large lithium battery"
+   ]
+  }
  },
  {
   "id": "ELC-0050",
@@ -89387,7 +91055,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شريط اللحام",
+    "الشريط اللاصق الشفاف",
+    "شريط التفلون"
+   ],
+   "en": [
+    "solder tape",
+    "clear tape",
+    "Teflon tape"
+   ]
+  }
  },
  {
   "id": "ELC-0051",
@@ -89414,7 +91094,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المفك العادي",
+    "الملتيميتر",
+    "الكماشة"
+   ],
+   "en": [
+    "screwdriver",
+    "multimeter",
+    "pliers"
+   ]
+  }
  },
  {
   "id": "ELC-0052",
@@ -89441,7 +91133,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المفك",
+    "المطرقة",
+    "المبرد"
+   ],
+   "en": [
+    "screwdriver",
+    "hammer",
+    "file"
+   ]
+  }
  },
  {
   "id": "ELC-0053",
@@ -89463,7 +91167,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السباك",
+    "الميكانيكي",
+    "الحداد"
+   ],
+   "en": [
+    "plumber",
+    "mechanic",
+    "blacksmith"
+   ]
+  }
  },
  {
   "id": "ELC-0054",
@@ -89483,7 +91199,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محايد",
+    "أرضي",
+    "متعادل"
+   ],
+   "en": [
+    "neutral",
+    "ground",
+    "zero"
+   ]
+  }
  },
  {
   "id": "ELC-0055",
@@ -89510,7 +91238,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحرق",
+    "الماس",
+    "التسرب"
+   ],
+   "en": [
+    "burn",
+    "short circuit",
+    "leakage"
+   ]
+  }
  },
  {
   "id": "ELC-0056",
@@ -89531,7 +91271,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغناطيس الدائم",
+    "المغناطيس الطبيعي",
+    "البوصلة"
+   ],
+   "en": [
+    "permanent magnet",
+    "natural magnet",
+    "compass"
+   ]
+  }
  },
  {
   "id": "ELC-0057",
@@ -89555,7 +91307,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "9",
+    "1.2"
+   ],
+   "en": [
+    "3",
+    "9",
+    "1.2"
+   ]
+  }
  },
  {
   "id": "ELC-0058",
@@ -89578,7 +91342,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "6",
+    "9"
+   ],
+   "en": [
+    "24",
+    "6",
+    "9"
+   ]
+  }
  },
  {
   "id": "ELC-0059",
@@ -89606,7 +91382,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوابل الهاتف",
+    "الألياف الضوئية",
+    "خطوط الضغط المنخفض"
+   ],
+   "en": [
+    "phone cables",
+    "fiber optics",
+    "low voltage lines"
+   ]
+  }
  },
  {
   "id": "ELC-0060",
@@ -89634,7 +91422,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العداد",
+    "المحول",
+    "المشترك"
+   ],
+   "en": [
+    "meter",
+    "transformer",
+    "power strip"
+   ]
+  }
  },
  {
   "id": "ELC-0061",
@@ -89657,7 +91457,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الواط",
+    "الثانية",
+    "الديسيبل"
+   ],
+   "en": [
+    "watt",
+    "second",
+    "decibel"
+   ]
+  }
  },
  {
   "id": "ELC-0062",
@@ -89682,7 +91494,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المروحة",
+    "المكيف",
+    "السخان"
+   ],
+   "en": [
+    "fan",
+    "air conditioner",
+    "heater"
+   ]
+  }
  },
  {
   "id": "ELC-0063",
@@ -89705,7 +91529,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحول",
+    "المكثف",
+    "المولد"
+   ],
+   "en": [
+    "transformer",
+    "capacitor",
+    "generator"
+   ]
+  }
  },
  {
   "id": "ELC-0064",
@@ -89730,7 +91566,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمر",
+    "أزرق",
+    "أسود"
+   ],
+   "en": [
+    "red",
+    "blue",
+    "black"
+   ]
+  }
  },
  {
   "id": "ELC-0065",
@@ -89753,7 +91601,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنفرتر",
+    "منظم جهد",
+    "مشترك"
+   ],
+   "en": [
+    "inverter",
+    "voltage stabilizer",
+    "power strip"
+   ]
+  }
  },
  {
   "id": "ELC-0066",
@@ -89777,7 +91637,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاعدة",
+    "الزجاج",
+    "الغاز"
+   ],
+   "en": [
+    "base",
+    "glass",
+    "gas"
+   ]
+  }
  },
  {
   "id": "ELC-0067",
@@ -89801,7 +91673,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرصاص",
+    "النيكل",
+    "الزنك"
+   ],
+   "en": [
+    "lead",
+    "nickel",
+    "zinc"
+   ]
+  }
  },
  {
   "id": "ELC-0068",
@@ -89823,7 +91707,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيوز",
+    "المقاومة",
+    "المرحل"
+   ],
+   "en": [
+    "fuse",
+    "resistor",
+    "relay"
+   ]
+  }
  },
  {
   "id": "ELC-0069",
@@ -89846,7 +91742,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثابت",
+    "الفرشاة",
+    "الملف الثابت"
+   ],
+   "en": [
+    "stator",
+    "brush",
+    "field coil"
+   ]
+  }
  },
  {
   "id": "ELC-0070",
@@ -89868,7 +91776,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "5",
+    "100"
+   ],
+   "en": [
+    "10",
+    "5",
+    "100"
+   ]
+  }
  },
  {
   "id": "ELC-0071",
@@ -89890,7 +91810,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "10",
+    "2"
+   ],
+   "en": [
+    "20",
+    "10",
+    "2"
+   ]
+  }
  },
  {
   "id": "ELC-0072",
@@ -89912,7 +91844,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "48",
+    "4",
+    "8"
+   ],
+   "en": [
+    "48",
+    "4",
+    "8"
+   ]
+  }
  },
  {
   "id": "ELC-0073",
@@ -89933,7 +91877,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقاومة",
+    "الشحنة",
+    "الزمن"
+   ],
+   "en": [
+    "resistance",
+    "charge",
+    "time"
+   ]
+  }
  },
  {
   "id": "ELC-0074",
@@ -89955,7 +91911,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1000",
+    "0.5",
+    "1"
+   ],
+   "en": [
+    "1000",
+    "0.5",
+    "1"
+   ]
+  }
  },
  {
   "id": "ELC-0075",
@@ -89977,7 +91945,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموصلات الفائقة",
+    "المواد المغناطيسية",
+    "العوازل الحرارية"
+   ],
+   "en": [
+    "superconductors",
+    "magnetic materials",
+    "thermal insulators"
+   ]
+  }
  },
  {
   "id": "ELC-0076",
@@ -89999,7 +91979,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجرمانيوم",
+    "النحاس",
+    "الكربون"
+   ],
+   "en": [
+    "germanium",
+    "copper",
+    "carbon"
+   ]
+  }
  },
  {
   "id": "ELC-0077",
@@ -90019,7 +92011,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكثف",
+    "الدايود",
+    "الملف"
+   ],
+   "en": [
+    "capacitor",
+    "diode",
+    "inductor"
+   ]
+  }
  },
  {
   "id": "ELC-0078",
@@ -90044,7 +92048,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولوم",
+    "أوم",
+    "فولتا"
+   ],
+   "en": [
+    "Coulomb",
+    "Ohm",
+    "Volta"
+   ]
+  }
  },
  {
   "id": "ELC-0079",
@@ -90067,7 +92083,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمبير",
+    "غالفاني",
+    "ماركوني"
+   ],
+   "en": [
+    "Ampere",
+    "Galvani",
+    "Marconi"
+   ]
+  }
  },
  {
   "id": "ELC-0080",
@@ -90091,7 +92119,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماكسويل",
+    "أورستد",
+    "أمبير"
+   ],
+   "en": [
+    "Maxwell",
+    "Oersted",
+    "Ampere"
+   ]
+  }
  },
  {
   "id": "ELC-0081",
@@ -90118,7 +92158,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاطع",
+    "المحول",
+    "المقوم"
+   ],
+   "en": [
+    "circuit breaker",
+    "transformer",
+    "rectifier"
+   ]
+  }
  },
  {
   "id": "ELC-0082",
@@ -90141,7 +92193,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المقوم",
+    "المحول",
+    "منظم الشحن"
+   ],
+   "en": [
+    "rectifier",
+    "transformer",
+    "charge controller"
+   ]
+  }
  },
  {
   "id": "ELC-0083",
@@ -90163,7 +92227,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمبير",
+    "الفولت",
+    "الجول"
+   ],
+   "en": [
+    "ampere",
+    "volt",
+    "joule"
+   ]
+  }
  },
  {
   "id": "ELC-0084",
@@ -90185,7 +92261,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدوار",
+    "الفرش",
+    "عمود الإدارة"
+   ],
+   "en": [
+    "rotor",
+    "brushes",
+    "shaft"
+   ]
+  }
  },
  {
   "id": "ELC-0085",
@@ -90212,7 +92300,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قانون أوم",
+    "قانون فاراداي",
+    "قانون لنز"
+   ],
+   "en": [
+    "Ohm's law",
+    "Faraday's law",
+    "Lenz's law"
+   ]
+  }
  },
  {
   "id": "ELC-0086",
@@ -90241,7 +92341,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قاطع الحمل الزائد",
+    "الفيوز",
+    "قاطع الصواعق"
+   ],
+   "en": [
+    "overload breaker",
+    "fuse",
+    "surge protector"
+   ]
+  }
  },
  {
   "id": "ELC-0087",
@@ -90263,7 +92375,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "300",
+    "10",
+    "100"
+   ],
+   "en": [
+    "300",
+    "10",
+    "100"
+   ]
+  }
  },
  {
   "id": "ELC-0088",
@@ -90285,7 +92409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهنري",
+    "الأوم",
+    "الكولوم"
+   ],
+   "en": [
+    "henry",
+    "ohm",
+    "coulomb"
+   ]
+  }
  },
  {
   "id": "ELC-0089",
@@ -90306,7 +92442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفاراد",
+    "التسلا",
+    "الويبر"
+   ],
+   "en": [
+    "farad",
+    "tesla",
+    "weber"
+   ]
+  }
  },
  {
   "id": "ELC-0090",
@@ -90327,7 +92475,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الويبر",
+    "الهنري",
+    "الغاوس"
+   ],
+   "en": [
+    "weber",
+    "henry",
+    "gauss"
+   ]
+  }
  },
  {
   "id": "ELC-0091",
@@ -90350,7 +92510,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكثف",
+    "المقاومة",
+    "الترانزستور"
+   ],
+   "en": [
+    "capacitor",
+    "resistor",
+    "transistor"
+   ]
+  }
  },
  {
   "id": "ELC-0092",
@@ -90370,7 +92542,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "90",
+    "180",
+    "60"
+   ],
+   "en": [
+    "90",
+    "180",
+    "60"
+   ]
+  }
  },
  {
   "id": "ELC-0093",
@@ -90392,7 +92576,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "460",
+    "230",
+    "690"
+   ],
+   "en": [
+    "460",
+    "230",
+    "690"
+   ]
+  }
  },
  {
   "id": "ELC-0094",
@@ -90418,7 +92614,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "معامل الحمل",
+    "الكفاءة",
+    "معامل الطلب"
+   ],
+   "en": [
+    "load factor",
+    "efficiency",
+    "demand factor"
+   ]
+  }
  },
  {
   "id": "ELC-0095",
@@ -90444,7 +92652,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الواط",
+    "الفار",
+    "الجول"
+   ],
+   "en": [
+    "watt",
+    "VAR",
+    "joule"
+   ]
+  }
  },
  {
   "id": "ELC-0096",
@@ -90469,7 +92689,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محرك التيار المستمر",
+    "المحرك الخطوي",
+    "المحرك المتزامن"
+   ],
+   "en": [
+    "DC motor",
+    "stepper motor",
+    "synchronous motor"
+   ]
+  }
  },
  {
   "id": "ELC-0097",
@@ -90491,7 +92723,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوصيلية الحرارية",
+    "المغناطيسية",
+    "التأين"
+   ],
+   "en": [
+    "thermal conductivity",
+    "magnetism",
+    "ionization"
+   ]
+  }
  },
  {
   "id": "ELC-0098",
@@ -90518,7 +92762,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بالوزن",
+    "بالطول",
+    "بالحرارة"
+   ],
+   "en": [
+    "by weight",
+    "by length",
+    "by temperature"
+   ]
+  }
  },
  {
   "id": "ELC-0099",
@@ -90542,7 +92798,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكبر",
+    "المذبذب",
+    "الإنفرتر"
+   ],
+   "en": [
+    "amplifier",
+    "oscillator",
+    "inverter"
+   ]
+  }
  },
  {
   "id": "ELC-0100",
@@ -90566,7 +92834,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قنطرة ماكسويل",
+    "دائرة كيرشوف",
+    "قنطرة نيوتن"
+   ],
+   "en": [
+    "Maxwell bridge",
+    "Kirchhoff circuit",
+    "Newton bridge"
+   ]
+  }
  },
  {
   "id": "DEN-0031",
@@ -90589,7 +92869,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخيط",
+    "الخلة",
+    "المشط"
+   ],
+   "en": [
+    "floss",
+    "toothpick",
+    "comb"
+   ]
+  }
  },
  {
   "id": "DEN-0032",
@@ -90611,7 +92903,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غسول الفم",
+    "الملح",
+    "الصابون"
+   ],
+   "en": [
+    "mouthwash",
+    "salt",
+    "soap"
+   ]
+  }
  },
  {
   "id": "DEN-0033",
@@ -90635,7 +92939,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "معجون الأسنان",
+    "الماء المالح",
+    "عصير الليمون"
+   ],
+   "en": [
+    "toothpaste",
+    "salt water",
+    "lemon juice"
+   ]
+  }
  },
  {
   "id": "DEN-0034",
@@ -90657,7 +92973,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القرفة",
+    "الزعتر",
+    "النعناع"
+   ],
+   "en": [
+    "cinnamon",
+    "thyme",
+    "mint"
+   ]
+  }
  },
  {
   "id": "DEN-0035",
@@ -90682,7 +93010,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجبن",
+    "الخضار",
+    "اللحم"
+   ],
+   "en": [
+    "cheese",
+    "vegetables",
+    "meat"
+   ]
+  }
  },
  {
   "id": "DEN-0036",
@@ -90706,7 +93046,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جفاف الفم",
+    "قرحة الفم",
+    "التهاب اللوز"
+   ],
+   "en": [
+    "dry mouth",
+    "mouth ulcer",
+    "tonsillitis"
+   ]
+  }
  },
  {
   "id": "DEN-0037",
@@ -90730,7 +93082,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "10",
+    "12"
+   ],
+   "en": [
+    "3",
+    "10",
+    "12"
+   ]
+  }
  },
  {
   "id": "DEN-0038",
@@ -90753,7 +93117,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "6"
+   ],
+   "en": [
+    "2",
+    "3",
+    "6"
+   ]
+  }
  },
  {
   "id": "DEN-0039",
@@ -90776,7 +93152,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طب الأسرة",
+    "طب النساء",
+    "الطب الباطني"
+   ],
+   "en": [
+    "family medicine",
+    "gynecology",
+    "internal medicine"
+   ]
+  }
  },
  {
   "id": "DEN-0040",
@@ -90801,7 +93189,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طبيب الأعصاب",
+    "طبيب الأنف",
+    "البصريات"
+   ],
+   "en": [
+    "neurologist",
+    "ENT doctor",
+    "optometrist"
+   ]
+  }
  },
  {
   "id": "DEN-0041",
@@ -90826,7 +93226,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الباطنية",
+    "الحساسية",
+    "التجميل"
+   ],
+   "en": [
+    "internal medicine",
+    "allergy",
+    "cosmetics"
+   ]
+  }
  },
  {
   "id": "DEN-0042",
@@ -90846,7 +93258,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطبيب العام",
+    "الممرض",
+    "أخصائي التخدير"
+   ],
+   "en": [
+    "general practitioner",
+    "nurse",
+    "anesthetist"
+   ]
+  }
  },
  {
   "id": "DEN-0043",
@@ -90873,7 +93297,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيبوبروفين",
+    "أموكسيسيلين",
+    "فيتامين سي"
+   ],
+   "en": [
+    "ibuprofen",
+    "amoxicillin",
+    "vitamin C"
+   ]
+  }
  },
  {
   "id": "DEN-0044",
@@ -90896,7 +93332,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسكن",
+    "مضاد الحساسية",
+    "خافض الحرارة"
+   ],
+   "en": [
+    "painkiller",
+    "antihistamine",
+    "fever reducer"
+   ]
+  }
  },
  {
   "id": "DEN-0045",
@@ -90925,7 +93373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنفلونزا الطيور",
+    "سارس",
+    "إيبولا"
+   ],
+   "en": [
+    "bird flu",
+    "SARS",
+    "Ebola"
+   ]
+  }
  },
  {
   "id": "DEN-0046",
@@ -90951,7 +93411,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الربو",
+    "التهاب الجيوب",
+    "الحمى"
+   ],
+   "en": [
+    "asthma",
+    "sinusitis",
+    "fever"
+   ]
+  }
  },
  {
   "id": "DEN-0047",
@@ -90974,7 +93446,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضماد",
+    "الرباط الضاغط",
+    "الشاش"
+   ],
+   "en": [
+    "bandage",
+    "compression wrap",
+    "gauze"
+   ]
+  }
  },
  {
   "id": "DEN-0048",
@@ -90998,7 +93482,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القشعريرة",
+    "الجفاف",
+    "الالتهاب"
+   ],
+   "en": [
+    "chills",
+    "dehydration",
+    "inflammation"
+   ]
+  }
  },
  {
   "id": "DEN-0049",
@@ -91020,7 +93516,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الربو",
+    "السعال",
+    "الغثيان"
+   ],
+   "en": [
+    "asthma",
+    "cough",
+    "nausea"
+   ]
+  }
  },
  {
   "id": "DEN-0050",
@@ -91043,7 +93551,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزكام",
+    "الإنفلونزا",
+    "الجيوب"
+   ],
+   "en": [
+    "cold",
+    "flu",
+    "sinusitis"
+   ]
+  }
  },
  {
   "id": "DEN-0051",
@@ -91065,7 +93585,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحساسية",
+    "السعال الديكي",
+    "التهاب الرئة"
+   ],
+   "en": [
+    "allergy",
+    "whooping cough",
+    "pneumonia"
+   ]
+  }
  },
  {
   "id": "DEN-0052",
@@ -91091,7 +93623,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحصبة",
+    "النكاف",
+    "الحصبة الألمانية"
+   ],
+   "en": [
+    "measles",
+    "mumps",
+    "rubella"
+   ]
+  }
  },
  {
   "id": "DEN-0053",
@@ -91117,7 +93661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الروماتيزم",
+    "العلاج الطبيعي",
+    "الأعصاب"
+   ],
+   "en": [
+    "rheumatology",
+    "physiotherapy",
+    "neurology"
+   ]
+  }
  },
  {
   "id": "DEN-0054",
@@ -91140,7 +93696,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التقرير الطبي",
+    "الإحالة",
+    "الإجازة المرضية"
+   ],
+   "en": [
+    "medical report",
+    "referral",
+    "sick leave"
+   ]
+  }
  },
  {
   "id": "DEN-0055",
@@ -91163,7 +93731,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المختبر",
+    "العيادة",
+    "المستودع"
+   ],
+   "en": [
+    "lab",
+    "clinic",
+    "warehouse"
+   ]
+  }
  },
  {
   "id": "DEN-0056",
@@ -91185,7 +93765,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الممرض",
+    "فني المختبر",
+    "الطبيب العام"
+   ],
+   "en": [
+    "nurse",
+    "lab technician",
+    "general practitioner"
+   ]
+  }
  },
  {
   "id": "DEN-0057",
@@ -91206,7 +93798,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدفاع المدني",
+    "الشرطة",
+    "الإطفاء"
+   ],
+   "en": [
+    "civil defense",
+    "police",
+    "fire brigade"
+   ]
+  }
  },
  {
   "id": "DEN-0058",
@@ -91226,7 +93830,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "199",
+    "112",
+    "999"
+   ],
+   "en": [
+    "199",
+    "112",
+    "999"
+   ]
+  }
  },
  {
   "id": "DEN-0059",
@@ -91250,7 +93866,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحبوب",
+    "التحاميل",
+    "المرهم"
+   ],
+   "en": [
+    "pills",
+    "suppositories",
+    "ointment"
+   ]
+  }
  },
  {
   "id": "DEN-0060",
@@ -91274,7 +93902,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السمنة",
+    "قلة النوم",
+    "تلوث الماء"
+   ],
+   "en": [
+    "obesity",
+    "lack of sleep",
+    "water pollution"
+   ]
+  }
  },
  {
   "id": "DEN-0061",
@@ -91294,7 +93934,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوليرا",
+    "التيفوئيد",
+    "الإنفلونزا"
+   ],
+   "en": [
+    "cholera",
+    "typhoid",
+    "flu"
+   ]
+  }
  },
  {
   "id": "DEN-0062",
@@ -91316,7 +93968,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الروماتيزم",
+    "النقرس",
+    "التهاب المفاصل"
+   ],
+   "en": [
+    "rheumatism",
+    "gout",
+    "arthritis"
+   ]
+  }
  },
  {
   "id": "DEN-0063",
@@ -91340,7 +94004,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التبرع بالأعضاء",
+    "غسيل الكلى",
+    "نقل البلازما"
+   ],
+   "en": [
+    "organ donation",
+    "dialysis",
+    "plasma transfer"
+   ]
+  }
  },
  {
   "id": "DEN-0064",
@@ -91363,7 +94039,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التاج",
+    "الزرعة",
+    "الطقم المتحرك"
+   ],
+   "en": [
+    "crown",
+    "implant",
+    "removable denture"
+   ]
+  }
  },
  {
   "id": "DEN-0065",
@@ -91385,7 +94073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التسوس",
+    "الجير",
+    "قرحة الفم"
+   ],
+   "en": [
+    "decay",
+    "tartar",
+    "mouth ulcer"
+   ]
+  }
  },
  {
   "id": "DEN-0066",
@@ -91410,7 +94110,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التيجان",
+    "الحشوات",
+    "التقويم الشفاف"
+   ],
+   "en": [
+    "crowns",
+    "fillings",
+    "clear aligners"
+   ]
+  }
  },
  {
   "id": "DEN-0067",
@@ -91433,7 +94145,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القواطع",
+    "الأنياب",
+    "ضروس العقل"
+   ],
+   "en": [
+    "incisors",
+    "canines",
+    "wisdom teeth"
+   ]
+  }
  },
  {
   "id": "DEN-0068",
@@ -91457,7 +94181,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التلميع",
+    "التنظيف",
+    "الفينير"
+   ],
+   "en": [
+    "polishing",
+    "scaling",
+    "veneers"
+   ]
+  }
  },
  {
   "id": "DEN-0069",
@@ -91484,7 +94220,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تسوس الأسنان",
+    "حساسية الأسنان",
+    "التهاب اللثة"
+   ],
+   "en": [
+    "tooth decay",
+    "tooth sensitivity",
+    "gingivitis"
+   ]
+  }
  },
  {
   "id": "DEN-0070",
@@ -91511,7 +94259,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التقويم الشفاف",
+    "الطقم",
+    "الجسر"
+   ],
+   "en": [
+    "clear aligners",
+    "dentures",
+    "bridge"
+   ]
+  }
  },
  {
   "id": "DEN-0071",
@@ -91535,7 +94295,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجلدية",
+    "الأعصاب",
+    "العيون"
+   ],
+   "en": [
+    "dermatology",
+    "neurology",
+    "ophthalmology"
+   ]
+  }
  },
  {
   "id": "DEN-0072",
@@ -91556,7 +94328,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصداع التوتري",
+    "الدوخة",
+    "الجيوب الأنفية"
+   ],
+   "en": [
+    "tension headache",
+    "dizziness",
+    "sinusitis"
+   ]
+  }
  },
  {
   "id": "DEN-0073",
@@ -91579,7 +94363,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فقر الدم",
+    "الحساسية",
+    "الجفاف"
+   ],
+   "en": [
+    "anemia",
+    "allergy",
+    "dehydration"
+   ]
+  }
  },
  {
   "id": "DEN-0074",
@@ -91601,7 +94397,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطب النفسي",
+    "طب العظام",
+    "الباطنية"
+   ],
+   "en": [
+    "psychiatry",
+    "orthopedics",
+    "internal medicine"
+   ]
+  }
  },
  {
   "id": "DEN-0075",
@@ -91624,7 +94432,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأشعة المقطعية",
+    "الأشعة السينية",
+    "التصوير الحراري"
+   ],
+   "en": [
+    "CT scan",
+    "X-ray",
+    "thermal imaging"
+   ]
+  }
  },
  {
   "id": "DEN-0076",
@@ -91651,7 +94471,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرنين المغناطيسي",
+    "الأشعة السينية",
+    "المنظار"
+   ],
+   "en": [
+    "MRI",
+    "X-ray",
+    "endoscopy"
+   ]
+  }
  },
  {
   "id": "DEN-0077",
@@ -91677,7 +94509,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تخطيط الدماغ",
+    "فحص الضغط",
+    "الإيكو"
+   ],
+   "en": [
+    "EEG",
+    "blood pressure test",
+    "echo"
+   ]
+  }
  },
  {
   "id": "DEN-0078",
@@ -91700,7 +94544,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحجامة",
+    "التدليك",
+    "العلاج بالأعشاب"
+   ],
+   "en": [
+    "cupping",
+    "massage",
+    "herbal therapy"
+   ]
+  }
  },
  {
   "id": "DEN-0079",
@@ -91723,7 +94579,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمراض المعدية",
+    "طب الدم",
+    "المناعة"
+   ],
+   "en": [
+    "infectious diseases",
+    "hematology",
+    "immunology"
+   ]
+  }
  },
  {
   "id": "DEN-0080",
@@ -91743,7 +94611,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الباراسيتامول",
+    "الإيبوبروفين",
+    "البنسلين"
+   ],
+   "en": [
+    "paracetamol",
+    "ibuprofen",
+    "penicillin"
+   ]
+  }
  },
  {
   "id": "DEN-0081",
@@ -91764,7 +94644,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الروماتيزم",
+    "هشاشة العظام",
+    "الغضروف"
+   ],
+   "en": [
+    "rheumatism",
+    "osteoporosis",
+    "cartilage"
+   ]
+  }
  },
  {
   "id": "DEN-0082",
@@ -91786,7 +94678,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المرارة",
+    "الطحال",
+    "اللوزتان"
+   ],
+   "en": [
+    "gallbladder",
+    "spleen",
+    "tonsils"
+   ]
+  }
  },
  {
   "id": "DEN-0083",
@@ -91810,7 +94714,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قسم جالينوس",
+    "قسم ابن سينا",
+    "قسم الطب"
+   ],
+   "en": [
+    "Galen's oath",
+    "Ibn Sina's oath",
+    "Medical oath"
+   ]
+  }
  },
  {
   "id": "DEN-0084",
@@ -91834,7 +94750,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التهاب اللثة البسيط",
+    "خراج السن",
+    "التهاب العصب"
+   ],
+   "en": [
+    "simple gingivitis",
+    "tooth abscess",
+    "pulpitis"
+   ]
+  }
  },
  {
   "id": "DEN-0085",
@@ -91857,7 +94785,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7",
+    "6",
+    "10"
+   ],
+   "en": [
+    "7",
+    "6",
+    "10"
+   ]
+  }
  },
  {
   "id": "DEN-0086",
@@ -91880,7 +94820,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أخصائي التقويم",
+    "أخصائي اللثة",
+    "أخصائي التركيبات"
+   ],
+   "en": [
+    "orthodontist",
+    "periodontist",
+    "prosthodontist"
+   ]
+  }
  },
  {
   "id": "DEN-0087",
@@ -91904,7 +94856,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكومبوزيت",
+    "الأملغم",
+    "الجبس"
+   ],
+   "en": [
+    "composite",
+    "amalgam",
+    "plaster"
+   ]
+  }
  },
  {
   "id": "DEN-0088",
@@ -91925,7 +94889,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المينا",
+    "العاج",
+    "اللب"
+   ],
+   "en": [
+    "enamel",
+    "dentin",
+    "pulp"
+   ]
+  }
  },
  {
   "id": "DEN-0089",
@@ -91949,7 +94925,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تقويم الأسنان",
+    "طب الفم",
+    "جراحة الفم"
+   ],
+   "en": [
+    "orthodontics",
+    "oral medicine",
+    "oral surgery"
+   ]
+  }
  },
  {
   "id": "DEN-0090",
@@ -91975,7 +94963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإشريكية القولونية",
+    "المكورات العنقودية",
+    "السالمونيلا"
+   ],
+   "en": [
+    "E. coli",
+    "Staphylococcus",
+    "Salmonella"
+   ]
+  }
  },
  {
   "id": "DEN-0091",
@@ -92000,7 +95000,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السن اللبني",
+    "السن المكسور",
+    "السن المتحرك"
+   ],
+   "en": [
+    "baby tooth",
+    "broken tooth",
+    "loose tooth"
+   ]
+  }
  },
  {
   "id": "DEN-0092",
@@ -92024,7 +95036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مجدي يعقوب",
+    "مايكل دبغي",
+    "جوزيف موراي"
+   ],
+   "en": [
+    "Magdi Yacoub",
+    "Michael DeBakey",
+    "Joseph Murray"
+   ]
+  }
  },
  {
   "id": "DEN-0093",
@@ -92046,7 +95070,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس باستور",
+    "ألكسندر فليمنغ",
+    "روبرت كوخ"
+   ],
+   "en": [
+    "Louis Pasteur",
+    "Alexander Fleming",
+    "Robert Koch"
+   ]
+  }
  },
  {
   "id": "DEN-0094",
@@ -92069,7 +95105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألبرت سابين",
+    "لويس باستور",
+    "إدوارد جينر"
+   ],
+   "en": [
+    "Albert Sabin",
+    "Louis Pasteur",
+    "Edward Jenner"
+   ]
+  }
  },
  {
   "id": "DEN-0095",
@@ -92096,7 +95144,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السالمونيلا",
+    "الإشريكية القولونية",
+    "المكورات العنقودية"
+   ],
+   "en": [
+    "Salmonella",
+    "E. coli",
+    "Staphylococcus"
+   ]
+  }
  },
  {
   "id": "DEN-0096",
@@ -92120,7 +95180,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرط الغدة الدرقية",
+    "السكري",
+    "فقر الدم"
+   ],
+   "en": [
+    "hyperthyroidism",
+    "diabetes",
+    "anemia"
+   ]
+  }
  },
  {
   "id": "DEN-0097",
@@ -92142,7 +95214,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علم التشريح",
+    "علم الأدوية",
+    "علم الأمراض"
+   ],
+   "en": [
+    "anatomy",
+    "pharmacology",
+    "pathology"
+   ]
+  }
  },
  {
   "id": "DEN-0098",
@@ -92166,7 +95250,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوليرا",
+    "الجدري",
+    "الجذام"
+   ],
+   "en": [
+    "cholera",
+    "smallpox",
+    "leprosy"
+   ]
+  }
  },
  {
   "id": "DEN-0099",
@@ -92189,7 +95285,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النوبة القلبية",
+    "الصرع",
+    "الشلل النصفي"
+   ],
+   "en": [
+    "heart attack",
+    "epilepsy",
+    "hemiplegia"
+   ]
+  }
  },
  {
   "id": "DEN-0100",
@@ -92216,7 +95324,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خلايا الدم الحمراء",
+    "الصفائح الدموية",
+    "الخلايا البائية"
+   ],
+   "en": [
+    "red blood cells",
+    "platelets",
+    "B cells"
+   ]
+  }
  },
  {
   "id": "NUR-0031",
@@ -92238,7 +95358,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النقالة",
+    "المشاية",
+    "العكاز"
+   ],
+   "en": [
+    "stretcher",
+    "walker",
+    "crutch"
+   ]
+  }
  },
  {
   "id": "NUR-0032",
@@ -92262,7 +95394,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكرسي المتحرك",
+    "السرير الطبي",
+    "المشاية"
+   ],
+   "en": [
+    "wheelchair",
+    "hospital bed",
+    "walker"
+   ]
+  }
  },
  {
   "id": "NUR-0033",
@@ -92285,7 +95429,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشاية",
+    "الجبيرة",
+    "العصا"
+   ],
+   "en": [
+    "walker",
+    "splint",
+    "cane"
+   ]
+  }
  },
  {
   "id": "NUR-0034",
@@ -92313,7 +95469,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشجب",
+    "الحامل الطبي",
+    "الذراع المعدني"
+   ],
+   "en": [
+    "hanger",
+    "medical stand",
+    "metal arm"
+   ]
+  }
  },
  {
   "id": "NUR-0035",
@@ -92340,7 +95508,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشاش",
+    "الرباط",
+    "القطن"
+   ],
+   "en": [
+    "gauze",
+    "bandage",
+    "cotton"
+   ]
+  }
  },
  {
   "id": "NUR-0036",
@@ -92364,7 +95544,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكمامة",
+    "المعقم",
+    "الأكمام"
+   ],
+   "en": [
+    "mask",
+    "sanitizer",
+    "sleeves"
+   ]
+  }
  },
  {
   "id": "NUR-0037",
@@ -92388,7 +95580,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القفازات",
+    "النظارة الواقية",
+    "الواقي الوجهي"
+   ],
+   "en": [
+    "gloves",
+    "goggles",
+    "face shield"
+   ]
+  }
  },
  {
   "id": "NUR-0038",
@@ -92416,7 +95620,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البيتادين",
+    "الصابون",
+    "الديتول"
+   ],
+   "en": [
+    "Betadine",
+    "soap",
+    "Dettol"
+   ]
+  }
  },
  {
   "id": "NUR-0039",
@@ -92442,7 +95658,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشاش",
+    "الجبيرة",
+    "اللاصق"
+   ],
+   "en": [
+    "gauze",
+    "splint",
+    "plaster"
+   ]
+  }
  },
  {
   "id": "NUR-0040",
@@ -92465,7 +95693,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماء ساخن",
+    "مرهم",
+    "كمادة دافئة"
+   ],
+   "en": [
+    "hot water",
+    "ointment",
+    "warm compress"
+   ]
+  }
  },
  {
   "id": "NUR-0041",
@@ -92486,7 +95726,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجرح",
+    "الكدمة",
+    "الالتهاب"
+   ],
+   "en": [
+    "wound",
+    "bruise",
+    "inflammation"
+   ]
+  }
  },
  {
   "id": "NUR-0042",
@@ -92511,7 +95763,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثلج",
+    "معجون أسنان",
+    "زبدة"
+   ],
+   "en": [
+    "ice",
+    "toothpaste",
+    "butter"
+   ]
+  }
  },
  {
   "id": "NUR-0043",
@@ -92534,7 +95798,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضغط",
+    "التنفس",
+    "الحرارة"
+   ],
+   "en": [
+    "blood pressure",
+    "breathing",
+    "temperature"
+   ]
+  }
  },
  {
   "id": "NUR-0044",
@@ -92556,7 +95832,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الممرضة",
+    "الطبيبة",
+    "المرضعة"
+   ],
+   "en": [
+    "nurse",
+    "doctor",
+    "wet nurse"
+   ]
+  }
  },
  {
   "id": "NUR-0045",
@@ -92582,7 +95870,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرفة الإنعاش",
+    "غرفة الطوارئ",
+    "العناية المركزة"
+   ],
+   "en": [
+    "recovery room",
+    "emergency room",
+    "intensive care"
+   ]
+  }
  },
  {
   "id": "NUR-0046",
@@ -92604,7 +95904,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأبيض",
+    "الأسود",
+    "الأحمر"
+   ],
+   "en": [
+    "white",
+    "black",
+    "red"
+   ]
+  }
  },
  {
   "id": "NUR-0047",
@@ -92628,7 +95940,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز التنفس",
+    "جهاز الصدمات",
+    "المضخة"
+   ],
+   "en": [
+    "ventilator",
+    "defibrillator",
+    "pump"
+   ]
+  }
  },
  {
   "id": "NUR-0048",
@@ -92651,7 +95975,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العيادة",
+    "الصالة",
+    "الاستقبال"
+   ],
+   "en": [
+    "clinic",
+    "lounge",
+    "reception"
+   ]
+  }
  },
  {
   "id": "NUR-0049",
@@ -92671,7 +96007,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المختبر",
+    "الصيدلية",
+    "المستودع"
+   ],
+   "en": [
+    "laboratory",
+    "pharmacy",
+    "warehouse"
+   ]
+  }
  },
  {
   "id": "NUR-0050",
@@ -92696,7 +96044,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وقت الدوام",
+    "وقت الراحة",
+    "وقت المناوبة"
+   ],
+   "en": [
+    "working hours",
+    "rest time",
+    "shift time"
+   ]
+  }
  },
  {
   "id": "NUR-0051",
@@ -92718,7 +96078,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللصقة",
+    "الضماد",
+    "الشاش"
+   ],
+   "en": [
+    "patch",
+    "bandage",
+    "gauze"
+   ]
+  }
  },
  {
   "id": "NUR-0052",
@@ -92745,7 +96117,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حقيبة الطبيب",
+    "صندوق الأدوية",
+    "حقيبة الطوارئ"
+   ],
+   "en": [
+    "doctor's bag",
+    "medicine box",
+    "emergency bag"
+   ]
+  }
  },
  {
   "id": "NUR-0053",
@@ -92769,7 +96153,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيس المحلول",
+    "كيس الدم",
+    "كيس النفايات الطبية"
+   ],
+   "en": [
+    "IV bag",
+    "blood bag",
+    "medical waste bag"
+   ]
+  }
  },
  {
   "id": "NUR-0054",
@@ -92790,7 +96186,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإرهاق",
+    "ضربة الشمس",
+    "الحمى"
+   ],
+   "en": [
+    "exhaustion",
+    "heatstroke",
+    "fever"
+   ]
+  }
  },
  {
   "id": "NUR-0055",
@@ -92814,7 +96222,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدوخة",
+    "الصرع",
+    "الغيبوبة"
+   ],
+   "en": [
+    "dizziness",
+    "epilepsy",
+    "coma"
+   ]
+  }
  },
  {
   "id": "NUR-0056",
@@ -92842,7 +96262,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "140 على 90",
+    "100 على 60",
+    "130 على 90"
+   ],
+   "en": [
+    "140",
+    "100",
+    "130"
+   ]
+  }
  },
  {
   "id": "NUR-0057",
@@ -92867,7 +96299,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرفة العمليات",
+    "غرفة الإنعاش",
+    "غرفة الانتظار"
+   ],
+   "en": [
+    "operating room",
+    "recovery room",
+    "waiting room"
+   ]
+  }
  },
  {
   "id": "NUR-0058",
@@ -92887,7 +96331,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشرط",
+    "الملقط",
+    "الكماشة"
+   ],
+   "en": [
+    "scalpel",
+    "forceps",
+    "pliers"
+   ]
+  }
  },
  {
   "id": "NUR-0059",
@@ -92914,7 +96370,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطاقة",
+    "الشارة",
+    "الملصق"
+   ],
+   "en": [
+    "card",
+    "badge",
+    "sticker"
+   ]
+  }
  },
  {
   "id": "NUR-0060",
@@ -92938,7 +96406,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العلاج الوظيفي",
+    "العلاج بالتدليك",
+    "الطب الرياضي"
+   ],
+   "en": [
+    "occupational therapy",
+    "massage therapy",
+    "sports medicine"
+   ]
+  }
  },
  {
   "id": "NUR-0061",
@@ -92964,7 +96444,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشراب",
+    "الأقراص الفوارة",
+    "المرهم"
+   ],
+   "en": [
+    "syrup",
+    "effervescent tablet",
+    "ointment"
+   ]
+  }
  },
  {
   "id": "NUR-0062",
@@ -92985,7 +96477,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحقنة",
+    "المرهم",
+    "القطرة"
+   ],
+   "en": [
+    "injection",
+    "ointment",
+    "drops"
+   ]
+  }
  },
  {
   "id": "NUR-0063",
@@ -93011,7 +96515,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدوام الإضافي",
+    "الدوام المسائي",
+    "الدوام الجزئي"
+   ],
+   "en": [
+    "overtime",
+    "evening shift",
+    "part-time"
+   ]
+  }
  },
  {
   "id": "NUR-0064",
@@ -93038,7 +96554,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القسطرة البولية",
+    "السرنجة",
+    "الأنبوب الأنفي"
+   ],
+   "en": [
+    "feeding tube",
+    "syringe",
+    "nasal tube"
+   ]
+  }
  },
  {
   "id": "NUR-0065",
@@ -93070,7 +96598,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "40 إلى 60",
+    "100 إلى 140",
+    "50 إلى 80"
+   ],
+   "en": [
+    "40 to 60",
+    "100 to 140",
+    "50 to 80"
+   ]
+  }
  },
  {
   "id": "NUR-0066",
@@ -93092,7 +96632,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السرنجة",
+    "الكانيولا",
+    "المشرط"
+   ],
+   "en": [
+    "syringe",
+    "cannula",
+    "scalpel"
+   ]
+  }
  },
  {
   "id": "NUR-0067",
@@ -93116,7 +96668,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوضعية المستلقية",
+    "وضعية الجلوس",
+    "وضعية الانبطاح"
+   ],
+   "en": [
+    "supine position",
+    "sitting position",
+    "prone position"
+   ]
+  }
  },
  {
   "id": "NUR-0068",
@@ -93144,7 +96708,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60 إلى 80",
+    "80 إلى 100",
+    "120 إلى 140"
+   ],
+   "en": [
+    "60 to 80",
+    "80 to 100",
+    "120 to 140"
+   ]
+  }
  },
  {
   "id": "NUR-0069",
@@ -93169,7 +96745,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضربات الظهرية",
+    "مناورة فالسالفا",
+    "الإنعاش القلبي"
+   ],
+   "en": [
+    "back blows",
+    "Valsalva maneuver",
+    "CPR"
+   ]
+  }
  },
  {
   "id": "NUR-0070",
@@ -93191,7 +96779,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرباط الضاغط",
+    "الجبيرة",
+    "الضماد"
+   ],
+   "en": [
+    "compression bandage",
+    "splint",
+    "dressing"
+   ]
+  }
  },
  {
   "id": "NUR-0071",
@@ -93216,7 +96816,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكانيولا",
+    "الأنبوب الأنفي",
+    "المصرف الجراحي"
+   ],
+   "en": [
+    "cannula",
+    "nasal tube",
+    "surgical drain"
+   ]
+  }
  },
  {
   "id": "NUR-0072",
@@ -93240,7 +96852,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المبصقة",
+    "الحوض الكلوي",
+    "كيس البول"
+   ],
+   "en": [
+    "spittoon",
+    "kidney dish",
+    "urine bag"
+   ]
+  }
  },
  {
   "id": "NUR-0073",
@@ -93266,7 +96890,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز البخار",
+    "قناع الأكسجين",
+    "جهاز الصدمات"
+   ],
+   "en": [
+    "nebulizer",
+    "oxygen mask",
+    "defibrillator"
+   ]
+  }
  },
  {
   "id": "NUR-0074",
@@ -93291,7 +96927,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داخل الجلد",
+    "عضلية",
+    "وريدية"
+   ],
+   "en": [
+    "intradermal",
+    "intramuscular",
+    "intravenous"
+   ]
+  }
  },
  {
   "id": "NUR-0075",
@@ -93316,7 +96964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تحت الجلد",
+    "عضلية",
+    "وريدية"
+   ],
+   "en": [
+    "subcutaneous",
+    "intramuscular",
+    "intravenous"
+   ]
+  }
  },
  {
   "id": "NUR-0076",
@@ -93348,7 +97008,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطن",
+    "الساعد",
+    "الفخذ الداخلي"
+   ],
+   "en": [
+    "abdomen",
+    "forearm",
+    "inner thigh"
+   ]
+  }
  },
  {
   "id": "NUR-0077",
@@ -93373,7 +97045,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قناع الأكسجين",
+    "جهاز البخار",
+    "المنفاخ"
+   ],
+   "en": [
+    "oxygen mask",
+    "nebulizer",
+    "bellows"
+   ]
+  }
  },
  {
   "id": "NUR-0078",
@@ -93399,7 +97083,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البخاخ",
+    "قناع الأكسجين",
+    "جهاز التنفس"
+   ],
+   "en": [
+    "inhaler",
+    "oxygen mask",
+    "ventilator"
+   ]
+  }
  },
  {
   "id": "NUR-0079",
@@ -93425,7 +97121,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصرع",
+    "الإغماء",
+    "ضربة الشمس"
+   ],
+   "en": [
+    "epilepsy",
+    "fainting",
+    "heatstroke"
+   ]
+  }
  },
  {
   "id": "NUR-0080",
@@ -93451,7 +97159,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حامل المحلول",
+    "السرنجة",
+    "المونيتور"
+   ],
+   "en": [
+    "IV pole",
+    "syringe",
+    "monitor"
+   ]
+  }
  },
  {
   "id": "NUR-0081",
@@ -93478,7 +97198,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإحالة",
+    "التقرير",
+    "الوصفة"
+   ],
+   "en": [
+    "referral",
+    "report",
+    "prescription"
+   ]
+  }
  },
  {
   "id": "NUR-0082",
@@ -93503,7 +97235,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجولة",
+    "الاستلام",
+    "التقرير اليومي"
+   ],
+   "en": [
+    "ward round",
+    "admission",
+    "daily report"
+   ]
+  }
  },
  {
   "id": "NUR-0083",
@@ -93531,7 +97275,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القسطرة",
+    "أنبوب التنفس",
+    "الكانيولا"
+   ],
+   "en": [
+    "catheter",
+    "breathing tube",
+    "cannula"
+   ]
+  }
  },
  {
   "id": "NUR-0084",
@@ -93555,7 +97311,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الربو",
+    "الإكزيما",
+    "الشرى"
+   ],
+   "en": [
+    "asthma",
+    "eczema",
+    "hives"
+   ]
+  }
  },
  {
   "id": "NUR-0085",
@@ -93579,7 +97347,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإنسولين",
+    "الكورتيزون",
+    "مضاد الهيستامين"
+   ],
+   "en": [
+    "insulin",
+    "cortisone",
+    "antihistamine"
+   ]
+  }
  },
  {
   "id": "NUR-0086",
@@ -93600,7 +97380,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفحص",
+    "الاستقبال",
+    "التسجيل"
+   ],
+   "en": [
+    "screening",
+    "reception",
+    "registration"
+   ]
+  }
  },
  {
   "id": "NUR-0087",
@@ -93626,7 +97418,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبغار",
+    "برادن",
+    "مقياس الألم"
+   ],
+   "en": [
+    "Apgar",
+    "Braden",
+    "pain scale"
+   ]
+  }
  },
  {
   "id": "NUR-0088",
@@ -93658,7 +97462,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20 إلى 30",
+    "8 إلى 10",
+    "30 إلى 40"
+   ],
+   "en": [
+    "20 to 30",
+    "8 to 10",
+    "30 to 40"
+   ]
+  }
  },
  {
   "id": "NUR-0089",
@@ -93682,7 +97498,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "90",
+    "85",
+    "99"
+   ],
+   "en": [
+    "90",
+    "85",
+    "99"
+   ]
+  }
  },
  {
   "id": "NUR-0090",
@@ -93709,7 +97537,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحقوق الثلاثة",
+    "القواعد العشر",
+    "الخطوات السبع"
+   ],
+   "en": [
+    "three rights",
+    "ten rules",
+    "seven steps"
+   ]
+  }
  },
  {
   "id": "NUR-0091",
@@ -93730,7 +97570,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "bds",
+    "mbbs",
+    "bpharm"
+   ],
+   "en": [
+    "BDS",
+    "MBBS",
+    "BPharm"
+   ]
+  }
  },
  {
   "id": "NUR-0092",
@@ -93756,7 +97608,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العدوى المجتمعية",
+    "العدوى الفيروسية",
+    "العدوى الموسمية"
+   ],
+   "en": [
+    "community infection",
+    "viral infection",
+    "seasonal infection"
+   ]
+  }
  },
  {
   "id": "NUR-0093",
@@ -93779,7 +97643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحاضنة",
+    "الطرد المركزي",
+    "الثلاجة الطبية"
+   ],
+   "en": [
+    "incubator",
+    "centrifuge",
+    "medical fridge"
+   ]
+  }
  },
  {
   "id": "NUR-0094",
@@ -93805,7 +97681,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "8",
+    "10"
+   ],
+   "en": [
+    "2",
+    "8",
+    "10"
+   ]
+  }
  },
  {
   "id": "NUR-0095",
@@ -93830,7 +97718,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7 أبريل",
+    "1 ديسمبر",
+    "12 مارس"
+   ],
+   "en": [
+    "April 7",
+    "December 1",
+    "March 12"
+   ]
+  }
  },
  {
   "id": "NUR-0096",
@@ -93853,7 +97753,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نسيبة بنت كعب",
+    "أم سليم",
+    "الشفاء بنت عبدالله"
+   ],
+   "en": [
+    "Nusaybah bint Ka'b",
+    "Umm Sulaym",
+    "Al-Shifa bint Abdullah"
+   ]
+  }
  },
  {
   "id": "NUR-0097",
@@ -93880,7 +97792,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ارتفاع السكر",
+    "هبوط الضغط",
+    "الجفاف"
+   ],
+   "en": [
+    "hyperglycemia",
+    "hypotension",
+    "dehydration"
+   ]
+  }
  },
  {
   "id": "NUR-0098",
@@ -93901,7 +97825,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "abc",
+    "aed",
+    "cpr"
+   ],
+   "en": [
+    "ABC",
+    "AED",
+    "CPR"
+   ]
+  }
  },
  {
   "id": "NUR-0099",
@@ -93923,7 +97859,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "sbar",
+    "abcd",
+    "stop"
+   ],
+   "en": [
+    "SBAR",
+    "ABCD",
+    "STOP"
+   ]
+  }
  },
  {
   "id": "NUR-0100",
@@ -93947,7 +97895,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "50",
+    "90",
+    "100"
+   ],
+   "en": [
+    "50",
+    "90",
+    "100"
+   ]
+  }
  },
  {
   "id": "MET-0031",
@@ -93970,7 +97930,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبدة",
+    "الحوصلة",
+    "القلوب"
+   ],
+   "en": [
+    "liver",
+    "crop",
+    "hearts"
+   ]
+  }
  },
  {
   "id": "MET-0032",
@@ -93991,7 +97963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السردين",
+    "السلمون",
+    "الماكريل"
+   ],
+   "en": [
+    "sardines",
+    "salmon",
+    "mackerel"
+   ]
+  }
  },
  {
   "id": "MET-0033",
@@ -94013,7 +97997,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنشوفة",
+    "التونة",
+    "الماكريل"
+   ],
+   "en": [
+    "anchovies",
+    "tuna",
+    "mackerel"
+   ]
+  }
  },
  {
   "id": "MET-0034",
@@ -94037,7 +98033,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المرتديلا",
+    "الكباب",
+    "الكفتة"
+   ],
+   "en": [
+    "mortadella",
+    "kebab",
+    "kofta"
+   ]
+  }
  },
  {
   "id": "MET-0035",
@@ -94062,7 +98070,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البسطرمة",
+    "الهوت دوغ",
+    "السلامي"
+   ],
+   "en": [
+    "pastirma",
+    "hot dog",
+    "salami"
+   ]
+  }
  },
  {
   "id": "MET-0036",
@@ -94089,7 +98109,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوينغز",
+    "البوب كورن",
+    "الزنجر"
+   ],
+   "en": [
+    "wings",
+    "popcorn chicken",
+    "zinger"
+   ]
+  }
  },
  {
   "id": "MET-0037",
@@ -94114,7 +98146,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجناح",
+    "الفخذ",
+    "الصدر"
+   ],
+   "en": [
+    "wing",
+    "thigh",
+    "breast"
+   ]
+  }
  },
  {
   "id": "MET-0038",
@@ -94137,7 +98181,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكركند",
+    "الروبيان",
+    "الأخطبوط"
+   ],
+   "en": [
+    "lobster",
+    "shrimp",
+    "octopus"
+   ]
+  }
  },
  {
   "id": "MET-0039",
@@ -94160,7 +98216,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفتة",
+    "الشريحة",
+    "الفيليه"
+   ],
+   "en": [
+    "kofta",
+    "slice",
+    "fillet"
+   ]
+  }
  },
  {
   "id": "MET-0040",
@@ -94184,7 +98252,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأخطبوط",
+    "الروبيان",
+    "المحار"
+   ],
+   "en": [
+    "octopus",
+    "shrimp",
+    "oysters"
+   ]
+  }
  },
  {
   "id": "MET-0041",
@@ -94205,7 +98285,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البوري",
+    "القاروص",
+    "الهامور"
+   ],
+   "en": [
+    "mullet",
+    "sea bass",
+    "grouper"
+   ]
+  }
  },
  {
   "id": "MET-0042",
@@ -94227,7 +98319,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشرط",
+    "السكين",
+    "الملقط"
+   ],
+   "en": [
+    "scalpel",
+    "knife",
+    "tongs"
+   ]
+  }
  },
  {
   "id": "MET-0043",
@@ -94249,7 +98353,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطباخ",
+    "الشواي",
+    "الخباز"
+   ],
+   "en": [
+    "cook",
+    "griller",
+    "baker"
+   ]
+  }
  },
  {
   "id": "MET-0044",
@@ -94277,7 +98393,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرن",
+    "القلي",
+    "الطاجن"
+   ],
+   "en": [
+    "oven",
+    "frying",
+    "tagine"
+   ]
+  }
  },
  {
   "id": "MET-0045",
@@ -94299,7 +98427,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملقط",
+    "الشبك",
+    "الصاج"
+   ],
+   "en": [
+    "tongs",
+    "grill grate",
+    "saj"
+   ]
+  }
  },
  {
   "id": "MET-0046",
@@ -94322,7 +98462,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملحمة",
+    "المزرعة",
+    "السوق"
+   ],
+   "en": [
+    "butcher shop",
+    "farm",
+    "market"
+   ]
+  }
  },
  {
   "id": "MET-0047",
@@ -94345,7 +98497,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوشر",
+    "العضوي",
+    "البلدي"
+   ],
+   "en": [
+    "kosher",
+    "organic",
+    "local"
+   ]
+  }
  },
  {
   "id": "MET-0048",
@@ -94367,7 +98531,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرانب",
+    "البط",
+    "الجمل"
+   ],
+   "en": [
+    "rabbit",
+    "duck",
+    "camel"
+   ]
+  }
  },
  {
   "id": "MET-0049",
@@ -94390,7 +98566,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النجتس",
+    "الستربس",
+    "الكبة"
+   ],
+   "en": [
+    "nuggets",
+    "strips",
+    "kibbeh"
+   ]
+  }
  },
  {
   "id": "MET-0050",
@@ -94414,7 +98602,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيش برغر",
+    "فيش تاكو",
+    "سمك مشوي"
+   ],
+   "en": [
+    "fish burger",
+    "fish taco",
+    "grilled fish"
+   ]
+  }
  },
  {
   "id": "MET-0051",
@@ -94437,7 +98637,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشاورما",
+    "الكستليتة",
+    "الفيليه"
+   ],
+   "en": [
+    "shawarma",
+    "cutlet",
+    "fillet"
+   ]
+  }
  },
  {
   "id": "MET-0052",
@@ -94462,7 +98674,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميديوم",
+    "رير",
+    "ميديوم ويل"
+   ],
+   "en": [
+    "medium",
+    "rare",
+    "medium well"
+   ]
+  }
  },
  {
   "id": "MET-0053",
@@ -94484,7 +98708,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمام",
+    "العصفور",
+    "الحجل"
+   ],
+   "en": [
+    "pigeon",
+    "sparrow",
+    "partridge"
+   ]
+  }
  },
  {
   "id": "MET-0054",
@@ -94508,7 +98744,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السمان",
+    "البط",
+    "الحجل"
+   ],
+   "en": [
+    "quail",
+    "duck",
+    "partridge"
+   ]
+  }
  },
  {
   "id": "MET-0055",
@@ -94532,7 +98780,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللحم المجمد",
+    "اللحم المقدد",
+    "اللحم المدخن"
+   ],
+   "en": [
+    "frozen meat",
+    "jerky",
+    "smoked meat"
+   ]
+  }
  },
  {
   "id": "MET-0056",
@@ -94555,7 +98815,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرغر",
+    "الشاورما",
+    "الكلوب ساندويتش"
+   ],
+   "en": [
+    "burger",
+    "shawarma",
+    "club sandwich"
+   ]
+  }
  },
  {
   "id": "MET-0057",
@@ -94579,7 +98851,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكرسبي",
+    "الشواية",
+    "الدجاج المشوي"
+   ],
+   "en": [
+    "crispy chicken",
+    "rotisserie",
+    "grilled chicken"
+   ]
+  }
  },
  {
   "id": "MET-0058",
@@ -94599,7 +98883,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرامن",
+    "التمبورا",
+    "الساشيمي"
+   ],
+   "en": [
+    "ramen",
+    "tempura",
+    "sashimi"
+   ]
+  }
  },
  {
   "id": "MET-0059",
@@ -94623,7 +98919,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التمليح",
+    "التجفيف",
+    "التخليل"
+   ],
+   "en": [
+    "salting",
+    "drying",
+    "pickling"
+   ]
+  }
  },
  {
   "id": "MET-0060",
@@ -94647,7 +98955,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشوي",
+    "المقلي",
+    "المحمر"
+   ],
+   "en": [
+    "grilled",
+    "fried",
+    "roasted"
+   ]
+  }
  },
  {
   "id": "MET-0061",
@@ -94669,7 +98989,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المنسف",
+    "الكبسة",
+    "المقلوبة"
+   ],
+   "en": [
+    "mansaf",
+    "kabsa",
+    "maqluba"
+   ]
+  }
  },
  {
   "id": "MET-0062",
@@ -94692,7 +99024,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البط",
+    "الديك الرومي",
+    "البجع"
+   ],
+   "en": [
+    "duck",
+    "turkey",
+    "swan"
+   ]
+  }
  },
  {
   "id": "MET-0063",
@@ -94717,7 +99061,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رير",
+    "ويل دن",
+    "بلو"
+   ],
+   "en": [
+    "rare",
+    "well done",
+    "blue"
+   ]
+  }
  },
  {
   "id": "MET-0064",
@@ -94742,7 +99098,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكرشة",
+    "الكوارع",
+    "الطحال المحشي"
+   ],
+   "en": [
+    "tripe",
+    "trotters",
+    "stuffed spleen"
+   ]
+  }
  },
  {
   "id": "MET-0065",
@@ -94764,7 +99132,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الممبار",
+    "الطحال",
+    "الكوارع"
+   ],
+   "en": [
+    "mumbar",
+    "spleen",
+    "trotters"
+   ]
+  }
  },
  {
   "id": "MET-0066",
@@ -94791,7 +99171,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموزات",
+    "الكرشة",
+    "الرؤوس"
+   ],
+   "en": [
+    "shanks",
+    "tripe",
+    "heads"
+   ]
+  }
  },
  {
   "id": "MET-0067",
@@ -94821,7 +99213,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7",
+    "10",
+    "14"
+   ],
+   "en": [
+    "7",
+    "10",
+    "14"
+   ]
+  }
  },
  {
   "id": "MET-0068",
@@ -94847,7 +99251,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغضروف",
+    "الشحمة",
+    "الأوتار"
+   ],
+   "en": [
+    "cartilage",
+    "fat cap",
+    "tendons"
+   ]
+  }
  },
  {
   "id": "MET-0069",
@@ -94870,7 +99286,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوردون بلو",
+    "النجتس",
+    "الكرسبي"
+   ],
+   "en": [
+    "cordon bleu",
+    "nuggets",
+    "crispy chicken"
+   ]
+  }
  },
  {
   "id": "MET-0070",
@@ -94893,7 +99321,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرياني",
+    "الكاري",
+    "التكا ماسالا"
+   ],
+   "en": [
+    "biryani",
+    "curry",
+    "tikka masala"
+   ]
+  }
  },
  {
   "id": "MET-0071",
@@ -94914,7 +99354,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكنعد",
+    "الشعري",
+    "الصافي"
+   ],
+   "en": [
+    "kingfish",
+    "emperor",
+    "rabbitfish"
+   ]
+  }
  },
  {
   "id": "MET-0072",
@@ -94937,7 +99389,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السردين",
+    "الملوحة",
+    "البوري"
+   ],
+   "en": [
+    "sardines",
+    "salted fish",
+    "mullet"
+   ]
+  }
  },
  {
   "id": "MET-0073",
@@ -94957,7 +99421,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمص البحري",
+    "البطارخ",
+    "المحار"
+   ],
+   "en": [
+    "sea urchin",
+    "bottarga",
+    "oysters"
+   ]
+  }
  },
  {
   "id": "MET-0074",
@@ -94979,7 +99455,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلطعون",
+    "الروبيان",
+    "الأخطبوط"
+   ],
+   "en": [
+    "crab",
+    "shrimp",
+    "octopus"
+   ]
+  }
  },
  {
   "id": "MET-0075",
@@ -95001,7 +99489,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلح البحر",
+    "الإسكالوب",
+    "الحلزون"
+   ],
+   "en": [
+    "mussels",
+    "scallops",
+    "snails"
+   ]
+  }
  },
  {
   "id": "MET-0076",
@@ -95026,7 +99526,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشوي السريع",
+    "القلي العميق",
+    "السلق"
+   ],
+   "en": [
+    "quick grilling",
+    "deep frying",
+    "boiling"
+   ]
+  }
  },
  {
   "id": "MET-0077",
@@ -95051,7 +99563,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التمليح",
+    "التدخين",
+    "التعتيق"
+   ],
+   "en": [
+    "salting",
+    "smoking",
+    "aging"
+   ]
+  }
  },
  {
   "id": "MET-0078",
@@ -95074,7 +99598,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفخذ",
+    "الرقبة",
+    "الريش"
+   ],
+   "en": [
+    "leg",
+    "neck",
+    "chops"
+   ]
+  }
  },
  {
   "id": "MET-0079",
@@ -95099,7 +99635,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللاحم",
+    "المجمد",
+    "الأبيض"
+   ],
+   "en": [
+    "broiler",
+    "frozen",
+    "white"
+   ]
+  }
  },
  {
   "id": "MET-0080",
@@ -95124,7 +99672,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البسطرمة",
+    "السجق",
+    "المرتديلا"
+   ],
+   "en": [
+    "pastirma",
+    "sausage",
+    "mortadella"
+   ]
+  }
  },
  {
   "id": "MET-0081",
@@ -95149,7 +99709,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لحم الماعز",
+    "لحم الأرانب",
+    "لحم الضأن"
+   ],
+   "en": [
+    "goat",
+    "rabbit",
+    "mutton"
+   ]
+  }
  },
  {
   "id": "MET-0082",
@@ -95172,7 +99744,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الناقة",
+    "الفحل",
+    "الهجين"
+   ],
+   "en": [
+    "she-camel",
+    "stud camel",
+    "racing camel"
+   ]
+  }
  },
  {
   "id": "MET-0083",
@@ -95196,7 +99780,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصلصة",
+    "العصارة",
+    "الحساء البارد"
+   ],
+   "en": [
+    "sauce",
+    "juice",
+    "gazpacho"
+   ]
+  }
  },
  {
   "id": "MET-0084",
@@ -95220,7 +99816,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التبريد",
+    "التجفيف",
+    "التمليح"
+   ],
+   "en": [
+    "chilling",
+    "drying",
+    "salting"
+   ]
+  }
  },
  {
   "id": "MET-0085",
@@ -95241,7 +99849,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تارتار",
+    "بريزاولا",
+    "بروشيتو"
+   ],
+   "en": [
+    "tartare",
+    "bresaola",
+    "prosciutto"
+   ]
+  }
  },
  {
   "id": "MET-0086",
@@ -95263,7 +99883,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الباتيه",
+    "الكونفي",
+    "الترين"
+   ],
+   "en": [
+    "pâté",
+    "confit",
+    "terrine"
+   ]
+  }
  },
  {
   "id": "MET-0087",
@@ -95286,7 +99918,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلمون",
+    "التونة",
+    "السمك الأبيض"
+   ],
+   "en": [
+    "salmon",
+    "tuna",
+    "whitefish"
+   ]
+  }
  },
  {
   "id": "MET-0088",
@@ -95308,7 +99952,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60",
+    "65",
+    "85"
+   ],
+   "en": [
+    "60",
+    "65",
+    "85"
+   ]
+  }
  },
  {
   "id": "MET-0089",
@@ -95329,7 +99985,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيموغلوبين",
+    "الكولاجين",
+    "الكيراتين"
+   ],
+   "en": [
+    "hemoglobin",
+    "collagen",
+    "keratin"
+   ]
+  }
  },
  {
   "id": "MET-0090",
@@ -95351,7 +100019,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البريزنغ",
+    "الكونفي",
+    "الطهي بالضغط"
+   ],
+   "en": [
+    "braising",
+    "confit",
+    "pressure cooking"
+   ]
+  }
  },
  {
   "id": "MET-0091",
@@ -95375,7 +100055,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكرملة",
+    "التخمر",
+    "التأكسد"
+   ],
+   "en": [
+    "caramelization",
+    "fermentation",
+    "oxidation"
+   ]
+  }
  },
  {
   "id": "MET-0092",
@@ -95400,7 +100092,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التعتيق الرطب",
+    "التدخين",
+    "التمليح"
+   ],
+   "en": [
+    "wet aging",
+    "smoking",
+    "salting"
+   ]
+  }
  },
  {
   "id": "MET-0093",
@@ -95421,7 +100125,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تي بون",
+    "توماهوك",
+    "ريب آي"
+   ],
+   "en": [
+    "T-bone",
+    "tomahawk",
+    "ribeye"
+   ]
+  }
  },
  {
   "id": "MET-0094",
@@ -95441,7 +100157,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوساكا",
+    "طوكيو",
+    "كيوتو"
+   ],
+   "en": [
+    "Osaka",
+    "Tokyo",
+    "Kyoto"
+   ]
+  }
  },
  {
   "id": "MET-0095",
@@ -95465,7 +100193,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الألية",
+    "الغضروف",
+    "النخاع"
+   ],
+   "en": [
+    "fat tail",
+    "cartilage",
+    "marrow"
+   ]
+  }
  },
  {
   "id": "MET-0096",
@@ -95488,7 +100228,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسكندر",
+    "لحم عجين",
+    "أضنة كباب"
+   ],
+   "en": [
+    "iskender",
+    "lahmacun",
+    "adana kebab"
+   ]
+  }
  },
  {
   "id": "MET-0097",
@@ -95510,7 +100262,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصلصة البيضاء",
+    "المرق",
+    "الكاتشب"
+   ],
+   "en": [
+    "white sauce",
+    "broth",
+    "ketchup"
+   ]
+  }
  },
  {
   "id": "MET-0098",
@@ -95533,7 +100297,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمى القلاعية",
+    "إنفلونزا الطيور",
+    "الجمرة الخبيثة"
+   ],
+   "en": [
+    "foot-and-mouth disease",
+    "bird flu",
+    "anthrax"
+   ]
+  }
  },
  {
   "id": "MET-0099",
@@ -95554,7 +100330,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأسادو",
+    "البربكيو",
+    "الكباب"
+   ],
+   "en": [
+    "asado",
+    "barbecue",
+    "kebab"
+   ]
+  }
  },
  {
   "id": "MET-0100",
@@ -95578,6 +100366,18 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساطور",
+    "حجر الشحذ",
+    "المشرط"
+   ],
+   "en": [
+    "cleaver",
+    "whetstone",
+    "scalpel"
+   ]
+  }
  }
 ]
