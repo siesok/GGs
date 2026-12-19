@@ -43389,7 +43389,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شيث",
+    "إدريس",
+    "إبراهيم"
+   ],
+   "en": [
+    "Sheth",
+    "Idris",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0002",
@@ -43410,7 +43422,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هود",
+    "صالح",
+    "إدريس"
+   ],
+   "en": [
+    "Hud",
+    "Salih",
+    "Idris"
+   ]
+  }
  },
  {
   "id": "PRO-0003",
@@ -43432,7 +43456,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "إسماعيل",
+    "نوح"
+   ],
+   "en": [
+    "Musa",
+    "Ismail",
+    "Nuh"
+   ]
+  }
  },
  {
   "id": "PRO-0004",
@@ -43454,7 +43490,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "أيوب",
+    "إلياس"
+   ],
+   "en": [
+    "Yusuf",
+    "Ayyub",
+    "Ilyas"
+   ]
+  }
  },
  {
   "id": "PRO-0005",
@@ -43476,7 +43524,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هارون",
+    "عيسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Harun",
+    "Isa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0006",
@@ -43499,7 +43559,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يحيى",
+    "إسحاق",
+    "موسى"
+   ],
+   "en": [
+    "Yahya",
+    "Ishaq",
+    "Musa"
+   ]
+  }
  },
  {
   "id": "PRO-0007",
@@ -43521,7 +43593,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عيسى",
+    "موسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Isa",
+    "Musa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0008",
@@ -43543,7 +43627,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوط",
+    "نوح",
+    "إسماعيل"
+   ],
+   "en": [
+    "Lut",
+    "Nuh",
+    "Ismail"
+   ]
+  }
  },
  {
   "id": "PRO-0009",
@@ -43565,7 +43661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسحاق",
+    "موسى",
+    "هود"
+   ],
+   "en": [
+    "Ishaq",
+    "Musa",
+    "Hud"
+   ]
+  }
  },
  {
   "id": "PRO-0010",
@@ -43587,7 +43695,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان",
+    "نوح",
+    "إدريس"
+   ],
+   "en": [
+    "Sulayman",
+    "Nuh",
+    "Idris"
+   ]
+  }
  },
  {
   "id": "PRO-0011",
@@ -43609,7 +43729,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داود",
+    "موسى",
+    "يوسف"
+   ],
+   "en": [
+    "Dawud",
+    "Musa",
+    "Yusuf"
+   ]
+  }
  },
  {
   "id": "PRO-0012",
@@ -43631,7 +43763,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يعقوب",
+    "يونس",
+    "زكريا"
+   ],
+   "en": [
+    "Yaqub",
+    "Yunus",
+    "Zakariya"
+   ]
+  }
  },
  {
   "id": "PRO-0013",
@@ -43653,7 +43797,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونس",
+    "موسى",
+    "إسماعيل"
+   ],
+   "en": [
+    "Yunus",
+    "Musa",
+    "Ismail"
+   ]
+  }
  },
  {
   "id": "PRO-0014",
@@ -43675,7 +43831,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان",
+    "يونس",
+    "موسى"
+   ],
+   "en": [
+    "Sulayman",
+    "Yunus",
+    "Musa"
+   ]
+  }
  },
  {
   "id": "PRO-0015",
@@ -43697,7 +43865,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسحاق",
+    "إبراهيم",
+    "إسماعيل"
+   ],
+   "en": [
+    "Ishaq",
+    "Ibrahim",
+    "Ismail"
+   ]
+  }
  },
  {
   "id": "PRO-0016",
@@ -43719,7 +43899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثمود",
+    "مدين",
+    "سبأ"
+   ],
+   "en": [
+    "Thamud",
+    "Madyan",
+    "Saba"
+   ]
+  }
  },
  {
   "id": "PRO-0017",
@@ -43740,7 +43932,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عاد",
+    "مدين",
+    "سبأ"
+   ],
+   "en": [
+    "Ad",
+    "Madyan",
+    "Saba"
+   ]
+  }
  },
  {
   "id": "PRO-0018",
@@ -43762,7 +43966,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صالح",
+    "هود",
+    "لوط"
+   ],
+   "en": [
+    "Salih",
+    "Hud",
+    "Lut"
+   ]
+  }
  },
  {
   "id": "PRO-0019",
@@ -43784,7 +44000,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عيسى",
+    "إسحاق",
+    "إلياس"
+   ],
+   "en": [
+    "Isa",
+    "Ishaq",
+    "Ilyas"
+   ]
+  }
  },
  {
   "id": "PRO-0020",
@@ -43806,7 +44034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آسية",
+    "حنة",
+    "خديجة"
+   ],
+   "en": [
+    "Asiya",
+    "Hannah",
+    "Khadija"
+   ]
+  }
  },
  {
   "id": "PRO-0021",
@@ -43828,7 +44068,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان",
+    "يوسف",
+    "إسماعيل"
+   ],
+   "en": [
+    "Sulayman",
+    "Yusuf",
+    "Ismail"
+   ]
+  }
  },
  {
   "id": "PRO-0022",
@@ -43850,7 +44102,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داود",
+    "عيسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Dawud",
+    "Isa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0023",
@@ -43872,7 +44136,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "سليمان",
+    "عيسى"
+   ],
+   "en": [
+    "Musa",
+    "Sulayman",
+    "Isa"
+   ]
+  }
  },
  {
   "id": "PRO-0024",
@@ -43894,7 +44170,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "داود",
+    "يحيى"
+   ],
+   "en": [
+    "Musa",
+    "Dawud",
+    "Yahya"
+   ]
+  }
  },
  {
   "id": "PRO-0025",
@@ -43916,7 +44204,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عيسى",
+    "موسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Isa",
+    "Musa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0026",
@@ -43938,7 +44238,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "يوشع",
+    "إلياس"
+   ],
+   "en": [
+    "Yusuf",
+    "Yusha",
+    "Ilyas"
+   ]
+  }
  },
  {
   "id": "PRO-0027",
@@ -43959,7 +44271,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمرود",
+    "هامان",
+    "قارون"
+   ],
+   "en": [
+    "Nimrod",
+    "Haman",
+    "Qarun"
+   ]
+  }
  },
  {
   "id": "PRO-0028",
@@ -43981,7 +44305,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "900",
+    "1000",
+    "850"
+   ],
+   "en": [
+    "900",
+    "1000",
+    "850"
+   ]
+  }
  },
  {
   "id": "PRO-0029",
@@ -44005,7 +44341,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفاروق",
+    "الصديق",
+    "ذو النورين"
+   ],
+   "en": [
+    "Al-Faruq",
+    "Al-Siddiq",
+    "Dhun-Nurayn"
+   ]
+  }
  },
  {
   "id": "PRO-0030",
@@ -44027,7 +44375,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدينة",
+    "الطائف",
+    "القدس"
+   ],
+   "en": [
+    "Medina",
+    "Taif",
+    "Jerusalem"
+   ]
+  }
  },
  {
   "id": "PRO-0031",
@@ -44049,7 +44409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "موسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Yusuf",
+    "Musa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0032",
@@ -44071,7 +44443,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سارة",
+    "هاجر",
+    "مريم"
+   ],
+   "en": [
+    "Sarah",
+    "Hajar",
+    "Maryam"
+   ]
+  }
  },
  {
   "id": "PRO-0033",
@@ -44092,7 +44476,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هابيل",
+    "شيث",
+    "يافث"
+   ],
+   "en": [
+    "Habil",
+    "Sheth",
+    "Japheth"
+   ]
+  }
  },
  {
   "id": "PRO-0034",
@@ -44113,7 +44509,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قابيل",
+    "شيث",
+    "سام"
+   ],
+   "en": [
+    "Qabil",
+    "Sheth",
+    "Shem"
+   ]
+  }
  },
  {
   "id": "PRO-0035",
@@ -44135,7 +44543,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطور",
+    "حراء",
+    "أحد"
+   ],
+   "en": [
+    "Tur",
+    "Hira",
+    "Uhud"
+   ]
+  }
  },
  {
   "id": "PRO-0036",
@@ -44157,7 +44577,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسحاق",
+    "يعقوب",
+    "لوط"
+   ],
+   "en": [
+    "Ishaq",
+    "Yaqub",
+    "Lut"
+   ]
+  }
  },
  {
   "id": "PRO-0037",
@@ -44179,7 +44611,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسماعيل",
+    "يعقوب",
+    "يوسف"
+   ],
+   "en": [
+    "Ismail",
+    "Yaqub",
+    "Yusuf"
+   ]
+  }
  },
  {
   "id": "PRO-0038",
@@ -44201,7 +44645,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سارة",
+    "مريم",
+    "آسية"
+   ],
+   "en": [
+    "Sarah",
+    "Maryam",
+    "Asiya"
+   ]
+  }
  },
  {
   "id": "PRO-0039",
@@ -44222,7 +44678,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بئر رومة",
+    "بئر بضاعة",
+    "بئر أريس"
+   ],
+   "en": [
+    "Bir Ruma",
+    "Bir Budaa",
+    "Bir Aris"
+   ]
+  }
  },
  {
   "id": "PRO-0040",
@@ -44244,7 +44712,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نوح",
+    "موسى",
+    "يعقوب"
+   ],
+   "en": [
+    "Nuh",
+    "Musa",
+    "Yaqub"
+   ]
+  }
  },
  {
   "id": "PRO-0041",
@@ -44266,7 +44746,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إلياس",
+    "اليسع",
+    "ذو الكفل"
+   ],
+   "en": [
+    "Ilyas",
+    "Al-Yasa",
+    "Dhul-Kifl"
+   ]
+  }
  },
  {
   "id": "PRO-0042",
@@ -44288,7 +44780,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "داود",
+    "سليمان"
+   ],
+   "en": [
+    "Yusuf",
+    "Dawud",
+    "Sulayman"
+   ]
+  }
  },
  {
   "id": "PRO-0043",
@@ -44310,7 +44814,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحر الميت",
+    "البحر المتوسط",
+    "نهر النيل"
+   ],
+   "en": [
+    "Dead Sea",
+    "Mediterranean Sea",
+    "Nile River"
+   ]
+  }
  },
  {
   "id": "PRO-0044",
@@ -44334,7 +44850,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عقرب",
+    "سمكة",
+    "شجرة"
+   ],
+   "en": [
+    "scorpion",
+    "fish",
+    "tree"
+   ]
+  }
  },
  {
   "id": "PRO-0045",
@@ -44356,7 +44884,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لقمان",
+    "ذو القرنين",
+    "العزير"
+   ],
+   "en": [
+    "Luqman",
+    "Dhul-Qarnayn",
+    "Uzair"
+   ]
+  }
  },
  {
   "id": "PRO-0046",
@@ -44377,7 +44917,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمرود",
+    "هامان",
+    "قارون"
+   ],
+   "en": [
+    "Nimrod",
+    "Haman",
+    "Qarun"
+   ]
+  }
  },
  {
   "id": "PRO-0047",
@@ -44399,7 +44951,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "7",
+    "3"
+   ],
+   "en": [
+    "4",
+    "7",
+    "3"
+   ]
+  }
  },
  {
   "id": "PRO-0048",
@@ -44423,7 +44987,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "27",
+    "30"
+   ],
+   "en": [
+    "24",
+    "27",
+    "30"
+   ]
+  }
  },
  {
   "id": "PRO-0049",
@@ -44444,7 +45020,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نوح",
+    "إدريس",
+    "شيث"
+   ],
+   "en": [
+    "Nuh",
+    "Idris",
+    "Sheth"
+   ]
+  }
  },
  {
   "id": "PRO-0050",
@@ -44466,7 +45054,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زليخة",
+    "بلقيس",
+    "سارة"
+   ],
+   "en": [
+    "Zulaikha",
+    "Bilqis",
+    "Sarah"
+   ]
+  }
  },
  {
   "id": "PRO-0051",
@@ -44489,7 +45089,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجودي",
+    "حراء",
+    "عرفات"
+   ],
+   "en": [
+    "Al-Judi",
+    "Hira",
+    "Arafat"
+   ]
+  }
  },
  {
   "id": "PRO-0052",
@@ -44512,7 +45124,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهجرة",
+    "رحلة الطائف",
+    "رحلة الشام"
+   ],
+   "en": [
+    "Hijra",
+    "Taif journey",
+    "Syria journey"
+   ]
+  }
  },
  {
   "id": "PRO-0053",
@@ -44535,7 +45159,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثور",
+    "أحد",
+    "الطور"
+   ],
+   "en": [
+    "Thawr",
+    "Uhud",
+    "Tur"
+   ]
+  }
  },
  {
   "id": "PRO-0054",
@@ -44558,7 +45194,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميكائيل",
+    "إسرافيل",
+    "عزرائيل"
+   ],
+   "en": [
+    "Mikail",
+    "Israfil",
+    "Azrael"
+   ]
+  }
  },
  {
   "id": "PRO-0055",
@@ -44580,7 +45228,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بسم",
+    "الحمد",
+    "قل"
+   ],
+   "en": [
+    "Bismi",
+    "Alhamd",
+    "Qul"
+   ]
+  }
  },
  {
   "id": "PRO-0056",
@@ -44604,7 +45264,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطائف",
+    "القدس",
+    "الحبشة"
+   ],
+   "en": [
+    "Taif",
+    "Jerusalem",
+    "Abyssinia"
+   ]
+  }
  },
  {
   "id": "PRO-0057",
@@ -44625,7 +45297,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو طالب",
+    "هاشم",
+    "عبد مناف"
+   ],
+   "en": [
+    "Abu Talib",
+    "Hashim",
+    "Abd Manaf"
+   ]
+  }
  },
  {
   "id": "PRO-0058",
@@ -44645,7 +45329,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمزة",
+    "العباس",
+    "أبو لهب"
+   ],
+   "en": [
+    "Hamza",
+    "Al-Abbas",
+    "Abu Lahab"
+   ]
+  }
  },
  {
   "id": "PRO-0059",
@@ -44668,7 +45364,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائشة",
+    "سودة",
+    "حفصة"
+   ],
+   "en": [
+    "Aisha",
+    "Sawda",
+    "Hafsa"
+   ]
+  }
  },
  {
   "id": "PRO-0060",
@@ -44690,7 +45398,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زينب",
+    "رقية",
+    "أم كلثوم"
+   ],
+   "en": [
+    "Zaynab",
+    "Ruqayya",
+    "Umm Kulthum"
+   ]
+  }
  },
  {
   "id": "PRO-0061",
@@ -44714,7 +45434,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الكبش",
+    "البراق"
+   ],
+   "en": [
+    "the cow",
+    "the ram",
+    "Al-Buraq"
+   ]
+  }
  },
  {
   "id": "PRO-0062",
@@ -44736,7 +45468,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحجر",
+    "سبأ",
+    "مدين"
+   ],
+   "en": [
+    "Al-Hijr",
+    "Saba",
+    "Madyan"
+   ]
+  }
  },
  {
   "id": "PRO-0063",
@@ -44759,7 +45503,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القدس",
+    "بيت لحم",
+    "نابلس"
+   ],
+   "en": [
+    "Jerusalem",
+    "Bethlehem",
+    "Nablus"
+   ]
+  }
  },
  {
   "id": "PRO-0064",
@@ -44782,7 +45538,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مكة",
+    "القدس",
+    "الطائف"
+   ],
+   "en": [
+    "Mecca",
+    "Jerusalem",
+    "Taif"
+   ]
+  }
  },
  {
   "id": "PRO-0065",
@@ -44804,7 +45572,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عيسى",
+    "إبراهيم",
+    "هارون"
+   ],
+   "en": [
+    "Isa",
+    "Ibrahim",
+    "Harun"
+   ]
+  }
  },
  {
   "id": "PRO-0066",
@@ -44827,7 +45607,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "يحيى",
+    "زكريا"
+   ],
+   "en": [
+    "Musa",
+    "Yahya",
+    "Zakariya"
+   ]
+  }
  },
  {
   "id": "PRO-0067",
@@ -44848,7 +45640,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمامة",
+    "الغراب",
+    "النسر"
+   ],
+   "en": [
+    "dove",
+    "crow",
+    "eagle"
+   ]
+  }
  },
  {
   "id": "PRO-0068",
@@ -44868,7 +45672,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آسية",
+    "زنوبيا",
+    "نفرتيتي"
+   ],
+   "en": [
+    "Asiya",
+    "Zenobia",
+    "Nefertiti"
+   ]
+  }
  },
  {
   "id": "PRO-0069",
@@ -44890,7 +45706,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونس",
+    "هود",
+    "إبراهيم"
+   ],
+   "en": [
+    "Yunus",
+    "Hud",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0070",
@@ -44913,7 +45741,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هود",
+    "يونس",
+    "إبراهيم"
+   ],
+   "en": [
+    "Hud",
+    "Yunus",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0071",
@@ -44936,7 +45776,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونس",
+    "هود",
+    "يوسف"
+   ],
+   "en": [
+    "Yunus",
+    "Hud",
+    "Yusuf"
+   ]
+  }
  },
  {
   "id": "PRO-0072",
@@ -44959,7 +45811,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هود",
+    "يوسف",
+    "إبراهيم"
+   ],
+   "en": [
+    "Hud",
+    "Yusuf",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0073",
@@ -44981,7 +45845,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونس",
+    "يوسف",
+    "نوح"
+   ],
+   "en": [
+    "Yunus",
+    "Yusuf",
+    "Nuh"
+   ]
+  }
  },
  {
   "id": "PRO-0074",
@@ -45004,7 +45880,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آل عمران",
+    "النساء",
+    "طه"
+   ],
+   "en": [
+    "Al Imran",
+    "An-Nisa",
+    "Taha"
+   ]
+  }
  },
  {
   "id": "PRO-0075",
@@ -45027,7 +45915,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المؤمنون",
+    "الحج",
+    "الشعراء"
+   ],
+   "en": [
+    "Al-Muminun",
+    "Al-Hajj",
+    "Ash-Shuara"
+   ]
+  }
  },
  {
   "id": "PRO-0076",
@@ -45049,7 +45949,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفتح",
+    "الأحزاب",
+    "الحجرات"
+   ],
+   "en": [
+    "Al-Fath",
+    "Al-Ahzab",
+    "Al-Hujurat"
+   ]
+  }
  },
  {
   "id": "PRO-0077",
@@ -45072,7 +45984,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونس",
+    "هود",
+    "الرعد"
+   ],
+   "en": [
+    "Yunus",
+    "Hud",
+    "Ar-Rad"
+   ]
+  }
  },
  {
   "id": "PRO-0078",
@@ -45094,7 +46018,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوط",
+    "نوح",
+    "هود"
+   ],
+   "en": [
+    "Lut",
+    "Nuh",
+    "Hud"
+   ]
+  }
  },
  {
   "id": "PRO-0079",
@@ -45116,7 +46052,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "عيسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Musa",
+    "Isa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0080",
@@ -45138,7 +46086,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزبور",
+    "الإنجيل",
+    "صحف إبراهيم"
+   ],
+   "en": [
+    "Zabur",
+    "Injil",
+    "Scrolls of Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0081",
@@ -45160,7 +46120,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوراة",
+    "الإنجيل",
+    "صحف موسى"
+   ],
+   "en": [
+    "Torah",
+    "Injil",
+    "Scrolls of Musa"
+   ]
+  }
  },
  {
   "id": "PRO-0082",
@@ -45182,7 +46154,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوراة",
+    "الزبور",
+    "صحف إبراهيم"
+   ],
+   "en": [
+    "Torah",
+    "Zabur",
+    "Scrolls of Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0083",
@@ -45205,7 +46189,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوراة",
+    "الزبور",
+    "الإنجيل"
+   ],
+   "en": [
+    "Torah",
+    "Zabur",
+    "Injil"
+   ]
+  }
  },
  {
   "id": "PRO-0084",
@@ -45227,7 +46223,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسجد النبوي",
+    "مسجد القبلتين",
+    "مسجد الجمعة"
+   ],
+   "en": [
+    "Prophet's Mosque",
+    "Qiblatayn Mosque",
+    "Jumuah Mosque"
+   ]
+  }
  },
  {
   "id": "PRO-0085",
@@ -45249,7 +46257,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسجد النبوي",
+    "المسجد الأقصى",
+    "مسجد قباء"
+   ],
+   "en": [
+    "Prophet's Mosque",
+    "Al-Aqsa Mosque",
+    "Quba Mosque"
+   ]
+  }
  },
  {
   "id": "PRO-0086",
@@ -45272,7 +46292,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "4",
+    "6"
+   ],
+   "en": [
+    "3",
+    "4",
+    "6"
+   ]
+  }
  },
  {
   "id": "PRO-0087",
@@ -45293,7 +46325,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شعبان",
+    "رجب",
+    "ذو الحجة"
+   ],
+   "en": [
+    "Shaban",
+    "Rajab",
+    "Dhul Hijjah"
+   ]
+  }
  },
  {
   "id": "PRO-0088",
@@ -45315,7 +46359,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحد",
+    "الخندق",
+    "حنين"
+   ],
+   "en": [
+    "Uhud",
+    "Khandaq",
+    "Hunayn"
+   ]
+  }
  },
  {
   "id": "PRO-0089",
@@ -45337,7 +46393,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسحاق",
+    "يعقوب",
+    "نوح"
+   ],
+   "en": [
+    "Ishaq",
+    "Yaqub",
+    "Nuh"
+   ]
+  }
  },
  {
   "id": "PRO-0090",
@@ -45360,7 +46428,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يحيى",
+    "زكريا",
+    "موسى"
+   ],
+   "en": [
+    "Yahya",
+    "Zakariya",
+    "Musa"
+   ]
+  }
  },
  {
   "id": "PRO-0091",
@@ -45382,7 +46462,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "هارون",
+    "يونس"
+   ],
+   "en": [
+    "Yusuf",
+    "Harun",
+    "Yunus"
+   ]
+  }
  },
  {
   "id": "PRO-0092",
@@ -45404,7 +46496,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شعيب",
+    "صالح",
+    "هود"
+   ],
+   "en": [
+    "Shuayb",
+    "Salih",
+    "Hud"
+   ]
+  }
  },
  {
   "id": "PRO-0093",
@@ -45426,7 +46530,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونس",
+    "يعقوب",
+    "زكريا"
+   ],
+   "en": [
+    "Yunus",
+    "Yaqub",
+    "Zakariya"
+   ]
+  }
  },
  {
   "id": "PRO-0094",
@@ -45449,7 +46565,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "11",
+    "13"
+   ],
+   "en": [
+    "10",
+    "11",
+    "13"
+   ]
+  }
  },
  {
   "id": "PRO-0095",
@@ -45471,7 +46599,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يعقوب",
+    "زكريا",
+    "موسى"
+   ],
+   "en": [
+    "Yaqub",
+    "Zakariya",
+    "Musa"
+   ]
+  }
  },
  {
   "id": "PRO-0096",
@@ -45493,7 +46633,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هاجر",
+    "حواء",
+    "مريم"
+   ],
+   "en": [
+    "Hajar",
+    "Hawwa",
+    "Maryam"
+   ]
+  }
  },
  {
   "id": "PRO-0097",
@@ -45516,7 +46668,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عائشة",
+    "فاطمة",
+    "سمية"
+   ],
+   "en": [
+    "Aisha",
+    "Fatima",
+    "Sumayya"
+   ]
+  }
  },
  {
   "id": "PRO-0098",
@@ -45538,7 +46702,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "عيسى",
+    "إبراهيم"
+   ],
+   "en": [
+    "Musa",
+    "Isa",
+    "Ibrahim"
+   ]
+  }
  },
  {
   "id": "PRO-0099",
@@ -45558,7 +46734,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمرود",
+    "هامان",
+    "عمران"
+   ],
+   "en": [
+    "Nimrod",
+    "Haman",
+    "Imran"
+   ]
+  }
  },
  {
   "id": "PRO-0100",
@@ -45580,7 +46768,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوسف",
+    "هارون",
+    "يعقوب"
+   ],
+   "en": [
+    "Yusuf",
+    "Harun",
+    "Yaqub"
+   ]
+  }
  },
  {
   "id": "PTB-0001",
@@ -45600,7 +46800,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "hy",
+    "hd",
+    "he"
+   ],
+   "en": [
+    "hy",
+    "hd",
+    "he"
+   ]
+  }
  },
  {
   "id": "PTB-0002",
@@ -45620,7 +46832,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "h",
+    "hl",
+    "hm"
+   ],
+   "en": [
+    "h",
+    "hl",
+    "hm"
+   ]
+  }
  },
  {
   "id": "PTB-0003",
@@ -45640,7 +46864,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "l",
+    "lt",
+    "la"
+   ],
+   "en": [
+    "l",
+    "lt",
+    "la"
+   ]
+  }
  },
  {
   "id": "PTB-0004",
@@ -45660,7 +46896,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "b",
+    "br",
+    "bi"
+   ],
+   "en": [
+    "b",
+    "br",
+    "bi"
+   ]
+  }
  },
  {
   "id": "PTB-0005",
@@ -45680,7 +46928,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "bo",
+    "br",
+    "be"
+   ],
+   "en": [
+    "bo",
+    "br",
+    "be"
+   ]
+  }
  },
  {
   "id": "PTB-0006",
@@ -45700,7 +46960,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ca",
+    "cr",
+    "co"
+   ],
+   "en": [
+    "ca",
+    "cr",
+    "co"
+   ]
+  }
  },
  {
   "id": "PTB-0007",
@@ -45720,7 +46992,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ni",
+    "nt",
+    "na"
+   ],
+   "en": [
+    "ni",
+    "nt",
+    "na"
+   ]
+  }
  },
  {
   "id": "PTB-0008",
@@ -45740,7 +47024,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ox",
+    "os",
+    "og"
+   ],
+   "en": [
+    "ox",
+    "os",
+    "og"
+   ]
+  }
  },
  {
   "id": "PTB-0009",
@@ -45760,7 +47056,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "fl",
+    "fe",
+    "fr"
+   ],
+   "en": [
+    "fl",
+    "fe",
+    "fr"
+   ]
+  }
  },
  {
   "id": "PTB-0010",
@@ -45780,7 +47088,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "n",
+    "nn",
+    "na"
+   ],
+   "en": [
+    "n",
+    "nn",
+    "na"
+   ]
+  }
  },
  {
   "id": "PTB-0011",
@@ -45800,7 +47120,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "so",
+    "s",
+    "sd"
+   ],
+   "en": [
+    "so",
+    "s",
+    "sd"
+   ]
+  }
  },
  {
   "id": "PTB-0012",
@@ -45820,7 +47152,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "m",
+    "mn",
+    "ma"
+   ],
+   "en": [
+    "m",
+    "mn",
+    "ma"
+   ]
+  }
  },
  {
   "id": "PTB-0013",
@@ -45840,7 +47184,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "am",
+    "a",
+    "an"
+   ],
+   "en": [
+    "am",
+    "a",
+    "an"
+   ]
+  }
  },
  {
   "id": "PTB-0014",
@@ -45860,7 +47216,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "s",
+    "sl",
+    "sc"
+   ],
+   "en": [
+    "s",
+    "sl",
+    "sc"
+   ]
+  }
  },
  {
   "id": "PTB-0015",
@@ -45880,7 +47248,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ph",
+    "f",
+    "po"
+   ],
+   "en": [
+    "ph",
+    "f",
+    "po"
+   ]
+  }
  },
  {
   "id": "PTB-0016",
@@ -45900,7 +47280,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "k",
+    "su",
+    "sb"
+   ],
+   "en": [
+    "k",
+    "su",
+    "sb"
+   ]
+  }
  },
  {
   "id": "PTB-0017",
@@ -45920,7 +47312,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "c",
+    "ch",
+    "co"
+   ],
+   "en": [
+    "c",
+    "ch",
+    "co"
+   ]
+  }
  },
  {
   "id": "PTB-0018",
@@ -45940,7 +47344,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "a",
+    "ag",
+    "an"
+   ],
+   "en": [
+    "a",
+    "ag",
+    "an"
+   ]
+  }
  },
  {
   "id": "PTB-0019",
@@ -45960,7 +47376,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "p",
+    "po",
+    "b"
+   ],
+   "en": [
+    "p",
+    "po",
+    "b"
+   ]
+  }
  },
  {
   "id": "PTB-0020",
@@ -45980,7 +47408,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "c",
+    "cl",
+    "k"
+   ],
+   "en": [
+    "c",
+    "cl",
+    "k"
+   ]
+  }
  },
  {
   "id": "PTB-0021",
@@ -46000,7 +47440,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "t",
+    "tn",
+    "tm"
+   ],
+   "en": [
+    "t",
+    "tn",
+    "tm"
+   ]
+  }
  },
  {
   "id": "PTB-0022",
@@ -46020,7 +47472,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "c",
+    "ch",
+    "co"
+   ],
+   "en": [
+    "c",
+    "ch",
+    "co"
+   ]
+  }
  },
  {
   "id": "PTB-0023",
@@ -46040,7 +47504,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "m",
+    "mg",
+    "mo"
+   ],
+   "en": [
+    "m",
+    "mg",
+    "mo"
+   ]
+  }
  },
  {
   "id": "PTB-0024",
@@ -46060,7 +47536,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "h",
+    "i",
+    "ir"
+   ],
+   "en": [
+    "h",
+    "i",
+    "ir"
+   ]
+  }
  },
  {
   "id": "PTB-0025",
@@ -46080,7 +47568,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "c",
+    "cb",
+    "cl"
+   ],
+   "en": [
+    "c",
+    "cb",
+    "cl"
+   ]
+  }
  },
  {
   "id": "PTB-0026",
@@ -46100,7 +47600,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "n",
+    "nk",
+    "nl"
+   ],
+   "en": [
+    "n",
+    "nk",
+    "nl"
+   ]
+  }
  },
  {
   "id": "PTB-0027",
@@ -46120,7 +47632,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "c",
+    "co",
+    "nh"
+   ],
+   "en": [
+    "c",
+    "co",
+    "nh"
+   ]
+  }
  },
  {
   "id": "PTB-0028",
@@ -46140,7 +47664,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "z",
+    "zi",
+    "zc"
+   ],
+   "en": [
+    "z",
+    "zi",
+    "zc"
+   ]
+  }
  },
  {
   "id": "PTB-0029",
@@ -46160,7 +47696,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "b",
+    "bo",
+    "bm"
+   ],
+   "en": [
+    "b",
+    "bo",
+    "bm"
+   ]
+  }
  },
  {
   "id": "PTB-0030",
@@ -46180,7 +47728,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "k",
+    "kn",
+    "cr"
+   ],
+   "en": [
+    "k",
+    "kn",
+    "cr"
+   ]
+  }
  },
  {
   "id": "PTB-0031",
@@ -46200,7 +47760,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "s",
+    "si",
+    "f"
+   ],
+   "en": [
+    "s",
+    "si",
+    "f"
+   ]
+  }
  },
  {
   "id": "PTB-0032",
@@ -46220,7 +47792,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "t",
+    "ti",
+    "q"
+   ],
+   "en": [
+    "t",
+    "ti",
+    "q"
+   ]
+  }
  },
  {
   "id": "PTB-0033",
@@ -46240,7 +47824,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "y",
+    "io",
+    "id"
+   ],
+   "en": [
+    "y",
+    "io",
+    "id"
+   ]
+  }
  },
  {
   "id": "PTB-0034",
@@ -46260,7 +47856,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "x",
+    "z",
+    "zn"
+   ],
+   "en": [
+    "x",
+    "z",
+    "zn"
+   ]
+  }
  },
  {
   "id": "PTB-0035",
@@ -46280,7 +47888,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "b",
+    "br",
+    "bm"
+   ],
+   "en": [
+    "b",
+    "br",
+    "bm"
+   ]
+  }
  },
  {
   "id": "PTB-0036",
@@ -46300,7 +47920,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "t",
+    "tu",
+    "tg"
+   ],
+   "en": [
+    "t",
+    "tu",
+    "tg"
+   ]
+  }
  },
  {
   "id": "PTB-0037",
@@ -46320,7 +47952,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "pl",
+    "p",
+    "pa"
+   ],
+   "en": [
+    "pl",
+    "p",
+    "pa"
+   ]
+  }
  },
  {
   "id": "PTB-0038",
@@ -46340,7 +47984,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "g",
+    "go",
+    "ag"
+   ],
+   "en": [
+    "g",
+    "go",
+    "ag"
+   ]
+  }
  },
  {
   "id": "PTB-0039",
@@ -46360,7 +48016,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "me",
+    "m",
+    "mr"
+   ],
+   "en": [
+    "me",
+    "m",
+    "mr"
+   ]
+  }
  },
  {
   "id": "PTB-0040",
@@ -46380,7 +48048,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "le",
+    "ld",
+    "l"
+   ],
+   "en": [
+    "le",
+    "ld",
+    "l"
+   ]
+  }
  },
  {
   "id": "PTB-0041",
@@ -46400,7 +48080,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "r",
+    "rd",
+    "rm"
+   ],
+   "en": [
+    "r",
+    "rd",
+    "rm"
+   ]
+  }
  },
  {
   "id": "PTB-0042",
@@ -46420,7 +48112,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "y",
+    "ur",
+    "un"
+   ],
+   "en": [
+    "y",
+    "ur",
+    "un"
+   ]
+  }
  },
  {
   "id": "PTB-0043",
@@ -46441,7 +48145,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيليوم",
+    "هافنيوم",
+    "هولميوم"
+   ],
+   "en": [
+    "helium",
+    "hafnium",
+    "holmium"
+   ]
+  }
  },
  {
   "id": "PTB-0044",
@@ -46462,7 +48178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيدروجين",
+    "هولميوم",
+    "هافنيوم"
+   ],
+   "en": [
+    "hydrogen",
+    "holmium",
+    "hafnium"
+   ]
+  }
  },
  {
   "id": "PTB-0045",
@@ -46483,7 +48211,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كالسيوم",
+    "كلور",
+    "كوبالت"
+   ],
+   "en": [
+    "calcium",
+    "chlorine",
+    "cobalt"
+   ]
+  }
  },
  {
   "id": "PTB-0046",
@@ -46507,7 +48247,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيون",
+    "نيكل",
+    "صوديوم"
+   ],
+   "en": [
+    "neon",
+    "nickel",
+    "sodium"
+   ]
+  }
  },
  {
   "id": "PTB-0047",
@@ -46531,7 +48283,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوزون",
+    "أوزميوم",
+    "أرغون"
+   ],
+   "en": [
+    "ozone",
+    "osmium",
+    "argon"
+   ]
+  }
  },
  {
   "id": "PTB-0048",
@@ -46552,7 +48316,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فوسفور",
+    "حديد",
+    "فرانسيوم"
+   ],
+   "en": [
+    "phosphorus",
+    "iron",
+    "francium"
+   ]
+  }
  },
  {
   "id": "PTB-0049",
@@ -46573,7 +48349,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيكل",
+    "نيتروجين",
+    "نيوبيوم"
+   ],
+   "en": [
+    "nickel",
+    "nitrogen",
+    "niobium"
+   ]
+  }
  },
  {
   "id": "PTB-0050",
@@ -46594,7 +48382,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيتروجين",
+    "نيون",
+    "نوبليوم"
+   ],
+   "en": [
+    "nitrogen",
+    "neon",
+    "nobelium"
+   ]
+  }
  },
  {
   "id": "PTB-0051",
@@ -46616,7 +48416,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منغنيز",
+    "موليبدينوم",
+    "ميتنريوم"
+   ],
+   "en": [
+    "manganese",
+    "molybdenum",
+    "meitnerium"
+   ]
+  }
  },
  {
   "id": "PTB-0052",
@@ -46641,7 +48453,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أرغون",
+    "أنتيمون",
+    "الأمريسيوم"
+   ],
+   "en": [
+    "argon",
+    "antimony",
+    "americium"
+   ]
+  }
  },
  {
   "id": "PTB-0053",
@@ -46663,7 +48487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيلينيوم",
+    "سكانديوم",
+    "كبريت"
+   ],
+   "en": [
+    "selenium",
+    "scandium",
+    "sulfur"
+   ]
+  }
  },
  {
   "id": "PTB-0054",
@@ -46684,7 +48520,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوتاسيوم",
+    "بلوتونيوم",
+    "بزموت"
+   ],
+   "en": [
+    "potassium",
+    "plutonium",
+    "bismuth"
+   ]
+  }
  },
  {
   "id": "PTB-0055",
@@ -46706,7 +48554,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيليكون",
+    "سيلينيوم",
+    "صوديوم"
+   ],
+   "en": [
+    "silicon",
+    "selenium",
+    "sodium"
+   ]
+  }
  },
  {
   "id": "PTB-0056",
@@ -46727,7 +48587,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كالسيوم",
+    "كروم",
+    "كوبالت"
+   ],
+   "en": [
+    "calcium",
+    "chromium",
+    "cobalt"
+   ]
+  }
  },
  {
   "id": "PTB-0057",
@@ -46748,7 +48620,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريبتون",
+    "كوبالت",
+    "كالسيوم"
+   ],
+   "en": [
+    "krypton",
+    "cobalt",
+    "calcium"
+   ]
+  }
  },
  {
   "id": "PTB-0058",
@@ -46769,7 +48653,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كربون",
+    "كادميوم",
+    "كلور"
+   ],
+   "en": [
+    "carbon",
+    "cadmium",
+    "chlorine"
+   ]
+  }
  },
  {
   "id": "PTB-0059",
@@ -46790,7 +48686,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلور",
+    "فرميوم",
+    "فرانسيوم"
+   ],
+   "en": [
+    "fluorine",
+    "fermium",
+    "francium"
+   ]
+  }
  },
  {
   "id": "PTB-0060",
@@ -46811,7 +48719,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيتروجين",
+    "نيون",
+    "نيوبيوم"
+   ],
+   "en": [
+    "nitrogen",
+    "neon",
+    "niobium"
+   ]
+  }
  },
  {
   "id": "PTB-0061",
@@ -46832,7 +48752,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوبالت",
+    "كروم",
+    "كوريوم"
+   ],
+   "en": [
+    "cobalt",
+    "chromium",
+    "curium"
+   ]
+  }
  },
  {
   "id": "PTB-0062",
@@ -46854,7 +48786,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زركونيوم",
+    "زينون",
+    "زرنيخ"
+   ],
+   "en": [
+    "zirconium",
+    "xenon",
+    "arsenic"
+   ]
+  }
  },
  {
   "id": "PTB-0063",
@@ -46875,7 +48819,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورون",
+    "باريوم",
+    "بزموت"
+   ],
+   "en": [
+    "boron",
+    "barium",
+    "bismuth"
+   ]
+  }
  },
  {
   "id": "PTB-0064",
@@ -46896,7 +48852,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألمنيوم",
+    "أرغون",
+    "أرسنيك"
+   ],
+   "en": [
+    "aluminium",
+    "argon",
+    "arsenic"
+   ]
+  }
  },
  {
   "id": "PTB-0065",
@@ -46917,7 +48885,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيليكون",
+    "سترونشيوم",
+    "صوديوم"
+   ],
+   "en": [
+    "silicon",
+    "strontium",
+    "sodium"
+   ]
+  }
  },
  {
   "id": "PTB-0066",
@@ -46938,7 +48918,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيريديوم",
+    "إنديوم",
+    "حديد"
+   ],
+   "en": [
+    "iridium",
+    "indium",
+    "iron"
+   ]
+  }
  },
  {
   "id": "PTB-0067",
@@ -46960,7 +48952,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاناديوم",
+    "أوزميوم",
+    "تيتانيوم"
+   ],
+   "en": [
+    "vanadium",
+    "osmium",
+    "titanium"
+   ]
+  }
  },
  {
   "id": "PTB-0068",
@@ -46981,7 +48985,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلوتونيوم",
+    "بالاديوم",
+    "فوسفور"
+   ],
+   "en": [
+    "plutonium",
+    "palladium",
+    "phosphorus"
+   ]
+  }
  },
  {
   "id": "PTB-0069",
@@ -47002,7 +49018,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فضة",
+    "أرغون",
+    "ألمنيوم"
+   ],
+   "en": [
+    "silver",
+    "argon",
+    "aluminium"
+   ]
+  }
  },
  {
   "id": "PTB-0070",
@@ -47023,7 +49051,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيليوم",
+    "هافنيوم",
+    "هولميوم"
+   ],
+   "en": [
+    "helium",
+    "hafnium",
+    "holmium"
+   ]
+  }
  },
  {
   "id": "PTB-0071",
@@ -47044,7 +49084,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلاتين",
+    "بلوتونيوم",
+    "فوسفور"
+   ],
+   "en": [
+    "platinum",
+    "plutonium",
+    "phosphorus"
+   ]
+  }
  },
  {
   "id": "PTB-0072",
@@ -47065,7 +49117,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاناديوم",
+    "يتريوم",
+    "يوروبيوم"
+   ],
+   "en": [
+    "vanadium",
+    "yttrium",
+    "europium"
+   ]
+  }
  },
  {
   "id": "PTB-0073",
@@ -47085,7 +49149,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "4"
+   ],
+   "en": [
+    "2",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "PTB-0074",
@@ -47105,7 +49181,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
  },
  {
   "id": "PTB-0075",
@@ -47125,7 +49213,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "7",
+    "8",
+    "5"
+   ],
+   "en": [
+    "7",
+    "8",
+    "5"
+   ]
+  }
  },
  {
   "id": "PTB-0076",
@@ -47145,7 +49245,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "9",
+    "6"
+   ],
+   "en": [
+    "8",
+    "9",
+    "6"
+   ]
+  }
  },
  {
   "id": "PTB-0077",
@@ -47165,7 +49277,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "10",
+    "7"
+   ],
+   "en": [
+    "9",
+    "10",
+    "7"
+   ]
+  }
  },
  {
   "id": "PTB-0078",
@@ -47185,7 +49309,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "11",
+    "12",
+    "9"
+   ],
+   "en": [
+    "11",
+    "12",
+    "9"
+   ]
+  }
  },
  {
   "id": "PTB-0079",
@@ -47205,7 +49341,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "13",
+    "10"
+   ],
+   "en": [
+    "12",
+    "13",
+    "10"
+   ]
+  }
  },
  {
   "id": "PTB-0080",
@@ -47225,7 +49373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "13",
+    "14",
+    "11"
+   ],
+   "en": [
+    "13",
+    "14",
+    "11"
+   ]
+  }
  },
  {
   "id": "PTB-0081",
@@ -47245,7 +49405,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "14",
+    "15",
+    "12"
+   ],
+   "en": [
+    "14",
+    "15",
+    "12"
+   ]
+  }
  },
  {
   "id": "PTB-0082",
@@ -47265,7 +49437,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "15",
+    "16",
+    "13"
+   ],
+   "en": [
+    "15",
+    "16",
+    "13"
+   ]
+  }
  },
  {
   "id": "PTB-0083",
@@ -47285,7 +49469,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "18",
+    "19",
+    "16"
+   ],
+   "en": [
+    "18",
+    "19",
+    "16"
+   ]
+  }
  },
  {
   "id": "PTB-0084",
@@ -47305,7 +49501,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "19",
+    "20",
+    "17"
+   ],
+   "en": [
+    "19",
+    "20",
+    "17"
+   ]
+  }
  },
  {
   "id": "PTB-0085",
@@ -47325,7 +49533,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "21",
+    "18"
+   ],
+   "en": [
+    "20",
+    "21",
+    "18"
+   ]
+  }
  },
  {
   "id": "PTB-0086",
@@ -47345,7 +49565,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "21",
+    "22",
+    "19"
+   ],
+   "en": [
+    "21",
+    "22",
+    "19"
+   ]
+  }
  },
  {
   "id": "PTB-0087",
@@ -47365,7 +49597,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "24",
+    "27",
+    "29"
+   ],
+   "en": [
+    "24",
+    "27",
+    "29"
+   ]
+  }
  },
  {
   "id": "PTB-0088",
@@ -47385,7 +49629,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "27",
+    "30",
+    "32"
+   ],
+   "en": [
+    "27",
+    "30",
+    "32"
+   ]
+  }
  },
  {
   "id": "PTB-0089",
@@ -47405,7 +49661,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "45",
+    "48",
+    "50"
+   ],
+   "en": [
+    "45",
+    "48",
+    "50"
+   ]
+  }
  },
  {
   "id": "PTB-0090",
@@ -47425,7 +49693,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "77",
+    "80",
+    "82"
+   ],
+   "en": [
+    "77",
+    "80",
+    "82"
+   ]
+  }
  },
  {
   "id": "PTB-0091",
@@ -47448,7 +49728,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مندل",
+    "دالتون",
+    "لافوازييه"
+   ],
+   "en": [
+    "Mendel",
+    "Dalton",
+    "Lavoisier"
+   ]
+  }
  },
  {
   "id": "PTB-0092",
@@ -47469,7 +49761,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "108",
+    "112",
+    "120"
+   ],
+   "en": [
+    "108",
+    "112",
+    "120"
+   ]
+  }
  },
  {
   "id": "PTB-0093",
@@ -47490,7 +49794,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيليوم",
+    "ليثيوم",
+    "أكسجين"
+   ],
+   "en": [
+    "helium",
+    "lithium",
+    "oxygen"
+   ]
+  }
  },
  {
   "id": "PTB-0094",
@@ -47512,7 +49828,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أكسجين",
+    "ثاني أكسيد الكربون",
+    "أرغون"
+   ],
+   "en": [
+    "oxygen",
+    "carbon dioxide",
+    "argon"
+   ]
+  }
  },
  {
   "id": "PTB-0095",
@@ -47533,7 +49861,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غاليوم",
+    "بروم",
+    "سيزيوم"
+   ],
+   "en": [
+    "gallium",
+    "bromine",
+    "cesium"
+   ]
+  }
  },
  {
   "id": "PTB-0096",
@@ -47555,7 +49895,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيليكون",
+    "ألمنيوم",
+    "حديد"
+   ],
+   "en": [
+    "silicon",
+    "aluminium",
+    "iron"
+   ]
+  }
  },
  {
   "id": "PTB-0097",
@@ -47579,7 +49931,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهالوجينات",
+    "الفلزات القلوية",
+    "الفلزات الانتقالية"
+   ],
+   "en": [
+    "halogens",
+    "alkali metals",
+    "transition metals"
+   ]
+  }
  },
  {
   "id": "PTB-0098",
@@ -47601,7 +49965,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "16",
+    "8",
+    "20"
+   ],
+   "en": [
+    "16",
+    "8",
+    "20"
+   ]
+  }
  },
  {
   "id": "PTB-0099",
@@ -47623,7 +49999,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "6",
+    "9"
+   ],
+   "en": [
+    "8",
+    "6",
+    "9"
+   ]
+  }
  },
  {
   "id": "PTB-0100",
@@ -47644,7 +50032,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيدروجين",
+    "نيون",
+    "نيتروجين"
+   ],
+   "en": [
+    "hydrogen",
+    "neon",
+    "nitrogen"
+   ]
+  }
  },
  {
   "id": "CIV-0001",
@@ -47669,7 +50069,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السومرية",
+    "البابلية",
+    "الفينيقية"
+   ],
+   "en": [
+    "Sumerian",
+    "Babylonian",
+    "Phoenician"
+   ]
+  }
  },
  {
   "id": "CIV-0002",
@@ -47691,7 +50103,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرات",
+    "دجلة",
+    "الأردن"
+   ],
+   "en": [
+    "Euphrates",
+    "Tigris",
+    "Jordan"
+   ]
+  }
  },
  {
   "id": "CIV-0003",
@@ -47713,7 +50137,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المسمارية",
+    "الفينيقية",
+    "الآرامية"
+   ],
+   "en": [
+    "cuneiform",
+    "Phoenician",
+    "Aramaic"
+   ]
+  }
  },
  {
   "id": "CIV-0004",
@@ -47735,7 +50171,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حجر باليرمو",
+    "لوحة نارمر",
+    "مسلة حمورابي"
+   ],
+   "en": [
+    "Palermo Stone",
+    "Narmer Palette",
+    "Code of Hammurabi stele"
+   ]
+  }
  },
  {
   "id": "CIV-0005",
@@ -47758,7 +50206,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رمسيس الثاني",
+    "أخناتون",
+    "خوفو"
+   ],
+   "en": [
+    "Ramesses II",
+    "Akhenaten",
+    "Khufu"
+   ]
+  }
  },
  {
   "id": "CIV-0006",
@@ -47778,7 +50238,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نفرتيتي",
+    "حتشبسوت",
+    "أرسينوي"
+   ],
+   "en": [
+    "Nefertiti",
+    "Hatshepsut",
+    "Arsinoe"
+   ]
+  }
  },
  {
   "id": "CIV-0007",
@@ -47800,7 +50272,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النيل والأردن",
+    "السند والغانج",
+    "العاصي والليطاني"
+   ],
+   "en": [
+    "Nile and Jordan",
+    "Indus and Ganges",
+    "Orontes and Litani"
+   ]
+  }
  },
  {
   "id": "CIV-0008",
@@ -47824,7 +50308,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأكاديون",
+    "البابليون",
+    "الآشوريون"
+   ],
+   "en": [
+    "Akkadians",
+    "Babylonians",
+    "Assyrians"
+   ]
+  }
  },
  {
   "id": "CIV-0009",
@@ -47844,7 +50340,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نبوخذ نصر",
+    "سرجون الأكدي",
+    "آشوربانيبال"
+   ],
+   "en": [
+    "Nebuchadnezzar",
+    "Sargon of Akkad",
+    "Ashurbanipal"
+   ]
+  }
  },
  {
   "id": "CIV-0010",
@@ -47864,7 +50372,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نينوى",
+    "أور",
+    "أكد"
+   ],
+   "en": [
+    "Nineveh",
+    "Ur",
+    "Akkad"
+   ]
+  }
  },
  {
   "id": "CIV-0011",
@@ -47886,7 +50406,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برج بابل",
+    "بوابة عشتار",
+    "الزقورة"
+   ],
+   "en": [
+    "Tower of Babel",
+    "Ishtar Gate",
+    "Ziggurat"
+   ]
+  }
  },
  {
   "id": "CIV-0012",
@@ -47909,7 +50441,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الآراميون",
+    "الإغريق",
+    "السومريون"
+   ],
+   "en": [
+    "Arameans",
+    "Greeks",
+    "Sumerians"
+   ]
+  }
  },
  {
   "id": "CIV-0013",
@@ -47929,7 +50473,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القيروان",
+    "سوسة",
+    "صور"
+   ],
+   "en": [
+    "Kairouan",
+    "Sousse",
+    "Tyre"
+   ]
+  }
  },
  {
   "id": "CIV-0014",
@@ -47950,7 +50506,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هملقار",
+    "عليسة",
+    "ماسينيسا"
+   ],
+   "en": [
+    "Hamilcar",
+    "Elissa",
+    "Masinissa"
+   ]
+  }
  },
  {
   "id": "CIV-0015",
@@ -47973,7 +50541,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرومان",
+    "الفينيقيون",
+    "الآراميون"
+   ],
+   "en": [
+    "Romans",
+    "Phoenicians",
+    "Arameans"
+   ]
+  }
  },
  {
   "id": "CIV-0016",
@@ -47998,7 +50578,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرومانية",
+    "الفارسية",
+    "البيزنطية"
+   ],
+   "en": [
+    "Roman",
+    "Persian",
+    "Byzantine"
+   ]
+  }
  },
  {
   "id": "CIV-0017",
@@ -48018,7 +50610,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسبرطة",
+    "كورنثوس",
+    "طيبة"
+   ],
+   "en": [
+    "Sparta",
+    "Corinth",
+    "Thebes"
+   ]
+  }
  },
  {
   "id": "CIV-0018",
@@ -48040,7 +50644,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روما",
+    "الإسكندرية",
+    "طروادة"
+   ],
+   "en": [
+    "Rome",
+    "Alexandria",
+    "Troy"
+   ]
+  }
  },
  {
   "id": "CIV-0019",
@@ -48063,7 +50679,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيليب المقدوني",
+    "يوليوس قيصر",
+    "كورش الكبير"
+   ],
+   "en": [
+    "Philip of Macedon",
+    "Julius Caesar",
+    "Cyrus the Great"
+   ]
+  }
  },
  {
   "id": "CIV-0020",
@@ -48087,7 +50715,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونانية",
+    "البيزنطية",
+    "الإتروسكية"
+   ],
+   "en": [
+    "Greek",
+    "Byzantine",
+    "Etruscan"
+   ]
+  }
  },
  {
   "id": "CIV-0021",
@@ -48107,7 +50747,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أثينا",
+    "قرطاج",
+    "الإسكندرية"
+   ],
+   "en": [
+    "Athens",
+    "Carthage",
+    "Alexandria"
+   ]
+  }
  },
  {
   "id": "CIV-0022",
@@ -48129,7 +50781,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أغسطس",
+    "بومبي",
+    "نيرون"
+   ],
+   "en": [
+    "Augustus",
+    "Pompey",
+    "Nero"
+   ]
+  }
  },
  {
   "id": "CIV-0023",
@@ -48150,7 +50814,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإيطالية",
+    "الإتروسكية",
+    "الآرامية"
+   ],
+   "en": [
+    "Italian",
+    "Etruscan",
+    "Aramaic"
+   ]
+  }
  },
  {
   "id": "CIV-0024",
@@ -48175,7 +50851,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البابلية",
+    "الآشورية",
+    "الحثية"
+   ],
+   "en": [
+    "Babylonian",
+    "Assyrian",
+    "Hittite"
+   ]
+  }
  },
  {
   "id": "CIV-0025",
@@ -48198,7 +50886,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داريوش",
+    "خشايارشا",
+    "قمبيز"
+   ],
+   "en": [
+    "Darius",
+    "Xerxes",
+    "Cambyses"
+   ]
+  }
  },
  {
   "id": "CIV-0026",
@@ -48222,7 +50922,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغولية",
+    "اليابانية",
+    "الكورية"
+   ],
+   "en": [
+    "Mongol",
+    "Japanese",
+    "Korean"
+   ]
+  }
  },
  {
   "id": "CIV-0027",
@@ -48243,7 +50955,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البردي",
+    "الرق",
+    "الألواح الطينية"
+   ],
+   "en": [
+    "papyrus",
+    "parchment",
+    "clay tablets"
+   ]
+  }
  },
  {
   "id": "CIV-0028",
@@ -48265,7 +50989,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طريق البخور",
+    "طريق التوابل",
+    "طريق الملح"
+   ],
+   "en": [
+    "Incense Route",
+    "Spice Route",
+    "Salt Road"
+   ]
+  }
  },
  {
   "id": "CIV-0029",
@@ -48288,7 +51024,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المايا",
+    "الأزتك",
+    "الأولمك"
+   ],
+   "en": [
+    "Maya",
+    "Aztec",
+    "Olmec"
+   ]
+  }
  },
  {
   "id": "CIV-0030",
@@ -48311,7 +51059,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإنكا",
+    "الأزتك",
+    "الأولمك"
+   ],
+   "en": [
+    "Inca",
+    "Aztec",
+    "Olmec"
+   ]
+  }
  },
  {
   "id": "CIV-0031",
@@ -48333,7 +51093,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوسكو",
+    "تيوتيهواكان",
+    "تيكال"
+   ],
+   "en": [
+    "Cusco",
+    "Teotihuacan",
+    "Tikal"
+   ]
+  }
  },
  {
   "id": "CIV-0032",
@@ -48356,7 +51128,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حضارة وادي الغانج",
+    "حضارة الخمير",
+    "حضارة البنغال"
+   ],
+   "en": [
+    "Ganges Valley",
+    "Khmer",
+    "Bengal"
+   ]
+  }
  },
  {
   "id": "CIV-0033",
@@ -48376,7 +51160,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بغداد",
+    "الكوفة",
+    "القاهرة"
+   ],
+   "en": [
+    "Baghdad",
+    "Kufa",
+    "Cairo"
+   ]
+  }
  },
  {
   "id": "CIV-0034",
@@ -48396,7 +51192,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دمشق",
+    "القاهرة",
+    "البصرة"
+   ],
+   "en": [
+    "Damascus",
+    "Cairo",
+    "Basra"
+   ]
+  }
  },
  {
   "id": "CIV-0035",
@@ -48418,7 +51226,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هارون الرشيد",
+    "المأمون",
+    "السفاح"
+   ],
+   "en": [
+    "Harun al-Rashid",
+    "Al-Mamun",
+    "Al-Saffah"
+   ]
+  }
  },
  {
   "id": "CIV-0036",
@@ -48439,7 +51259,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دار العلم",
+    "الأزهر",
+    "القرويين"
+   ],
+   "en": [
+    "Dar al-Ilm",
+    "Al-Azhar",
+    "Al-Qarawiyyin"
+   ]
+  }
  },
  {
   "id": "CIV-0037",
@@ -48461,7 +51293,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صقلية",
+    "طليطلة",
+    "البرتغال"
+   ],
+   "en": [
+    "Sicily",
+    "Toledo",
+    "Portugal"
+   ]
+  }
  },
  {
   "id": "CIV-0038",
@@ -48482,7 +51326,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرناطة",
+    "إشبيلية",
+    "طليطلة"
+   ],
+   "en": [
+    "Granada",
+    "Seville",
+    "Toledo"
+   ]
+  }
  },
  {
   "id": "CIV-0039",
@@ -48504,7 +51360,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدينة الزهراء",
+    "قصر المورق",
+    "قصر الجعفرية"
+   ],
+   "en": [
+    "Madinat al-Zahra",
+    "Almoravid Palace",
+    "Aljaferia"
+   ]
+  }
  },
  {
   "id": "CIV-0040",
@@ -48528,7 +51396,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان القانوني",
+    "بايزيد الأول",
+    "مراد الثاني"
+   ],
+   "en": [
+    "Suleiman the Magnificent",
+    "Bayezid I",
+    "Murad II"
+   ]
+  }
  },
  {
   "id": "CIV-0041",
@@ -48552,7 +51432,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلجوقية",
+    "الصفوية",
+    "المملوكية"
+   ],
+   "en": [
+    "Seljuk",
+    "Safavid",
+    "Mamluk"
+   ]
+  }
  },
  {
   "id": "CIV-0042",
@@ -48574,7 +51466,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نور الدين زنكي",
+    "الظاهر بيبرس",
+    "عماد الدين زنكي"
+   ],
+   "en": [
+    "Nur ad-Din Zengi",
+    "Baybars",
+    "Imad ad-Din Zengi"
+   ]
+  }
  },
  {
   "id": "CIV-0043",
@@ -48596,7 +51500,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عين جالوت",
+    "اليرموك",
+    "المنصورة"
+   ],
+   "en": [
+    "Ain Jalut",
+    "Yarmouk",
+    "Mansurah"
+   ]
+  }
  },
  {
   "id": "CIV-0044",
@@ -48618,7 +51534,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حطين",
+    "مرج دابق",
+    "الزلاقة"
+   ],
+   "en": [
+    "Hattin",
+    "Marj Dabiq",
+    "Zallaqa"
+   ]
+  }
  },
  {
   "id": "CIV-0045",
@@ -48640,7 +51568,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هولاكو",
+    "تيمورلنك",
+    "قوبلاي خان"
+   ],
+   "en": [
+    "Hulagu",
+    "Tamerlane",
+    "Kublai Khan"
+   ]
+  }
  },
  {
   "id": "CIV-0046",
@@ -48664,7 +51604,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هرم خفرع",
+    "هرم منقرع",
+    "هرم زوسر"
+   ],
+   "en": [
+    "Pyramid of Khafre",
+    "Pyramid of Menkaure",
+    "Pyramid of Djoser"
+   ]
+  }
  },
  {
   "id": "CIV-0047",
@@ -48685,7 +51637,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خفرع",
+    "منقرع",
+    "زوسر"
+   ],
+   "en": [
+    "Khafre",
+    "Menkaure",
+    "Djoser"
+   ]
+  }
  },
  {
   "id": "CIV-0048",
@@ -48705,7 +51669,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منف",
+    "أخيتاتون",
+    "الإسكندرية"
+   ],
+   "en": [
+    "Memphis",
+    "Akhetaten",
+    "Alexandria"
+   ]
+  }
  },
  {
   "id": "CIV-0049",
@@ -48725,7 +51701,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بابل",
+    "أور",
+    "أوروك"
+   ],
+   "en": [
+    "Babylon",
+    "Ur",
+    "Uruk"
+   ]
+  }
  },
  {
   "id": "CIV-0050",
@@ -48748,7 +51736,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الآشورية",
+    "الفارسية",
+    "الحثية"
+   ],
+   "en": [
+    "Assyrian",
+    "Persian",
+    "Hittite"
+   ]
+  }
  },
  {
   "id": "CIV-0051",
@@ -48770,7 +51770,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحر الأسود",
+    "البحر الأحمر",
+    "بحر إيجة"
+   ],
+   "en": [
+    "Black Sea",
+    "Red Sea",
+    "Aegean Sea"
+   ]
+  }
  },
  {
   "id": "CIV-0052",
@@ -48792,7 +51804,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفاطمية",
+    "المملوكية",
+    "الزنكية"
+   ],
+   "en": [
+    "Fatimid",
+    "Mamluk",
+    "Zengid"
+   ]
+  }
  },
  {
   "id": "CIV-0053",
@@ -48814,7 +51838,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مكة",
+    "دمشق",
+    "القدس"
+   ],
+   "en": [
+    "Mecca",
+    "Damascus",
+    "Jerusalem"
+   ]
+  }
  },
  {
   "id": "CIV-0054",
@@ -48836,7 +51872,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الملك بن مروان",
+    "معاوية",
+    "هشام بن عبد الملك"
+   ],
+   "en": [
+    "Abd al-Malik ibn Marwan",
+    "Muawiya",
+    "Hisham ibn Abd al-Malik"
+   ]
+  }
  },
  {
   "id": "CIV-0055",
@@ -48858,7 +51906,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوليد بن عبد الملك",
+    "معاوية",
+    "عمر بن الخطاب"
+   ],
+   "en": [
+    "Al-Walid ibn Abd al-Malik",
+    "Muawiya",
+    "Umar ibn al-Khattab"
+   ]
+  }
  },
  {
   "id": "CIV-0056",
@@ -48880,7 +51940,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عقبة بن نافع",
+    "عبد الرحمن الداخل",
+    "حسان بن النعمان"
+   ],
+   "en": [
+    "Uqba ibn Nafi",
+    "Abd al-Rahman I",
+    "Hassan ibn al-Numan"
+   ]
+  }
  },
  {
   "id": "CIV-0057",
@@ -48902,7 +51974,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مضيق البوسفور",
+    "مضيق هرمز",
+    "مضيق باب المندب"
+   ],
+   "en": [
+    "Bosphorus",
+    "Strait of Hormuz",
+    "Bab el-Mandeb"
+   ]
+  }
  },
  {
   "id": "CIV-0058",
@@ -48926,7 +52010,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السبئيون",
+    "الآشوريون",
+    "الفينيقيون"
+   ],
+   "en": [
+    "Sabaeans",
+    "Assyrians",
+    "Phoenicians"
+   ]
+  }
  },
  {
   "id": "CIV-0059",
@@ -48950,7 +52046,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنباط",
+    "الفينيقيون",
+    "كندة"
+   ],
+   "en": [
+    "Nabataeans",
+    "Phoenicians",
+    "Kinda"
+   ]
+  }
  },
  {
   "id": "CIV-0060",
@@ -48972,7 +52080,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سد أسوان",
+    "سد الطائف",
+    "سد الهندية"
+   ],
+   "en": [
+    "Aswan Dam",
+    "Taif Dam",
+    "Hindiya Dam"
+   ]
+  }
  },
  {
   "id": "CIV-0061",
@@ -48994,7 +52114,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الميسينية",
+    "اليونانية",
+    "الفينيقية"
+   ],
+   "en": [
+    "Mycenaean",
+    "Greek",
+    "Phoenician"
+   ]
+  }
  },
  {
   "id": "CIV-0062",
@@ -49018,7 +52150,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساسانية",
+    "السلجوقية",
+    "البلغارية"
+   ],
+   "en": [
+    "Sasanian",
+    "Seljuk",
+    "Bulgarian"
+   ]
+  }
  },
  {
   "id": "CIV-0063",
@@ -49039,7 +52183,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنقرة",
+    "إزمير",
+    "بورصة"
+   ],
+   "en": [
+    "Ankara",
+    "Izmir",
+    "Bursa"
+   ]
+  }
  },
  {
   "id": "CIV-0064",
@@ -49063,7 +52219,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الساكسون",
+    "الكلت",
+    "القوط"
+   ],
+   "en": [
+    "Saxons",
+    "Celts",
+    "Goths"
+   ]
+  }
  },
  {
   "id": "CIV-0065",
@@ -49086,7 +52254,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قوبلاي خان",
+    "كونفوشيوس",
+    "ليو بانغ"
+   ],
+   "en": [
+    "Kublai Khan",
+    "Confucius",
+    "Liu Bang"
+   ]
+  }
  },
  {
   "id": "CIV-0066",
@@ -49107,7 +52287,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كورنثوس",
+    "طيبة",
+    "مقدونيا"
+   ],
+   "en": [
+    "Corinth",
+    "Thebes",
+    "Macedonia"
+   ]
+  }
  },
  {
   "id": "CIV-0067",
@@ -49130,7 +52322,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تحتمس الثالث",
+    "أمنحتب الثالث",
+    "سيتي الأول"
+   ],
+   "en": [
+    "Thutmose III",
+    "Amenhotep III",
+    "Seti I"
+   ]
+  }
  },
  {
   "id": "CIV-0068",
@@ -49151,7 +52355,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نابولي",
+    "فلورنسا",
+    "البندقية"
+   ],
+   "en": [
+    "Naples",
+    "Florence",
+    "Venice"
+   ]
+  }
  },
  {
   "id": "CIV-0069",
@@ -49171,7 +52387,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بغداد",
+    "الكوفة",
+    "البصرة"
+   ],
+   "en": [
+    "Baghdad",
+    "Kufa",
+    "Basra"
+   ]
+  }
  },
  {
   "id": "CIV-0070",
@@ -49193,7 +52421,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خالد بن الوليد",
+    "أبو عبيدة",
+    "سعد بن أبي وقاص"
+   ],
+   "en": [
+    "Khalid ibn al-Walid",
+    "Abu Ubayda",
+    "Sad ibn Abi Waqqas"
+   ]
+  }
  },
  {
   "id": "CIV-0071",
@@ -49215,7 +52455,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر",
+    "عثمان",
+    "علي"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Uthman",
+    "Ali"
+   ]
+  }
  },
  {
   "id": "CIV-0072",
@@ -49235,7 +52487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القطائع",
+    "العسكر",
+    "القاهرة"
+   ],
+   "en": [
+    "Al-Qatai",
+    "Al-Askar",
+    "Cairo"
+   ]
+  }
  },
  {
   "id": "CIV-0073",
@@ -49255,7 +52519,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفسطاط",
+    "القطائع",
+    "المنصورة"
+   ],
+   "en": [
+    "Fustat",
+    "Al-Qatai",
+    "Mansoura"
+   ]
+  }
  },
  {
   "id": "CIV-0074",
@@ -49278,7 +52554,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جامع ابن طولون",
+    "جامع عمرو بن العاص",
+    "جامع السلطان حسن"
+   ],
+   "en": [
+    "Ibn Tulun Mosque",
+    "Amr ibn al-As Mosque",
+    "Sultan Hassan Mosque"
+   ]
+  }
  },
  {
   "id": "CIV-0075",
@@ -49301,7 +52589,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزيتونة",
+    "الأزهر",
+    "النظامية"
+   ],
+   "en": [
+    "Al-Zaytuna",
+    "Al-Azhar",
+    "Nizamiyya"
+   ]
+  }
  },
  {
   "id": "CIV-0076",
@@ -49322,7 +52622,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرازي",
+    "ابن النفيس",
+    "الزهراوي"
+   ],
+   "en": [
+    "Al-Razi",
+    "Ibn al-Nafis",
+    "Al-Zahrawi"
+   ]
+  }
  },
  {
   "id": "CIV-0077",
@@ -49344,7 +52656,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكندي",
+    "عمر الخيام",
+    "البيروني"
+   ],
+   "en": [
+    "Al-Kindi",
+    "Omar Khayyam",
+    "Al-Biruni"
+   ]
+  }
  },
  {
   "id": "CIV-0078",
@@ -49366,7 +52690,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكندي",
+    "البيروني",
+    "الفارابي"
+   ],
+   "en": [
+    "Al-Kindi",
+    "Al-Biruni",
+    "Al-Farabi"
+   ]
+  }
  },
  {
   "id": "CIV-0079",
@@ -49386,7 +52722,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن سينا",
+    "الرازي",
+    "الزهراوي"
+   ],
+   "en": [
+    "Ibn Sina",
+    "Al-Razi",
+    "Al-Zahrawi"
+   ]
+  }
  },
  {
   "id": "CIV-0080",
@@ -49406,7 +52754,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطبري",
+    "المسعودي",
+    "ابن الأثير"
+   ],
+   "en": [
+    "Al-Tabari",
+    "Al-Masudi",
+    "Ibn al-Athir"
+   ]
+  }
  },
  {
   "id": "CIV-0081",
@@ -49426,7 +52786,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن جبير",
+    "الإدريسي",
+    "ابن فضلان"
+   ],
+   "en": [
+    "Ibn Jubayr",
+    "Al-Idrisi",
+    "Ibn Fadlan"
+   ]
+  }
  },
  {
   "id": "CIV-0082",
@@ -49448,7 +52820,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزري",
+    "ابن الهيثم",
+    "الزهراوي"
+   ],
+   "en": [
+    "Al-Jazari",
+    "Ibn al-Haytham",
+    "Al-Zahrawi"
+   ]
+  }
  },
  {
   "id": "CIV-0083",
@@ -49471,7 +52855,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "0"
+   ],
+   "en": [
+    "2",
+    "3",
+    "0"
+   ]
+  }
  },
  {
   "id": "CIV-0084",
@@ -49491,7 +52887,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نفرتيتي",
+    "كليوباترا",
+    "نفرتاري"
+   ],
+   "en": [
+    "Nefertiti",
+    "Cleopatra",
+    "Nefertari"
+   ]
+  }
  },
  {
   "id": "CIV-0085",
@@ -49511,7 +52919,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كليوباترا",
+    "بلقيس",
+    "حتشبسوت"
+   ],
+   "en": [
+    "Cleopatra",
+    "Bilqis",
+    "Hatshepsut"
+   ]
+  }
  },
  {
   "id": "CIV-0086",
@@ -49533,7 +52953,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عصر النهضة",
+    "عصر التنوير",
+    "العصر الهلنستي"
+   ],
+   "en": [
+    "Renaissance",
+    "Enlightenment",
+    "Hellenistic Age"
+   ]
+  }
  },
  {
   "id": "CIV-0087",
@@ -49559,7 +52991,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ذهبي",
+    "أبيض",
+    "رمادي"
+   ],
+   "en": [
+    "golden",
+    "white",
+    "grey"
+   ]
+  }
  },
  {
   "id": "CIV-0088",
@@ -49583,7 +53027,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرومانية",
+    "اليونانية",
+    "الصينية"
+   ],
+   "en": [
+    "Roman",
+    "Greek",
+    "Chinese"
+   ]
+  }
  },
  {
   "id": "CIV-0089",
@@ -49605,7 +53061,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أغسطس",
+    "جستنيان",
+    "نيرون"
+   ],
+   "en": [
+    "Augustus",
+    "Justinian",
+    "Nero"
+   ]
+  }
  },
  {
   "id": "CIV-0090",
@@ -49627,7 +53095,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليانغتسي",
+    "الميكونغ",
+    "النهر الأحمر"
+   ],
+   "en": [
+    "Yangtze",
+    "Mekong",
+    "Red River"
+   ]
+  }
  },
  {
   "id": "CIV-0091",
@@ -49649,7 +53129,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شيان",
+    "نانجينغ",
+    "هانغتشو"
+   ],
+   "en": [
+    "Xi'an",
+    "Nanjing",
+    "Hangzhou"
+   ]
+  }
  },
  {
   "id": "CIV-0092",
@@ -49671,7 +53163,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس التاسع",
+    "شارلمان",
+    "لويس الرابع عشر"
+   ],
+   "en": [
+    "Louis IX",
+    "Charlemagne",
+    "Louis XIV"
+   ]
+  }
  },
  {
   "id": "CIV-0093",
@@ -49692,7 +53196,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفلاطون",
+    "سقراط",
+    "فيثاغورس"
+   ],
+   "en": [
+    "Plato",
+    "Socrates",
+    "Pythagoras"
+   ]
+  }
  },
  {
   "id": "CIV-0094",
@@ -49716,7 +53232,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأكادية",
+    "البابلية",
+    "الآشورية"
+   ],
+   "en": [
+    "Akkadian",
+    "Babylonian",
+    "Assyrian"
+   ]
+  }
  },
  {
   "id": "CIV-0095",
@@ -49738,7 +53266,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طروادة",
+    "أفسس",
+    "قونية"
+   ],
+   "en": [
+    "Troy",
+    "Ephesus",
+    "Konya"
+   ]
+  }
  },
  {
   "id": "CIV-0096",
@@ -49760,7 +53300,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الماوري",
+    "الإنكا",
+    "الهاوايون"
+   ],
+   "en": [
+    "Maori",
+    "Inca",
+    "Hawaiians"
+   ]
+  }
  },
  {
   "id": "CIV-0097",
@@ -49782,7 +53334,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغولية",
+    "الصفوية",
+    "السلجوقية"
+   ],
+   "en": [
+    "Mongol",
+    "Safavid",
+    "Seljuk"
+   ]
+  }
  },
  {
   "id": "CIV-0098",
@@ -49804,7 +53368,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيامية",
+    "الفيتنامية",
+    "البورمية"
+   ],
+   "en": [
+    "Siamese",
+    "Vietnamese",
+    "Burmese"
+   ]
+  }
  },
  {
   "id": "CIV-0099",
@@ -49828,7 +53404,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفريقيا",
+    "آسيا",
+    "أوروبا"
+   ],
+   "en": [
+    "Africa",
+    "Asia",
+    "Europe"
+   ]
+  }
  },
  {
   "id": "CIV-0100",
@@ -49851,7 +53439,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الآشورية",
+    "السومرية",
+    "الأكادية"
+   ],
+   "en": [
+    "Assyrian",
+    "Sumerian",
+    "Akkadian"
+   ]
+  }
  },
  {
   "id": "LMK-0001",
@@ -49871,7 +53471,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلجيكا",
+    "سويسرا",
+    "إيطاليا"
+   ],
+   "en": [
+    "belgium",
+    "switzerland",
+    "italy"
+   ]
+  }
  },
  {
   "id": "LMK-0002",
@@ -49891,7 +53503,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0003",
@@ -49911,7 +53535,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إسبانيا",
+    "فرنسا"
+   ],
+   "en": [
+    "greece",
+    "spain",
+    "france"
+   ]
+  }
  },
  {
   "id": "LMK-0004",
@@ -49931,7 +53567,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باكستان",
+    "بنغلاديش",
+    "إيران"
+   ],
+   "en": [
+    "pakistan",
+    "bangladesh",
+    "iran"
+   ]
+  }
  },
  {
   "id": "LMK-0005",
@@ -49957,7 +53605,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كندا",
+    "فرنسا",
+    "المكسيك"
+   ],
+   "en": [
+    "canada",
+    "france",
+    "mexico"
+   ]
+  }
  },
  {
   "id": "LMK-0006",
@@ -49983,7 +53643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أيرلندا",
+    "فرنسا",
+    "هولندا"
+   ],
+   "en": [
+    "ireland",
+    "france",
+    "netherlands"
+   ]
+  }
  },
  {
   "id": "LMK-0007",
@@ -50007,7 +53679,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "السعودية",
+    "الكويت"
+   ],
+   "en": [
+    "qatar",
+    "saudi arabia",
+    "kuwait"
+   ]
+  }
  },
  {
   "id": "LMK-0008",
@@ -50027,7 +53711,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "كوريا",
+    "منغوليا"
+   ],
+   "en": [
+    "japan",
+    "korea",
+    "mongolia"
+   ]
+  }
  },
  {
   "id": "LMK-0009",
@@ -50047,7 +53743,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوليفيا",
+    "المكسيك",
+    "تشيلي"
+   ],
+   "en": [
+    "bolivia",
+    "mexico",
+    "chile"
+   ]
+  }
  },
  {
   "id": "LMK-0010",
@@ -50068,7 +53776,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعودية",
+    "سوريا",
+    "مصر"
+   ],
+   "en": [
+    "saudi arabia",
+    "syria",
+    "egypt"
+   ]
+  }
  },
  {
   "id": "LMK-0011",
@@ -50088,7 +53808,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "البرتغال",
+    "المكسيك"
+   ],
+   "en": [
+    "argentina",
+    "portugal",
+    "mexico"
+   ]
+  }
  },
  {
   "id": "LMK-0012",
@@ -50109,7 +53841,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوزيلندا",
+    "جنوب أفريقيا",
+    "كندا"
+   ],
+   "en": [
+    "new zealand",
+    "south africa",
+    "canada"
+   ]
+  }
  },
  {
   "id": "LMK-0013",
@@ -50129,7 +53873,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إيطاليا",
+    "روسيا"
+   ],
+   "en": [
+    "greece",
+    "italy",
+    "russia"
+   ]
+  }
  },
  {
   "id": "LMK-0014",
@@ -50150,7 +53906,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرتغال",
+    "المغرب",
+    "إيطاليا"
+   ],
+   "en": [
+    "portugal",
+    "morocco",
+    "italy"
+   ]
+  }
  },
  {
   "id": "LMK-0015",
@@ -50171,7 +53939,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرتغال",
+    "المغرب",
+    "إيطاليا"
+   ],
+   "en": [
+    "portugal",
+    "morocco",
+    "italy"
+   ]
+  }
  },
  {
   "id": "LMK-0016",
@@ -50192,7 +53972,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إسبانيا",
+    "فرنسا"
+   ],
+   "en": [
+    "greece",
+    "spain",
+    "france"
+   ]
+  }
  },
  {
   "id": "LMK-0017",
@@ -50212,7 +54004,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تايلاند",
+    "فيتنام",
+    "لاوس"
+   ],
+   "en": [
+    "thailand",
+    "vietnam",
+    "laos"
+   ]
+  }
  },
  {
   "id": "LMK-0018",
@@ -50232,7 +54036,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "كوريا الجنوبية",
+    "الفلبين"
+   ],
+   "en": [
+    "china",
+    "south korea",
+    "philippines"
+   ]
+  }
  },
  {
   "id": "LMK-0019",
@@ -50257,7 +54073,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أيرلندا",
+    "فرنسا",
+    "الدنمارك"
+   ],
+   "en": [
+    "ireland",
+    "france",
+    "denmark"
+   ]
+  }
  },
  {
   "id": "LMK-0020",
@@ -50277,7 +54105,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "تركيا",
+    "قبرص"
+   ],
+   "en": [
+    "italy",
+    "turkey",
+    "cyprus"
+   ]
+  }
  },
  {
   "id": "LMK-0021",
@@ -50297,7 +54137,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلجيكا",
+    "سويسرا",
+    "إيطاليا"
+   ],
+   "en": [
+    "belgium",
+    "switzerland",
+    "italy"
+   ]
+  }
  },
  {
   "id": "LMK-0022",
@@ -50320,7 +54172,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "السعودية",
+    "الكويت"
+   ],
+   "en": [
+    "qatar",
+    "saudi arabia",
+    "kuwait"
+   ]
+  }
  },
  {
   "id": "LMK-0023",
@@ -50341,7 +54205,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعودية",
+    "مصر",
+    "عُمان"
+   ],
+   "en": [
+    "saudi arabia",
+    "egypt",
+    "oman"
+   ]
+  }
  },
  {
   "id": "LMK-0024",
@@ -50363,7 +54239,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردن",
+    "اليمن",
+    "عُمان"
+   ],
+   "en": [
+    "jordan",
+    "yemen",
+    "oman"
+   ]
+  }
  },
  {
   "id": "LMK-0025",
@@ -50386,7 +54274,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "السعودية",
+    "الكويت"
+   ],
+   "en": [
+    "qatar",
+    "saudi arabia",
+    "kuwait"
+   ]
+  }
  },
  {
   "id": "LMK-0026",
@@ -50406,7 +54306,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوكرانيا",
+    "بولندا",
+    "بيلاروسيا"
+   ],
+   "en": [
+    "ukraine",
+    "poland",
+    "belarus"
+   ]
+  }
  },
  {
   "id": "LMK-0027",
@@ -50427,7 +54339,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمسا",
+    "سويسرا",
+    "بولندا"
+   ],
+   "en": [
+    "austria",
+    "switzerland",
+    "poland"
+   ]
+  }
  },
  {
   "id": "LMK-0028",
@@ -50453,7 +54377,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كندا",
+    "فرنسا",
+    "المكسيك"
+   ],
+   "en": [
+    "canada",
+    "france",
+    "mexico"
+   ]
+  }
  },
  {
   "id": "LMK-0029",
@@ -50473,7 +54409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إندونيسيا",
+    "سنغافورة",
+    "تايلاند"
+   ],
+   "en": [
+    "indonesia",
+    "singapore",
+    "thailand"
+   ]
+  }
  },
  {
   "id": "LMK-0030",
@@ -50494,7 +54442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناميبيا",
+    "كينيا",
+    "أستراليا"
+   ],
+   "en": [
+    "namibia",
+    "kenya",
+    "australia"
+   ]
+  }
  },
  {
   "id": "LMK-0031",
@@ -50514,7 +54474,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "تركيا",
+    "قبرص"
+   ],
+   "en": [
+    "italy",
+    "turkey",
+    "cyprus"
+   ]
+  }
  },
  {
   "id": "LMK-0032",
@@ -50534,7 +54506,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إيران",
+    "أذربيجان"
+   ],
+   "en": [
+    "greece",
+    "iran",
+    "azerbaijan"
+   ]
+  }
  },
  {
   "id": "LMK-0033",
@@ -50554,7 +54538,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إيران",
+    "أذربيجان"
+   ],
+   "en": [
+    "greece",
+    "iran",
+    "azerbaijan"
+   ]
+  }
  },
  {
   "id": "LMK-0034",
@@ -50575,7 +54571,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوزيلندا",
+    "جنوب أفريقيا",
+    "كندا"
+   ],
+   "en": [
+    "new zealand",
+    "south africa",
+    "canada"
+   ]
+  }
  },
  {
   "id": "LMK-0035",
@@ -50595,7 +54603,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهند",
+    "بوتان",
+    "باكستان"
+   ],
+   "en": [
+    "india",
+    "bhutan",
+    "pakistan"
+   ]
+  }
  },
  {
   "id": "LMK-0036",
@@ -50618,7 +54638,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "السعودية",
+    "الكويت"
+   ],
+   "en": [
+    "qatar",
+    "saudi arabia",
+    "kuwait"
+   ]
+  }
  },
  {
   "id": "LMK-0037",
@@ -50640,7 +54672,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردن",
+    "اليمن",
+    "الإمارات"
+   ],
+   "en": [
+    "jordan",
+    "yemen",
+    "uae"
+   ]
+  }
  },
  {
   "id": "LMK-0038",
@@ -50661,7 +54705,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبنان",
+    "العراق",
+    "الأردن"
+   ],
+   "en": [
+    "lebanon",
+    "iraq",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0039",
@@ -50682,7 +54738,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبنان",
+    "العراق",
+    "الأردن"
+   ],
+   "en": [
+    "lebanon",
+    "iraq",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0040",
@@ -50702,7 +54770,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوريا",
+    "الأردن",
+    "قبرص"
+   ],
+   "en": [
+    "syria",
+    "jordan",
+    "cyprus"
+   ]
+  }
  },
  {
   "id": "LMK-0041",
@@ -50722,7 +54802,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0042",
@@ -50742,7 +54834,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0043",
@@ -50762,7 +54866,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0044",
@@ -50783,7 +54899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعودية",
+    "سوريا",
+    "فلسطين"
+   ],
+   "en": [
+    "saudi arabia",
+    "syria",
+    "palestine"
+   ]
+  }
  },
  {
   "id": "LMK-0045",
@@ -50804,7 +54932,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمسا",
+    "سويسرا",
+    "بولندا"
+   ],
+   "en": [
+    "austria",
+    "switzerland",
+    "poland"
+   ]
+  }
  },
  {
   "id": "LMK-0046",
@@ -50824,7 +54964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلجيكا",
+    "سويسرا",
+    "إيطاليا"
+   ],
+   "en": [
+    "belgium",
+    "switzerland",
+    "italy"
+   ]
+  }
  },
  {
   "id": "LMK-0047",
@@ -50845,7 +54997,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليونان",
+    "إسبانيا",
+    "فرنسا"
+   ],
+   "en": [
+    "greece",
+    "spain",
+    "france"
+   ]
+  }
  },
  {
   "id": "LMK-0048",
@@ -50870,7 +55034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كندا",
+    "فرنسا",
+    "المكسيك"
+   ],
+   "en": [
+    "canada",
+    "france",
+    "mexico"
+   ]
+  }
  },
  {
   "id": "LMK-0049",
@@ -50890,7 +55066,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "أستراليا",
+    "بريطانيا"
+   ],
+   "en": [
+    "usa",
+    "australia",
+    "uk"
+   ]
+  }
  },
  {
   "id": "LMK-0050",
@@ -50910,7 +55098,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيرو",
+    "نيوزيلندا",
+    "الإكوادور"
+   ],
+   "en": [
+    "peru",
+    "new zealand",
+    "ecuador"
+   ]
+  }
  },
  {
   "id": "LMK-0051",
@@ -50930,7 +55130,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غواتيمالا",
+    "بيرو",
+    "كوبا"
+   ],
+   "en": [
+    "guatemala",
+    "peru",
+    "cuba"
+   ]
+  }
  },
  {
   "id": "LMK-0052",
@@ -50950,7 +55162,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "كوريا",
+    "منغوليا"
+   ],
+   "en": [
+    "japan",
+    "korea",
+    "mongolia"
+   ]
+  }
  },
  {
   "id": "LMK-0053",
@@ -50970,7 +55194,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماليزيا",
+    "هونغ كونغ",
+    "الإمارات"
+   ],
+   "en": [
+    "malaysia",
+    "hong kong",
+    "uae"
+   ]
+  }
  },
  {
   "id": "LMK-0054",
@@ -50990,7 +55226,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوريا",
+    "لبنان",
+    "مصر"
+   ],
+   "en": [
+    "syria",
+    "lebanon",
+    "egypt"
+   ]
+  }
  },
  {
   "id": "LMK-0055",
@@ -51010,7 +55258,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوريا",
+    "لبنان",
+    "مصر"
+   ],
+   "en": [
+    "syria",
+    "lebanon",
+    "egypt"
+   ]
+  }
  },
  {
   "id": "LMK-0056",
@@ -51030,7 +55290,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوريا",
+    "لبنان",
+    "مصر"
+   ],
+   "en": [
+    "syria",
+    "lebanon",
+    "egypt"
+   ]
+  }
  },
  {
   "id": "LMK-0057",
@@ -51050,7 +55322,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0058",
@@ -51072,7 +55356,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردن",
+    "اليمن",
+    "الإمارات"
+   ],
+   "en": [
+    "jordan",
+    "yemen",
+    "uae"
+   ]
+  }
  },
  {
   "id": "LMK-0059",
@@ -51094,7 +55390,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردن",
+    "اليمن",
+    "الإمارات"
+   ],
+   "en": [
+    "jordan",
+    "yemen",
+    "uae"
+   ]
+  }
  },
  {
   "id": "LMK-0060",
@@ -51114,7 +55422,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "تونس",
+    "موريتانيا"
+   ],
+   "en": [
+    "algeria",
+    "tunisia",
+    "mauritania"
+   ]
+  }
  },
  {
   "id": "LMK-0061",
@@ -51135,7 +55455,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرتغال",
+    "المغرب",
+    "تركيا"
+   ],
+   "en": [
+    "portugal",
+    "morocco",
+    "turkey"
+   ]
+  }
  },
  {
   "id": "LMK-0062",
@@ -51155,7 +55487,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغرب",
+    "الجزائر",
+    "مصر"
+   ],
+   "en": [
+    "morocco",
+    "algeria",
+    "egypt"
+   ]
+  }
  },
  {
   "id": "LMK-0063",
@@ -51175,7 +55519,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "منغوليا",
+    "كازاخستان",
+    "فنلندا"
+   ],
+   "en": [
+    "mongolia",
+    "kazakhstan",
+    "finland"
+   ]
+  }
  },
  {
   "id": "LMK-0064",
@@ -51195,7 +55551,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوكرانيا",
+    "بولندا",
+    "بيلاروسيا"
+   ],
+   "en": [
+    "ukraine",
+    "poland",
+    "belarus"
+   ]
+  }
  },
  {
   "id": "LMK-0065",
@@ -51215,7 +55583,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باكستان",
+    "بنغلاديش",
+    "إيران"
+   ],
+   "en": [
+    "pakistan",
+    "bangladesh",
+    "iran"
+   ]
+  }
  },
  {
   "id": "LMK-0066",
@@ -51235,7 +55615,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلجيكا",
+    "سويسرا",
+    "إيطاليا"
+   ],
+   "en": [
+    "belgium",
+    "switzerland",
+    "italy"
+   ]
+  }
  },
  {
   "id": "LMK-0067",
@@ -51255,7 +55647,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باكستان",
+    "بنغلاديش",
+    "إيران"
+   ],
+   "en": [
+    "pakistan",
+    "bangladesh",
+    "iran"
+   ]
+  }
  },
  {
   "id": "LMK-0068",
@@ -51275,7 +55679,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجبل الأسود",
+    "إيطاليا",
+    "سلوفينيا"
+   ],
+   "en": [
+    "montenegro",
+    "italy",
+    "slovenia"
+   ]
+  }
  },
  {
   "id": "LMK-0069",
@@ -51298,7 +55714,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمسا",
+    "المجر",
+    "بولندا"
+   ],
+   "en": [
+    "austria",
+    "hungary",
+    "poland"
+   ]
+  }
  },
  {
   "id": "LMK-0070",
@@ -51318,7 +55746,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0071",
@@ -51338,7 +55778,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السودان",
+    "ليبيا",
+    "الأردن"
+   ],
+   "en": [
+    "sudan",
+    "libya",
+    "jordan"
+   ]
+  }
  },
  {
   "id": "LMK-0072",
@@ -51359,7 +55811,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعودية",
+    "سوريا",
+    "فلسطين"
+   ],
+   "en": [
+    "saudi arabia",
+    "syria",
+    "palestine"
+   ]
+  }
  },
  {
   "id": "LMK-0073",
@@ -51380,7 +55844,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماليزيا",
+    "تايلاند",
+    "الفلبين"
+   ],
+   "en": [
+    "malaysia",
+    "thailand",
+    "philippines"
+   ]
+  }
  },
  {
   "id": "LMK-0074",
@@ -51400,7 +55876,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيطاليا",
+    "تركيا",
+    "قبرص"
+   ],
+   "en": [
+    "italy",
+    "turkey",
+    "cyprus"
+   ]
+  }
  },
  {
   "id": "LMK-0075",
@@ -51425,7 +55913,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أيرلندا",
+    "النرويج",
+    "الدنمارك"
+   ],
+   "en": [
+    "ireland",
+    "norway",
+    "denmark"
+   ]
+  }
  },
  {
   "id": "LMK-0076",
@@ -51445,7 +55945,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانت بطرسبرغ",
+    "كييف",
+    "مينسك"
+   ],
+   "en": [
+    "saint petersburg",
+    "kyiv",
+    "minsk"
+   ]
+  }
  },
  {
   "id": "LMK-0077",
@@ -51465,7 +55977,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مانشستر",
+    "أدنبرة",
+    "دبلن"
+   ],
+   "en": [
+    "manchester",
+    "edinburgh",
+    "dublin"
+   ]
+  }
  },
  {
   "id": "LMK-0078",
@@ -51486,7 +56010,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جدة",
+    "الدمام",
+    "الدوحة"
+   ],
+   "en": [
+    "jeddah",
+    "dammam",
+    "doha"
+   ]
+  }
  },
  {
   "id": "LMK-0079",
@@ -51506,7 +56042,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليون",
+    "مرسيليا",
+    "بروكسل"
+   ],
+   "en": [
+    "lyon",
+    "marseille",
+    "brussels"
+   ]
+  }
  },
  {
   "id": "LMK-0080",
@@ -51526,7 +56074,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سالونيك",
+    "روما",
+    "إسبرطة"
+   ],
+   "en": [
+    "thessaloniki",
+    "rome",
+    "sparta"
+   ]
+  }
  },
  {
   "id": "LMK-0081",
@@ -51546,7 +56106,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنقرة",
+    "بورصة",
+    "القاهرة"
+   ],
+   "en": [
+    "ankara",
+    "bursa",
+    "cairo"
+   ]
+  }
  },
  {
   "id": "LMK-0082",
@@ -51566,7 +56138,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدريد",
+    "فالنسيا",
+    "إشبيلية"
+   ],
+   "en": [
+    "madrid",
+    "valencia",
+    "seville"
+   ]
+  }
  },
  {
   "id": "LMK-0083",
@@ -51586,7 +56170,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنقرة",
+    "أثينا",
+    "بورصة"
+   ],
+   "en": [
+    "ankara",
+    "athens",
+    "bursa"
+   ]
+  }
  },
  {
   "id": "LMK-0084",
@@ -51606,7 +56202,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "واشنطن",
+    "بوسطن",
+    "شيكاغو"
+   ],
+   "en": [
+    "washington",
+    "boston",
+    "chicago"
+   ]
+  }
  },
  {
   "id": "LMK-0085",
@@ -51626,7 +56234,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيودلهي",
+    "كولكاتا",
+    "أغرا"
+   ],
+   "en": [
+    "new delhi",
+    "kolkata",
+    "agra"
+   ]
+  }
  },
  {
   "id": "LMK-0086",
@@ -51646,7 +56266,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حلب",
+    "حمص",
+    "بيروت"
+   ],
+   "en": [
+    "aleppo",
+    "homs",
+    "beirut"
+   ]
+  }
  },
  {
   "id": "LMK-0087",
@@ -51667,7 +56299,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تبوك",
+    "المدينة",
+    "حائل"
+   ],
+   "en": [
+    "tabuk",
+    "medina",
+    "hail"
+   ]
+  }
  },
  {
   "id": "LMK-0088",
@@ -51688,7 +56332,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسوان",
+    "القاهرة",
+    "الإسكندرية"
+   ],
+   "en": [
+    "aswan",
+    "cairo",
+    "alexandria"
+   ]
+  }
  },
  {
   "id": "LMK-0089",
@@ -51708,7 +56364,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوهانسبرغ",
+    "دربان",
+    "بريتوريا"
+   ],
+   "en": [
+    "johannesburg",
+    "durban",
+    "pretoria"
+   ]
+  }
  },
  {
   "id": "LMK-0090",
@@ -51729,7 +56397,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخليل",
+    "بيت لحم",
+    "نابلس"
+   ],
+   "en": [
+    "hebron",
+    "bethlehem",
+    "nablus"
+   ]
+  }
  },
  {
   "id": "LMK-0091",
@@ -51749,7 +56429,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملبورن",
+    "بريزبن",
+    "كانبرا"
+   ],
+   "en": [
+    "melbourne",
+    "brisbane",
+    "canberra"
+   ]
+  }
  },
  {
   "id": "LMK-0092",
@@ -51769,7 +56461,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدينة",
+    "جدة",
+    "الطائف"
+   ],
+   "en": [
+    "medina",
+    "jeddah",
+    "taif"
+   ]
+  }
  },
  {
   "id": "LMK-0093",
@@ -51789,7 +56493,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميونخ",
+    "هامبورغ",
+    "فيينا"
+   ],
+   "en": [
+    "munich",
+    "hamburg",
+    "vienna"
+   ]
+  }
  },
  {
   "id": "LMK-0094",
@@ -51809,7 +56525,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميلانو",
+    "فلورنسا",
+    "نابولي"
+   ],
+   "en": [
+    "milan",
+    "florence",
+    "naples"
+   ]
+  }
  },
  {
   "id": "LMK-0095",
@@ -51829,7 +56557,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شنغهاي",
+    "شيان",
+    "هونغ كونغ"
+   ],
+   "en": [
+    "shanghai",
+    "xian",
+    "hong kong"
+   ]
+  }
  },
  {
   "id": "LMK-0096",
@@ -51849,7 +56589,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دبي",
+    "الشارقة",
+    "العين"
+   ],
+   "en": [
+    "dubai",
+    "sharjah",
+    "al ain"
+   ]
+  }
  },
  {
   "id": "LMK-0097",
@@ -51869,7 +56621,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليون",
+    "مرسيليا",
+    "بروكسل"
+   ],
+   "en": [
+    "lyon",
+    "marseille",
+    "brussels"
+   ]
+  }
  },
  {
   "id": "LMK-0098",
@@ -51889,7 +56653,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دمشق",
+    "حمص",
+    "حماة"
+   ],
+   "en": [
+    "damascus",
+    "homs",
+    "hama"
+   ]
+  }
  },
  {
   "id": "LMK-0099",
@@ -51909,7 +56685,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرناطة",
+    "إشبيلية",
+    "طليطلة"
+   ],
+   "en": [
+    "granada",
+    "seville",
+    "toledo"
+   ]
+  }
  },
  {
   "id": "LMK-0100",
@@ -51930,7 +56718,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسوان",
+    "القاهرة",
+    "الإسكندرية"
+   ],
+   "en": [
+    "aswan",
+    "cairo",
+    "alexandria"
+   ]
+  }
  },
  {
   "id": "RDL-0001",
