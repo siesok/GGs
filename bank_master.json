@@ -9419,7 +9419,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفينيقيون",
+    "الرومان",
+    "الآشوريون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0002",
@@ -9437,7 +9445,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1912",
+    "1916",
+    "1918"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0003",
@@ -9457,7 +9473,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0004",
@@ -9475,7 +9499,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إبراهيم",
+    "موسى",
+    "يونس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0005",
@@ -9495,7 +9527,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باز ألدرين",
+    "يوري غاغارين",
+    "مايكل كولينز"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0006",
@@ -9513,7 +9553,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1936",
+    "1941",
+    "1945"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0007",
@@ -9534,7 +9582,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السومرية",
+    "البابلية",
+    "الفينيقية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0008",
@@ -9553,7 +9609,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نور الدين زنكي",
+    "قطز",
+    "الظاهر بيبرس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0009",
@@ -9572,7 +9636,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر الصديق",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0010",
@@ -9591,7 +9663,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطائف",
+    "يثرب",
+    "جدة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0011",
@@ -9611,7 +9691,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطائف",
+    "الحبشة",
+    "مكة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0012",
@@ -9629,7 +9717,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1921",
+    "1948",
+    "1952"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0013",
@@ -9650,7 +9746,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملك فيصل",
+    "الملك سعود",
+    "الملك فهد"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0014",
@@ -9669,7 +9773,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توماس جيفرسون",
+    "أبراهام لينكولن",
+    "جون آدامز"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0015",
@@ -9688,7 +9800,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس الرابع عشر",
+    "شارلمان",
+    "نابليون الثالث"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0016",
@@ -9708,7 +9828,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رمسيس الثاني",
+    "خوفو",
+    "أخناتون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0017",
@@ -9726,7 +9854,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1944",
+    "1946",
+    "1939"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0018",
@@ -9744,7 +9880,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن خلدون",
+    "الإدريسي",
+    "ابن جبير"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0019",
@@ -9762,7 +9906,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرازي",
+    "ابن رشد",
+    "الفارابي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0020",
@@ -9782,7 +9934,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيكولا تسلا",
+    "ألكسندر غراهام بيل",
+    "بنجامين فرانكلين"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0021",
@@ -9802,7 +9962,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توماس إديسون",
+    "ماركوني",
+    "صموئيل مورس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0022",
@@ -9822,7 +9990,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملك طلال",
+    "الملك الحسين",
+    "الشريف الحسين بن علي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0023",
@@ -9842,7 +10018,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السومرية",
+    "الآشورية",
+    "الأكادية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0024",
@@ -9860,7 +10044,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روما",
+    "نابولي",
+    "أثينا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0025",
@@ -9878,7 +10070,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بغداد",
+    "القاهرة",
+    "قرطبة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0026",
@@ -9897,7 +10097,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البرتغال",
+    "المغرب",
+    "إيطاليا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0027",
@@ -9916,7 +10124,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عين جالوت",
+    "اليرموك",
+    "القادسية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0028",
@@ -9935,7 +10151,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماجلان",
+    "فاسكو دا غاما",
+    "أمريكو فسبوتشي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0029",
@@ -9954,7 +10178,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوسيتانيا",
+    "بريتانيك",
+    "كوين ماري"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0030",
@@ -9972,7 +10204,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1991",
+    "1985",
+    "1990"
+   ],
+   "en": []
+  }
  },
  {
   "id": "HIS-0031",
@@ -9995,7 +10235,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاسكو دا غاما",
+    "كولومبوس",
+    "جيمس كوك"
+   ],
+   "en": [
+    "Vasco da Gama",
+    "Columbus",
+    "James Cook"
+   ]
+  }
  },
  {
   "id": "HIS-0032",
@@ -10017,7 +10269,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مروان بن الحكم",
+    "عبد الملك بن مروان",
+    "يزيد بن معاوية"
+   ],
+   "en": [
+    "Marwan ibn al-Hakam",
+    "Abd al-Malik",
+    "Yazid"
+   ]
+  }
  },
  {
   "id": "HIS-0033",
@@ -10039,7 +10303,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "علي بن أبي طالب",
+    "أبو بكر الصديق"
+   ],
+   "en": [
+    "Umar ibn al-Khattab",
+    "Ali ibn Abi Talib",
+    "Abu Bakr"
+   ]
+  }
  },
  {
   "id": "HIS-0034",
@@ -10061,7 +10337,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عثمان بن عفان",
+    "عمر بن الخطاب",
+    "الحسن بن علي"
+   ],
+   "en": [
+    "Uthman ibn Affan",
+    "Umar ibn al-Khattab",
+    "Hasan ibn Ali"
+   ]
+  }
  },
  {
   "id": "HIS-0035",
@@ -10085,7 +10373,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمر بن الخطاب",
+    "عثمان بن عفان",
+    "علي بن أبي طالب"
+   ],
+   "en": [
+    "Umar ibn al-Khattab",
+    "Uthman ibn Affan",
+    "Ali ibn Abi Talib"
+   ]
+  }
  },
  {
   "id": "HIS-0036",
@@ -10107,7 +10407,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو عبيدة بن الجراح",
+    "سعد بن أبي وقاص",
+    "عمرو بن العاص"
+   ],
+   "en": [
+    "Abu Ubayda",
+    "Saad ibn Abi Waqqas",
+    "Amr ibn al-As"
+   ]
+  }
  },
  {
   "id": "HIS-0037",
@@ -10130,7 +10442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "10"
+   ],
+   "en": [
+    "2",
+    "3",
+    "10"
+   ]
+  }
  },
  {
   "id": "HIS-0038",
@@ -10151,7 +10475,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "610",
+    "632",
+    "570"
+   ],
+   "en": [
+    "610",
+    "632",
+    "570"
+   ]
+  }
  },
  {
   "id": "HIS-0039",
@@ -10173,7 +10509,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحد",
+    "الخندق",
+    "حنين"
+   ],
+   "en": [
+    "Uhud",
+    "the Trench",
+    "Hunayn"
+   ]
+  }
  },
  {
   "id": "HIS-0040",
@@ -10195,7 +10543,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مكة المكرمة",
+    "القدس",
+    "الطائف"
+   ],
+   "en": [
+    "Mecca",
+    "Jerusalem",
+    "Taif"
+   ]
+  }
  },
  {
   "id": "HIS-0041",
@@ -10217,7 +10577,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو جعفر المنصور",
+    "هارون الرشيد",
+    "المأمون"
+   ],
+   "en": [
+    "al-Mansur",
+    "Harun al-Rashid",
+    "al-Mamun"
+   ]
+  }
  },
  {
   "id": "HIS-0042",
@@ -10239,7 +10611,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المأمون",
+    "المعتصم",
+    "المنصور"
+   ],
+   "en": [
+    "al-Mamun",
+    "al-Mutasim",
+    "al-Mansur"
+   ]
+  }
  },
  {
   "id": "HIS-0043",
@@ -10259,7 +10643,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المهدية",
+    "الفسطاط",
+    "القيروان"
+   ],
+   "en": [
+    "Mahdia",
+    "Fustat",
+    "Kairouan"
+   ]
+  }
  },
  {
   "id": "HIS-0044",
@@ -10283,7 +10679,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان القانوني",
+    "بايزيد الأول",
+    "مراد الثاني"
+   ],
+   "en": [
+    "Suleiman the Magnificent",
+    "Bayezid I",
+    "Murad II"
+   ]
+  }
  },
  {
   "id": "HIS-0045",
@@ -10303,7 +10711,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1492",
+    "1435",
+    "1517"
+   ],
+   "en": [
+    "1492",
+    "1435",
+    "1517"
+   ]
+  }
  },
  {
   "id": "HIS-0046",
@@ -10323,7 +10743,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1453",
+    "1517",
+    "1502"
+   ],
+   "en": [
+    "1453",
+    "1517",
+    "1502"
+   ]
+  }
  },
  {
   "id": "HIS-0047",
@@ -10345,7 +10777,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس السادس عشر",
+    "كليبر",
+    "نابليون الثالث"
+   ],
+   "en": [
+    "Louis XVI",
+    "Kleber",
+    "Napoleon III"
+   ]
+  }
  },
  {
   "id": "HIS-0048",
@@ -10367,7 +10811,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إبراهيم باشا",
+    "الخديوي إسماعيل",
+    "عباس حلمي"
+   ],
+   "en": [
+    "Ibrahim Pasha",
+    "Khedive Ismail",
+    "Abbas Hilmi"
+   ]
+  }
  },
  {
   "id": "HIS-0049",
@@ -10387,7 +10843,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1776",
+    "1799",
+    "1815"
+   ],
+   "en": [
+    "1776",
+    "1799",
+    "1815"
+   ]
+  }
  },
  {
   "id": "HIS-0050",
@@ -10410,7 +10878,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيلسون",
+    "تشرشل",
+    "مونتغمري"
+   ],
+   "en": [
+    "Nelson",
+    "Churchill",
+    "Montgomery"
+   ]
+  }
  },
  {
   "id": "HIS-0051",
@@ -10433,7 +10913,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج واشنطن",
+    "توماس جيفرسون",
+    "يوليسيس غرانت"
+   ],
+   "en": [
+    "George Washington",
+    "Thomas Jefferson",
+    "Ulysses Grant"
+   ]
+  }
  },
  {
   "id": "HIS-0052",
@@ -10453,7 +10945,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1789",
+    "1774",
+    "1783"
+   ],
+   "en": [
+    "1789",
+    "1774",
+    "1783"
+   ]
+  }
  },
  {
   "id": "HIS-0053",
@@ -10475,7 +10979,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديزموند توتو",
+    "ستيف بيكو",
+    "جاكوب زوما"
+   ],
+   "en": [
+    "Desmond Tutu",
+    "Steve Biko",
+    "Jacob Zuma"
+   ]
+  }
  },
  {
   "id": "HIS-0054",
@@ -10498,7 +11014,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهرو",
+    "أنديرا غاندي",
+    "محمد علي جناح"
+   ],
+   "en": [
+    "Nehru",
+    "Indira Gandhi",
+    "Jinnah"
+   ]
+  }
  },
  {
   "id": "HIS-0055",
@@ -10521,7 +11049,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسوليني",
+    "هيملر",
+    "بسمارك"
+   ],
+   "en": [
+    "Mussolini",
+    "Himmler",
+    "Bismarck"
+   ]
+  }
  },
  {
   "id": "HIS-0056",
@@ -10541,7 +11081,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1905",
+    "1914",
+    "1922"
+   ],
+   "en": [
+    "1905",
+    "1914",
+    "1922"
+   ]
+  }
  },
  {
   "id": "HIS-0057",
@@ -10561,7 +11113,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1989",
+    "1990",
+    "1993"
+   ],
+   "en": [
+    "1989",
+    "1990",
+    "1993"
+   ]
+  }
  },
  {
   "id": "HIS-0058",
@@ -10581,7 +11145,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2000",
+    "2003",
+    "1999"
+   ],
+   "en": [
+    "2000",
+    "2003",
+    "1999"
+   ]
+  }
  },
  {
   "id": "HIS-0059",
@@ -10601,7 +11177,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1968",
+    "1972",
+    "1974"
+   ],
+   "en": [
+    "1968",
+    "1972",
+    "1974"
+   ]
+  }
  },
  {
   "id": "HIS-0060",
@@ -10621,7 +11209,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1902",
+    "1926",
+    "1945"
+   ],
+   "en": [
+    "1902",
+    "1926",
+    "1945"
+   ]
+  }
  },
  {
   "id": "HIS-0061",
@@ -10646,7 +11246,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملك فيصل بن عبد العزيز",
+    "الملك سعود بن عبد العزيز",
+    "الإمام محمد بن سعود"
+   ],
+   "en": [
+    "King Faisal",
+    "King Saud",
+    "Imam Muhammad bin Saud"
+   ]
+  }
  },
  {
   "id": "HIS-0062",
@@ -10666,7 +11278,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1956",
+    "1948",
+    "1973"
+   ],
+   "en": [
+    "1956",
+    "1948",
+    "1973"
+   ]
+  }
  },
  {
   "id": "HIS-0063",
@@ -10686,7 +11310,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1967",
+    "1970",
+    "1956"
+   ],
+   "en": [
+    "1967",
+    "1970",
+    "1956"
+   ]
+  }
  },
  {
   "id": "HIS-0064",
@@ -10706,7 +11342,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1948",
+    "1952",
+    "1946"
+   ],
+   "en": [
+    "1948",
+    "1952",
+    "1946"
+   ]
+  }
  },
  {
   "id": "HIS-0065",
@@ -10729,7 +11377,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الملك عبدالله الأول",
+    "الملك فيصل الأول",
+    "الملك طلال"
+   ],
+   "en": [
+    "King Abdullah I",
+    "King Faisal I",
+    "King Talal"
+   ]
+  }
  },
  {
   "id": "HIS-0066",
@@ -10749,7 +11409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1914",
+    "1918",
+    "1920"
+   ],
+   "en": [
+    "1914",
+    "1918",
+    "1920"
+   ]
+  }
  },
  {
   "id": "HIS-0067",
@@ -10770,7 +11442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نور الدين زنكي",
+    "الظاهر بيبرس",
+    "عماد الدين زنكي"
+   ],
+   "en": [
+    "Nur ad-Din Zengi",
+    "Baybars",
+    "Imad ad-Din Zengi"
+   ]
+  }
  },
  {
   "id": "HIS-0068",
@@ -10791,7 +11475,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جنكيز خان",
+    "تيمورلنك",
+    "قوبلاي خان"
+   ],
+   "en": [
+    "Genghis Khan",
+    "Tamerlane",
+    "Kublai Khan"
+   ]
+  }
  },
  {
   "id": "HIS-0069",
@@ -10813,7 +11509,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانتا ماريا",
+    "تايتانيك",
+    "فيكتوريا"
+   ],
+   "en": [
+    "Santa Maria",
+    "Titanic",
+    "Victoria"
+   ]
+  }
  },
  {
   "id": "HIS-0070",
@@ -10835,7 +11543,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكو فسبوتشي",
+    "ماجلان",
+    "فاسكو دا غاما"
+   ],
+   "en": [
+    "Amerigo Vespucci",
+    "Magellan",
+    "Vasco da Gama"
+   ]
+  }
  },
  {
   "id": "HIS-0071",
@@ -10858,7 +11578,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليوناردو دافنشي",
+    "مارتن لوثر",
+    "غاليليو"
+   ],
+   "en": [
+    "Leonardo da Vinci",
+    "Martin Luther",
+    "Galileo"
+   ]
+  }
  },
  {
   "id": "HIS-0072",
@@ -10882,7 +11614,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأخوان مونغولفييه",
+    "الأخوان لوميير",
+    "الأخوان ماير"
+   ],
+   "en": [
+    "Montgolfier brothers",
+    "Lumiere brothers",
+    "Mayer brothers"
+   ]
+  }
  },
  {
   "id": "HIS-0073",
@@ -10904,7 +11648,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توماس إديسون",
+    "نيكولا تسلا",
+    "غراهام بيل"
+   ],
+   "en": [
+    "Edison",
+    "Tesla",
+    "Graham Bell"
+   ]
+  }
  },
  {
   "id": "HIS-0074",
@@ -10927,7 +11683,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لويس باستور",
+    "روبرت كوخ",
+    "إدوارد جينر"
+   ],
+   "en": [
+    "Louis Pasteur",
+    "Robert Koch",
+    "Edward Jenner"
+   ]
+  }
  },
  {
   "id": "HIS-0075",
@@ -10949,7 +11717,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غاليليو",
+    "أينشتاين",
+    "كبلر"
+   ],
+   "en": [
+    "Galileo",
+    "Einstein",
+    "Kepler"
+   ]
+  }
  },
  {
   "id": "HIS-0076",
@@ -10972,7 +11752,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ستيف جوبز",
+    "مارك زوكربيرغ",
+    "لاري بيج"
+   ],
+   "en": [
+    "Steve Jobs",
+    "Mark Zuckerberg",
+    "Larry Page"
+   ]
+  }
  },
  {
   "id": "HIS-0077",
@@ -10995,7 +11787,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيل غيتس",
+    "ستيف بالمر",
+    "مايكل ديل"
+   ],
+   "en": [
+    "Bill Gates",
+    "Steve Ballmer",
+    "Michael Dell"
+   ]
+  }
  },
  {
   "id": "HIS-0078",
@@ -11017,7 +11821,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حرب الثلاثين عاماً",
+    "حرب السنوات السبع",
+    "حرب الوردتين"
+   ],
+   "en": [
+    "Thirty Years' War",
+    "Seven Years' War",
+    "Wars of the Roses"
+   ]
+  }
  },
  {
   "id": "HIS-0079",
@@ -11037,7 +11853,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آسيا",
+    "أفريقيا",
+    "أمريكا الشمالية"
+   ],
+   "en": [
+    "Asia",
+    "Africa",
+    "North America"
+   ]
+  }
  },
  {
   "id": "HIS-0080",
@@ -11059,7 +11887,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وستفاليا",
+    "فيينا",
+    "باريس"
+   ],
+   "en": [
+    "Westphalia",
+    "Vienna",
+    "Paris"
+   ]
+  }
  },
  {
   "id": "HIS-0081",
@@ -11079,7 +11919,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كاليغولا",
+    "يوليوس قيصر",
+    "أغسطس"
+   ],
+   "en": [
+    "Caligula",
+    "Julius Caesar",
+    "Augustus"
+   ]
+  }
  },
  {
   "id": "HIS-0082",
@@ -11101,7 +11953,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البابلية",
+    "السومرية",
+    "الآشورية"
+   ],
+   "en": [
+    "Babylonian",
+    "Sumerian",
+    "Assyrian"
+   ]
+  }
  },
  {
   "id": "HIS-0083",
@@ -11123,7 +11987,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هان",
+    "مينغ",
+    "تانغ"
+   ],
+   "en": [
+    "Han",
+    "Ming",
+    "Tang"
+   ]
+  }
  },
  {
   "id": "HIS-0084",
@@ -11144,7 +12020,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثقيف",
+    "الأوس",
+    "الخزرج"
+   ],
+   "en": [
+    "Thaqif",
+    "Aws",
+    "Khazraj"
+   ]
+  }
  },
  {
   "id": "HIS-0085",
@@ -11166,7 +12054,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عام الحزن",
+    "عام الوفود",
+    "عام الرمادة"
+   ],
+   "en": [
+    "Year of Sorrow",
+    "Year of Delegations",
+    "Year of Ashes"
+   ]
+  }
  },
  {
   "id": "HIS-0086",
@@ -11189,7 +12089,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خالد بن الوليد",
+    "علي بن أبي طالب",
+    "أبو عبيدة بن الجراح"
+   ],
+   "en": [
+    "Khalid ibn al-Walid",
+    "Ali ibn Abi Talib",
+    "Abu Ubayda"
+   ]
+  }
  },
  {
   "id": "HIS-0087",
@@ -11211,7 +12123,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو بكر الصديق",
+    "عثمان بن عفان",
+    "حمزة بن عبد المطلب"
+   ],
+   "en": [
+    "Abu Bakr",
+    "Uthman ibn Affan",
+    "Hamza"
+   ]
+  }
  },
  {
   "id": "HIS-0088",
@@ -11233,7 +12157,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علي بن أبي طالب",
+    "عمر بن الخطاب",
+    "طلحة بن عبيد الله"
+   ],
+   "en": [
+    "Ali ibn Abi Talib",
+    "Umar ibn al-Khattab",
+    "Talha"
+   ]
+  }
  },
  {
   "id": "HIS-0089",
@@ -11255,7 +12191,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الله بن أم مكتوم",
+    "أبو محذورة",
+    "عمار بن ياسر"
+   ],
+   "en": [
+    "Ibn Umm Maktum",
+    "Abu Mahdhura",
+    "Ammar ibn Yasir"
+   ]
+  }
  },
  {
   "id": "HIS-0090",
@@ -11277,7 +12225,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صهيب الرومي",
+    "بلال بن رباح",
+    "زيد بن ثابت"
+   ],
+   "en": [
+    "Suhayb al-Rumi",
+    "Bilal ibn Rabah",
+    "Zayd ibn Thabit"
+   ]
+  }
  },
  {
   "id": "HIS-0091",
@@ -11302,7 +12262,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحد",
+    "بدر",
+    "تبوك"
+   ],
+   "en": [
+    "Uhud",
+    "Badr",
+    "Tabuk"
+   ]
+  }
  },
  {
   "id": "SPO-0001",
@@ -16550,7 +17522,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أكتاب",
+    "كتائب",
+    "كتوب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0002",
@@ -16568,7 +17548,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ضخم",
+    "قصير",
+    "نحيف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0003",
@@ -16587,7 +17575,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "26",
+    "30",
+    "32"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0004",
@@ -16605,7 +17601,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كاتب",
+    "مكتبة",
+    "كتابة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0005",
@@ -16626,7 +17630,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قبيح",
+    "ضخم",
+    "نظيف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0006",
@@ -16644,7 +17656,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عريض",
+    "ضيق",
+    "سمين"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0007",
@@ -16662,7 +17682,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شديد",
+    "عنيف",
+    "كسول"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0008",
@@ -16681,7 +17709,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قلامات",
+    "قلوم",
+    "أقلم"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0009",
@@ -16700,7 +17736,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أولاد",
+    "ولود",
+    "ولدات"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0010",
@@ -16718,7 +17762,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "معلمات",
+    "معلمون",
+    "تعليم"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0011",
@@ -16736,7 +17788,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اسم",
+    "حرف",
+    "جملة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0012",
@@ -16754,7 +17814,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فعل",
+    "حرف",
+    "جملة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0013",
@@ -16774,7 +17842,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الباء",
+    "التاء",
+    "الياء"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0014",
@@ -16793,7 +17869,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الواو",
+    "الهاء",
+    "الألف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0015",
@@ -16813,7 +17897,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علامة التعجب",
+    "النقطة",
+    "الفاصلة المنقوطة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0016",
@@ -16833,7 +17925,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علامة الاستفهام",
+    "علامة التنصيص",
+    "الشرطة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0017",
@@ -16851,7 +17951,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبوات",
+    "بيتات",
+    "بيائت"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0018",
@@ -16869,7 +17977,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رجلات",
+    "أرجال",
+    "رجول"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0019",
@@ -16888,7 +18004,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شجور",
+    "أشاجير",
+    "شجائر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0020",
@@ -16907,7 +18031,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صباح",
+    "مساء",
+    "ظهر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0021",
@@ -16926,7 +18058,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سعادة",
+    "غضب",
+    "خوف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0022",
@@ -16946,7 +18086,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "2",
+    "5"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0023",
@@ -16965,7 +18113,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثاء",
+    "الجيم",
+    "الألف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0024",
@@ -16983,7 +18139,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اذهب",
+    "ذاهب",
+    "مذهب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0025",
@@ -17002,7 +18166,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ولود",
+    "أولد",
+    "والدين"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0026",
@@ -17022,7 +18194,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نمر",
+    "فهد",
+    "ذئب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0027",
@@ -17041,7 +18221,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضوء",
+    "النهار",
+    "الغروب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0028",
@@ -17059,7 +18247,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طلبة",
+    "طالبة",
+    "مطلوب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0029",
@@ -17079,7 +18275,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الآرامية",
+    "السريانية",
+    "العبرية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0030",
@@ -17099,7 +18303,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "3"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LNG-0031",
@@ -17121,7 +18333,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رجلان",
+    "رجولة",
+    "مرجل"
+   ],
+   "en": [
+    "rajulan",
+    "rujula",
+    "mirjal"
+   ]
+  }
  },
  {
   "id": "LNG-0032",
@@ -17143,7 +18367,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عاجل",
+    "خفيف",
+    "متأخر"
+   ],
+   "en": [
+    "quick",
+    "light",
+    "late"
+   ]
+  }
  },
  {
   "id": "LNG-0033",
@@ -17163,7 +18399,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثري",
+    "بخيل",
+    "جائع"
+   ],
+   "en": [
+    "rich",
+    "stingy",
+    "hungry"
+   ]
+  }
  },
  {
   "id": "LNG-0034",
@@ -17184,7 +18432,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دافئ",
+    "ساخن",
+    "معتدل"
+   ],
+   "en": [
+    "warm",
+    "hot",
+    "mild"
+   ]
+  }
  },
  {
   "id": "LNG-0035",
@@ -17206,7 +18466,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمانة",
+    "حقيقة",
+    "خيانة"
+   ],
+   "en": [
+    "honesty",
+    "truth",
+    "betrayal"
+   ]
+  }
  },
  {
   "id": "LNG-0036",
@@ -17226,7 +18498,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جار",
+    "مجاور",
+    "غريب"
+   ],
+   "en": [
+    "neighbor",
+    "adjacent",
+    "stranger"
+   ]
+  }
  },
  {
   "id": "LNG-0037",
@@ -17246,7 +18530,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حديث",
+    "حاضر",
+    "فريد"
+   ],
+   "en": [
+    "modern",
+    "current",
+    "unique"
+   ]
+  }
  },
  {
   "id": "LNG-0038",
@@ -17266,7 +18562,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ضخم",
+    "صلب",
+    "سميك"
+   ],
+   "en": [
+    "huge",
+    "solid",
+    "thick"
+   ]
+  }
  },
  {
   "id": "LNG-0039",
@@ -17288,7 +18596,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مقدام",
+    "ضعيف",
+    "خائن"
+   ],
+   "en": [
+    "brave",
+    "weak",
+    "traitor"
+   ]
+  }
  },
  {
   "id": "LNG-0040",
@@ -17310,7 +18630,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سخي",
+    "فقير",
+    "متكبر"
+   ],
+   "en": [
+    "generous",
+    "poor",
+    "arrogant"
+   ]
+  }
  },
  {
   "id": "LNG-0041",
@@ -17332,7 +18664,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فطن",
+    "ذكاء",
+    "كسول"
+   ],
+   "en": [
+    "clever",
+    "intelligence",
+    "lazy"
+   ]
+  }
  },
  {
   "id": "LNG-0042",
@@ -17354,7 +18698,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طائرة",
+    "دراجة",
+    "قطار"
+   ],
+   "en": [
+    "plane",
+    "bicycle",
+    "train"
+   ]
+  }
  },
  {
   "id": "LNG-0043",
@@ -17377,7 +18733,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرفة",
+    "حي",
+    "شارع"
+   ],
+   "en": [
+    "room",
+    "neighborhood",
+    "street"
+   ]
+  }
  },
  {
   "id": "LNG-0044",
@@ -17398,7 +18766,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شمس",
+    "نجم",
+    "كوكب"
+   ],
+   "en": [
+    "sun",
+    "star",
+    "planet"
+   ]
+  }
  },
  {
   "id": "LNG-0045",
@@ -17420,7 +18800,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رمح",
+    "درع",
+    "خنجر"
+   ],
+   "en": [
+    "spear",
+    "shield",
+    "dagger"
+   ]
+  }
  },
  {
   "id": "LNG-0046",
@@ -17443,7 +18835,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غضب",
+    "حزن",
+    "شجاعة"
+   ],
+   "en": [
+    "anger",
+    "sadness",
+    "courage"
+   ]
+  }
  },
  {
   "id": "LNG-0047",
@@ -17466,7 +18870,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حزن",
+    "غضب",
+    "دهشة"
+   ],
+   "en": [
+    "sadness",
+    "anger",
+    "surprise"
+   ]
+  }
  },
  {
   "id": "LNG-0048",
@@ -17488,7 +18904,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدنات",
+    "أمدنة",
+    "مدينات"
+   ],
+   "en": [
+    "mudunat",
+    "amdina",
+    "madinat"
+   ]
+  }
  },
  {
   "id": "LNG-0049",
@@ -17510,7 +18938,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بحيرات",
+    "أبحار",
+    "بحارات"
+   ],
+   "en": [
+    "buhayrat",
+    "abhar",
+    "biharat"
+   ]
+  }
  },
  {
   "id": "LNG-0050",
@@ -17532,7 +18972,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طفول",
+    "طفلات",
+    "أطافل"
+   ],
+   "en": [
+    "tufool",
+    "tiflat",
+    "atafil"
+   ]
+  }
  },
  {
   "id": "LNG-0051",
@@ -17554,7 +19006,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نجمات",
+    "أنجام",
+    "نجائم"
+   ],
+   "en": [
+    "najmat",
+    "anjam",
+    "naja'im"
+   ]
+  }
  },
  {
   "id": "LNG-0052",
@@ -17576,7 +19040,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ورائد",
+    "أوارد",
+    "وريد"
+   ],
+   "en": [
+    "wara'id",
+    "awarid",
+    "wareed"
+   ]
+  }
  },
  {
   "id": "LNG-0053",
@@ -17599,7 +19075,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عينات",
+    "عوائن",
+    "أعوان"
+   ],
+   "en": [
+    "aynat",
+    "awa'in",
+    "a'wan"
+   ]
+  }
  },
  {
   "id": "LNG-0054",
@@ -17622,7 +19110,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يدود",
+    "أيدان",
+    "يدات"
+   ],
+   "en": [
+    "yudud",
+    "aydan",
+    "yadat"
+   ]
+  }
  },
  {
   "id": "LNG-0055",
@@ -17644,7 +19144,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سماءات",
+    "أسمية",
+    "سمايا"
+   ],
+   "en": [
+    "sama'at",
+    "asmiya",
+    "samaya"
+   ]
+  }
  },
  {
   "id": "LNG-0056",
@@ -17666,7 +19178,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "والد",
+    "وليد",
+    "ولادة"
+   ],
+   "en": [
+    "walid",
+    "waleed",
+    "wilada"
+   ]
+  }
  },
  {
   "id": "LNG-0057",
@@ -17688,7 +19212,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيوتة",
+    "بائت",
+    "مبيت"
+   ],
+   "en": [
+    "buyuta",
+    "ba'it",
+    "mabeet"
+   ]
+  }
  },
  {
   "id": "LNG-0058",
@@ -17711,7 +19247,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنثى",
+    "نسوة",
+    "ناسية"
+   ],
+   "en": [
+    "untha",
+    "niswa",
+    "nasiya"
+   ]
+  }
  },
  {
   "id": "LNG-0059",
@@ -17732,7 +19280,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضمة",
+    "الكسرة",
+    "السكون"
+   ],
+   "en": [
+    "damma",
+    "kasra",
+    "sukun"
+   ]
+  }
  },
  {
   "id": "LNG-0060",
@@ -17753,7 +19313,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفتحة",
+    "الضمة",
+    "الشدة"
+   ],
+   "en": [
+    "fatha",
+    "damma",
+    "shadda"
+   ]
+  }
  },
  {
   "id": "LNG-0061",
@@ -17774,7 +19346,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفتحة",
+    "الكسرة",
+    "الشدة"
+   ],
+   "en": [
+    "fatha",
+    "kasra",
+    "shadda"
+   ]
+  }
  },
  {
   "id": "LNG-0062",
@@ -17795,7 +19379,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشدة",
+    "المدة",
+    "التنوين"
+   ],
+   "en": [
+    "shadda",
+    "madda",
+    "tanween"
+   ]
+  }
  },
  {
   "id": "LNG-0063",
@@ -17816,7 +19412,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السكون",
+    "المدة",
+    "الهمزة"
+   ],
+   "en": [
+    "sukun",
+    "madda",
+    "hamza"
+   ]
+  }
  },
  {
   "id": "LNG-0064",
@@ -17838,7 +19446,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جملة فعلية",
+    "شبه جملة",
+    "جملة شرطية"
+   ],
+   "en": [
+    "verbal sentence",
+    "semi-sentence",
+    "conditional sentence"
+   ]
+  }
  },
  {
   "id": "LNG-0065",
@@ -17860,7 +19480,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جملة اسمية",
+    "شبه جملة",
+    "جملة شرطية"
+   ],
+   "en": [
+    "nominal sentence",
+    "semi-sentence",
+    "conditional sentence"
+   ]
+  }
  },
  {
   "id": "LNG-0066",
@@ -17883,7 +19515,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "5",
+    "8"
+   ],
+   "en": [
+    "6",
+    "5",
+    "8"
+   ]
+  }
  },
  {
   "id": "LNG-0067",
@@ -17904,7 +19548,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخميس",
+    "الأحد",
+    "الاثنين"
+   ],
+   "en": [
+    "Thursday",
+    "Sunday",
+    "Monday"
+   ]
+  }
  },
  {
   "id": "LNG-0068",
@@ -17925,7 +19581,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمعة",
+    "الاثنين",
+    "الخميس"
+   ],
+   "en": [
+    "Friday",
+    "Monday",
+    "Thursday"
+   ]
+  }
  },
  {
   "id": "LNG-0069",
@@ -17948,7 +19616,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "13",
+    "11"
+   ],
+   "en": [
+    "10",
+    "13",
+    "11"
+   ]
+  }
  },
  {
   "id": "LNG-0070",
@@ -17970,7 +19650,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كانون الأول",
+    "شباط",
+    "تشرين الثاني"
+   ],
+   "en": [
+    "December",
+    "February",
+    "November"
+   ]
+  }
  },
  {
   "id": "LNG-0071",
@@ -17992,7 +19684,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أيار",
+    "شباط",
+    "حزيران"
+   ],
+   "en": [
+    "May",
+    "February",
+    "June"
+   ]
+  }
  },
  {
   "id": "LNG-0072",
@@ -18013,7 +19717,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيف",
+    "كتاب",
+    "رمح"
+   ],
+   "en": [
+    "sword",
+    "book",
+    "spear"
+   ]
+  }
  },
  {
   "id": "LNG-0073",
@@ -18035,7 +19751,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطانية",
+    "سرير",
+    "فراش"
+   ],
+   "en": [
+    "blanket",
+    "bed",
+    "mattress"
+   ]
+  }
  },
  {
   "id": "LNG-0074",
@@ -18058,7 +19786,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حزين",
+    "غاضب",
+    "خجول"
+   ],
+   "en": [
+    "sad",
+    "angry",
+    "shy"
+   ]
+  }
  },
  {
   "id": "LNG-0075",
@@ -18080,7 +19820,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التاء",
+    "الحاء",
+    "الباء"
+   ],
+   "en": [
+    "ta",
+    "ha",
+    "ba"
+   ]
+  }
  },
  {
   "id": "LNG-0076",
@@ -18102,7 +19854,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصاد",
+    "الشين",
+    "الثاء"
+   ],
+   "en": [
+    "sad",
+    "sheen",
+    "tha"
+   ]
+  }
  },
  {
   "id": "LNG-0077",
@@ -18126,7 +19890,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموسوعة",
+    "الأطلس",
+    "الفهرس"
+   ],
+   "en": [
+    "encyclopedia",
+    "atlas",
+    "index"
+   ]
+  }
  },
  {
   "id": "LNG-0078",
@@ -18147,7 +19923,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تاج العروس",
+    "القاموس المحيط",
+    "الصحاح"
+   ],
+   "en": [
+    "Taj al-Arus",
+    "Al-Qamus al-Muhit",
+    "Al-Sihah"
+   ]
+  }
  },
  {
   "id": "LNG-0079",
@@ -18170,7 +19958,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو تمام",
+    "البحتري",
+    "أبو فراس الحمداني"
+   ],
+   "en": [
+    "Abu Tammam",
+    "Al-Buhturi",
+    "Abu Firas"
+   ]
+  }
  },
  {
   "id": "LNG-0080",
@@ -18191,7 +19991,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شاعر النيل",
+    "شاعر القطرين",
+    "شاعر الحمراء"
+   ],
+   "en": [
+    "Poet of the Nile",
+    "Poet of the Two Countries",
+    "Poet of Alhambra"
+   ]
+  }
  },
  {
   "id": "LNG-0081",
@@ -18212,7 +20024,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجاحظ",
+    "ابن قتيبة",
+    "الأصفهاني"
+   ],
+   "en": [
+    "Al-Jahiz",
+    "Ibn Qutayba",
+    "Al-Isfahani"
+   ]
+  }
  },
  {
   "id": "LNG-0082",
@@ -18234,7 +20058,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طه حسين",
+    "توفيق الحكيم",
+    "يوسف إدريس"
+   ],
+   "en": [
+    "Taha Hussein",
+    "Tawfiq al-Hakim",
+    "Yusuf Idris"
+   ]
+  }
  },
  {
   "id": "LNG-0083",
@@ -18256,7 +20092,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكامل في التاريخ",
+    "تاريخ الطبري",
+    "مروج الذهب"
+   ],
+   "en": [
+    "Al-Kamil fi al-Tarikh",
+    "History of al-Tabari",
+    "Meadows of Gold"
+   ]
+  }
  },
  {
   "id": "LNG-0084",
@@ -18280,7 +20128,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "معلقة زهير بن أبي سلمى",
+    "معلقة عنترة",
+    "معلقة طرفة بن العبد"
+   ],
+   "en": [
+    "Zuhayr ibn Abi Sulma",
+    "Antara",
+    "Tarafa"
+   ]
+  }
  },
  {
   "id": "LNG-0085",
@@ -18302,7 +20162,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الناس",
+    "الإخلاص"
+   ],
+   "en": [
+    "Al-Baqara",
+    "An-Nas",
+    "Al-Ikhlas"
+   ]
+  }
  },
  {
   "id": "FLG-0001",
@@ -45233,7 +47105,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهاتشباك",
+    "الكوبيه",
+    "الستيشن"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0002",
@@ -45254,7 +47134,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيدان",
+    "الهاتشباك",
+    "الكروس أوفر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0003",
@@ -45276,7 +47164,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكروس أوفر",
+    "الفان",
+    "الليموزين"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0004",
@@ -45299,7 +47195,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوبيه",
+    "الستيشن",
+    "الهاتشباك"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0005",
@@ -45320,7 +47224,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيدان",
+    "الكوبيه",
+    "الستيشن"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0006",
@@ -45342,7 +47254,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفان",
+    "الستيشن",
+    "الجيب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0007",
@@ -45364,7 +47284,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الستيشن",
+    "السيدان",
+    "الهاتشباك"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0008",
@@ -45386,7 +47314,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهجينة",
+    "الهيدروجينية",
+    "التوربو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0009",
@@ -45408,7 +47344,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكهربائية",
+    "التوربو",
+    "الديزل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0010",
@@ -45432,7 +47376,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدفع الأمامي",
+    "الدفع الخلفي",
+    "الكروس أوفر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0011",
@@ -45456,7 +47408,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفتيس",
+    "الجير",
+    "الفرامل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0012",
@@ -45479,7 +47439,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرامل",
+    "الجنوط",
+    "الكفرات"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0013",
@@ -45503,7 +47471,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حزام الأمان",
+    "مسند الرأس",
+    "الكيس الواقي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0014",
@@ -45524,7 +47500,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حزام المروحة",
+    "حزام التايمنغ",
+    "مسند الرأس"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0015",
@@ -45543,7 +47527,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الديزل",
+    "الغاز",
+    "الكيروسين"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0016",
@@ -45564,7 +47556,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البنزين",
+    "الكيروسين",
+    "الغاز"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0017",
@@ -45584,7 +47584,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تاكوميتر",
+    "أودوميتر",
+    "بارومتر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0018",
@@ -45607,7 +47615,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفر",
+    "الجنط",
+    "البنشر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0019",
@@ -45629,7 +47645,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبوت",
+    "الشبك",
+    "الرفرف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0020",
@@ -45651,7 +47675,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماء الرديتر",
+    "زيت الفرامل",
+    "ماء البطارية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0021",
@@ -45670,7 +47702,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شيفروليه",
+    "دودج",
+    "كرايسلر"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0022",
@@ -45689,7 +47729,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هوندا",
+    "نيسان",
+    "مازدا"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0023",
@@ -45708,7 +47756,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تويوتا",
+    "نيسان",
+    "ميتسوبيشي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0024",
@@ -45732,7 +47788,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أودي",
+    "أوبل",
+    "بي إم دبليو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0025",
@@ -45753,7 +47817,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيا",
+    "سانغ يونغ",
+    "دايو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0026",
@@ -45772,7 +47844,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيونداي",
+    "سانغ يونغ",
+    "دايو"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0027",
@@ -45794,7 +47874,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فورد",
+    "دودج",
+    "جي إم سي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0028",
@@ -45813,7 +47901,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تويوتا",
+    "ميتسوبيشي",
+    "سوزوكي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0029",
@@ -45832,7 +47928,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوبارو",
+    "سوزوكي",
+    "ميتسوبيشي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "CAR-0030",
@@ -45851,7 +47955,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيجو",
+    "ستروين",
+    "فيات"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0001",
@@ -45870,7 +47982,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاضي",
+    "المدعي العام",
+    "كاتب المحكمة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0002",
@@ -45889,7 +48009,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحامي",
+    "المدعي العام",
+    "المحلف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0003",
@@ -45908,7 +48036,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النيابة العامة",
+    "مركز الشرطة",
+    "كاتب العدل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0004",
@@ -45927,7 +48063,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدعى عليه",
+    "المتهم",
+    "الشاهد"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0005",
@@ -45947,7 +48091,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المدعي",
+    "المتهم",
+    "الكفيل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0006",
@@ -45966,7 +48118,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخبير",
+    "المحلف",
+    "الكفيل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0007",
@@ -45985,7 +48145,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوكالة",
+    "الكفالة",
+    "الإيصال"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0008",
@@ -46004,7 +48172,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القانون المدني",
+    "النظام الداخلي",
+    "قانون العقوبات"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0009",
@@ -46026,7 +48202,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلطة التنفيذية",
+    "السلطة القضائية",
+    "السلطة الرقابية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0010",
@@ -46046,7 +48230,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلطة التشريعية",
+    "السلطة القضائية",
+    "السلطة الرقابية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0011",
@@ -46066,7 +48258,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلطة التشريعية",
+    "السلطة التنفيذية",
+    "السلطة الرقابية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0012",
@@ -46090,7 +48290,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الابتدائي",
+    "الغيابي",
+    "الوجاهي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0013",
@@ -46111,7 +48319,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفالة",
+    "الحوالة",
+    "الوصية"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0014",
@@ -46132,7 +48348,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاضي",
+    "المحامي",
+    "المأذون"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0015",
@@ -46153,7 +48377,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحكم الوجاهي",
+    "الحكم الابتدائي",
+    "الحكم المستعجل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0016",
@@ -46174,7 +48406,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إعادة المحاكمة",
+    "الاعتراض",
+    "التظلم"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0017",
@@ -46193,7 +48433,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاختلاس",
+    "السطو",
+    "النصب"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0018",
@@ -46215,7 +48463,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاختلاس",
+    "النشل",
+    "الاحتيال"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0019",
@@ -46236,7 +48492,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاختلاس",
+    "الرشوة",
+    "التزوير"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0020",
@@ -46257,7 +48521,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليمين الكاذبة",
+    "التزوير",
+    "القذف"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0021",
@@ -46278,7 +48550,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإمهال",
+    "التأجيل",
+    "الإسقاط"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0022",
@@ -46301,7 +48581,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحكمة المدنية",
+    "المحكمة الإدارية",
+    "محكمة الصلح"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0023",
@@ -46323,7 +48611,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإنذار",
+    "الاستدعاء",
+    "الإخطار العدلي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0024",
@@ -46345,7 +48641,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مذكرة تبليغ",
+    "مذكرة دفاع",
+    "لائحة اتهام"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0025",
@@ -46364,7 +48668,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفالة",
+    "التعويض",
+    "الرسوم"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0026",
@@ -46385,7 +48697,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغرامة",
+    "الإقامة الجبرية",
+    "الكفالة"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0027",
@@ -46406,7 +48726,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإدانة",
+    "الشبهة",
+    "الاتهام"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0028",
@@ -46426,7 +48754,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغرامة",
+    "الكفالة",
+    "الرسوم"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0029",
@@ -46449,7 +48785,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التقاضي",
+    "الإبراء",
+    "التنازل"
+   ],
+   "en": []
+  }
  },
  {
   "id": "LAW-0030",
@@ -46476,7 +48820,15 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سند الرهن",
+    "عقد الإيجار",
+    "مخطط الأراضي"
+   ],
+   "en": []
+  }
  },
  {
   "id": "PRO-0001",
