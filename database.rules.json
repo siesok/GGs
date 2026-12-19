@@ -123,7 +123,7 @@
         "chat": {
           ".read": "auth != null",
           "$m": {
-            ".write": "auth != null && !data.exists() && newData.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && !root.child('rooms/'+$r+'/mute/'+auth.uid).exists() && !root.child('rooms/'+$r+'/game/sil/'+auth.uid).exists() && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now))",
+            ".write": "auth != null && !data.exists() && newData.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && !root.child('rooms/'+$r+'/mute/'+auth.uid).exists() && !root.child('rooms/'+$r+'/game/sil/'+auth.uid).exists() && (root.child('rooms/'+$r+'/meta/host').val() === auth.uid || (root.child('rooms/'+$r+'/meta/nochat').val() !== true && !(root.child('rooms/'+$r+'/game/ph').val() === 'day' && !root.child('rooms/'+$r+'/game/pb').exists()))) && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now))",
             ".validate": "newData.hasChildren(['u','n','m','t']) && newData.child('u').val() === auth.uid && newData.child('t').val() === now && newData.child('n').isString() && newData.child('n').val().length <= 14 && newData.child('m').isString() && newData.child('m').val().length >= 1 && newData.child('m').val().length <= 120 && (!newData.child('e').exists() || (newData.child('e').isString() && newData.child('e').val().length <= 8))"
           }
         },
@@ -209,7 +209,7 @@
                 ".validate": "newData.isString() && newData.val().length <= 20000"
               },
               "a": {
-                ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/game/spk').val() === auth.uid",
+                ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && (root.child('rooms/'+$r+'/game/spk').val() === auth.uid || root.child('rooms/'+$r+'/meta/host').val() === auth.uid)",
                 ".validate": "newData.isString() && newData.val().length <= 20000"
               }
             }
@@ -221,6 +221,9 @@
             ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && !data.exists()",
             ".validate": "newData.hasChildren(['u','m','d','ms']) && newData.child('u').val() === auth.uid && newData.child('m').isString() && newData.child('m').val().length <= 40 && newData.child('d').isString() && newData.child('d').val().length <= 1400000 && newData.child('ms').isNumber()"
           }
+        },
+        "hm": {
+          ".read": "auth != null"
         }
       }
     },
