@@ -132,7 +132,7 @@
           "$u": {
             ".read": "auth != null && (auth.uid === $u || root.child('rooms/'+$r+'/meta/host').val() === auth.uid)",
             ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
-            ".validate": "newData.hasChildren(['c','u','l']) && newData.child('u').isBoolean() && newData.child('l').isNumber() && newData.child('l').val() >= 1 && newData.child('l').val() <= 3 && root.child('users/'+$u+'/inv/'+newData.child('c').val()).val() >= newData.child('l').val()",
+            ".validate": "newData.hasChildren(['c','u','l']) && newData.child('u').isBoolean() && newData.child('l').isNumber() && newData.child('l').val() >= 1 && newData.child('l').val() <= 3 && (data.exists() || root.child('users/'+$u+'/inv/'+newData.child('c').val()).val() >= newData.child('l').val())",
             "c": {
               ".validate": "newData.val() === 'gift' || newData.val() === 'grab' || newData.val() === 'quake' || newData.val() === 'match' || newData.val() === 'split' || newData.val() === 'zero' || newData.val() === 'phil' || newData.val() === 'blur' || newData.val() === 'carry' || newData.val() === 'swap' || newData.val() === 'trap' || newData.val() === 'flip' || newData.val() === 'more' || newData.val() === 'drain'"
             }
