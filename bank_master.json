@@ -35688,7 +35688,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيليجرام",
+    "سيغنال",
+    "فايبر"
+   ],
+   "en": [
+    "Telegram",
+    "Signal",
+    "Viber"
+   ]
+  }
  },
  {
   "id": "APP-0002",
@@ -35711,7 +35723,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيك توك",
+    "إنستغرام",
+    "بي ريل"
+   ],
+   "en": [
+    "TikTok",
+    "Instagram",
+    "BeReal"
+   ]
+  }
  },
  {
   "id": "APP-0003",
@@ -35734,7 +35758,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سناب شات",
+    "ريلز",
+    "لايكي"
+   ],
+   "en": [
+    "Snapchat",
+    "Reels",
+    "Likee"
+   ]
+  }
  },
  {
   "id": "APP-0004",
@@ -35756,7 +35792,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نتفليكس",
+    "فيميو",
+    "ديلي موشن"
+   ],
+   "en": [
+    "Netflix",
+    "Vimeo",
+    "Dailymotion"
+   ]
+  }
  },
  {
   "id": "APP-0005",
@@ -35780,7 +35828,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سناب شات",
+    "بنترست",
+    "فليكر"
+   ],
+   "en": [
+    "Snapchat",
+    "Pinterest",
+    "Flickr"
+   ]
+  }
  },
  {
   "id": "APP-0006",
@@ -35802,7 +35862,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تويتر",
+    "لينكدإن",
+    "ماي سبيس"
+   ],
+   "en": [
+    "Twitter",
+    "LinkedIn",
+    "MySpace"
+   ]
+  }
  },
  {
   "id": "APP-0007",
@@ -35826,7 +35898,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثريدز",
+    "تمبلر",
+    "بلو سكاي"
+   ],
+   "en": [
+    "Threads",
+    "Tumblr",
+    "Bluesky"
+   ]
+  }
  },
  {
   "id": "APP-0008",
@@ -35850,7 +35934,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ويز",
+    "خرائط آبل",
+    "هير وي جو"
+   ],
+   "en": [
+    "Waze",
+    "Apple Maps",
+    "HERE WeGo"
+   ]
+  }
  },
  {
   "id": "APP-0009",
@@ -35873,7 +35969,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيغنال",
+    "فايبر",
+    "ماسنجر"
+   ],
+   "en": [
+    "Signal",
+    "Viber",
+    "Messenger"
+   ]
+  }
  },
  {
   "id": "APP-0010",
@@ -35894,7 +36002,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سكايب",
+    "جوجل ميت",
+    "تيمز"
+   ],
+   "en": [
+    "Skype",
+    "Google Meet",
+    "Teams"
+   ]
+  }
  },
  {
   "id": "APP-0011",
@@ -35915,7 +36035,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنغامي",
+    "ساوند كلاود",
+    "ديزر"
+   ],
+   "en": [
+    "Anghami",
+    "SoundCloud",
+    "Deezer"
+   ]
+  }
  },
  {
   "id": "APP-0012",
@@ -35936,7 +36068,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شاهد",
+    "ديزني بلس",
+    "أمازون برايم"
+   ],
+   "en": [
+    "Shahid",
+    "Disney+",
+    "Amazon Prime"
+   ]
+  }
  },
  {
   "id": "APP-0013",
@@ -35957,7 +36101,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوتلوك",
+    "ياهو ميل",
+    "هوتميل"
+   ],
+   "en": [
+    "Outlook",
+    "Yahoo Mail",
+    "Hotmail"
+   ]
+  }
  },
  {
   "id": "APP-0014",
@@ -35980,7 +36136,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديب إل",
+    "ريفيرسو",
+    "بينغ ترجمة"
+   ],
+   "en": [
+    "DeepL",
+    "Reverso",
+    "Bing Translator"
+   ]
+  }
  },
  {
   "id": "APP-0015",
@@ -36003,7 +36171,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيميناي",
+    "كوبايلوت",
+    "سيري"
+   ],
+   "en": [
+    "Gemini",
+    "Copilot",
+    "Siri"
+   ]
+  }
  },
  {
   "id": "APP-0016",
@@ -36024,7 +36204,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيباي",
+    "علي إكسبرس",
+    "نون"
+   ],
+   "en": [
+    "eBay",
+    "AliExpress",
+    "Noon"
+   ]
+  }
  },
  {
   "id": "APP-0017",
@@ -36048,7 +36240,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنديد",
+    "بيت",
+    "فيسبوك"
+   ],
+   "en": [
+    "Indeed",
+    "Bayt",
+    "Facebook"
+   ]
+  }
  },
  {
   "id": "APP-0018",
@@ -36070,7 +36274,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فورتنايت",
+    "فري فاير",
+    "كول أوف ديوتي"
+   ],
+   "en": [
+    "Fortnite",
+    "Free Fire",
+    "Call of Duty"
+   ]
+  }
  },
  {
   "id": "APP-0019",
@@ -36093,7 +36309,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زوم",
+    "سكايب",
+    "سلاك"
+   ],
+   "en": [
+    "Zoom",
+    "Skype",
+    "Slack"
+   ]
+  }
  },
  {
   "id": "APP-0020",
@@ -36116,7 +36344,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إير بي إن بي",
+    "إكسبيديا",
+    "تريفاغو"
+   ],
+   "en": [
+    "Airbnb",
+    "Expedia",
+    "Trivago"
+   ]
+  }
  },
  {
   "id": "APP-0021",
@@ -36137,7 +36377,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنستغرام",
+    "فليكر",
+    "تمبلر"
+   ],
+   "en": [
+    "Instagram",
+    "Flickr",
+    "Tumblr"
+   ]
+  }
  },
  {
   "id": "APP-0022",
@@ -36160,7 +36412,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دروبوكس",
+    "ون درايف",
+    "آي كلاود"
+   ],
+   "en": [
+    "Dropbox",
+    "OneDrive",
+    "iCloud"
+   ]
+  }
  },
  {
   "id": "APP-0023",
@@ -36183,7 +36447,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لايت روم",
+    "إليستريتور",
+    "إن ديزاين"
+   ],
+   "en": [
+    "Lightroom",
+    "Illustrator",
+    "InDesign"
+   ]
+  }
  },
  {
   "id": "APP-0024",
@@ -36206,7 +36482,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لاين",
+    "كاكاو توك",
+    "تيليجرام"
+   ],
+   "en": [
+    "LINE",
+    "KakaoTalk",
+    "Telegram"
+   ]
+  }
  },
  {
   "id": "APP-0025",
@@ -36228,7 +36516,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روبلوكس",
+    "تيراريا",
+    "فورتنايت"
+   ],
+   "en": [
+    "Roblox",
+    "Terraria",
+    "Fortnite"
+   ]
+  }
  },
  {
   "id": "APP-0026",
@@ -36251,7 +36551,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إكسل",
+    "باوربوينت",
+    "ون نوت"
+   ],
+   "en": [
+    "Excel",
+    "PowerPoint",
+    "OneNote"
+   ]
+  }
  },
  {
   "id": "APP-0027",
@@ -36274,7 +36586,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وورد",
+    "أكسس",
+    "باوربوينت"
+   ],
+   "en": [
+    "Word",
+    "Access",
+    "PowerPoint"
+   ]
+  }
  },
  {
   "id": "APP-0028",
@@ -36295,7 +36619,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زوم",
+    "ماسنجر",
+    "فايبر"
+   ],
+   "en": [
+    "Zoom",
+    "Messenger",
+    "Viber"
+   ]
+  }
  },
  {
   "id": "APP-0029",
@@ -36319,7 +36655,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيدج",
+    "أوبرا",
+    "سفاري"
+   ],
+   "en": [
+    "Edge",
+    "Opera",
+    "Safari"
+   ]
+  }
  },
  {
   "id": "APP-0030",
@@ -36342,7 +36690,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كروم",
+    "أوبرا",
+    "بريف"
+   ],
+   "en": [
+    "Chrome",
+    "Opera",
+    "Brave"
+   ]
+  }
  },
  {
   "id": "BRD-0001",
@@ -36364,7 +36724,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سامسونج",
+    "بلاك بيري",
+    "إل جي"
+   ],
+   "en": [
+    "Samsung",
+    "BlackBerry",
+    "LG"
+   ]
+  }
  },
  {
   "id": "BRD-0002",
@@ -36388,7 +36760,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بي إم دبليو",
+    "أودي",
+    "فولكس فاجن"
+   ],
+   "en": [
+    "BMW",
+    "Audi",
+    "Volkswagen"
+   ]
+  }
  },
  {
   "id": "BRD-0003",
@@ -36411,7 +36795,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برغر كنج",
+    "هارديز",
+    "وينديز"
+   ],
+   "en": [
+    "Burger King",
+    "Hardee's",
+    "Wendy's"
+   ]
+  }
  },
  {
   "id": "BRD-0004",
@@ -36433,7 +36829,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أديداس",
+    "بوما",
+    "ريبوك"
+   ],
+   "en": [
+    "Adidas",
+    "Puma",
+    "Reebok"
+   ]
+  }
  },
  {
   "id": "BRD-0005",
@@ -36455,7 +36863,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نايكي",
+    "بوما",
+    "ريبوك"
+   ],
+   "en": [
+    "Nike",
+    "Puma",
+    "Reebok"
+   ]
+  }
  },
  {
   "id": "BRD-0006",
@@ -36479,7 +36899,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيبسي",
+    "فانتا",
+    "سفن أب"
+   ],
+   "en": [
+    "Pepsi",
+    "Fanta",
+    "7 Up"
+   ]
+  }
  },
  {
   "id": "BRD-0007",
@@ -36500,7 +36932,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سبرايت",
+    "دكتور بيبر",
+    "كوكاكولا"
+   ],
+   "en": [
+    "Sprite",
+    "Dr Pepper",
+    "Coca-Cola"
+   ]
+  }
  },
  {
   "id": "BRD-0008",
@@ -36521,7 +36965,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوستا",
+    "تيم هورتنز",
+    "دنكن"
+   ],
+   "en": [
+    "Costa",
+    "Tim Hortons",
+    "Dunkin'"
+   ]
+  }
  },
  {
   "id": "BRD-0009",
@@ -36542,7 +36998,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هوندا",
+    "نيسان",
+    "مازدا"
+   ],
+   "en": [
+    "Honda",
+    "Nissan",
+    "Mazda"
+   ]
+  }
  },
  {
   "id": "BRD-0010",
@@ -36563,7 +37031,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيغا",
+    "سوني",
+    "أتاري"
+   ],
+   "en": [
+    "Sega",
+    "Sony",
+    "Atari"
+   ]
+  }
  },
  {
   "id": "BRD-0011",
@@ -36584,7 +37064,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مايكروسوفت",
+    "نينتندو",
+    "سيغا"
+   ],
+   "en": [
+    "Microsoft",
+    "Nintendo",
+    "Sega"
+   ]
+  }
  },
  {
   "id": "BRD-0012",
@@ -36606,7 +37098,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيراري",
+    "مازيراتي",
+    "ألفا روميو"
+   ],
+   "en": [
+    "Ferrari",
+    "Maserati",
+    "Alfa Romeo"
+   ]
+  }
  },
  {
   "id": "BRD-0013",
@@ -36627,7 +37131,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لامبورغيني",
+    "بورشه",
+    "مازيراتي"
+   ],
+   "en": [
+    "Lamborghini",
+    "Porsche",
+    "Maserati"
+   ]
+  }
  },
  {
   "id": "BRD-0014",
@@ -36649,7 +37165,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هوم سنتر",
+    "إتش آند إم",
+    "ماركس آند سبنسر"
+   ],
+   "en": [
+    "Home Centre",
+    "H&M",
+    "Marks & Spencer"
+   ]
+  }
  },
  {
   "id": "BRD-0015",
@@ -36671,7 +37199,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بينغ",
+    "ياهو",
+    "ياندكس"
+   ],
+   "en": [
+    "Bing",
+    "Yahoo",
+    "Yandex"
+   ]
+  }
  },
  {
   "id": "BRD-0016",
@@ -36693,7 +37233,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إل جي",
+    "هيونداي",
+    "شاومي"
+   ],
+   "en": [
+    "LG",
+    "Hyundai",
+    "Xiaomi"
+   ]
+  }
  },
  {
   "id": "BRD-0017",
@@ -36714,7 +37266,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شاومي",
+    "أوبو",
+    "لينوفو"
+   ],
+   "en": [
+    "Xiaomi",
+    "Oppo",
+    "Lenovo"
+   ]
+  }
  },
  {
   "id": "BRD-0018",
@@ -36737,7 +37301,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوباي",
+    "تكساس تشكن",
+    "دجاج تكا"
+   ],
+   "en": [
+    "Popeyes",
+    "Texas Chicken",
+    "Chicken Tikka"
+   ]
+  }
  },
  {
   "id": "BRD-0019",
@@ -36758,7 +37334,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دومينوز",
+    "بابا جونز",
+    "ليتل سيزرز"
+   ],
+   "en": [
+    "Domino's",
+    "Papa John's",
+    "Little Caesars"
+   ]
+  }
  },
  {
   "id": "BRD-0020",
@@ -36779,7 +37367,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوتشي",
+    "شانيل",
+    "ديور"
+   ],
+   "en": [
+    "Gucci",
+    "Chanel",
+    "Dior"
+   ]
+  }
  },
  {
   "id": "BRD-0021",
@@ -36800,7 +37400,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوميغا",
+    "تاغ هوير",
+    "باتيك فيليب"
+   ],
+   "en": [
+    "Omega",
+    "TAG Heuer",
+    "Patek Philippe"
+   ]
+  }
  },
  {
   "id": "BRD-0022",
@@ -36821,7 +37433,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مانغو",
+    "إتش آند إم",
+    "بيرشكا"
+   ],
+   "en": [
+    "Mango",
+    "H&M",
+    "Bershka"
+   ]
+  }
  },
  {
   "id": "BRD-0023",
@@ -36843,7 +37467,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بي إم دبليو",
+    "فولكس فاجن",
+    "أوبل"
+   ],
+   "en": [
+    "BMW",
+    "Volkswagen",
+    "Opel"
+   ]
+  }
  },
  {
   "id": "BRD-0024",
@@ -36865,7 +37501,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أودي",
+    "بورشه",
+    "أوبل"
+   ],
+   "en": [
+    "Audi",
+    "Porsche",
+    "Opel"
+   ]
+  }
  },
  {
   "id": "BRD-0025",
@@ -36886,7 +37534,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إريكسون",
+    "موتورولا",
+    "سيمنز"
+   ],
+   "en": [
+    "Ericsson",
+    "Motorola",
+    "Siemens"
+   ]
+  }
  },
  {
   "id": "BRD-0026",
@@ -36907,7 +37567,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آبل",
+    "آي بي إم",
+    "أوراكل"
+   ],
+   "en": [
+    "Apple",
+    "IBM",
+    "Oracle"
+   ]
+  }
  },
  {
   "id": "BRD-0027",
@@ -36928,7 +37600,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريفيان",
+    "لوسيد",
+    "بي واي دي"
+   ],
+   "en": [
+    "Rivian",
+    "Lucid",
+    "BYD"
+   ]
+  }
  },
  {
   "id": "BRD-0028",
@@ -36950,7 +37634,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونيفرسال",
+    "وارنر براذرز",
+    "بيكسار"
+   ],
+   "en": [
+    "Universal",
+    "Warner Bros",
+    "Pixar"
+   ]
+  }
  },
  {
   "id": "BRD-0029",
@@ -36972,7 +37668,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميغا بلوكس",
+    "بلايموبيل",
+    "ماتيل"
+   ],
+   "en": [
+    "Mega Bloks",
+    "Playmobil",
+    "Mattel"
+   ]
+  }
  },
  {
   "id": "BRD-0030",
@@ -36993,7 +37701,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيونداي",
+    "سوزوكي",
+    "مازدا"
+   ],
+   "en": [
+    "Hyundai",
+    "Suzuki",
+    "Mazda"
+   ]
+  }
  },
  {
   "id": "ELC-0001",
@@ -83371,7 +84091,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوجل بلاي",
+    "آي تيونز",
+    "جالاكسي ستور"
+   ],
+   "en": [
+    "Google Play",
+    "iTunes",
+    "Galaxy Store"
+   ]
+  }
  },
  {
   "id": "APP-0032",
@@ -83398,7 +84130,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آب ستور",
+    "أب غاليري",
+    "جالاكسي ستور"
+   ],
+   "en": [
+    "App Store",
+    "AppGallery",
+    "Galaxy Store"
+   ]
+  }
  },
  {
   "id": "APP-0033",
@@ -83419,7 +84163,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أليكسا",
+    "بيكسبي",
+    "كورتانا"
+   ],
+   "en": [
+    "Alexa",
+    "Bixby",
+    "Cortana"
+   ]
+  }
  },
  {
   "id": "APP-0034",
@@ -83440,7 +84196,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيري",
+    "كورتانا",
+    "بيكسبي"
+   ],
+   "en": [
+    "Siri",
+    "Cortana",
+    "Bixby"
+   ]
+  }
  },
  {
   "id": "APP-0035",
@@ -83461,7 +84229,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آي أو إس",
+    "لينكس",
+    "هارموني"
+   ],
+   "en": [
+    "iOS",
+    "Linux",
+    "HarmonyOS"
+   ]
+  }
  },
  {
   "id": "APP-0036",
@@ -83482,7 +84262,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماك أو إس",
+    "لينكس",
+    "كروم أو إس"
+   ],
+   "en": [
+    "macOS",
+    "Linux",
+    "ChromeOS"
+   ]
+  }
  },
  {
   "id": "APP-0037",
@@ -83507,7 +84299,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كينوت",
+    "وورد",
+    "إكسل"
+   ],
+   "en": [
+    "Keynote",
+    "Word",
+    "Excel"
+   ]
+  }
  },
  {
   "id": "APP-0038",
@@ -83528,7 +84332,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليفت",
+    "كريم",
+    "بولت"
+   ],
+   "en": [
+    "Lyft",
+    "Careem",
+    "Bolt"
+   ]
+  }
  },
  {
   "id": "APP-0039",
@@ -83549,7 +84365,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فروت ستيك",
+    "تمبل رن",
+    "كاندي كراش"
+   ],
+   "en": [
+    "Fruit Stick",
+    "Temple Run",
+    "Candy Crush"
+   ]
+  }
  },
  {
   "id": "APP-0040",
@@ -83571,7 +84399,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلابي بيرد",
+    "كات رن",
+    "بيج بيردز"
+   ],
+   "en": [
+    "Flappy Bird",
+    "Cat Run",
+    "Bad Piggies"
+   ]
+  }
  },
  {
   "id": "APP-0041",
@@ -83596,7 +84436,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تمبل رن",
+    "مينيون راش",
+    "جيتباك جوي رايد"
+   ],
+   "en": [
+    "Temple Run",
+    "Minion Rush",
+    "Jetpack Joyride"
+   ]
+  }
  },
  {
   "id": "APP-0042",
@@ -83619,7 +84471,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيجويلد",
+    "زوما",
+    "فارم هيروز"
+   ],
+   "en": [
+    "Bejeweled",
+    "Zuma",
+    "Farm Heroes"
+   ]
+  }
  },
  {
   "id": "APP-0043",
@@ -83645,7 +84509,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيس",
+    "دريم ليغ",
+    "فوتبول مانجر"
+   ],
+   "en": [
+    "PES",
+    "Dream League",
+    "Football Manager"
+   ]
+  }
  },
  {
   "id": "APP-0044",
@@ -83669,7 +84545,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آي ماسج",
+    "زوم",
+    "سكايب"
+   ],
+   "en": [
+    "iMessage",
+    "Zoom",
+    "Skype"
+   ]
+  }
  },
  {
   "id": "APP-0045",
@@ -83690,7 +84578,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كروم",
+    "أوبرا",
+    "فايرفوكس"
+   ],
+   "en": [
+    "Chrome",
+    "Opera",
+    "Firefox"
+   ]
+  }
  },
  {
   "id": "APP-0046",
@@ -83713,7 +84613,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كلاش رويال",
+    "بوم بيتش",
+    "رايز أوف كينغدمز"
+   ],
+   "en": [
+    "Clash Royale",
+    "Boom Beach",
+    "Rise of Kingdoms"
+   ]
+  }
  },
  {
   "id": "APP-0047",
@@ -83735,7 +84647,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فول غايز",
+    "ذئاب الليل",
+    "مافيا"
+   ],
+   "en": [
+    "Fall Guys",
+    "Werewolf",
+    "Mafia"
+   ]
+  }
  },
  {
   "id": "APP-0048",
@@ -83760,7 +84684,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيد فور سبيد",
+    "واتش دوغز",
+    "مافيا"
+   ],
+   "en": [
+    "Need for Speed",
+    "Watch Dogs",
+    "Mafia"
+   ]
+  }
  },
  {
   "id": "APP-0049",
@@ -83782,7 +84718,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ببجي",
+    "أبيكس ليجندز",
+    "فري فاير"
+   ],
+   "en": [
+    "PUBG",
+    "Apex Legends",
+    "Free Fire"
+   ]
+  }
  },
  {
   "id": "APP-0050",
@@ -83804,7 +84752,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيميل",
+    "ثندربيرد",
+    "ياهو ميل"
+   ],
+   "en": [
+    "Gmail",
+    "Thunderbird",
+    "Yahoo Mail"
+   ]
+  }
  },
  {
   "id": "APP-0051",
@@ -83825,7 +84785,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بريتانيكا",
+    "كورا",
+    "ويكي هاو"
+   ],
+   "en": [
+    "Britannica",
+    "Quora",
+    "wikiHow"
+   ]
+  }
  },
  {
   "id": "APP-0052",
@@ -83848,7 +84820,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بابل",
+    "ميمرايز",
+    "روزيتا ستون"
+   ],
+   "en": [
+    "Babbel",
+    "Memrise",
+    "Rosetta Stone"
+   ]
+  }
  },
  {
   "id": "APP-0053",
@@ -83875,7 +84859,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيفا",
+    "فوتبول مانجر",
+    "دريم ليغ"
+   ],
+   "en": [
+    "FIFA",
+    "Football Manager",
+    "Dream League"
+   ]
+  }
  },
  {
   "id": "APP-0054",
@@ -83896,7 +84892,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوجل درايف",
+    "ون درايف",
+    "دروبوكس"
+   ],
+   "en": [
+    "Google Drive",
+    "OneDrive",
+    "Dropbox"
+   ]
+  }
  },
  {
   "id": "APP-0055",
@@ -83917,7 +84925,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوبر",
+    "طلبات",
+    "جاهز"
+   ],
+   "en": [
+    "Uber",
+    "Talabat",
+    "Jahez"
+   ]
+  }
  },
  {
   "id": "APP-0056",
@@ -83943,7 +84963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شات جي بي تي",
+    "كوبايلوت",
+    "بيربليكسيتي"
+   ],
+   "en": [
+    "ChatGPT",
+    "Copilot",
+    "Perplexity"
+   ]
+  }
  },
  {
   "id": "APP-0057",
@@ -83964,7 +84996,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خرائط جوجل",
+    "خرائط آبل",
+    "سيجيك"
+   ],
+   "en": [
+    "Google Maps",
+    "Apple Maps",
+    "Sygic"
+   ]
+  }
  },
  {
   "id": "APP-0058",
@@ -83985,7 +85029,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ون نوت",
+    "نوشن",
+    "جوجل كيب"
+   ],
+   "en": [
+    "OneNote",
+    "Notion",
+    "Google Keep"
+   ]
+  }
  },
  {
   "id": "APP-0059",
@@ -84007,7 +85063,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوجل درايف",
+    "ون درايف",
+    "بوكس"
+   ],
+   "en": [
+    "Google Drive",
+    "OneDrive",
+    "Box"
+   ]
+  }
  },
  {
   "id": "APP-0060",
@@ -84028,7 +85096,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فوتوشوب",
+    "فيجما",
+    "إليستريتور"
+   ],
+   "en": [
+    "Photoshop",
+    "Figma",
+    "Illustrator"
+   ]
+  }
  },
  {
   "id": "APP-0061",
@@ -84050,7 +85130,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلاك",
+    "تيمز",
+    "تويتش"
+   ],
+   "en": [
+    "Slack",
+    "Teams",
+    "Twitch"
+   ]
+  }
  },
  {
   "id": "APP-0062",
@@ -84071,7 +85163,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيك",
+    "يوتيوب جيمنج",
+    "ديسكورد"
+   ],
+   "en": [
+    "Kick",
+    "YouTube Gaming",
+    "Discord"
+   ]
+  }
  },
  {
   "id": "APP-0063",
@@ -84093,7 +85197,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيليجرام",
+    "واتساب",
+    "فايبر"
+   ],
+   "en": [
+    "Telegram",
+    "WhatsApp",
+    "Viber"
+   ]
+  }
  },
  {
   "id": "APP-0064",
@@ -84115,7 +85231,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إن شوت",
+    "كاين ماستر",
+    "فيفا كت"
+   ],
+   "en": [
+    "InShot",
+    "KineMaster",
+    "VivaCut"
+   ]
+  }
  },
  {
   "id": "APP-0065",
@@ -84138,7 +85266,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علي بابا",
+    "تينسنت",
+    "هواوي"
+   ],
+   "en": [
+    "Alibaba",
+    "Tencent",
+    "Huawei"
+   ]
+  }
  },
  {
   "id": "APP-0066",
@@ -84160,7 +85300,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألفابت",
+    "مايكروسوفت",
+    "أمازون"
+   ],
+   "en": [
+    "Alphabet",
+    "Microsoft",
+    "Amazon"
+   ]
+  }
  },
  {
   "id": "APP-0067",
@@ -84181,7 +85333,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلو سكاي",
+    "ماستودون",
+    "تمبلر"
+   ],
+   "en": [
+    "Bluesky",
+    "Mastodon",
+    "Tumblr"
+   ]
+  }
  },
  {
   "id": "APP-0068",
@@ -84205,7 +85369,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريلز",
+    "ستوريز",
+    "كليبس"
+   ],
+   "en": [
+    "Reels",
+    "Stories",
+    "Clips"
+   ]
+  }
  },
  {
   "id": "APP-0069",
@@ -84227,7 +85403,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شورتس",
+    "ستوريز",
+    "سبوتلايت"
+   ],
+   "en": [
+    "Shorts",
+    "Stories",
+    "Spotlight"
+   ]
+  }
  },
  {
   "id": "APP-0070",
@@ -84251,7 +85439,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ديزني جو",
+    "هولو",
+    "ديزني تي في"
+   ],
+   "en": [
+    "Disney Go",
+    "Hulu",
+    "Disney TV"
+   ]
+  }
  },
  {
   "id": "APP-0071",
@@ -84273,7 +85473,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نتفليكس",
+    "أو إس إن",
+    "ستارز بلاي"
+   ],
+   "en": [
+    "Netflix",
+    "OSN",
+    "StarzPlay"
+   ]
+  }
  },
  {
   "id": "APP-0072",
@@ -84299,7 +85511,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوجل دوكس",
+    "جوجل سلايدز",
+    "جوجل فورمز"
+   ],
+   "en": [
+    "Google Docs",
+    "Google Slides",
+    "Google Forms"
+   ]
+  }
  },
  {
   "id": "APP-0073",
@@ -84324,7 +85548,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوجل شيتس",
+    "جوجل سلايدز",
+    "جوجل كيب"
+   ],
+   "en": [
+    "Google Sheets",
+    "Google Slides",
+    "Google Keep"
+   ]
+  }
  },
  {
   "id": "APP-0074",
@@ -84350,7 +85586,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أفتر إفكتس",
+    "فاينال كت",
+    "دافنشي ريزولف"
+   ],
+   "en": [
+    "After Effects",
+    "Final Cut",
+    "DaVinci Resolve"
+   ]
+  }
  },
  {
   "id": "APP-0075",
@@ -84376,7 +85624,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إليستريتور",
+    "ريدر برو",
+    "فوكسيت"
+   ],
+   "en": [
+    "Illustrator",
+    "Reader Pro",
+    "Foxit"
+   ]
+  }
  },
  {
   "id": "APP-0076",
@@ -84397,7 +85657,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شي إن",
+    "علي إكسبرس",
+    "نون"
+   ],
+   "en": [
+    "Shein",
+    "AliExpress",
+    "Noon"
+   ]
+  }
  },
  {
   "id": "APP-0077",
@@ -84421,7 +85693,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنترنت إكسبلورر",
+    "كروم",
+    "سفاري"
+   ],
+   "en": [
+    "Internet Explorer",
+    "Chrome",
+    "Safari"
+   ]
+  }
  },
  {
   "id": "APP-0078",
@@ -84444,7 +85728,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيزا",
+    "ماستركارد",
+    "أبل باي"
+   ],
+   "en": [
+    "Visa",
+    "Mastercard",
+    "Apple Pay"
+   ]
+  }
  },
  {
   "id": "APP-0079",
@@ -84465,7 +85761,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زين كاش",
+    "أورنج موني",
+    "إي فواتيركم"
+   ],
+   "en": [
+    "Zain Cash",
+    "Orange Money",
+    "eFAWATEERcom"
+   ]
+  }
  },
  {
   "id": "APP-0080",
@@ -84486,7 +85794,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوكينج",
+    "تريفاغو",
+    "أغودا"
+   ],
+   "en": [
+    "Booking",
+    "Trivago",
+    "Agoda"
+   ]
+  }
  },
  {
   "id": "APP-0081",
@@ -84507,7 +85827,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كريم ناو",
+    "مرسول",
+    "ديليفرو"
+   ],
+   "en": [
+    "Careem Now",
+    "Mrsool",
+    "Deliveroo"
+   ]
+  }
  },
  {
   "id": "APP-0082",
@@ -84531,7 +85863,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زوم",
+    "تيمز",
+    "سكايب"
+   ],
+   "en": [
+    "Zoom",
+    "Teams",
+    "Skype"
+   ]
+  }
  },
  {
   "id": "APP-0083",
@@ -84553,7 +85897,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيري",
+    "أليكسا",
+    "كورتانا"
+   ],
+   "en": [
+    "Siri",
+    "Alexa",
+    "Cortana"
+   ]
+  }
  },
  {
   "id": "APP-0084",
@@ -84575,7 +85931,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روفيو",
+    "كينغ",
+    "زينغا"
+   ],
+   "en": [
+    "Rovio",
+    "King",
+    "Zynga"
+   ]
+  }
  },
  {
   "id": "APP-0085",
@@ -84596,7 +85964,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوبرسيل",
+    "كينغ",
+    "زينغا"
+   ],
+   "en": [
+    "Supercell",
+    "King",
+    "Zynga"
+   ]
+  }
  },
  {
   "id": "APP-0086",
@@ -84618,7 +85998,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "علي بابا",
+    "بايت دانس",
+    "بايدو"
+   ],
+   "en": [
+    "Alibaba",
+    "ByteDance",
+    "Baidu"
+   ]
+  }
  },
  {
   "id": "APP-0087",
@@ -84642,7 +86034,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سامسونج",
+    "نيكسون",
+    "تينسنت"
+   ],
+   "en": [
+    "Samsung",
+    "Nexon",
+    "Tencent"
+   ]
+  }
  },
  {
   "id": "APP-0088",
@@ -84662,7 +86066,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2007",
+    "2011",
+    "2004"
+   ],
+   "en": [
+    "2007",
+    "2011",
+    "2004"
+   ]
+  }
  },
  {
   "id": "APP-0089",
@@ -84684,7 +86100,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "5",
+    "50"
+   ],
+   "en": [
+    "1",
+    "5",
+    "50"
+   ]
+  }
  },
  {
   "id": "APP-0090",
@@ -84707,7 +86135,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "my first video",
+    "hello world",
+    "my cat"
+   ],
+   "en": [
+    "my first video",
+    "hello world",
+    "my cat"
+   ]
+  }
  },
  {
   "id": "APP-0091",
@@ -84727,7 +86167,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2019",
+    "2020",
+    "2023"
+   ],
+   "en": [
+    "2019",
+    "2020",
+    "2023"
+   ]
+  }
  },
  {
   "id": "APP-0092",
@@ -84748,7 +86200,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوتلن",
+    "سي شارب",
+    "جافا"
+   ],
+   "en": [
+    "Kotlin",
+    "C#",
+    "Java"
+   ]
+  }
  },
  {
   "id": "APP-0093",
@@ -84769,7 +86233,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوجل",
+    "أمازون",
+    "فيسبوك"
+   ],
+   "en": [
+    "Google",
+    "Amazon",
+    "Facebook"
+   ]
+  }
  },
  {
   "id": "APP-0094",
@@ -84793,7 +86269,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيكولاي دوروف",
+    "يان كوم",
+    "كيفن سيستروم"
+   ],
+   "en": [
+    "Nikolai Durov",
+    "Jan Koum",
+    "Kevin Systrom"
+   ]
+  }
  },
  {
   "id": "APP-0095",
@@ -84819,7 +86307,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نتسكيب",
+    "إيدج",
+    "أوبرا"
+   ],
+   "en": [
+    "Netscape",
+    "Edge",
+    "Opera"
+   ]
+  }
  },
  {
   "id": "APP-0096",
@@ -84845,7 +86345,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيفن سيستروم",
+    "جاك دورسي",
+    "بوبي ميرفي"
+   ],
+   "en": [
+    "Kevin Systrom",
+    "Jack Dorsey",
+    "Bobby Murphy"
+   ]
+  }
  },
  {
   "id": "APP-0097",
@@ -84867,7 +86379,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كورتانا",
+    "جيميناي",
+    "كلاريتي"
+   ],
+   "en": [
+    "Cortana",
+    "Gemini",
+    "Clarity"
+   ]
+  }
  },
  {
   "id": "APP-0098",
@@ -84889,7 +86413,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ويبو",
+    "كوايشو",
+    "بيليبيلي"
+   ],
+   "en": [
+    "Weibo",
+    "Kuaishou",
+    "Bilibili"
+   ]
+  }
  },
  {
   "id": "APP-0099",
@@ -84911,7 +86447,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوبرسيل",
+    "روفيو",
+    "دايس"
+   ],
+   "en": [
+    "Supercell",
+    "Rovio",
+    "DICE"
+   ]
+  }
  },
  {
   "id": "APP-0100",
@@ -84931,7 +86479,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "160",
+    "280",
+    "100"
+   ],
+   "en": [
+    "160",
+    "280",
+    "100"
+   ]
+  }
  },
  {
   "id": "BRD-0031",
@@ -84956,7 +86516,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تويكس",
+    "مارس",
+    "باونتي"
+   ],
+   "en": [
+    "Twix",
+    "Mars",
+    "Bounty"
+   ]
+  }
  },
  {
   "id": "BRD-0032",
@@ -84984,7 +86556,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سمارتيز",
+    "سكيتلز",
+    "مالتيزرز"
+   ],
+   "en": [
+    "Smarties",
+    "Skittles",
+    "Maltesers"
+   ]
+  }
  },
  {
   "id": "BRD-0033",
@@ -85005,7 +86589,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوتس",
+    "نوتيلا لايت",
+    "كندر"
+   ],
+   "en": [
+    "Lotus",
+    "Nutella Lite",
+    "Kinder"
+   ]
+  }
  },
  {
   "id": "BRD-0034",
@@ -85029,7 +86625,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برينغلز",
+    "دوريتوس",
+    "شيتوس"
+   ],
+   "en": [
+    "Pringles",
+    "Doritos",
+    "Cheetos"
+   ]
+  }
  },
  {
   "id": "BRD-0035",
@@ -85050,7 +86658,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سفن أب",
+    "ماونتن ديو",
+    "ميرندا"
+   ],
+   "en": [
+    "7 Up",
+    "Mountain Dew",
+    "Mirinda"
+   ]
+  }
  },
  {
   "id": "BRD-0036",
@@ -85071,7 +86691,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميرندا",
+    "تانغ",
+    "سن توب"
+   ],
+   "en": [
+    "Mirinda",
+    "Tang",
+    "Suntop"
+   ]
+  }
  },
  {
   "id": "BRD-0037",
@@ -85094,7 +86726,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مونستر",
+    "باور هورس",
+    "كودي"
+   ],
+   "en": [
+    "Monster",
+    "Power Horse",
+    "Code"
+   ]
+  }
  },
  {
   "id": "BRD-0038",
@@ -85117,7 +86761,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماكدونالدز",
+    "هارديز",
+    "وينديز"
+   ],
+   "en": [
+    "McDonald's",
+    "Hardee's",
+    "Wendy's"
+   ]
+  }
  },
  {
   "id": "BRD-0039",
@@ -85138,7 +86794,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "براتز",
+    "سيندي",
+    "بولي بوكيت"
+   ],
+   "en": [
+    "Bratz",
+    "Sindy",
+    "Polly Pocket"
+   ]
+  }
  },
  {
   "id": "BRD-0040",
@@ -85162,7 +86830,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بانتين",
+    "كلير",
+    "صنسيلك"
+   ],
+   "en": [
+    "Pantene",
+    "Clear",
+    "Sunsilk"
+   ]
+  }
  },
  {
   "id": "BRD-0041",
@@ -85183,7 +86863,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيغنال",
+    "أكوافريش",
+    "كريست"
+   ],
+   "en": [
+    "Signal",
+    "Aquafresh",
+    "Crest"
+   ]
+  }
  },
  {
   "id": "BRD-0042",
@@ -85204,7 +86896,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هجيز",
+    "مولفيكس",
+    "ليبيرو"
+   ],
+   "en": [
+    "Huggies",
+    "Molfix",
+    "Libero"
+   ]
+  }
  },
  {
   "id": "BRD-0043",
@@ -85225,7 +86929,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريبوك",
+    "أديداس",
+    "أسيكس"
+   ],
+   "en": [
+    "Reebok",
+    "Adidas",
+    "Asics"
+   ]
+  }
  },
  {
   "id": "BRD-0044",
@@ -85247,7 +86963,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هانت",
+    "كرافت",
+    "فيرس"
+   ],
+   "en": [
+    "Hunt's",
+    "Kraft",
+    "Ferris"
+   ]
+  }
  },
  {
   "id": "BRD-0045",
@@ -85268,7 +86996,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاين",
+    "ليلي",
+    "سانيتا"
+   ],
+   "en": [
+    "Fine",
+    "Lily",
+    "Sanita"
+   ]
+  }
  },
  {
   "id": "BRD-0046",
@@ -85289,7 +87029,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لولو",
+    "سبينيس",
+    "أوشان"
+   ],
+   "en": [
+    "LuLu",
+    "Spinneys",
+    "Auchan"
+   ]
+  }
  },
  {
   "id": "BRD-0047",
@@ -85311,7 +87063,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يو بي إس",
+    "أرامكس",
+    "دي إتش إل"
+   ],
+   "en": [
+    "UPS",
+    "Aramex",
+    "DHL"
+   ]
+  }
  },
  {
   "id": "BRD-0048",
@@ -85332,7 +87096,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيديكس",
+    "يو بي إس",
+    "أرامكس"
+   ],
+   "en": [
+    "FedEx",
+    "UPS",
+    "Aramex"
+   ]
+  }
  },
  {
   "id": "BRD-0049",
@@ -85357,7 +87133,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نستله",
+    "كويكر",
+    "جنرال ميلز"
+   ],
+   "en": [
+    "Nestle",
+    "Quaker",
+    "General Mills"
+   ]
+  }
  },
  {
   "id": "BRD-0050",
@@ -85380,7 +87168,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نسبريسو",
+    "جاكوبز",
+    "فولجرز"
+   ],
+   "en": [
+    "Nespresso",
+    "Jacobs",
+    "Folgers"
+   ]
+  }
  },
  {
   "id": "BRD-0051",
@@ -85401,7 +87201,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برنس",
+    "كيت كات",
+    "تك"
+   ],
+   "en": [
+    "Prince",
+    "KitKat",
+    "TUC"
+   ]
+  }
  },
  {
   "id": "BRD-0052",
@@ -85423,7 +87235,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارس",
+    "تويكس",
+    "بيكابو"
+   ],
+   "en": [
+    "Mars",
+    "Twix",
+    "Picnic"
+   ]
+  }
  },
  {
   "id": "BRD-0053",
@@ -85449,7 +87273,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيتزا هت",
+    "بابا جونز",
+    "ليتل سيزرز"
+   ],
+   "en": [
+    "Pizza Hut",
+    "Papa John's",
+    "Little Caesars"
+   ]
+  }
  },
  {
   "id": "BRD-0054",
@@ -85471,7 +87307,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كويزنوس",
+    "ماكدونالدز",
+    "كنتاكي"
+   ],
+   "en": [
+    "Quiznos",
+    "McDonald's",
+    "KFC"
+   ]
+  }
  },
  {
   "id": "BRD-0055",
@@ -85496,7 +87344,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دي جي آي",
+    "كانون",
+    "نيكون"
+   ],
+   "en": [
+    "DJI",
+    "Canon",
+    "Nikon"
+   ]
+  }
  },
  {
   "id": "BRD-0056",
@@ -85517,7 +87377,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بايلوت",
+    "فابر كاستل",
+    "ستيدلر"
+   ],
+   "en": [
+    "Pilot",
+    "Faber-Castell",
+    "Staedtler"
+   ]
+  }
  },
  {
   "id": "BRD-0057",
@@ -85539,7 +87411,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارس",
+    "فيريرو",
+    "مونديليز"
+   ],
+   "en": [
+    "Mars",
+    "Ferrero",
+    "Mondelez"
+   ]
+  }
  },
  {
   "id": "BRD-0058",
@@ -85560,7 +87444,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هاسبرو",
+    "ليغو",
+    "فيشر برايس"
+   ],
+   "en": [
+    "Hasbro",
+    "LEGO",
+    "Fisher-Price"
+   ]
+  }
  },
  {
   "id": "BRD-0059",
@@ -85582,7 +87478,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شيك",
+    "بيك",
+    "فيليبس"
+   ],
+   "en": [
+    "Schick",
+    "BIC",
+    "Philips"
+   ]
+  }
  },
  {
   "id": "BRD-0060",
@@ -85605,7 +87513,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كارتييه",
+    "بولغاري",
+    "سواروفسكي"
+   ],
+   "en": [
+    "Cartier",
+    "Bulgari",
+    "Swarovski"
+   ]
+  }
  },
  {
   "id": "BRD-0061",
@@ -85626,7 +87546,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيكو",
+    "سيتيزن",
+    "سواتش"
+   ],
+   "en": [
+    "Seiko",
+    "Citizen",
+    "Swatch"
+   ]
+  }
  },
  {
   "id": "BRD-0062",
@@ -85648,7 +87580,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيليبس",
+    "روينتا",
+    "بوش"
+   ],
+   "en": [
+    "Philips",
+    "Rowenta",
+    "Bosch"
+   ]
+  }
  },
  {
   "id": "BRD-0063",
@@ -85670,7 +87614,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوتشي",
+    "برادا",
+    "أرماني"
+   ],
+   "en": [
+    "Gucci",
+    "Prada",
+    "Armani"
+   ]
+  }
  },
  {
   "id": "BRD-0064",
@@ -85692,7 +87648,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوس",
+    "رالف لورين",
+    "تومي هيلفيغر"
+   ],
+   "en": [
+    "Boss",
+    "Ralph Lauren",
+    "Tommy Hilfiger"
+   ]
+  }
  },
  {
   "id": "BRD-0065",
@@ -85713,7 +87681,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إتش بي",
+    "أسوس",
+    "أيسر"
+   ],
+   "en": [
+    "HP",
+    "Asus",
+    "Acer"
+   ]
+  }
  },
  {
   "id": "BRD-0066",
@@ -85735,7 +87715,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هواوي",
+    "أسوس",
+    "أيسر"
+   ],
+   "en": [
+    "Huawei",
+    "Asus",
+    "Acer"
+   ]
+  }
  },
  {
   "id": "BRD-0067",
@@ -85756,7 +87748,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوالكوم",
+    "إنفيديا",
+    "أبل"
+   ],
+   "en": [
+    "Qualcomm",
+    "NVIDIA",
+    "Apple"
+   ]
+  }
  },
  {
   "id": "BRD-0068",
@@ -85778,7 +87782,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيه إم دي",
+    "إنتل",
+    "أسوس"
+   ],
+   "en": [
+    "AMD",
+    "Intel",
+    "Asus"
+   ]
+  }
  },
  {
   "id": "BRD-0069",
@@ -85802,7 +87818,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوز",
+    "سوني",
+    "جي بي إل"
+   ],
+   "en": [
+    "Bose",
+    "Sony",
+    "JBL"
+   ]
+  }
  },
  {
   "id": "BRD-0070",
@@ -85824,7 +87852,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فلاي دبي",
+    "الاتحاد",
+    "العربية للطيران"
+   ],
+   "en": [
+    "flydubai",
+    "Etihad",
+    "Air Arabia"
+   ]
+  }
  },
  {
   "id": "BRD-0071",
@@ -85847,7 +87887,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردنية للطيران",
+    "العربية للطيران",
+    "طيران الشرق الأوسط"
+   ],
+   "en": [
+    "Jordan Aviation",
+    "Air Arabia",
+    "MEA"
+   ]
+  }
  },
  {
   "id": "BRD-0072",
@@ -85870,7 +87922,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طيران الخليج",
+    "الاتحاد",
+    "السعودية"
+   ],
+   "en": [
+    "Gulf Air",
+    "Etihad",
+    "Saudia"
+   ]
+  }
  },
  {
   "id": "BRD-0073",
@@ -85891,7 +87955,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماريوت",
+    "شيراتون",
+    "فور سيزونز"
+   ],
+   "en": [
+    "Marriott",
+    "Sheraton",
+    "Four Seasons"
+   ]
+  }
  },
  {
   "id": "BRD-0074",
@@ -85915,7 +87991,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيزا",
+    "أمريكان إكسبريس",
+    "ديسكفر"
+   ],
+   "en": [
+    "Visa",
+    "American Express",
+    "Discover"
+   ]
+  }
  },
  {
   "id": "BRD-0075",
@@ -85936,7 +88024,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماستركارد",
+    "أمريكان إكسبريس",
+    "باي بال"
+   ],
+   "en": [
+    "Mastercard",
+    "American Express",
+    "PayPal"
+   ]
+  }
  },
  {
   "id": "BRD-0076",
@@ -85957,7 +88057,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريد بول",
+    "باور هورس",
+    "روك ستار"
+   ],
+   "en": [
+    "Red Bull",
+    "Power Horse",
+    "Rockstar"
+   ]
+  }
  },
  {
   "id": "BRD-0077",
@@ -85978,7 +88090,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتيل",
+    "بيرييه",
+    "أكوافينا"
+   ],
+   "en": [
+    "Vittel",
+    "Perrier",
+    "Aquafina"
+   ]
+  }
  },
  {
   "id": "BRD-0078",
@@ -86002,7 +88126,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولومبيا",
+    "باتاغونيا",
+    "تمبرلاند"
+   ],
+   "en": [
+    "Columbia",
+    "Patagonia",
+    "Timberland"
+   ]
+  }
  },
  {
   "id": "BRD-0079",
@@ -86028,7 +88164,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوكلي",
+    "بولارويد",
+    "برادا"
+   ],
+   "en": [
+    "Oakley",
+    "Polaroid",
+    "Prada"
+   ]
+  }
  },
  {
   "id": "BRD-0080",
@@ -86050,7 +88198,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فانز",
+    "سكيتشرز",
+    "كيدز"
+   ],
+   "en": [
+    "Vans",
+    "Skechers",
+    "Keds"
+   ]
+  }
  },
  {
   "id": "BRD-0081",
@@ -86075,7 +88235,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصداع",
+    "السعال",
+    "الأرق"
+   ],
+   "en": [
+    "headache",
+    "cough",
+    "insomnia"
+   ]
+  }
  },
  {
   "id": "BRD-0082",
@@ -86102,7 +88274,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يونيليفر",
+    "جونسون آند جونسون",
+    "كولجيت بالموليف"
+   ],
+   "en": [
+    "Unilever",
+    "Johnson & Johnson",
+    "Colgate-Palmolive"
+   ]
+  }
  },
  {
   "id": "BRD-0083",
@@ -86125,7 +88309,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هاريس بيتر",
+    "هنري بيكر",
+    "هاملتون باكر"
+   ],
+   "en": [
+    "Harris Peter",
+    "Henry Baker",
+    "Hamilton Parker"
+   ]
+  }
  },
  {
   "id": "BRD-0084",
@@ -86147,7 +88343,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هواوي",
+    "أوبو",
+    "فيفو"
+   ],
+   "en": [
+    "Huawei",
+    "Oppo",
+    "Vivo"
+   ]
+  }
  },
  {
   "id": "BRD-0085",
@@ -86167,7 +88375,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الألعاب",
+    "الإلكترونيات",
+    "الملابس"
+   ],
+   "en": [
+    "toys",
+    "electronics",
+    "clothes"
+   ]
+  }
  },
  {
   "id": "BRD-0086",
@@ -86189,7 +88409,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيل باورمان",
+    "آدي داسلر",
+    "جيف بيزوس"
+   ],
+   "en": [
+    "Bill Bowerman",
+    "Adi Dassler",
+    "Jeff Bezos"
+   ]
+  }
  },
  {
   "id": "BRD-0087",
@@ -86210,7 +88442,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحكمة",
+    "الجمال",
+    "الحرب"
+   ],
+   "en": [
+    "wisdom",
+    "beauty",
+    "war"
+   ]
+  }
  },
  {
   "id": "BRD-0088",
@@ -86231,7 +88475,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوما",
+    "أدلر",
+    "شتاين"
+   ],
+   "en": [
+    "Puma",
+    "Adler",
+    "Stein"
+   ]
+  }
  },
  {
   "id": "BRD-0089",
@@ -86252,7 +88508,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيويورك",
+    "شيكاغو",
+    "بوسطن"
+   ],
+   "en": [
+    "New York",
+    "Chicago",
+    "Boston"
+   ]
+  }
  },
  {
   "id": "BRD-0090",
@@ -86274,7 +88542,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهواتف",
+    "الأحذية",
+    "الإطارات"
+   ],
+   "en": [
+    "phones",
+    "shoes",
+    "tires"
+   ]
+  }
  },
  {
   "id": "BRD-0091",
@@ -86301,7 +88581,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدمى",
+    "الساعات",
+    "الدراجات"
+   ],
+   "en": [
+    "dolls",
+    "watches",
+    "bicycles"
+   ]
+  }
  },
  {
   "id": "BRD-0092",
@@ -86322,7 +88614,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميتا",
+    "أوميغا",
+    "بيتا"
+   ],
+   "en": [
+    "Meta",
+    "Omega",
+    "Beta"
+   ]
+  }
  },
  {
   "id": "BRD-0093",
@@ -86345,7 +88649,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جزيرة الكنز",
+    "العجوز والبحر",
+    "روبنسون كروزو"
+   ],
+   "en": [
+    "Treasure Island",
+    "The Old Man and the Sea",
+    "Robinson Crusoe"
+   ]
+  }
  },
  {
   "id": "BRD-0094",
@@ -86368,7 +88684,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريتشارد ماكدونالد",
+    "ديف توماس",
+    "غلين بيل"
+   ],
+   "en": [
+    "Richard McDonald",
+    "Dave Thomas",
+    "Glen Bell"
+   ]
+  }
  },
  {
   "id": "BRD-0095",
@@ -86395,7 +88723,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كروك",
+    "ماكدونالد",
+    "توماس"
+   ],
+   "en": [
+    "Kroc",
+    "McDonald",
+    "Thomas"
+   ]
+  }
  },
  {
   "id": "BRD-0096",
@@ -86416,7 +88756,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيرينغ",
+    "ريشمونت",
+    "إل أوريال"
+   ],
+   "en": [
+    "Kering",
+    "Richemont",
+    "L'Oreal"
+   ]
+  }
  },
  {
   "id": "BRD-0097",
@@ -86439,7 +88791,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوكب الأحمر",
+    "الشمس المشرقة",
+    "النجم الواحد"
+   ],
+   "en": [
+    "red planet",
+    "rising sun",
+    "one star"
+   ]
+  }
  },
  {
   "id": "BRD-0098",
@@ -86463,7 +88827,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إريك ستورم",
+    "ألفريد نوبل",
+    "سفين إيكيا"
+   ],
+   "en": [
+    "Erik Storm",
+    "Alfred Nobel",
+    "Sven IKEA"
+   ]
+  }
  },
  {
   "id": "BRD-0099",
@@ -86488,7 +88864,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آي ماك",
+    "أبل 2",
+    "ليزا"
+   ],
+   "en": [
+    "iMac",
+    "Apple II",
+    "Lisa"
+   ]
+  }
  },
  {
   "id": "BRD-0100",
@@ -86508,7 +88896,19 @@
   },
   "type": "text",
   "image": null,
-  "status": "approved"
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1984",
+    "1971",
+    "1980"
+   ],
+   "en": [
+    "1984",
+    "1971",
+    "1980"
+   ]
+  }
  },
  {
   "id": "ELC-0031",
