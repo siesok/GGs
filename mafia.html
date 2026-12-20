@@ -216,7 +216,7 @@ async function enter(id){
   show(el('h1',null,'🕵️ المافيا'),el('p','c mu','جاري الدخول…'));
   let m=null;try{m=(await get(rr('meta'))).val()}catch(e){console.error(e)}
   if(!m){show(el('h1',null,'😕'),el('div','card c','هذه الغرفة غير موجودة أو انتهت.'),btn('رجوع',()=>{location.hash=''}));return}
-  if(m.game!=='mafia'){location.href='index.html#room-'+id;return}
+  if(m.game!=='mafia'){location.href=(m.game==='escape'?'escape.html':'index.html')+'#room-'+id;return}
   if(m.mv!==MAFV){show(el('h1',null,'🔄'),el('div','card c','هذه الغرفة بنسخة مختلفة من اللعبة. حدّث الصفحة أو أنشئ غرفة جديدة.'),btn('رجوع',()=>{location.hash=''}));return}
   try{const pr=(await get(rr('players/'+UID))).val();
     if(!pr){if(m.state==='lobby')await set(rr('players/'+UID),me())}
