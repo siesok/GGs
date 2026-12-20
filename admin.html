@@ -110,6 +110,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font:inherit;color:inherit;min-height:70px}
 .sw{display:flex;align-items:center;gap:10px;margin:8px 0}.sw input{width:auto}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#6b7280;margin-inline-end:6px}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.mini{width:auto;padding:6px 12px;margin:0;font-size:.82rem}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ur{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ur .i{flex:1;min-width:0}
+.sti.dead{opacity:.45}.sti.dead b{text-decoration:line-through}details.card>summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:4px 0}.sti input{min-width:0}
 </style>
 </head>
 <body>
@@ -570,49 +571,92 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   const userTools=x=>{
     const d=el('div','card');d.style.margin='6px 0';d.append(el('h2',null,'🧰 أدوات الحساب'));
     const sel=el('select'),lv=el('select'),mg=el('div','status');
-    [['🃏 بطاقات خاصة',D_SPEC.map(y=>['spec:'+y[0],y[1]])],['🖼️ إطارات',D_FR.map(y=>['own:f_'+y[0].slice(2),y[1]])],['🧑 صور مميزة',D_AV.map(y=>['own:'+y[0],y[1]])],['💬 باقات رسائل',D_PK.map(y=>['own:p_'+y[0],y[1]])]].forEach(([g,its])=>{const og=document.createElement('optgroup');og.label=g;its.forEach(([k,t])=>{const o=el('option',null,t);o.value=k;og.append(o)});sel.append(og)});
+    (CAT?[['🃏 بطاقات خاصة',D_SPEC.map(y=>['spec:'+y[0],y[1]])],['🖼️ إطارات',CAT.FRAMES.map(y=>['own:'+y.id,y.n])],['🧑 صور',[...CAT.AVR,...CAT.AV3,...CAT.AVF,...CAT.AVC].map(y=>['own:'+y.id,y.n])],['✨ تأثيرات اسم',CAT.NAMEFX.map(y=>['own:'+y.id,y.n])],['🏷️ ألقاب',CAT.TITLES.map(y=>['own:'+y.id,y.n])],['🎆 تأثيرات فوز',CAT.WINFX.map(y=>['own:'+y.id,y.n])],['💭 فقاعات',CAT.BUBS.map(y=>['own:'+y.id,y.n])],['💬 باقات رسائل',Object.entries(CAT.PACKS).map(([k,y])=>['own:p_'+k,y.e+' '+y.n])]]:[['🃏 بطاقات خاصة',D_SPEC.map(y=>['spec:'+y[0],y[1]])],['🖼️ إطارات',D_FR.map(y=>['own:f_'+y[0].slice(2),y[1]])],['🧑 صور مميزة',D_AV.map(y=>['own:'+y[0],y[1]])],['💬 باقات رسائل',D_PK.map(y=>['own:p_'+y[0],y[1]])]]).forEach(([g,its])=>{const og=document.createElement('optgroup');og.label=g;its.forEach(([k,t])=>{const o=el('option',null,t);o.value=k;og.append(o)});sel.append(og)});
     [1,2,3].forEach(n=>{const o=el('option',null,'مستوى '+n+' (للبطاقات)');o.value=n;lv.append(o)});
     const path=()=>{const [t,id]=sel.value.split(':');return t==='spec'?'users/'+x.uid+'/inv/'+id:'users/'+x.uid+'/own/'+id};
     const ok=m=>{mg.style.color='var(--ok)';mg.textContent=m},bad=e=>{mg.style.color='var(--bad)';mg.textContent='فشل: '+(e.code||e.message)};
     const acts=el('div','acts');
     acts.append(mini('🎁 منح',async()=>{try{const sp=sel.value.startsWith('spec:');await set(ref(db,path()),sp?Number(lv.value):true);L_('منح '+sel.value+(sp?' م'+lv.value:'')+' للاعب '+(x.name||x.uid));ok('تم المنح ✓')}catch(e){bad(e)}}),
       mini('↩️ سحب',async()=>{try{await remove(ref(db,path()));L_('سحب '+sel.value+' من '+(x.name||x.uid));ok('تم السحب ✓')}catch(e){bad(e)}}),
+      mini('🧹 مسح لقبه المكتوب',async()=>{if(!confirm('مسح اللقب اللي كتبه '+(x.name||x.uid)+' بنفسه؟'))return;try{await set(ref(db,'users/'+x.uid+'/ct'),'');L_('مسح لقب مخصص للاعب '+(x.name||x.uid));ok('تم المسح ✓')}catch(e){bad(e)}}),
       mini('♻️ تصفير الإحصائيات',async()=>{if(!confirm('تصفير ألعاب ونقاط ومراكز '+(x.name||x.uid)+'؟ لا يمكن التراجع.'))return;try{await remove(ref(db,'users/'+x.uid+'/st'));L_('تصفير إحصائيات '+(x.name||x.uid));ok('تم التصفير ✓ (يظهر بعد التحديث)')}catch(e){bad(e)}}));
     d.append(sel,lv,acts,mg);return d;
   };
-  // ---- store editor (built once)
-  const stv=el('div'),stMsg=el('div','status'),stIn={},spOn=el('input');let stLoaded=false;spOn.type='checkbox';spOn.checked=true;
-  const mkRow=(grp,id,label,tier,price)=>{
-    const r=el('div','ur');r.style.flexWrap='wrap';
-    const nm=el('div','i');nm.append(el('b',null,label));
-    const ts=el('select'),pi=el('input'),on=el('input'),ol=el('label','sw');
-    ts.style.width='auto';pi.type='number';pi.min=0;pi.max=100000;pi.style.width='96px';on.type='checkbox';
+  // ---- store editor (built once, catalog read live from index.html so it always matches the game)
+  const stv=el('div'),stMsg=el('div','status'),stIn={},spOn=el('input');let stLoaded=false,stPend=null,CAT=null;spOn.type='checkbox';spOn.checked=true;
+  const grabConst=(src,name)=>{const i=src.indexOf('const '+name+'=');if(i<0)return '';let d=0,q=null,k=src.indexOf('=',i)+1;for(;k<src.length;k++){const c=src[k];if(q){if(c==='\\'){k++;continue}if(c===q)q=null;continue}if(c==='"'||c==="'"||c==='`'){q=c;continue}if('([{'.includes(c))d++;else if(')]}'.includes(c))d--;else if(c===';'&&d===0)break}return src.slice(i,k+1)};
+  const CATN=['FRAMES','AVR','AV3','AVF','AVC','PREM','NAMEFX','TITLES','WINFX','BUBS','PACKS'];
+  const loadCat=async()=>{try{const src=await (await fetch('index.html?t='+Date.now())).text();const body=CATN.map(n=>grabConst(src,n)||('const '+n+'='+(n==='PACKS'?'{}':'[]')+';')).join('\n');return new Function('const IMGX={};'+body+'\nreturn {'+CATN.join(',')+'};')()}catch(e){console.error(e);return null}};
+  const mkRow=(grp,id,label,tier,price,o2)=>{
+    o2=o2||{};const r=el('div','ur sti');r.style.flexWrap='wrap';r.dataset.k=(label+' '+id).toLowerCase();
+    const nm=el('div','i');nm.append(el('b',null,label),el('div','mu',id));
+    const ni=el('input'),di=el('input'),ts=el('select'),pi=el('input'),on=el('input'),ol=el('label','sw'),dl=el('input'),dll=el('label','sw');
+    ni.placeholder='الاسم: '+label;di.placeholder='وصف/تعليق يظهر للاعبين (اختياري)';ni.maxLength=30;di.maxLength=140;ni.style.flex=di.style.flex='1 1 180px';
+    ts.style.width='auto';pi.type='number';pi.min=0;pi.max=2000;pi.style.width='90px';on.type='checkbox';dl.type='checkbox';
     if(tier)T3.forEach(([k,t])=>{const o=el('option',null,t);o.value=k;ts.append(o)});
-    ol.append(on,el('span',null,'متاح'));
-    r.append(nm);if(tier)r.append(ts);if(price!==null)r.append(pi);r.append(ol);
-    const set_=o=>{o=o||{};if(tier)ts.value=T3.some(y=>y[0]===o.t)?o.t:tier;if(price!==null)pi.value=typeof o.p==='number'?o.p:price;on.checked=o.on!==false};
-    const get_=()=>{const o={on:on.checked};if(tier)o.t=ts.value;if(price!==null)o.p=Math.max(0,Math.min(100000,Math.round(Number(pi.value)||0)));return o};
+    ol.append(on,el('span',null,'متاح'));dll.append(dl,el('span',null,'🗑️ إلغاء نهائي'));
+    r.append(nm);if(!o2.noText)r.append(ni,di);if(tier)r.append(ts);if(price!==null)r.append(el('span','mu','🪙'),pi);r.append(ol);if(!o2.noDel)r.append(dll);
+    dl.onchange=()=>{if(dl.checked&&!confirm('إلغاء «'+label+'» نهائياً؟ بيختفي من المتجر وحتى من عند اللي اشتروه (بيرجعلهم الافتراضي). فيك ترجّعه بإلغاء هالخيار والحفظ.'))dl.checked=false;r.classList.toggle('dead',dl.checked)};
+    const set_=o=>{o=o||{};ni.value=o.n||'';di.value=o.d||'';if(tier)ts.value=T3.some(y=>y[0]===o.t)?o.t:tier;if(price!==null)pi.value=typeof o.p==='number'?o.p:price;on.checked=o.on!==false;dl.checked=!!o.del;r.classList.toggle('dead',dl.checked)};
+    const get_=()=>{const o={};if(ni.value.trim())o.n=ni.value.trim();if(di.value.trim())o.d=di.value.trim();if(tier&&ts.value!==tier)o.t=ts.value;if(price!==null){const p=Math.max(0,Math.min(2000,Math.round(Number(pi.value)||0)));if(p!==price)o.p=p}if(!on.checked)o.on=false;if(dl.checked)o.del=true;return Object.keys(o).length?o:null};
     set_();stIn[grp+'/'+id]={set:set_,get:get_};return r;
   };
-  const sec=(title,note,rows)=>{const c=el('div','card');c.append(el('h2',null,title));if(note)c.append(el('p','mu',note));rows.forEach(r=>c.append(r));stv.append(c)};
+  const sec=(title,note,rows)=>{const c=el('details','card');c.append(el('summary',null,title+' · '+rows.length));if(note)c.append(el('p','mu',note));rows.forEach(r=>c.append(r));stv.append(c);return c};
+  // add-new editors
+  const ADD={t:[],pk:[]},addT=el('div'),addP=el('div');
+  const drawAdd=()=>{
+    addT.replaceChildren(...ADD.t.map((o,i)=>{const r=el('div','ur sti');r.style.flexWrap='wrap';const id=el('input'),n=el('input'),p=el('input'),t=el('select'),d=el('input');
+      id.placeholder='t_xxx (حروف إنجليزية صغيرة)';id.value=o.id||'t_';n.placeholder='اللقب مع إيموجي، مثلاً 🦉 الحكيم';n.value=o.n||'';n.maxLength=30;p.type='number';p.min=0;p.max=2000;p.value=o.p??500;p.style.width='90px';d.placeholder='وصف (اختياري)';d.value=o.d||'';T3.forEach(([k,x])=>{const q=el('option',null,x);q.value=k;t.append(q)});t.value=o.t||'rare';
+      [id,n,p,t,d].forEach(x=>x.oninput=x.onchange=()=>{o.id=id.value.trim();o.n=n.value;o.p=Number(p.value)||0;o.t=t.value;o.d=d.value});
+      r.append(id,n,t,el('span','mu','🪙'),p,d,mini('✖',()=>{ADD.t.splice(i,1);drawAdd()}));return r}),mini('➕ لقب جديد',()=>{ADD.t.push({});drawAdd()}));
+    addP.replaceChildren(...ADD.pk.map((o,i)=>{const r=el('div','card');const id=el('input'),n=el('input'),e=el('input'),p=el('input'),d=el('input'),ph=el('textarea');
+      id.placeholder='معرّف (حروف إنجليزية صغيرة، مثلاً food)';id.value=o.id||'';n.placeholder='اسم الباقة';n.value=o.n||'';e.placeholder='إيموجي';e.value=o.e||'💬';e.style.width='70px';p.type='number';p.min=0;p.max=2000;p.value=o.p??150;p.style.width='90px';d.placeholder='وصف (اختياري)';d.value=o.d||'';
+      ph.rows=5;ph.placeholder='5 جمل، كل جملة بسطر. للترجمة: عربي | English';ph.value=(o.ph||[]).map(x=>x[1]&&x[1]!==x[0]?x[0]+' | '+x[1]:x[0]).join('\n');
+      [id,n,e,p,d,ph].forEach(x=>x.oninput=()=>{o.id=id.value.trim();o.n=n.value;o.e=e.value;o.p=Number(p.value)||0;o.d=d.value;o.ph=ph.value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [a,b]=l.split('|').map(z=>(z||'').trim());return [a,b||a]})});
+      r.append(id,n,e,el('span','mu','🪙'),p,d,ph,mini('✖ حذف الباقة',()=>{ADD.pk.splice(i,1);drawAdd()}));return r}),mini('➕ باقة رسائل جديدة',()=>{ADD.pk.push({ph:[]});drawAdd()}));
+  };
   const spl=el('label','sw');spl.append(spOn,el('span',null,'تفعيل البطاقات الخاصة بالمتجر (إيقاف الكل دفعة وحدة)'));
-  const mstr=el('div','card');mstr.append(el('h2',null,'🛒 التحكم بالمتجر'),el('p','mu','التغييرات تظهر للاعبين عند فتحهم التطبيق من جديد. من اشترى عنصراً يحتفظ به حتى لو أُوقف. السعر الجديد ما بيرجع لمن اشترى بالسعر القديم.'),spl);stv.append(mstr);
-  sec('🃏 البطاقات الخاصة (النوع والسعر)','السعر = سعر المستوى 1. المستوى 2 بنصف السعر، والمستوى 3 بالسعر الكامل.',D_SPEC.map(y=>mkRow('spec',y[0],y[1],y[2],y[3])));
-  sec('🃏 البطاقات الأساسية (مجانية)','إيقاف بطاقة بيشيلها من الدوران اليومي والاختيار اليدوي للغرف الجديدة.',CARDS.map(y=>mkRow('basic',y[0],y[1],null,null)));
-  sec('🖼️ الإطارات',null,D_FR.map(y=>mkRow('fr',y[0],y[1],y[2],y[3])));
-  sec('🧑 الصور المميزة',null,D_AV.map(y=>mkRow('av',y[0],y[1],y[2],y[3])));
-  sec('🐾 صور الحيوانات','سعر موحّد لكل الحيوانات الأربعين.',[mkRow('an','all','🐾 كل الحيوانات',null,100)]);
-  sec('💬 باقات الرسائل',null,D_PK.map(y=>mkRow('pk',y[0],y[1],null,y[2])));
-  const collect=()=>{const o={spec:{},basic:{},fr:{},av:{},pk:{}};Object.entries(stIn).forEach(([k,h])=>{const [g,id]=k.split('/');if(g==='an')o.an=h.get();else o[g][id]=h.get()});o.sp=spOn.checked;return o};
+  const sq=el('input');sq.placeholder='🔎 دوّر على منتج بالاسم…';sq.oninput=()=>{const v=sq.value.trim().toLowerCase();stv.querySelectorAll('.sti[data-k]').forEach(r=>{r.style.display=!v||r.dataset.k.includes(v)?'':'none'});if(v)stv.querySelectorAll('details').forEach(d=>d.open=true)};
+  const mstr=el('div','card');mstr.append(el('h2',null,'🛒 التحكم بالمتجر'),el('p','mu','لكل منتج: اسم جديد، وصف بيظهر تحته، النوع، السعر (حد أقصى 2000)، «متاح» (إذا شلته بيختفي من المتجر بس اللي اشتراه بيضل معه)، و«🗑️ إلغاء نهائي» (بيختفي حتى من عند اللي اشتراه). الخانات الفاضية = الافتراضي. التغييرات بتظهر للاعبين لما يفتحوا التطبيق من جديد.'),spl,sq);stv.append(mstr);
+  const buildStore=c=>{
+    CAT=c;const D=x=>x;
+    sec('🃏 البطاقات الخاصة','السعر = سعر المستوى 1. المستوى 2 بنصف السعر، والمستوى 3 بالسعر الكامل.',D_SPEC.map(y=>mkRow('spec',y[0],y[1],y[2],y[3])));
+    sec('🃏 البطاقات الأساسية (مجانية)','إيقاف بطاقة بيشيلها من الدوران اليومي والاختيار اليدوي للغرف الجديدة.',CARDS.map(y=>mkRow('basic',y[0],y[1],null,null,{noText:1,noDel:1})));
+    const L=(a,g)=>(a||[]).map(it=>mkRow(g,it.id,(it.e&&!/^[IS]:/.test(it.e)&&g!=='w'?'':'')+it.n,it.t,it.p));
+    if(c){
+      sec('🖼️ الإطارات',null,L(c.FRAMES,'fr'));
+      sec('🧑‍💼 صور: شخصيات واقعية',null,L(c.AVR,'av'));sec('🌟 صور: ثلاثية الأبعاد',null,L(c.AV3,'av'));sec('🧚 صور: شخصيات خيالية',null,L(c.AVF,'av'));sec('🎨 صور: كرتونية',null,L(c.AVC,'av'));sec('📦 صور قديمة (مخفية)',null,L(c.PREM,'av'));
+      sec('✨ تأثيرات الاسم',null,L(c.NAMEFX,'n'));sec('🏷️ الألقاب',null,L(c.TITLES,'t'));sec('🎆 تأثيرات الفوز',null,L(c.WINFX,'w'));sec('💭 فقاعات الإجابة',null,L(c.BUBS,'b'));
+      sec('💬 باقات الرسائل',null,Object.entries(c.PACKS||{}).map(([k,pk])=>mkRow('pk',k,pk.e+' '+pk.n,null,pk.p)));
+    }else{
+      stv.append(el('p','mu c','⚠️ تعذّر قراءة قائمة المنتجات من index.html، فبتطلع القائمة القديمة بس.'));
+      sec('🖼️ الإطارات',null,D_FR.map(y=>mkRow('fr',y[0],y[1],y[2],y[3])));sec('🧑 الصور المميزة',null,D_AV.map(y=>mkRow('av',y[0],y[1],y[2],y[3])));sec('💬 باقات الرسائل',null,D_PK.map(y=>mkRow('pk',y[0],y[1],null,y[2])));
+    }
+    sec('🐾 صور الحيوانات','سعر موحّد لكل الحيوانات.',[mkRow('an','all','🐾 كل الحيوانات',null,100,{noText:1,noDel:1})]);
+    const ac=el('div','card');ac.append(el('h2',null,'➕ إضافة منتجات جديدة'),el('p','mu','الألقاب وباقات الرسائل الجديدة بتنضاف للمتجر بدون تحديث للعبة. المعرّف حروف إنجليزية صغيرة بس، وما بيتغيّر بعد ما حدا يشتري (لأنه الشراء مربوط فيه).'),el('h3',null,'🏷️ ألقاب جديدة'),addT,el('h3',null,'💬 باقات رسائل جديدة'),addP);stv.append(ac);drawAdd();
+    const stAct=el('div','card');
+    stAct.append(btn('💾 حفظ المتجر',async()=>{stMsg.textContent='';const o=collect();if(o.err){stMsg.style.color='var(--bad)';stMsg.textContent=o.err;return}try{const j=JSON.stringify(o.v);if(j.length>60000)throw {message:'الإعدادات كبيرة كثير'};await set(ref(db,'config/store'),j);L_('حفظ إعدادات المتجر');stMsg.style.color='var(--ok)';stMsg.textContent='تم الحفظ ✓ (بيظهر للاعبين عند فتح التطبيق)'}catch(e){stMsg.style.color='var(--bad)';stMsg.textContent='تعذّر: '+(e.code||e.message)+' (إذا الخطأ PERMISSION_DENIED: الصق القواعد الجديدة)'}}),
+      btn('↺ إعادة تحميل المحفوظ',()=>{fillStore(S.cfg.store,true);stMsg.textContent='تم'},'btn ghost'),
+      btn('🧼 إرجاع كل شي للافتراضي (ثم احفظ)',()=>{fillStore('{}',true);stMsg.textContent='رجعت القيم الافتراضية بالشاشة، اضغط حفظ لتطبيقها.'},'btn ghost'),stMsg);
+    stv.append(stAct);
+    if(stPend!==null){const p=stPend;stPend=null;fillStore(p,true)}
+  };
+  const collect=()=>{
+    const o={};Object.entries(stIn).forEach(([k,h])=>{const [g,id]=k.split('/'),v=h.get();if(!v)return;if(g==='an'){o.an=v;return}(o[g]=o[g]||{})[id]=v});
+    if(!spOn.checked)o.sp=false;
+    const known=new Set([...(CAT?CAT.TITLES.map(x=>x.id):[])]),ad={};
+    const ts=[];for(const t of ADD.t){if(!t.id&&!t.n)continue;if(!/^t_[a-z]{2,20}$/.test(t.id||''))return {err:'معرّف اللقب لازم يبلّش بـ t_ وبعده حروف إنجليزية صغيرة: '+(t.id||'')};if(known.has(t.id)||ts.some(x=>x.id===t.id))return {err:'المعرّف مستخدم: '+t.id};if(!String(t.n||'').trim())return {err:'اكتب اسم اللقب '+t.id};ts.push({id:t.id,n:String(t.n).trim().slice(0,30),p:Math.max(0,Math.min(2000,Math.round(t.p||0))),t:t.t||'rare',...(String(t.d||'').trim()?{d:String(t.d).trim().slice(0,140)}:{})})}
+    const pk={};for(const p of ADD.pk){if(!p.id&&!p.n)continue;if(!/^[a-z]{2,20}$/.test(p.id||''))return {err:'معرّف الباقة حروف إنجليزية صغيرة بس: '+(p.id||'')};if((CAT&&CAT.PACKS[p.id])||pk[p.id])return {err:'المعرّف مستخدم: '+p.id};if(!p.ph||p.ph.length!==5)return {err:'الباقة '+p.id+' لازم فيها 5 جمل بالضبط'};pk[p.id]={n:String(p.n||p.id).trim().slice(0,30),e:String(p.e||'💬').trim().slice(0,8),p:Math.max(0,Math.min(2000,Math.round(p.p||0))),ph:p.ph.map(x=>[x[0].slice(0,80),x[1].slice(0,80)]),...(String(p.d||'').trim()?{d:String(p.d).trim().slice(0,140)}:{})}}
+    if(ts.length)ad.t=ts;if(Object.keys(pk).length)ad.pk=pk;if(Object.keys(ad).length)o.add=ad;
+    return {v:o};
+  };
   const fillStore=(str,force)=>{
+    if(!CAT&&!stv.querySelector('details')){stPend=str||'{}';return}
     if(stLoaded&&!force)return;stLoaded=true;let p={};try{p=JSON.parse(str||'{}')||{}}catch(e){p={}}
     Object.entries(stIn).forEach(([k,h])=>{const [g,id]=k.split('/');h.set(g==='an'?p.an:(p[g]||{})[id])});spOn.checked=p.sp!==false;
+    const ad=p.add||{};ADD.t=(Array.isArray(ad.t)?ad.t:[]).map(x=>Object.assign({},x));ADD.pk=Object.entries(ad.pk||{}).map(([id,x])=>Object.assign({id},x));drawAdd();
   };
-  const stAct=el('div','card');
-  stAct.append(btn('💾 حفظ المتجر',async()=>{stMsg.textContent='';try{const j=JSON.stringify(collect());await set(ref(db,'config/store'),j);L_('حفظ إعدادات المتجر');stMsg.style.color='var(--ok)';stMsg.textContent='تم الحفظ ✓ (بيظهر للاعبين عند فتح التطبيق)'}catch(e){stMsg.style.color='var(--bad)';stMsg.textContent='تعذّر: '+(e.code||e.message)}}),
-    btn('↺ إعادة تحميل المحفوظ',()=>{fillStore(S.cfg.store,true);stMsg.textContent='تم'},'btn ghost'),
-    btn('🧼 إرجاع الأسعار الافتراضية (ثم احفظ)',()=>{fillStore('{}',true);stMsg.textContent='رجعت القيم الافتراضية بالشاشة، اضغط حفظ لتطبيقها.'},'btn ghost'),stMsg);
-  stv.append(stAct);
+  loadCat().then(c=>buildStore(c));
   // ---- categories view
   let CSIG='',CST={};
   const catStats=()=>{
