@@ -421,6 +421,10 @@
         "users": {
           ".write": "auth != null",
           ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+        },
+        "mf": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
         }
       },
       "daily": {
@@ -438,6 +442,34 @@
               ".write": "auth != null && auth.uid === $u",
               ".validate": "newData.val() === true"
             }
+          },
+          "mf": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "mfp": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "mfx": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "nu": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "tm": {
+            "$u": {
+              ".write": "auth != null && auth.uid === $u",
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1440 && newData.val() <= (data.exists() ? data.val() : 0) + 2"
+            }
+          },
+          "h": {
+            "$hh": {
+              ".write": "auth != null",
+              ".validate": "newData.isNumber() && newData.val() <= (data.exists() ? data.val() : 0) + 2"
+            }
           }
         }
       },
@@ -451,6 +483,66 @@
         "$g": {
           ".write": "auth != null && !data.exists()",
           ".validate": "newData.hasChildren(['t','n','p','k','s']) && newData.child('t').val() === now && newData.child('n').isNumber() && newData.child('n').val() >= 1 && newData.child('n').val() <= 40 && newData.child('p').isNumber() && newData.child('p').val() >= 1 && newData.child('p').val() <= 200 && (newData.child('k').val() === 'normal' || newData.child('k').val() === 'playoff') && newData.child('s').isNumber() && newData.child('s').val() >= 5 && newData.child('s').val() <= 30",
+          "$other": {
+            ".validate": "false"
+          },
+          "t": {
+            ".validate": "true"
+          },
+          "n": {
+            ".validate": "true"
+          },
+          "p": {
+            ".validate": "true"
+          },
+          "k": {
+            ".validate": "true"
+          },
+          "s": {
+            ".validate": "true"
+          },
+          "m": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "d": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 21600"
+          }
+        }
+      },
+      "mg": {
+        ".indexOn": [
+          "t"
+        ],
+        "$g": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.hasChildren(['t','p','w']) && newData.child('t').val() === now",
+          "t": {
+            ".validate": "true"
+          },
+          "p": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 40"
+          },
+          "w": {
+            ".validate": "newData.val() === 'm' || newData.val() === 'c'"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60"
+          },
+          "d": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 21600"
+          },
+          "x": {
+            ".validate": "newData.isBoolean()"
+          },
+          "mic": {
+            ".validate": "newData.isBoolean()"
+          },
+          "nar": {
+            ".validate": "newData.val() === 'auto' || newData.val() === 'human'"
+          },
+          "ca": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3"
+          },
           "$other": {
             ".validate": "false"
           }

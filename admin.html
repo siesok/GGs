@@ -100,6 +100,12 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.65rem;color:var(--mu)}
 .chart i{display:block;width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--ac2),var(--ac));min-height:2px}
 .hb{margin:8px 0}.hb .t{display:flex;justify-content:space-between;font-size:.9rem}.hb .f{height:8px;border-radius:8px;margin-top:3px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.chart div{min-width:0}.chart.nv div>span:first-child{display:none}
+.chart.g2 div .bw{display:flex;flex-direction:row;align-items:flex-end;justify-content:center;gap:1px;width:100%;height:85%}.chart.g2 div .bw i{flex:1}
+.chart i.c2{background:linear-gradient(180deg,#f0abfc,#a21caf)}.chart i.c3{background:linear-gradient(180deg,#fde68a,#d97706)}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--mu);margin-top:6px}.lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:middle;background:var(--ac)}.lg b.c2{background:#a21caf}.lg b.c3{background:#d97706}
+.segs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.segs button{width:auto;margin:0;padding:6px 12px;font-size:.85rem}
+.note{font-size:.8rem;color:var(--mu);border:1px dashed var(--bd);border-radius:12px;padding:8px 10px;margin:8px 0}
 .tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--bd)}
 textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font:inherit;color:inherit;min-height:70px}
 .sw{display:flex;align-items:center;gap:10px;margin:8px 0}.sw input{width:auto}
@@ -133,6 +139,12 @@ function denied(u){
   show(el('h1',null,'📊 لوحة التحكم'),c,btn('تسجيل الخروج',()=>signOut(auth),'btn ghost'));
 }
 const last14=()=>{const a=[];for(let i=13;i>=0;i--)a.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10).replace(/-/g,''));return a};
+function chartG(series,labels,names){const mx=Math.max(1,...series.flat()),c=el('div','chart g2');
+  labels.forEach((l,i)=>{const col=el('div'),bw=el('div','bw');series.forEach((s,k)=>{const b=el('i',k?'c'+(k+1):null);b.style.height=(s[i]/mx*100)+'%';b.title=(names?names[k]+': ':'')+s[i];bw.append(b)});const tot=series.reduce((a,s)=>a+s[i],0);col.append(el('span',null,tot?String(Math.round(tot*10)/10):''),bw,el('span',null,l));c.append(col)});
+  const w=el('div');w.append(c);if(names){const g=el('div','lg');names.forEach((n,k)=>{const x=el('span');x.append(el('b',k?'c'+(k+1):null),document.createTextNode(n));g.append(x)});w.append(g)}return w}
+const nv=c=>{c.classList.add('nv');return c};
+const lastN=n=>{const a=[];for(let i=n-1;i>=0;i--)a.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10).replace(/-/g,''));return a};
+const hbars=(rows,fmt)=>{const w=el('div'),mx=Math.max(1,...rows.map(x=>x[1]));if(!rows.length)w.append(el('div','mu','لا بيانات بعد'));rows.forEach(([k,n])=>{const h=el('div','hb'),t=el('div','t'),f=el('div','f');t.append(el('span',null,k),el('span',null,fmt?fmt(n):num(n)));f.style.width=(n/mx*100)+'%';h.append(t,f);w.append(h)});return w};
 function chart(vals,labels){
   const mx=Math.max(1,...vals),c=el('div','chart');
   vals.forEach((v,i)=>{const col=el('div'),b=el('i');b.style.height=(v/mx*85)+'%';col.append(el('span',null,v?String(v):''),b,el('span',null,labels[i]));c.append(col)});
@@ -146,8 +158,8 @@ async function cleanup(out){
   catch(e){out.textContent='تعذّر: '+(e.code||e.message)}
 }
 function dashboard(u){
-  const S={rf:'all',uf:'all',dr:null,cfg:{},log:{},cs:'few',cneed:false,lk:{},extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
-  const TABS=[['ov','📊 عام'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['cat','🏷️ المجالات'],['qs','📚 الأسئلة'],['st','🛒 المتجر'],['ct','⚙️ تحكم'],['lg','📜 السجل']];
+  const S={mg:{},ag:'all',rg:'all',rf:'all',uf:'all',dr:null,cfg:{},log:{},cs:'few',cneed:false,lk:{},extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
+  const TABS=[['ov','📊 عام'],['an','📈 إحصائيات'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['cat','🏷️ المجالات'],['qs','📚 الأسئلة'],['st','🛒 المتجر'],['ct','⚙️ تحكم'],['lg','📜 السجل']];
   const nav=el('div','seg nav8'),body=el('div'),top=el('div','row'),qin=el('input');
   top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
   qin.placeholder='🔎 بحث بالاسم…';qin.oninput=()=>draw();
@@ -202,7 +214,7 @@ function dashboard(u){
     const days=last14(),g=S.tot.games||0,p=S.tot.players||0,td=S.daily[days[13]]||{},rl=Object.values(S.rooms).filter(x=>x&&x.meta);
     const v=el('div');
     const cnt=k=>Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta&&cls(info(x[0],x[1]))===k).length;
-    v.append(kpis([['متصل الآن',Object.keys(S.pres).length,()=>{S.dr={k:'online',f:'all'};draw()}],['ألعاب جارية',cnt('live'),()=>{S.tab='rm';S.rf='live';draw()}],['غرف في اللوبي',cnt('lob'),()=>{S.tab='rm';S.rf='lob';draw()}],['نشطون اليوم',Object.keys(td.dau||{}).length,()=>{S.dr={k:'dau',f:'all'};draw()}],['ألعاب اليوم',td.games||0,()=>{S.dr={k:'games'};draw()}],['إجمالي الألعاب',g,()=>{S.dr={k:'games'};draw()}],['إجمالي الحسابات',Object.keys(S.users).length,()=>{S.tab='us';S.uf='all';draw()}],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']]));
+    v.append(kpis([['متصل الآن',Object.keys(S.pres).length,()=>{S.dr={k:'online',f:'all'};draw()}],['ألعاب جارية',cnt('live'),()=>{S.tab='rm';S.rf='live';draw()}],['غرف في اللوبي',cnt('lob'),()=>{S.tab='rm';S.rf='lob';draw()}],['نشطون اليوم',Object.keys(td.dau||{}).length,()=>{S.dr={k:'dau',f:'all'};draw()}],['🕵️ مافيا اليوم',(td.mf||0)+(td.mfx||0),()=>{S.tab='an';S.ag='mf';draw()}],['🧠 صراع الإجابات اليوم',td.games||0,()=>{S.dr={k:'games'};draw()}],['🕵️ إجمالي المافيا',S.tot.mf||0,()=>{S.tab='an';S.ag='mf';draw()}],['🧠 إجمالي صراع الإجابات',g,()=>{S.dr={k:'games'};draw()}],['إجمالي الحسابات',Object.keys(S.users).length,()=>{S.tab='us';S.uf='all';draw()}],['متوسط اللاعبين/لعبة',g?(p/g).toFixed(1):'0']]));
     const lab=days.map(d=>d.slice(6));
     const c1=el('div','card');c1.append(el('h2',null,'🎲 الألعاب آخر 14 يوم'),chart(days.map(d=>(S.daily[d]||{}).games||0),lab));
     const c2=el('div','card');c2.append(el('h2',null,'👥 المستخدمون النشطون يومياً'),chart(days.map(d=>Object.keys((S.daily[d]||{}).dau||{}).length),lab));
@@ -211,7 +223,7 @@ function dashboard(u){
     if(!cats.length)c3.append(el('div','mu','لا بيانات بعد'));
     cats.forEach(([k,n])=>{const h=el('div','hb'),t=el('div','t'),f=el('div','f');t.append(el('span',null,k),el('span',null,num(n)));f.style.width=(n/mx*100)+'%';h.append(t,f);c3.append(h)});
     const c4=el('div','card');c4.append(el('h2',null,'🕒 آخر الألعاب'));
-    const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0));
+    const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,20);
     if(!gl.length)c4.append(el('div','mu','لا بيانات بعد'));
     gl.forEach(x=>{const r=el('div','tr');r.append(el('span',null,new Date(x.t).toLocaleString('ar')),el('span',null,x.k==='playoff'?'تصفيات':'عادية'),el('span',null,num(x.p)+' لاعب'),el('span',null,num(x.n)+' سؤال'));c4.append(r)});
     v.append(c1,c2,c3,c4);return v;
@@ -273,11 +285,47 @@ function dashboard(u){
     }else v.append(c,el('p','mu c','لم تبدأ الأسئلة بعد.'));
     return v;
   };
+  const viewAn=()=>{
+    const v=el('div'),D=S.daily,d14=lastN(14),d56=lastN(56),G=Object.values(S.games||{}).filter(x=>x&&x.t),M=Object.values(S.mg||{}).filter(x=>x&&x.t),wk=d14.slice(7),dd=k=>D[k]||{};
+    const ag=S.ag,sg=el('div','segs');[['all','🎮 الكل'],['qa','🧠 صراع الإجابات'],['mf','🕵️ المافيا']].forEach(([k,l])=>sg.append(btn(l,()=>{S.ag=k;draw()},ag===k?'btn':'btn ghost')));v.append(sg);
+    v.append(el('div','note','📌 مدة اللعبة، ووقت اللاعبين بالتطبيق، وأوقات الذروة، وألعاب المافيا بتبلّش تنحسب من هالتحديث. والأيام محسوبة بتوقيت غرينتش (الأردن +3).'));
+    const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,f1=x=>(Math.round(x*10)/10).toString(),mins=s=>f1(s/60)+' د';
+    const qa7=wk.reduce((a,k)=>a+(dd(k).games||0),0),mf7=wk.reduce((a,k)=>a+(dd(k).mf||0)+(dd(k).mfx||0),0),Gd=G.filter(x=>typeof x.d==='number'),Md=M.filter(x=>typeof x.d==='number');
+    if(ag!=='mf'){const c=el('div','card');c.append(el('h2',null,'🧠 صراع الإجابات'),kpis([['إجمالي الألعاب',S.tot.games||0],['آخر 7 أيام',qa7],['متوسط اللاعبين',f1(avg(G.map(x=>x.p||0)))],['متوسط مدة اللعبة',Gd.length?mins(avg(Gd.map(x=>x.d))):'—']]));v.append(c)}
+    if(ag!=='qa'){const mw=M.filter(x=>x.w==='m').length,c=el('div','card');c.append(el('h2',null,'🕵️ المافيا'),kpis([['إجمالي الألعاب',S.tot.mf||0],['آخر 7 أيام',mf7],['متوسط اللاعبين',f1(avg(M.map(x=>x.p||0)))],['متوسط مدة اللعبة',Md.length?mins(avg(Md.map(x=>x.d))):'—'],['فوز المافيا',M.length?Math.round(mw/M.length*100)+'%':'—'],['📱 على جوال واحد',M.filter(x=>x.x).length]]));v.append(c)}
+    {const c=el('div','card'),lab=d14.map(k=>k.slice(6));c.append(el('h2',null,'🎲 عدد الألعاب يومياً (آخر 14 يوم)'));
+      const qa=d14.map(k=>dd(k).games||0),mf=d14.map(k=>(dd(k).mf||0)+(dd(k).mfx||0));
+      c.append(ag==='qa'?chart(qa,lab):ag==='mf'?chartG([d14.map(k=>dd(k).mf||0),d14.map(k=>dd(k).mfx||0)],lab,['أونلاين','جوال واحد']):chartG([qa,mf],lab,['صراع الإجابات','المافيا']));v.append(c)}
+    {const WD=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],ORD=[6,0,1,2,3,4,5],sum=[0,0,0,0,0,0,0].map(()=>[0,0]),cn=[0,0,0,0,0,0,0];
+      d56.forEach(k=>{const w=new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6))).getUTCDay();cn[w]++;sum[w][0]+=dd(k).games||0;sum[w][1]+=(dd(k).mf||0)+(dd(k).mfx||0)});
+      const a=k=>ORD.map(w=>cn[w]?sum[w][k]/cn[w]:0),c=el('div','card');c.append(el('h2',null,'📅 متوسط الألعاب حسب يوم الأسبوع (آخر 8 أسابيع)'));
+      const lab=ORD.map(w=>WD[w]);c.append(ag==='qa'?chartG([a(0)],lab):ag==='mf'?chartG([a(1)],lab):chartG([a(0),a(1)],lab,['صراع الإجابات','المافيا']));
+      const all=ORD.map((w,i)=>[WD[w],a(0)[i]+a(1)[i]]).sort((x,y)=>y[1]-x[1]);if(all[0][1]>0)c.append(el('div','mu','🔥 أكثر يوم لعب: '+all[0][0]+' · أهدأ يوم: '+all[all.length-1][0]));v.append(c)}
+    {const off=-new Date().getTimezoneOffset()/60,act=Array(24).fill(0),gs=Array(24).fill(0);
+      d14.forEach(k=>Object.entries(dd(k).h||{}).forEach(([h,n])=>{act[((+h+off)%24+24)%24]+=n||0}));
+      (ag==='mf'?M:ag==='qa'?G:G.concat(M)).forEach(x=>{if(Date.now()-x.t<14*864e5)gs[new Date(x.t).getHours()]++});
+      const lab=act.map((_,i)=>i%3===0?String(i):''),c=el('div','card');c.append(el('h2',null,'🕒 أوقات الذروة (آخر 14 يوم، بتوقيت جهازك)'),el('div','mu','دقائق الاستخدام بكل ساعة (للتطبيق كله)'),nv(chart(act,lab)),el('div','mu','عدد الألعاب اللي خلصت بكل ساعة'),nv(chart(gs,lab)));
+      const pk=act.indexOf(Math.max(...act));if(act[pk]>0)c.append(el('div','mu','🔥 أكثر ساعة نشاط: '+pk+':00 – '+(pk+1)+':00'));v.append(c)}
+    {const c=el('div','card'),per=d14.map(k=>{const t=Object.values(dd(k).tm||{});return t.length?t.reduce((a,b)=>a+b,0)/t.length:0}),today=Object.entries(dd(d14[13]).tm||{}).sort((a,b)=>b[1]-a[1]);
+      const tv=today.map(x=>x[1]).sort((a,b)=>a-b),med=tv.length?tv[Math.floor(tv.length/2)]:0,tot=tv.reduce((a,b)=>a+b,0);
+      c.append(el('h2',null,'⏱️ مدة اللاعب داخل التطبيق'),kpis([['متوسط اليوم',f1(per[13])+' د'],['الوسيط اليوم',med+' د'],['متوسط 7 أيام',f1(avg(per.slice(7).filter(x=>x>0)))+' د'],['مجموع اليوم',f1(tot/60)+' ساعة']]),el('div','mu','متوسط الدقائق لكل لاعب نشط، يومياً'),chart(per.map(x=>Math.round(x)),d14.map(k=>k.slice(6))));
+      if(today.length){c.append(el('div','mu','🏅 الأكثر وقتاً اليوم'));const nm=u=>((S.users[u]||{}).public||{}).name||u.slice(0,6);c.append(hbars(today.slice(0,10).map(([u,n])=>[nm(u),n]),n=>n+' د'))}
+      v.append(c)}
+    {const c=el('div','card'),dau=d14.map(k=>Object.keys(dd(k).dau||{}).length),wau=new Set();d14.slice(7).forEach(k=>Object.keys(dd(k).dau||{}).forEach(u=>wau.add(u)));
+      c.append(el('h2',null,'📈 النمو والرجوع'),kpis([['نشطين اليوم',dau[13]],['نشطين آخر 7 أيام',wau.size],['الالتصاق (يومي÷أسبوعي)',wau.size?Math.round(dau[13]/wau.size*100)+'%':'—'],['حسابات جديدة اليوم',dd(d14[13]).nu||0]]),el('div','mu','حسابات جديدة يومياً'),chart(d14.map(k=>dd(k).nu||0),d14.map(k=>k.slice(6))));
+      const prev=new Set(Object.keys(dd(d14[12]).dau||{})),back=Object.keys(dd(d14[13]).dau||{}).filter(u=>prev.has(u)).length;if(prev.size)c.append(el('div','mu','🔁 من لعبوا مبارح ورجعوا اليوم: '+back+' من '+prev.size+' ('+Math.round(back/prev.size*100)+'%)'));v.append(c)}
+    if(ag!=='mf'){const MN={classic:'🎯 كلاسيكي',elim:'💥 استبعاد',war:'⚔️ حرب',quick:'⚡ ع السريع'},mc={},pc={};G.forEach(x=>{const m=MN[x.m||'classic']||x.m;mc[m]=(mc[m]||0)+1;const b=x.p<=2?'2':x.p<=4?'3–4':x.p<=6?'5–6':x.p<=9?'7–9':'10+';pc[b]=(pc[b]||0)+1});
+      const c=el('div','card');c.append(el('h2',null,'🧠 الأنماط الأكثر لعباً'),hbars(Object.entries(mc).sort((a,b)=>b[1]-a[1])),el('h2',null,'👥 عدد اللاعبين باللعبة'),hbars(['2','3–4','5–6','7–9','10+'].filter(k=>pc[k]).map(k=>[k+' لاعبين',pc[k]])));v.append(c)}
+    if(ag!=='qa'&&M.length){const on=M.filter(x=>!x.x),c=el('div','card'),pct=n=>on.length?Math.round(n/on.length*100)+'%':'—';
+      c.append(el('h2',null,'🕵️ تفاصيل المافيا'),hbars([['🔪 فوز المافيا',M.filter(x=>x.w==='m').length],['🏙️ فوز المدينة',M.filter(x=>x.w==='c').length]]),
+        kpis([['متوسط عدد الليالي',f1(avg(M.map(x=>x.n||0)))],['🎙️ بالميكروفون',pct(on.filter(x=>x.mic).length)],['🎙️ راوي بشري',pct(on.filter(x=>x.nar==='human').length)],['🃏 فيها كروت',Math.round(M.filter(x=>x.ca).length/M.length*100)+'%']]));v.append(c)}
+    return v};
   const viewRm=()=>{
     const all=Object.entries(S.rooms).filter(x=>x[1]&&x[1].meta).map(x=>info(x[0],x[1])).sort((a,b)=>(ORDER[a.c]-ORDER[b.c])||b.t-a.t);
-    const list=all.filter(x=>S.rf==='all'||x.c===S.rf);
+    const list=all.filter(x=>(S.rf==='all'||x.c===S.rf)&&(S.rg==='all'||(S.rg==='mf')===isMaf(x.r)));
     const v=el('div'),n=k=>all.filter(x=>x.c===k).length,F=k=>()=>{S.rf=S.rf===k?'all':k;draw()};
     v.append(kpis([['🟢 جارية الآن',n('live'),F('live')],['🟡 في اللوبي',n('lob'),F('lob')],['🏁 منتهية',n('fin'),F('fin')],['⚪ متروكة',n('dead'),F('dead')]]));
+    {const sg=el('div','segs');[['all','🎮 الكل ('+all.length+')'],['qa','🧠 صراع الإجابات ('+all.filter(x=>!isMaf(x.r)).length+')'],['mf','🕵️ المافيا ('+all.filter(x=>isMaf(x.r)).length+')']].forEach(([k,l])=>{const b=btn(l,()=>{S.rg=k;draw()},S.rg===k?'btn':'btn ghost');sg.append(b)});v.append(sg)}
     if(S.rf!=='all')v.append(el('div','mu','التصفية: '+CL[S.rf]+' (اضغط الكرت نفسه لإلغائها)'));
     if(!list.length)v.append(el('p','mu c','لا غرف بالفترة الأخيرة.'));
     list.forEach(x=>{
@@ -497,7 +545,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     v.append(mini('← رجوع للعام',()=>{S.dr=null;draw()}));
     if(d.k==='games'){
       const c=el('div','card');c.append(el('h2',null,'🎲 آخر الألعاب'));
-      const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0));
+      const gl=Object.values(S.games).sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,50);
       if(!gl.length)c.append(el('div','mu','لا بيانات بعد'));
       gl.forEach(x=>{const r=el('div','tr');r.append(el('span',null,new Date(x.t).toLocaleString('ar')),el('span',null,x.k==='playoff'?'تصفيات':'عادية'),el('span',null,num(x.p)+' لاعب'),el('span',null,num(x.n)+' سؤال'));c.append(r)});
       v.append(c);return v;
@@ -609,13 +657,13 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;S.dr=null;draw()};return b}));
     if(S.tab==='qs'){if(body.firstChild!==qv)body.replaceChildren(qv);refreshQs();return}
     if(S.tab==='st'){if(body.firstChild!==stv)body.replaceChildren(stv);return}
-    body.replaceChildren(S.tab==='ov'?(S.dr?viewDrill():viewOv()):S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():S.tab==='cat'?viewCat():S.tab==='lg'?viewLog():ctl);
+    body.replaceChildren(S.tab==='an'?viewAn():S.tab==='ov'?(S.dr?viewDrill():viewOv()):S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():S.tab==='cat'?viewCat():S.tab==='lg'?viewLog():ctl);
   };
   const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()});
   subs=[
     on(ref(db,'presence'),v=>S.pres=v),on(ref(db,'stats/totals'),v=>S.tot=v),
-    on(query(ref(db,'stats/daily'),limitToLast(14)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
-    on(query(ref(db,'stats/games'),limitToLast(20)),v=>S.games=v),
+    on(query(ref(db,'stats/daily'),limitToLast(56)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
+    on(query(ref(db,'stats/games'),limitToLast(500)),v=>S.games=v),on(query(ref(db,'stats/mg'),limitToLast(300)),v=>S.mg=v),
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
     on(ref(db,'bank'),v=>S.bk=v),on(query(ref(db,'adminlog'),limitToLast(80)),v=>S.log=v),
     on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
