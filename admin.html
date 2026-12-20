@@ -498,7 +498,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     rows.slice(0,40).forEach(r=>{
       const c=el('div','card');c.style.margin='8px 0';
       const hid=r.src==='b'&&hide[r.h];if(hid)c.style.opacity='.5';
-      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c+' · '+DL[r.d||'e']+(r.ed?' · ✏️ معدّل':'')+(r.x&&r.x.s==='p'?' · ⏳ قيد المراجعة':'')),el('b',null,(r.i?r.i+' ':'')+r.q),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
+      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c+' · '+DL[r.d||'e']+(r.ed?' · ✏️ معدّل':'')+(r.x&&r.x.s==='p'?' · ⏳ قيد المراجعة':'')),(()=>{const b=el('b',null,(r.i&&!/^Q:/.test(r.i)?r.i+' ':'')+r.q);if(r.i&&/^Q:/.test(r.i)){const im=document.createElement('img');im.src='qi/'+r.i.slice(2)+'.webp';im.style.cssText='width:40px;height:40px;vertical-align:middle;margin-inline-end:6px';b.prepend(im)}return b})(),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
       const row=el('div','seg');
       const dsel=el('select');['e','m','h'].forEach(v=>{const o=el('option',null,DL[v]);o.value=v;dsel.append(o)});dsel.value=r.d||'e';dsel.style.width='auto';
       dsel.onchange=async()=>{try{if(r.src==='x')await set(ref(db,'bank/extra/'+r.id+'/d'),dsel.value);else await set(ref(db,'bank/edits/'+r.h+'/d'),dsel.value);L_('صعوبة سؤال → '+dsel.value+': '+String(r.q).slice(0,50))}catch(e){alert(e.code||e.message);dsel.value=r.d||'e'}};
