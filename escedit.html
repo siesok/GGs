@@ -127,7 +127,7 @@ const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathe
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 // محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـescape.html)
 const EDV=4,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
-const TYPES={lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض'};
+const TYPES={lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين'};
 const root=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const show=(...n)=>root.replaceChildren(...n);
@@ -152,7 +152,10 @@ function blank(){return{id:'',pub:{v:EDV,n:'',e:'🔓',on:false,o:9,price:0,diff
 // بيرتّب أي غرفة (من الفايربيس أو ملف) لشكل المحرّر
 function norm(d){d=clone(d);const p=d.pub=d.pub||{};['chars','seats','items','scenes','pz','end'].forEach(k=>{if(!p[k]||typeof p[k]!=='object')p[k]={}});
   let sec=d.sec||{};if(!sec.v){const one={s:sec.s||{},c:sec.c||{},h:sec.h||{},f:{}};Object.entries(p.pz).forEach(([k,z])=>{if(z.give&&z.give.f!=null){one.f[k]=String(z.give.f);delete z.give.f}});sec={v:{'1':one}}}
-  const vv={};vals(Object.keys(sec.v).sort((a,b)=>a-b).map(k=>sec.v[k])).forEach((x,i)=>{vv[String(i+1)]={s:x.s||{},c:x.c||{},h:x.h||{},f:x.f||{}}});d.sec={v:vv};p.nv=Object.keys(vv).length;
+  const vv={};vals(Object.keys(sec.v).sort((a,b)=>a-b).map(k=>sec.v[k])).forEach((x,i)=>{vv[String(i+1)]={s:x.s||{},c:x.c||{},h:x.h||{},f:x.f||{}};const y=vv[String(i+1)];
+    if(x.td){y.td={};Object.entries(x.td).forEach(([k,t])=>{if(!t)return;y.td[k]=Object.assign({},t);if(t.sq)y.td[k].sq=vals(t.sq);if(t.hz)y.td[k].hz=vals(t.hz)})}
+    if(x.m)y.m=clone(x.m);if(x.sq)y.sq=clone(x.sq);
+    Object.keys(y.h).forEach(k=>{const h=y.h[k];if(h&&typeof h==='object'){const o={};(Array.isArray(h)?h.map((t,j)=>[j,t]):Object.entries(h)).forEach(([j,t])=>{if(t!=null)o[String(j)]=t});y.h[k]=o}})});d.sec={v:vv};p.nv=Object.keys(vv).length;
   Object.values(vv).forEach(x=>Object.entries(x.s).forEach(([k,a])=>{if(a&&typeof a==='object'){const o={};(Array.isArray(a)?a.map((s,i)=>[i,s]):Object.entries(a)).forEach(([i,s])=>{if(s!=null)o[String(i)]=s});x.s[k]=o}}));
   Object.values(p.scenes).forEach(s=>{s.spots=s.spots||{};Object.values(s.spots).forEach(sp=>{if(sp.need)sp.need=vals(sp.need)})});
   Object.values(p.pz).forEach(z=>{z.cfg=z.cfg||{};if(z.sub)z.sub=vals(z.sub);if(z.cfg.st)z.cfg.st=vals(z.cfg.st)});
@@ -216,6 +219,10 @@ function tBasic(b){const p=P();
   const idf=el('label','fld');idf.append(el('span','fl','🔑 معرّف الغرفة (إنجليزي صغير وأرقام، لحد 12)'));const ii=el('input');ii.dir='ltr';ii.value=D.id;ii.maxLength=12;ii.disabled=EXISTS;ii.oninput=()=>{D.id=ii.value.toLowerCase().replace(/[^a-z0-9_]/g,'');ii.value=D.id;dirty()};idf.append(ii,el('span','fh',EXISTS?'ما بيتغيّر بعد الحفظ.':'مثلاً petra. ما بيتغيّر بعد أول حفظ.'));
   b.append(card('📋 معلومات الغرفة',idf,grid(F('الاسم',p,'n',{ml:40,on:()=>{}}),F('إيموجي',p,'e',{ml:8})),F('القصة (بتطلع قبل ما يبلّشوا)',p,'d',{rows:5}),IMG('🖼️ صورة الغلاف',p,'img',960,100)),
     card('⚙️ الإعدادات',grid(F('⏱️ المدة بالدقائق',p,'mins',{num:1,min:5,max:120}),F('⭐ الصعوبة (1–3)',p,'diff',{num:1,min:1,max:3}),F('👥 أقل عدد لاعبين',p,'minP',{num:1,min:2,max:8}),F('👥 أكثر عدد',p,'maxP',{num:1,min:2,max:8}),F('💡 أقصى عدد تلميحات',p,'hm',{num:1,min:0,max:20}),F('💡 خصم كل تلميح (ثواني)',p,'hc',{num:1,min:0,max:900}),F('🪙 السعر (0 = مجانية)',p,'price',{num:1,min:0,max:2000}),F('↕️ ترتيبها بالقائمة',p,'o',{num:1,min:0,max:999})),
+      (()=>{const w=el('div');const pl=el('label','chk');const pi=el('input');pi.type='checkbox';pi.checked=!!p.pen;pi.onchange=()=>{if(pi.checked)p.pen={f:3,a:90,s:2,b:120,cap:360,lk:15,mr:45};else delete p.pen;dirty();render()};pl.append(pi,document.createTextNode(' ⏱️ محاولات بعقوبات وتلميحات بـ3 مستويات (بدل التلميح العادي)'));w.append(pl);
+        if(p.pen){const q=p.pen;w.append(grid(F('غلطات ببلاش',q,'f',{num:1,min:0,max:20}),F('أول عقوبة (ث)',q,'a',{num:1,min:0,max:900}),F('كل كم غلطة عقوبة',q,'s',{num:1,min:1,max:10}),F('العقوبة بعدها (ث)',q,'b',{num:1,min:0,max:900}),F('أقصى عقوبة للغز (ث)',q,'cap',{num:1,min:0,max:3600}),F('انتظار بعد الحد (ث)',q,'lk',{num:1,min:3,max:120}),F('إعادة عرض الذاكرة (ث)',q,'mr',{num:1,min:0,max:600})))}
+        w.append(grid(F('🤝 بعد كم ثانية فصل حدا غيره بيضغط عنه (فاضي = مكاتبه بتنتقل)',p,'prx',{num:1,min:5,max:600})));
+        const sl=el('label','chk');const si=el('input');si.type='checkbox';si.checked=!!p.share;si.onchange=()=>{if(si.checked)p.share=true;else delete p.share;dirty()};sl.append(si,document.createTextNode(' 📤 زر «شارك مع الفريق» على الأدلة السرية'));w.append(sl);return w})(),
       S('🚪 المشهد اللي بيبلّشوا فيه',p,'start',ent(p.scenes).map(([k,s])=>[k,(s.e||'')+' '+(s.n||k)])),
       S('🏁 القفل الأخير (لما ينحل بيهربوا)',p,'fin',mainPz().filter(([,z])=>z.t!=='vote').map(([k])=>[k,pzN(k)]))))}
 
@@ -261,7 +268,7 @@ function tItems(b){const p=P();const l=el('div','glist');ent(p.items).forEach(([
   b.append(card('🎒 العناصر (أشياء بيلاقوها وبيحتاجوها لفتح لغز)',l,mini('➕ عنصر',()=>{const k=nk(p.items,'it');p.items[k]={n:'',e:'🔑'};dirty();render()})))}
 
 // ---- الألغاز ----
-function newCfg(t){return{lock:{len:4,k:'num'},order:{it:{a:{n:'',e:'🅰️'},b:{n:'',e:'🅱️'},c:{n:'',e:'©️'}}},seq:{len:4,op:{a:{e:'★',n:'نجمة'},b:{e:'●',n:'دائرة'},c:{e:'▲',n:'مثلث'},d:{e:'■',n:'مربع'}}},wires:{np:3,w:{a:{n:'أحمر',c:'#ef4444',o:1},b:{n:'أخضر',c:'#22c55e',o:2},c:{n:'أزرق',c:'#3b82f6',o:3}}},vote:{tie:'a',o:{a:{t:'',d:''},b:{t:'',d:''}}},sync:{gap:2000}}[t]}
+function newCfg(t){return{lock:{len:4,k:'num'},order:{it:{a:{n:'',e:'🅰️'},b:{n:'',e:'🅱️'},c:{n:'',e:'©️'}}},seq:{len:4,op:{a:{e:'★',n:'نجمة'},b:{e:'●',n:'دائرة'},c:{e:'▲',n:'مثلث'},d:{e:'■',n:'مربع'}}},wires:{np:3,w:{a:{n:'أحمر',c:'#ef4444',o:1},b:{n:'أخضر',c:'#22c55e',o:2},c:{n:'أزرق',c:'#3b82f6',o:3}}},vote:{tie:'a',o:{a:{t:'',d:''},b:{t:'',d:''}}},sync:{gap:2000},pick:{o:{'1':{n:'',t:''},'2':{n:'',t:''}}},grid:{c:5,r:5,mode:'cell'},multi:{f:[{l:''},{l:''}]},turn:{n:4,opts:{r:{n:'أحمر',e:'🔴',c:'#ef4444'},g:{n:'أخضر',e:'🟢',c:'#22c55e'},b:{n:'أزرق',e:'🔵',c:'#3b82f6'}}},simul:{w1:800,w2:1200}}[t]}
 function tPuzzles(b){const p=P();if(PZ&&!p.pz[PZ])PZ=null;
   const l=el('div','plist');mainPz().forEach(([k,z])=>{l.append(pzRow(k,z,0));kids(k).forEach(q=>l.append(pzRow(q,p.pz[q],1)))});if(!l.children.length)l.append(el('p','mu c','لسا ما في ألغاز.'));
   const ty=el('select');Object.entries(TYPES).forEach(([k,t])=>ty.append(new Option(t,k)));
@@ -293,6 +300,21 @@ function cfgForm(k,z){const c=z.cfg,w=el('div','cfg');w.append(el('div','fl','�
   if(z.t==='seq'){c.op=c.op||{};w.append(F('كم رمز بالكود',c,'len',{num:1,min:2,max:8}),mapList(c.op,[['e','الرمز',{ml:4}],['n','اسمه',{ml:12}]],i=>({e:'?',n:'',o:i})))}
   if(z.t==='wires'){c.w=c.w||{};w.append(F('عدد الأطراف (المنافذ)',c,'np',{num:1,min:2,max:8}),mapList(c.w,[['n','اسم السلك',{ml:12}],['c','اللون','color']],i=>({n:'',c:'#888888',o:i})))}
   if(z.t==='vote'){c.o=c.o||{};w.append(el('p','mu','ما إله جواب صح. الخيار اللي بياخد أصوات أكثر بيغيّر النهاية (بتكتبها بتبويب النهايات).'),mapList(c.o,[['t','الخيار',{ml:60}],['d','شرح قصير',{ml:120}]],()=>({t:'',d:''})),S('إذا تعادلوا بيفوز',c,'tie',ent(c.o).map(([q,o])=>[q,o.t||q]),{none:false,re:false}))}
+  if(z.t==='pick'){c.o=c.o||{};w.append(el('p','mu','الخيارات اللي بيختاروا منها وحدة (مثلاً صناديق عليها عبارات).'),mapList(c.o,[['n','الاسم',{ml:20}],['t','المكتوب عليه',{ml:80}],['e','إيموجي',{ml:8}]],()=>({n:'',t:''})))}
+  if(z.t==='grid'){w.append(grid(F('عدد الأعمدة',c,'c',{num:1,min:2,max:8}),F('عدد الصفوف',c,'r',{num:1,min:2,max:8}),S('النوع',c,'mode',[['cell','📍 خلية وحدة'],['path','🛤️ مسار خلية خلية']],{none:false}),F('خلية البداية (مثلاً B2)',c,'start',{ml:3,dir:'ltr'}),F('طول المسار (مع البداية)',c,'max',{num:1,min:2,max:30})),el('p','mu','الأعمدة A B C… من الشمال لليمين، والصفوف 1 2 3… من فوق لتحت.'))}
+  if(z.t==='multi'){c.f=c.f||[];const g={v:c.f.map(f=>f.l||'').join('\n')};w.append(F('أسماء الخانات (كل وحدة بسطر)',g,'v',{rows:4,on:v=>{c.f=String(v||'').split('\n').map(x=>x.trim()).filter(Boolean).map(l=>({l}))}}),F('اعرض المجموع (0 = لا، أو المجموع المطلوب)',c,'sum',{num:1,min:0,max:100000}))}
+  if(z.t==='turn'){w.append(S('شو بيضغطوا',c,'seat',[['','🎨 خيارات (ألوان…)'],['true','🔑 كل مكتب مفتاحه (الترتيب سري)']],{none:false,on:v=>{if(v)c.seat=true;else delete c.seat;render()}}),grid(F('أقصى ثواني بين ضغطة والثانية (فاضي = بدون)',c,'gap',{num:1,min:2,max:60})));
+    if(!c.seat){c.opts=c.opts||{};const g={v:(c.ord?vals(c.ord):[]).join(',')};w.append(mapList(c.opts,[['n','الاسم',{ml:12}],['e','إيموجي',{ml:4}],['c','اللون','color'],['f','نغمة Hz',{num:1,min:100,max:2000}]],i=>({n:'',e:'⬜',c:'#888888'})),
+      F('دور مين بكل ضغطة (مكاتب بفاصلة، مثلاً s1,s2,s3) — فاضي = أي حدا',g,'v',{dir:'ltr',on:v=>{const a=String(v||'').split(/[,\s]+/).filter(x=>/^s[1-8]$/.test(x));if(a.length)c.ord=a;else delete c.ord}}));
+      const sl=el('label','chk');const si=el('input');si.type='checkbox';si.checked=!!c.show;si.onchange=()=>{if(si.checked){c.show=true;c.rp=c.rp??2}else{delete c.show;delete c.rp;delete c.pre}dirty();render()};sl.append(si,document.createTextNode(' 💡 بتنعرض الإشارة للكل وبيعيدوها من الذاكرة'));w.append(sl);
+      if(c.show)w.append(grid(F('مرات الإعادة ببلاش',c,'rp',{num:1,min:0,max:5}),F('بعد كم ضوء بيطلع «➕ في كمان» (فاضي = لا)',c,'pre',{num:1,min:1,max:30})))}
+    w.append(el('p','mu','غلط ضغطة = محاولة غلط والسلسلة بترجع من الأول. الحل بتكتبه بالنسخ.'))}
+  if(z.t==='simul'){w.append(grid(F('الجولة 1: أقصى فرق (ملي ثانية)',c,'w1',{num:1,min:200,max:5000}),F('الجولة 2 بعد الإشارة الخضرا (ملي ثانية)',c,'w2',{num:1,min:200,max:5000})),el('p','mu','كل اللاعبين بيضغطوا مع بعض مرتين، والتوقيت من السيرفر. ما إله حل.'))}
+  if(z.t==='lock'||z.t==='seq'){const ml=el('label','chk');const mi=el('input');mi.type='checkbox';mi.checked=!!c.mem;mi.onchange=()=>{if(mi.checked)c.mem={s:15,rv:1,loc:{}};else delete c.mem;dirty();render()};ml.append(mi,document.createTextNode(' 🧠 ذاكرة: كل مكتب بيشوف موقعه ثواني بس'));w.append(ml);
+    if(c.mem){const m=c.mem;m.loc=m.loc||{};w.append(grid(F('ثواني العرض',m,'s',{num:1,min:3,max:60}),F('إعادة العرض للكل (مرات)',m,'rv',{num:1,min:0,max:3})),IMG('🖼️ صورة الغرفة للذاكرة',m,'img',1280,150));
+      ent(P().seats).forEach(([se,x])=>{m.loc[se]=m.loc[se]||{x:50,y:50,n:+se.slice(1)};w.append(grid(el('b',null,(x.e||'')+' '+(x.n||se)),F('من اليمين %',m.loc[se],'x',{num:1,min:0,max:100}),F('من فوق %',m.loc[se],'y',{num:1,min:0,max:100}),F('الرقم',m.loc[se],'n',{num:1,min:1,max:9})))});
+      w.append(el('p','mu','شو بيشوف كل مكتب بتكتبه بالنسخ. إعادة العرض بتخصم ثواني «إعادة العرض» من إعدادات العقوبات.'))}}
+  if(z.t==='lock'){const tl=el('label','chk');const ti=el('input');ti.type='checkbox';ti.checked=!!c.tones;ti.onchange=()=>{if(ti.checked)c.tones=true;else delete c.tones;dirty();render()};tl.append(ti,document.createTextNode(' 🎵 نغمات (صوت وأعمدة والتردد مكتوب)'));w.append(tl)}
   if(z.t==='sync'){const g={v:(c.gap||2000)/1000};w.append(F('أقصى فرق بين ضغطة والتانية (ثواني)',g,'v',{num:1,min:1,max:10,on:v=>{c.gap=Math.round((+v||2)*1000)}}),el('p','mu','كل مكتب إله مفتاح، ولازم ينضغطوا بالترتيب (بتحدده بالنسخ).'))}
   return w}
 
@@ -307,7 +329,9 @@ function tVersions(b){const p=P(),vs=VS();if(!vs[CV])CV='1';
     const c=card((z.par?'↳ ':'')+pzN(k)+' · نسخة '+CV);
     if(z.t!=='vote'){c.append(el('div','fl','🔑 الحل'),solEd(k,z,v))}else c.append(el('p','mu','🗳️ تصويت: ما إله حل.'));
     if(z.give&&z.give.i){c.append(F('🧩 قطعة الكود رقم '+z.give.i+' (بتبيّن بعد الحل)',v.f,k,{ml:20}))}
-    c.append(F('💡 التلميح',v.h,k,{rows:2}));
+    if(p.pen){if(typeof v.h[k]!=='object'||!v.h[k])v.h[k]={};[1,2,3].forEach(L=>c.append(F('💡 تلميح '+L+(L===3?' (الأوضح)':''),v.h[k],String(L),{rows:2})))}else c.append(F('💡 التلميح',v.h,k,{rows:2}));
+    if(z.cfg&&z.cfg.tones){v.td=v.td||{};v.td[k]=v.td[k]||{};const g={v:(v.td[k].hz||[]).join(',')};c.append(F('🎵 الترددات بالترتيب (Hz بفاصلة)',g,'v',{dir:'ltr',ph:'440,660,330',on:x=>{v.td[k].hz=String(x||'').split(/[,\s]+/).map(Number).filter(n=>n>=50&&n<=5000);dirty()}}))}
+    if(z.cfg&&z.cfg.mem){v.m=v.m||{};ent(p.seats).forEach(([s,se])=>{v.m[s]=v.m[s]||{};v.m[s][k]=v.m[s][k]||{};c.append(grid(el('b',null,'🧠 '+(se.n||s)+' بيشوف:'),F('إيموجي',v.m[s][k],'e',{ml:4}),F('الاسم',v.m[s][k],'t',{ml:20})))})}
     const dl=el('details');dl.append(el('summary',null,'🔒 الأدلة السرية بالمكاتب ('+ent(p.seats).filter(([s])=>v.c[s]&&v.c[s][k]).length+')'));
     ent(p.seats).forEach(([s,se])=>{v.c[s]=v.c[s]||{};const cc=v.c[s][k]||{};const box=el('div','clued');box.append(el('b',null,(se.e||'')+' '+(se.n||s)));
       const sync=()=>{if(cc.t||cc.big||cc.radio)v.c[s][k]=cc;else delete v.c[s][k];dirty()};
@@ -326,6 +350,14 @@ function solEd(k,z,v){const c=z.cfg||{},w=el('div','sol');const set_=a=>{if(a==n
   if(z.t==='wires'){const W=ent(c.w||{}),np=c.np||W.length,m={};String(cur||'').split(',').forEach(x=>{const r=x.match(/^(.+?)(\d+)$/);if(r)m[r[1]]=+r[2]});
     const upd=()=>{const by=[];Object.entries(m).forEach(([q,i])=>{if(i)by[i]=q});const ok=W.every(([q])=>m[q])&&new Set(W.map(([q])=>m[q])).size===W.length;set_(ok?by.map((q,i)=>q?q+i:'').filter(Boolean).join(','):null)};
     W.forEach(([q,x])=>{const r=el('div','row');const sw=el('span','wsw');sw.style.background=x.c;const s=el('select');s.append(new Option('الطرف؟',''));for(let i=1;i<=np;i++)s.append(new Option('طرف '+i,i));s.value=m[q]||'';s.onchange=()=>{m[q]=+s.value||0;upd()};r.append(sw,el('span',null,x.n||q),s);w.append(r)});w.append(el('span','fh','كل سلك على طرف مختلف.'));return w}
+  if(z.t==='pick'){const s=el('select');s.append(new Option('الخيار الصح؟',''));ent(c.o||{}).forEach(([q,x])=>s.append(new Option((x.n||q)+(x.t?' — '+x.t:''),q)));s.value=cur||'';s.onchange=()=>set_(s.value);w.append(s);return w}
+  if(z.t==='grid'){const i=el('input');i.dir='ltr';i.value=cur||'';i.placeholder=c.mode==='path'?'A1,B1,B2':'C4';i.oninput=()=>set_(i.value.toUpperCase().replace(/[^A-H0-9,]/g,''));w.append(i,el('span','fh',c.mode==='path'?'الخلايا بالترتيب بفاصلة، أولها البداية':'خلية وحدة'));return w}
+  if(z.t==='multi'){const F_=c.f||[],a=cur?String(cur).split(','):[];F_.forEach((f,i)=>{const r=el('label','fld');r.append(el('span','fl',f.l||('#'+(i+1))));const x=el('input');x.dir='ltr';x.value=a[i]||'';x.oninput=()=>{a[i]=x.value.trim().toUpperCase();set_(F_.every((q,j)=>a[j])?F_.map((q,j)=>a[j]).join(','):null)};r.append(x);w.append(r)});return w}
+  if(z.t==='turn'){const it=c.seat?Object.fromEntries(ent(P().seats).map(([q,x])=>[q,{e:x.e,n:x.n}])):c.opts||{};let a=cur?String(cur).split(','):[];const sh=el('div','seqv');
+    const paint=()=>{sh.replaceChildren(...a.map((q,i)=>el('span','pill',(i+1)+'. '+((it[q]||{}).e||'')+' '+((it[q]||{}).n||q))));if(!a.length)sh.append(el('span','mu','اضغط بالترتيب الصح…'))};paint();
+    const ops=el('div','chips');ent(it).forEach(([q,x])=>ops.append(btn((x.e||'')+' '+(x.n||q),()=>{if(c.seat&&a.includes(q))return;a.push(q);set_(a.join(','));paint()},'chip')));
+    w.append(sh,ops,mini('↺ من جديد',()=>{a=[];delete v.s[k];dirty();paint()}),el('span','fh',c.seat?'كل مكتب مرة وحدة.':'الطول بيصير عدد الضغطات.'));return w}
+  if(z.t==='simul'){if(cur!=='-')set_('-');w.append(el('span','mu','ما إله حل (التوقيت بس).'));return w}
   if(z.t==='sync'){const ss=ent(P().seats).map(([s])=>s);let a=cur?Object.keys(cur).sort((x,y)=>x-y).map(i=>cur[i]):[];const sh=el('div','seqv');
     const paint=()=>{sh.replaceChildren(...a.map((s,i)=>el('span','pill',(i+1)+'. '+((P().seats[s]||{}).n||s))));if(!a.length)sh.append(el('span','mu','اضغط المكاتب بترتيب الضغط…'))};paint();
     const ops=el('div','chips');ss.forEach(s=>ops.append(btn((P().seats[s].e||'')+' '+(P().seats[s].n||s),()=>{if(a.includes(s))return;a.push(s);if(a.length===ss.length){const o={};a.forEach((x,i)=>o[String(i+1)]=x);set_(o)}else{delete v.s[k];dirty()}paint()},'chip')));
@@ -363,14 +395,23 @@ function checks(){const p=P(),vs=VS(),E=[],W=[];const er=t=>E.push(t),wr=t=>W.pu
     if(z.nd&&!Object.values(p.scenes).some(s=>Object.values(s.spots||{}).some(sp=>sp.hid&&sp.item===z.nd)))er(N+': العنصر المطلوب مش مخبّى بأي مشهد');
     const c=z.cfg||{};if(z.t==='order'&&Object.keys(c.it||{}).length<2)er(N+': بدو عنصرين على الأقل');if(z.t==='seq'&&Object.keys(c.op||{}).length<2)er(N+': بدو رمزين على الأقل');
     if(z.t==='wires'&&(c.np||0)<Object.keys(c.w||{}).length)er(N+': الأطراف أقل من الأسلاك');if(z.t==='vote'&&Object.keys(c.o||{}).length<2)er(N+': التصويت بدو خيارين');
-    Object.entries(vs).forEach(([vk,v])=>{const a=(v.s||{})[k],T=N+' بنسخة '+vk+': ';if(z.t==='vote')return;if(a==null||a===''){er(T+'ناقص الحل');return}
+    Object.entries(vs).forEach(([vk,v])=>{const a=(v.s||{})[k],T=N+' بنسخة '+vk+': ';if(z.t==='vote'||z.t==='simul')return;if(a==null||a===''){er(T+'ناقص الحل');return}
       if(z.t==='lock'&&String(a).length!==(c.len||4))er(T+'الحل لازم '+(c.len||4)+' خانات');
       if(z.t==='order'&&String(a).split(',').sort().join()!==Object.keys(c.it||{}).sort().join())er(T+'الترتيب لازم فيه كل العناصر');
       if(z.t==='seq'&&(String(a).split(',').length!==(c.len||4)||String(a).split(',').some(q=>!(c.op||{})[q])))er(T+'الرموز ناقصة أو محذوفة');
       if(z.t==='wires'&&String(a).split(',').length!==Object.keys(c.w||{}).length)er(T+'وصّل كل الأسلاك');
+      if(z.t==='grid'&&c.mode==='path'&&c.max&&String(a).split(',').length!==c.max)er(T+'المسار لازم '+c.max+' خلايا');
+      if(z.t==='grid'&&c.mode==='path'&&c.start&&String(a).split(',')[0]!==c.start)er(T+'المسار لازم يبلّش من '+c.start);
+      if(z.t==='multi'&&String(a).split(',').length!==(c.f||[]).length)er(T+'عبّي كل الخانات');
+      if(z.t==='pick'&&!(c.o||{})[a])er(T+'اختار الخيار الصح');
+      if(z.t==='turn'&&c.ord&&vals(c.ord).length!==String(a).split(',').length)er(T+'عدد الضغطات لازم قد عدد أدوار «دور مين»');
+      if(z.t==='turn'&&c.seat&&String(a).split(',').sort().join()!==Object.keys(p.seats).sort().join())er(T+'كل مكتب لازم يضغط مرة');
+      if(c.tones&&!((v.td||{})[k]||{}).hz?.length)er(T+'ناقصة الترددات');
+      if(c.mem&&Object.keys(p.seats).some(s=>!(((v.m||{})[s]||{})[k]||{}).e))er(T+'ناقص شو بيشوف كل مكتب بالذاكرة');
+      if(p.pen&&[1,2,3].some(L=>!String(((v.h||{})[k]||{})[L]||'').trim()))wr(T+'ناقص تلميح من الثلاثة');
       if(z.t==='sync'&&Object.values(a).sort().join()!==Object.keys(p.seats).sort().join())er(T+'لازم كل المكاتب بالترتيب');
       if(z.give&&z.give.i&&!String((v.f||{})[k]||'').trim())er(T+'ناقص قطعة الكود');
-      if(!String((v.h||{})[k]||'').trim())wr(T+'ما إله تلميح')});
+      if(!p.pen&&!String((v.h||{})[k]||'').trim())wr(T+'ما إله تلميح')});
     if(z.t!=='vote'){const seen={};Object.entries(vs).forEach(([vk,v])=>{const a=JSON.stringify((v.s||{})[k]);if(a&&seen[a])wr(N+': نسخة '+seen[a]+' ونسخة '+vk+' نفس الحل');else seen[a]=vk})}
     if(z.t==='order'&&Object.keys(c.it||{}).length>=2&&!derange(c.it,Object.values(vs).map(v=>(v.s||{})[k])))er(N+': ما قدرت ألاقي ترتيب بداية مختلف عن كل الحلول (زيد عناصر أو غيّر الحلول)')});
   const fins=Object.values(p.pz).filter(z=>z.give&&z.give.i).map(z=>z.give.i);if(new Set(fins).size!==fins.length)wr('في قطعتين كود بنفس الرقم');
@@ -381,6 +422,9 @@ function build(){const d=clone(D),p=d.pub;p.v=EDV;p.nv=Object.keys(d.sec.v).leng
   Object.entries(p.pz).forEach(([k,z])=>{const ch=Object.entries(p.pz).filter(([,x])=>x.par===k).sort((a,b)=>(a[1].o||0)-(b[1].o||0)).map(([q])=>q);
     if(ch.length){z.sub=ch;['rq','rq2','rq3'].forEach((r,i)=>{if(ch[i])z[r]=ch[i];else delete z[r]})}else delete z.sub;
     if(z.t==='order'){const st=derange(z.cfg.it,Object.values(d.sec.v).map(v=>(v.s||{})[k]));if(st)z.cfg.st=st}
+    if(z.t==='turn')Object.values(d.sec.v).forEach(v=>{const a=String((v.s||{})[k]||'').split(',').filter(Boolean);v.sq=v.sq||{};v.sq[k]=Object.fromEntries(a.map((x,i)=>[String(i),x]));z.cfg.n=a.length;if(z.cfg.show){v.td=v.td||{};v.td[k]=Object.assign({},v.td[k],{sq:a})}});
+    if(z.t==='simul')Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]='-'});
+    if(z.cfg&&z.cfg.mem)Object.values(d.sec.v).forEach(v=>{Object.keys(v.m||{}).forEach(s=>{const x=(v.m[s]||{})[k];if(x&&!x.e&&!x.t)delete v.m[s][k]})});
     if(z.give&&!z.give.i)delete z.give;Object.keys(z).forEach(q=>{if(z[q]===''||z[q]==null)delete z[q]})});
   const vk=Object.keys(p.pz).find(k=>p.pz[k].t==='vote');if(vk)p.vote=vk;else{delete p.vote;delete p.end.v;delete p.end.vi}
   Object.values(d.sec.v).forEach(v=>Object.keys(v.c).forEach(s=>{if(!p.seats[s]||!Object.keys(v.c[s]||{}).length)delete v.c[s]}));
