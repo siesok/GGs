@@ -163,7 +163,9 @@ const cname=u=>{const c=chOf(u);return c?c.n:pname(u)};
 function charPic(u,cls){const c=chOf(u);if(c&&c.img)return pic(c.img,cls||'seatav');const P=(R.players||{})[u]||{};const a=avEl(P.e,P.name);a.classList.add(cls||'seatav');return a}
 const needOk=n=>vals(n).every(p=>solved(p));
 const deadline=()=>{const d=DEF(),m=R.meta||{};if(!d||!m.x0)return 0;return m.x0+d.mins*60000-(R.xhu||0)*(d.hc||120)*1000};
-async function loadDef(rm){if(D[rm])return D[rm];const v=(await get(ref(db,'escpub/'+rm))).val();if(v)D[rm]=v;return v}
+// إذا الغرفة محتاجة نسخة أحدث من الصفحة (v بالبيانات أكبر من EV): زر تحديث بدل عرض غلط
+function stale(v){if(!v||!((v.v||0)>EV)||document.getElementById('stale'))return;const b=el('div','card c');b.id='stale';b.style.cssText='position:fixed;inset:auto 10px 10px 10px;z-index:99;border:2px solid #facc15';b.append(el('div',null,'🔄 في نسخة أحدث من اللعبة'),btn('حدّث الصفحة',()=>location.replace(location.pathname+'?v='+Date.now()+location.hash)));document.body.append(b)}
+async function loadDef(rm){if(D[rm])return D[rm];const v=(await get(ref(db,'escpub/'+rm))).val();if(v)D[rm]=v;stale(v);return v}
 
 function leave(){try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}
   try{voiceStop(true)}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});R.subs=[];clearInterval(R.tick);Object.keys(R).forEach(k=>{if(k!=='subs')delete R[k]});closeSheet()}
@@ -183,7 +185,7 @@ function route(){const h=location.hash;const m=/^#room-([a-z0-9]{6})$/.exec(h);i
 // ====== الرئيسية ======
 async function home(){
   show(el('h1',null,'🔓 يلا نهرب'),el('p','c mu','جاري تحميل الغرف…'));
-  let rooms={};try{rooms=(await get(ref(db,'escpub'))).val()||{}}catch(e){console.error(e)}
+  let rooms={};try{rooms=(await get(ref(db,'escpub'))).val()||{}}catch(e){console.error(e)}Object.values(rooms).forEach(stale);
   if(location.hash)return;
   const how=el('div','card');how.append(el('h2',null,'🧩 كيف بتنلعب؟'),el('div','mu','فريق من 2 لـ4 محبوسين بغرفة. كل واحد بيشوف أدلة مختلفة على جواله، فلازم تحكوا مع بعض (بالمايك أو الشات) لتحلّوا الألغاز وتطلعوا قبل ما يخلص الوقت.'));
   const list=el('div');
