@@ -457,9 +457,9 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   const exBtn=btn('📦 تصدير bank.json المحدّث',()=>{
     if(!QS.base)return exMsg.textContent='لسا ما تحمّل الملف الأساسي';
     const hide=S.bk.hide||{},cats={};
-    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qk(q[0],q[2])]).map(q=>{const E=effB(q);return [E.q,E.a,q[2]||null,E.qe||null,E.qe?E.ae:null,E.d]})});
-    Object.values(S.bk.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;if(x.s==='p')return;(cats[x.c]=cats[x.c]||[]).push([x.q,Object.values(x.a),x.i||null,x.qe||null,x.qe?Object.values(x.ae||[]):null,x.d==='m'||x.d==='h'?x.d:'e'])});
-    const blob=new Blob([JSON.stringify({v:(QS.base.v||1)+1,fmt:2,cats})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank.json';a.click();
+    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qk(q[0],q[2])]).map(q=>{const E=effB(q),e=EDITS()[qk(q[0],q[2])]||{};return [E.q,E.a,q[2]||null,E.qe||null,E.qe?E.ae:null,E.d,e.w?Object.values(e.w):(q[6]||null),e.we?Object.values(e.we):(q[7]||null),q[8]==null?null:q[8]]})});
+    Object.values(S.bk.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;if(x.s==='p')return;const L=(cats[x.c]=cats[x.c]||[]),nid=L.reduce((m,q)=>Math.max(m,q[8]||0),0)+1;L.push([x.q,Object.values(x.a),x.i||null,x.qe||null,x.qe?Object.values(x.ae||[]):null,x.d==='m'||x.d==='h'?x.d:'e',x.w?Object.values(x.w):null,x.we?Object.values(x.we):null,nid])});
+    const blob=new Blob([JSON.stringify({v:(QS.base.v||1)+1,fmt:2,cats,meta:QS.base.meta||{}})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank.json';a.click();
     exMsg.textContent='نزل الملف. ارفعه على GitHub بدل القديم، وبعدها فرّغ المضاف أدناه.';
   });
   const mxBtn=btn('📄 تصدير النسخة الرئيسية bank_master.json',()=>{
@@ -498,7 +498,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     rows.slice(0,40).forEach(r=>{
       const c=el('div','card');c.style.margin='8px 0';
       const hid=r.src==='b'&&hide[r.h];if(hid)c.style.opacity='.5';
-      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c+' · '+DL[r.d||'e']+(r.ed?' · ✏️ معدّل':'')+(r.x&&r.x.s==='p'?' · ⏳ قيد المراجعة':'')),el('b',null,(r.i?r.i+' ':'')+r.q),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
+      c.append(el('div','mu',(r.src==='x'?'➕ مضاف · ':'📘 أساسي · ')+r.c+' · '+DL[r.d||'e']+(r.ed?' · ✏️ معدّل':'')+(r.x&&r.x.s==='p'?' · ⏳ قيد المراجعة':'')),(()=>{const b=el('b',null,(r.i&&!/^Q:/.test(r.i)?r.i+' ':'')+r.q);if(r.i&&/^Q:/.test(r.i)){const im=document.createElement('img');im.src='qi/'+r.i.slice(2)+'.webp';im.style.cssText='width:40px;height:40px;vertical-align:middle;margin-inline-end:6px';b.prepend(im)}return b})(),el('div','mu','✅ '+r.a.join('، ')),...(r.qe?[el('div','mu ltr',r.qe+' → '+r.ae.join(', '))]:[]));
       const row=el('div','seg');
       const dsel=el('select');['e','m','h'].forEach(v=>{const o=el('option',null,DL[v]);o.value=v;dsel.append(o)});dsel.value=r.d||'e';dsel.style.width='auto';
       dsel.onchange=async()=>{try{if(r.src==='x')await set(ref(db,'bank/extra/'+r.id+'/d'),dsel.value);else await set(ref(db,'bank/edits/'+r.h+'/d'),dsel.value);L_('صعوبة سؤال → '+dsel.value+': '+String(r.q).slice(0,50))}catch(e){alert(e.code||e.message);dsel.value=r.d||'e'}};
