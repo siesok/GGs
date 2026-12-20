@@ -44,7 +44,8 @@ input{width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;back
 .scene .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.7))}
 .spot{position:absolute;transform:translate(50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:0;z-index:2}
 .spot .se{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.65rem;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.25),rgba(8,40,48,.85));border:2px solid rgba(94,234,212,.7);box-shadow:0 0 0 0 rgba(94,234,212,.6),0 6px 16px #000a;animation:spot 2.2s infinite}
-.spot .sl{font-size:.68rem;font-weight:800;background:#000a;border-radius:6px;padding:0 5px;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+.spot .sl{font-size:.64rem;font-weight:800;background:#000a;border-radius:6px;padding:0 5px;white-space:nowrap;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.spot .se{width:44px;height:44px;font-size:1.35rem}}
 @keyframes spot{0%{box-shadow:0 0 0 0 rgba(94,234,212,.55),0 6px 16px #000a}70%{box-shadow:0 0 0 14px rgba(94,234,212,0),0 6px 16px #000a}100%{box-shadow:0 0 0 0 rgba(94,234,212,0),0 6px 16px #000a}}
 .spot.lk .se{border-color:#64748b;filter:grayscale(.8) brightness(.7);animation:none}.spot.dn .se{border-color:#4ade80;animation:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.2),rgba(6,60,30,.9))}
 .spot.dn .se::after{content:'✓';position:absolute;top:-4px;left:-4px;background:#16a34a;border-radius:50%;width:18px;height:18px;font-size:.7rem;display:grid;place-items:center}
@@ -293,7 +294,7 @@ function sceneEl(sk){const d=DEF(),s=d.scenes[sk],box=el('div','scene');
   ent(s.spots).forEach(([k,sp])=>{if(sp.hid){return}
     let cls='spot',lab=sp.n||'';if(sp.pz){const pz=d.pz[sp.pz];if(solved(sp.pz))cls+=' dn';else if(!pzOpen(sp.pz))cls+=' lk'}
     if(sp.go){cls+=' door';if(sp.need&&!needOk(sp.need))cls+=' lk'}
-    const b=el('button',cls);b.type='button';b.style.right=sp.x+'%';b.style.top=sp.y+'%';b.append(el('span','se',sp.e||'❔'),el('span','sl',lab));
+    const b=el('button',cls);b.type='button';b.style.right=Math.min(88,Math.max(12,sp.x))+'%';b.style.top=Math.min(86,Math.max(10,sp.y))+'%';b.append(el('span','se',sp.e||'❔'),el('span','sl',lab));
     b.onclick=e=>{e.stopPropagation();SFX.tap();spotTap(sp)};box.append(b)});
   box.onclick=e=>{const r=box.getBoundingClientRect(),x=(r.right-e.clientX)/r.width*100,y=(e.clientY-r.top)/r.height*100;const rp=el('div','rip');rp.style.left=(e.clientX-r.left)+'px';rp.style.top=(e.clientY-r.top)+'px';box.append(rp);setTimeout(()=>rp.remove(),700);
     const hit=ent(s.spots).find(([,sp])=>sp.hid&&sp.item&&!(R.xi||{})[sp.item]&&Math.hypot(sp.x-x,(sp.y-y)*.75)<=(sp.r||8));
