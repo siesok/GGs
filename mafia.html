@@ -117,7 +117,7 @@ import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.
 import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
 // ====== لعبة ٢: المافيا ======
-const MAFV=10;
+const MAFV=11;
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0;
@@ -159,7 +159,7 @@ const NIGHT_MS=35000,VOTE_MS=35000,ROLES_MS=12000,ANN_MS=9000;
 // ====== الحالة ======
 const R={};
 const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
-function leave(){try{auStop();hmStop(true);hmListenStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});R.subs=[];clearInterval(R.tick);Object.keys(R).forEach(k=>{if(k!=='subs')delete R[k]});document.body.classList.remove('night')}
+function leave(){try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}try{auStop();hmStop(true);hmListenStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});R.subs=[];clearInterval(R.tick);Object.keys(R).forEach(k=>{if(k!=='subs')delete R[k]});document.body.classList.remove('night')}
 const isHost=()=>R.meta&&R.meta.host===UID;
 const isNar=()=>R.meta&&R.meta.nar==='human'&&R.meta.host===UID;
 const G=()=>R.game||{};
@@ -233,7 +233,24 @@ async function enter(id){
   sub('roles/'+UID,v=>{R.myRole=v||null;if(v==='m')watchMafia();draw()});
   sub('priv/'+UID,v=>{R.priv=v||{};draw()});
   R.chat=[];R.subs.push(onChildAdded(query(rr('chat'),limitToLast(40)),s=>{const v=s.val();if(v){R.chat.push(v);paintChat()}}));
-  R.tick=setInterval(()=>{try{hostTick()}catch(e){console.error(e)}tickUI()},400);
+  R.tick=setInterval(()=>{try{maSup()}catch(e){console.error(e)}try{hostTick()}catch(e){console.error(e)}tickUI()},400);
+}
+// 👑 نقل الإدارة: إذا المضيف فصل 5 ث بياخدها أول لاعب متصل (الأموات أول)، وصاحب الغرفة بيرجّعها لما يرجع
+function maSup(){const m=R.meta,P=R.players,g=R.game;if(!m||!P||!P[UID])return;
+  if(R.hSeen&&R.hSeen!==m.host){toast(m.host===UID?'👑 إنت صرت مدير الغرفة':'👑 الإدارة انتقلت لـ'+pname(m.host));R.vk=null}R.hSeen=m.host;
+  const me=m.host===UID;if(me!==R.wasH){R.wasH=me;R.rvSub=0;R.narSub=null;R.rl=0;if(me)R.allRoles=null;else if(HM.id)hmStop(true)}
+  if(!me){
+    if(m.owner===UID&&P[UID].on!==false&&Date.now()-(R.rcT||0)>3000){R.rcT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}
+    const h=P[m.host];
+    if(!h||h.on===false){R.gone=R.gone||Date.now();
+      if(Date.now()-R.gone>5000){const al=(g&&g.ph&&g.ph!=='end'&&g.al)||{},c=Object.entries(P).filter(x=>x[1].on!==false).sort((a,b)=>((al[a[0]]?1:0)-(al[b[0]]?1:0))||((a[1].j||0)-(b[1].j||0)))[0];
+        if(c&&c[0]===UID&&Date.now()-(R.claimT||0)>6000){R.claimT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}}}
+    else R.gone=0;return}
+  R.gone=0;if(R.fixing)return;const u={};
+  if(m.nar==='human'&&m.owner!==UID){u['meta/nar']='auto';u['meta/nar0']='human'}
+  else if(m.nar0==='human'&&m.owner===UID&&!(g&&g.al&&g.al[UID])){u['meta/nar']='human';u['meta/nar0']=null}
+  if(R.hm&&!HM.id){u['hm']=null;u['rtc/m'+R.hm]=null}
+  if(Object.keys(u).length){R.fixing=1;update(rr(),u).catch(e=>console.error(e)).finally(()=>{R.fixing=0})}
 }
 function watchMafia(){
   if(R.myRole!=='m')return;R.mates=R.mates||{};R.mchk=R.mchk||{};
