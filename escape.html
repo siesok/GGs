@@ -109,7 +109,7 @@ import {getDatabase,ref,set,get,update,push,onValue,onChildAdded,onDisconnect,se
 const EV=3;
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
-let UID=null,PROFILE=null,ISREG=false,OFF=0;
+let UID=null,PROFILE=null,ISREG=false,OFF=0,ADM=null;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
 const sNow=()=>Date.now()+OFF;
 const app=document.getElementById('app');
@@ -160,7 +160,7 @@ const mainPz=()=>ent(DEF().pz).filter(([,pz])=>!pz.par);
 // 🧑 الشخصيات: كل لاعب بيختار شخصية (صورة واسم) من chars بالغرفة
 const chOf=u=>{const d=DEF(),c=R.players&&R.players[u]&&R.players[u].ch;return (c&&d&&d.chars&&d.chars[c])||null};
 const cname=u=>{const c=chOf(u);return c?c.n:pname(u)};
-function charPic(u,cls){const c=chOf(u);if(c&&c.img)return pic(c.img,cls||'seatav');const P=(R.players||{})[u]||{};const a=avEl(P.e,P.name);a.classList.add(cls||'seatav');return a}
+function charPic(u,cls){const c=chOf(u);if(c&&c.img)return pic(c.img,cls||'seatav');const P=(R.players||{})[u]||{};const a=avEl(P.e,P.name);a.classList.add(...String(cls||'seatav').split(' ').filter(Boolean));return a}
 const needOk=n=>vals(n).every(p=>solved(p));
 const SECP=()=>'escsec/'+R.meta.rm+(R.meta.vr?'/v/'+R.meta.vr:'');
 const deadline=()=>{const d=DEF(),m=R.meta||{};if(!d||!m.x0)return 0;return m.x0+d.mins*60000+(m.xt||0)*60000-(R.xhu||0)*(d.hc||120)*1000};
@@ -187,12 +187,13 @@ function route(){const h=location.hash;const m=/^#room-([a-z0-9]{6})$/.exec(h);i
 async function home(){
   show(el('h1',null,'🔓 يلا نهرب'),el('p','c mu','جاري تحميل الغرف…'));
   let rooms={};try{rooms=(await get(ref(db,'escpub'))).val()||{}}catch(e){console.error(e)}Object.values(rooms).forEach(stale);
+  if(ADM===null){ADM=false;if(ISREG)try{ADM=(await get(ref(db,'admins/'+UID))).val()===true}catch(e){}}
   if(location.hash)return;
   const how=el('div','card');how.append(el('h2',null,'🧩 كيف بتنلعب؟'),el('div','mu','فريق من 2 لـ4 محبوسين بغرفة. كل واحد بيشوف أدلة مختلفة على جواله، فلازم تحكوا مع بعض (بالمايك أو الشات) لتحلّوا الألغاز وتطلعوا قبل ما يخلص الوقت.'));
   const list=el('div');
-  ent(rooms).filter(([k,v])=>v&&v.on!==false).forEach(([k,v])=>{D[k]=v;const c=el('div','card'),r=el('div','rcard'),i=el('div');
+  ent(rooms).filter(([k,v])=>v&&(v.on!==false||ADM)).forEach(([k,v])=>{D[k]=v;const c=el('div','card'),r=el('div','rcard'),i=el('div');
     r.append(el('div','re',v.e||'🔓'),i);i.append(el('h2',null,v.n||k));const tg=el('div','tags');
-    tg.append(el('span','tag','👥 '+v.minP+'–'+v.maxP),el('span','tag','⏱️ '+v.mins+' دقيقة'),el('span','tag','🧩 '+Object.keys(v.pz||{}).length+' ألغاز'),el('span','tag','⭐'.repeat(v.diff||1)),el('span','tag',v.price?('🪙 '+v.price):'🎁 مجانية'));
+    tg.append(el('span','tag','👥 '+v.minP+'–'+v.maxP),el('span','tag','⏱️ '+v.mins+' دقيقة'),el('span','tag','🧩 '+Object.keys(v.pz||{}).length+' ألغاز'),el('span','tag','⭐'.repeat(v.diff||1)),el('span','tag',v.price?('🪙 '+v.price):'🎁 مجانية'));if(v.on===false)tg.append(el('span','tag','🧪 تجربة (مخفية عن اللاعبين)'));
     i.append(tg);if(v.img)c.append(pic(v.img,'cover'));c.append(r,el('div','mu',v.d||''),btn('إنشاء غرفة ←',()=>createRoom(k)));list.append(c)});
   if(!list.children.length)list.append(el('div','card c mu','لسا ما في غرف. (الأدمن بيضيفها من لوحة التحكم)'));
   const ji=el('input');ji.placeholder='رمز الغرفة (6 خانات)';ji.maxLength=6;ji.dir='ltr';ji.setAttribute('autocapitalize','off');
@@ -200,7 +201,7 @@ async function home(){
   show(el('h1',null,'🔓 يلا نهرب'),how,list,j,btn('↩ رجوع للألعاب',()=>{location.href='index.html'},'btn ghost'));
 }
 async function createRoom(rm){
-  const d=D[rm];if(d&&d.price){toast('هالغرفة مدفوعة، قريباً');return}
+  const d=D[rm];if(d&&d.price&&!ADM){toast('هالغرفة مدفوعة، قريباً');return}
   const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');
   try{await set(ref(db,'rooms/'+id),{meta:{game:'escape',ev:EV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),rm,name:String(PROFILE.name||'').slice(0,14)},players:{[UID]:me()}});location.hash='room-'+id}
   catch(e){console.error(e);toast('تعذّر إنشاء الغرفة ['+((e&&e.code)||'خطأ')+']')}

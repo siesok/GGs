@@ -775,13 +775,13 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
         const onB=mini(r.on===false?'▶️ إظهار':'⏸️ إخفاء',async()=>{try{await set(ref(db,'escpub/'+id+'/on'),r.on===false);L_('غرفة هروب '+id+': '+(r.on===false?'ظاهرة':'مخفية'));esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
         const pr=el('input');pr.type='number';pr.min=0;pr.max=2000;pr.value=r.price||0;pr.style.width='90px';
         const prB=mini('حفظ السعر',async()=>{const n=Math.max(0,Math.min(2000,Math.round(+pr.value||0)));try{await set(ref(db,'escpub/'+id+'/price'),n);L_('سعر غرفة هروب '+id+': '+n);esSay('تم ✓',true)}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
-        const del=mini('🗑️ حذف',async()=>{if(!confirm('حذف الغرفة «'+(r.n||id)+'» نهائياً؟'))return;try{await remove(ref(db,'escpub/'+id));await remove(ref(db,'escsec/'+id));L_('حذف غرفة هروب: '+id);esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
+        const edB=mini('✏️ تعديل بالمحرّر',()=>{location.href='escedit.html#edit-'+id});const del=mini('🗑️ حذف',async()=>{if(!confirm('حذف الغرفة «'+(r.n||id)+'» نهائياً؟'))return;try{await remove(ref(db,'escpub/'+id));await remove(ref(db,'escsec/'+id));L_('حذف غرفة هروب: '+id);esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
         const row=el('div','row');row.append(el('span','mu','السعر (0 = مجانية):'),pr,prB);
         c.append(el('h3',null,(r.e||'🚪')+' '+(r.n||id)+(r.on===false?' · مخفية':'')),el('div','mu','المعرّف: '+id+' · '+(r.minP||2)+'–'+(r.maxP||4)+' لاعبين · '+(r.mins||40)+' دقيقة · '+Object.keys(r.pz||{}).length+' ألغاز'),row,el('div','row'));
-        c.lastChild.append(onB,del);return c}))}
+        c.lastChild.append(onB,edB,del);return c}))}
     catch(e){esList.replaceChildren(el('div','mu','تعذّر التحميل: '+(e.code||e.message)))}
   };
-  {const c=el('div','card');c.append(el('h2',null,'🚪 غرف «يلا نهرب»'),el('p','mu','استورد ملف الغرفة اللي بعثلك إياه Claude. الحلول والأدلة الخاصة بتنحفظ بمكان ما بيقرأه غير الأدمن، واللعبة بتتأكد من الإجابات بقواعد Firebase. لا تحط ملف الغرفة بالمستودع لأنه فيه الحلول.'),esF,esTa,btn('استيراد من النص',()=>esImport(esTa.value)),esMsg);
+  {const c=el('div','card');c.append(el('h2',null,'🚪 غرف «يلا نهرب»'),btn('🛠️ محرّر الغرف (اعمل غرفة جديدة أو عدّل)',()=>{location.href='escedit.html'}),el('p','mu','استورد ملف الغرفة اللي بعثلك إياه Claude. الحلول والأدلة الخاصة بتنحفظ بمكان ما بيقرأه غير الأدمن، واللعبة بتتأكد من الإجابات بقواعد Firebase. لا تحط ملف الغرفة بالمستودع لأنه فيه الحلول.'),esF,esTa,btn('استيراد من النص',()=>esImport(esTa.value)),esMsg);
    const l=el('div','card');l.append(el('h2',null,'الغرف الموجودة'),esList);esv.append(c,l)}
   const draw=()=>{
     nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;S.dr=null;draw()};return b}));
