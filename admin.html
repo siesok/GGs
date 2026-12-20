@@ -457,9 +457,9 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   const exBtn=btn('📦 تصدير bank.json المحدّث',()=>{
     if(!QS.base)return exMsg.textContent='لسا ما تحمّل الملف الأساسي';
     const hide=S.bk.hide||{},cats={};
-    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qk(q[0],q[2])]).map(q=>{const E=effB(q);return [E.q,E.a,q[2]||null,E.qe||null,E.qe?E.ae:null,E.d]})});
-    Object.values(S.bk.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;if(x.s==='p')return;(cats[x.c]=cats[x.c]||[]).push([x.q,Object.values(x.a),x.i||null,x.qe||null,x.qe?Object.values(x.ae||[]):null,x.d==='m'||x.d==='h'?x.d:'e'])});
-    const blob=new Blob([JSON.stringify({v:(QS.base.v||1)+1,fmt:2,cats})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank.json';a.click();
+    Object.entries(QS.base.cats).forEach(([k,v])=>{cats[k]=v.filter(q=>!hide[qk(q[0],q[2])]).map(q=>{const E=effB(q),e=EDITS()[qk(q[0],q[2])]||{};return [E.q,E.a,q[2]||null,E.qe||null,E.qe?E.ae:null,E.d,e.w?Object.values(e.w):(q[6]||null),e.we?Object.values(e.we):(q[7]||null),q[8]==null?null:q[8]]})});
+    Object.values(S.bk.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a)return;if(x.s==='p')return;const L=(cats[x.c]=cats[x.c]||[]),nid=L.reduce((m,q)=>Math.max(m,q[8]||0),0)+1;L.push([x.q,Object.values(x.a),x.i||null,x.qe||null,x.qe?Object.values(x.ae||[]):null,x.d==='m'||x.d==='h'?x.d:'e',x.w?Object.values(x.w):null,x.we?Object.values(x.we):null,nid])});
+    const blob=new Blob([JSON.stringify({v:(QS.base.v||1)+1,fmt:2,cats,meta:QS.base.meta||{}})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bank.json';a.click();
     exMsg.textContent='نزل الملف. ارفعه على GitHub بدل القديم، وبعدها فرّغ المضاف أدناه.';
   });
   const mxBtn=btn('📄 تصدير النسخة الرئيسية bank_master.json',()=>{

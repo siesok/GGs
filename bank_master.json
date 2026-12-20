@@ -116627,5 +116627,4498 @@
     "scalpel"
    ]
   }
+ },
+ {
+  "id": "CAP-0101",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بنين؟",
+   "en": "What is the capital of Benin?"
+  },
+  "answers": {
+   "ar": [
+    "بورتو نوفو",
+    "بورتونوفو"
+   ],
+   "en": [
+    "Porto-Novo",
+    "Porto Novo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لومي",
+    "نيامي",
+    "واغادوغو"
+   ],
+   "en": [
+    "Lome",
+    "Niamey",
+    "Ouagadougou"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0102",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بوتسوانا؟",
+   "en": "What is the capital of Botswana?"
+  },
+  "answers": {
+   "ar": [
+    "غابورون",
+    "جابورون"
+   ],
+   "en": [
+    "Gaborone"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ويندهوك",
+    "هراري",
+    "لوساكا"
+   ],
+   "en": [
+    "Windhoek",
+    "Harare",
+    "Lusaka"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0103",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بوركينا فاسو؟",
+   "en": "What is the capital of Burkina Faso?"
+  },
+  "answers": {
+   "ar": [
+    "واغادوغو",
+    "واجادوجو"
+   ],
+   "en": [
+    "Ouagadougou"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باماكو",
+    "نيامي",
+    "ياموسوكرو"
+   ],
+   "en": [
+    "Bamako",
+    "Niamey",
+    "Yamoussoukro"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0104",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بوروندي؟",
+   "en": "What is the capital of Burundi?"
+  },
+  "answers": {
+   "ar": [
+    "جيتيغا",
+    "غيتيغا"
+   ],
+   "en": [
+    "Gitega"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كيغالي",
+    "دودوما",
+    "ليلونغوي"
+   ],
+   "en": [
+    "Kigali",
+    "Dodoma",
+    "Lilongwe"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0105",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة الرأس الأخضر؟",
+   "en": "What is the capital of Cape Verde?"
+  },
+  "answers": {
+   "ar": [
+    "برايا"
+   ],
+   "en": [
+    "Praia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داكار",
+    "بانجول",
+    "بيساو"
+   ],
+   "en": [
+    "Dakar",
+    "Banjul",
+    "Bissau"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0106",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة أفريقيا الوسطى؟",
+   "en": "What is the capital of Central African Republic?"
+  },
+  "answers": {
+   "ar": [
+    "بانغي",
+    "بانجي"
+   ],
+   "en": [
+    "Bangui"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ياوندي",
+    "نجامينا",
+    "برازافيل"
+   ],
+   "en": [
+    "Yaounde",
+    "N'Djamena",
+    "Brazzaville"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0107",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة تشاد؟",
+   "en": "What is the capital of Chad?"
+  },
+  "answers": {
+   "ar": [
+    "نجامينا",
+    "انجامينا"
+   ],
+   "en": [
+    "N'Djamena",
+    "Ndjamena"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيامي",
+    "بانغي",
+    "ياوندي"
+   ],
+   "en": [
+    "Niamey",
+    "Bangui",
+    "Yaounde"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0108",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة جزر القمر؟",
+   "en": "What is the capital of Comoros?"
+  },
+  "answers": {
+   "ar": [
+    "موروني"
+   ],
+   "en": [
+    "Moroni"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنتاناناريفو",
+    "فيكتوريا",
+    "بورت لويس"
+   ],
+   "en": [
+    "Antananarivo",
+    "Victoria",
+    "Port Louis"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0109",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة الكونغو؟",
+   "en": "What is the capital of Republic of the Congo?"
+  },
+  "answers": {
+   "ar": [
+    "برازافيل"
+   ],
+   "en": [
+    "Brazzaville"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كينشاسا",
+    "ليبرفيل",
+    "ياوندي"
+   ],
+   "en": [
+    "Kinshasa",
+    "Libreville",
+    "Yaounde"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0110",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة ساحل العاج؟",
+   "en": "What is the capital of Ivory Coast?"
+  },
+  "answers": {
+   "ar": [
+    "ياموسوكرو"
+   ],
+   "en": [
+    "Yamoussoukro"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبيدجان",
+    "أكرا",
+    "مونروفيا"
+   ],
+   "en": [
+    "Abidjan",
+    "Accra",
+    "Monrovia"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0111",
+  "category": "عواصم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما عاصمة جيبوتي؟",
+   "en": "What is the capital of Djibouti?"
+  },
+  "answers": {
+   "ar": [
+    "جيبوتي"
+   ],
+   "en": [
+    "Djibouti"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسمرة",
+    "مقديشو",
+    "أديس أبابا"
+   ],
+   "en": [
+    "Asmara",
+    "Mogadishu",
+    "Addis Ababa"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0112",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة غينيا الاستوائية؟",
+   "en": "What is the capital of Equatorial Guinea?"
+  },
+  "answers": {
+   "ar": [
+    "مالابو"
+   ],
+   "en": [
+    "Malabo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليبرفيل",
+    "ياوندي",
+    "ساو تومي"
+   ],
+   "en": [
+    "Libreville",
+    "Yaounde",
+    "Sao Tome"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0113",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة إريتريا؟",
+   "en": "What is the capital of Eritrea?"
+  },
+  "answers": {
+   "ar": [
+    "أسمرة",
+    "اسمرة"
+   ],
+   "en": [
+    "Asmara"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيبوتي",
+    "أديس أبابا",
+    "الخرطوم"
+   ],
+   "en": [
+    "Djibouti",
+    "Addis Ababa",
+    "Khartoum"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0114",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة إسواتيني؟",
+   "en": "What is the capital of Eswatini?"
+  },
+  "answers": {
+   "ar": [
+    "مباباني"
+   ],
+   "en": [
+    "Mbabane"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماسيرو",
+    "غابورون",
+    "هراري"
+   ],
+   "en": [
+    "Maseru",
+    "Gaborone",
+    "Harare"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0115",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة الغابون؟",
+   "en": "What is the capital of Gabon?"
+  },
+  "answers": {
+   "ar": [
+    "ليبرفيل"
+   ],
+   "en": [
+    "Libreville"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مالابو",
+    "برازافيل",
+    "ياوندي"
+   ],
+   "en": [
+    "Malabo",
+    "Brazzaville",
+    "Yaounde"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0116",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة غامبيا؟",
+   "en": "What is the capital of Gambia?"
+  },
+  "answers": {
+   "ar": [
+    "بانجول"
+   ],
+   "en": [
+    "Banjul"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داكار",
+    "بيساو",
+    "كوناكري"
+   ],
+   "en": [
+    "Dakar",
+    "Bissau",
+    "Conakry"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0117",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة غينيا؟",
+   "en": "What is the capital of Guinea?"
+  },
+  "answers": {
+   "ar": [
+    "كوناكري"
+   ],
+   "en": [
+    "Conakry"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيساو",
+    "فريتاون",
+    "مونروفيا"
+   ],
+   "en": [
+    "Bissau",
+    "Freetown",
+    "Monrovia"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0118",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة غينيا بيساو؟",
+   "en": "What is the capital of Guinea-Bissau?"
+  },
+  "answers": {
+   "ar": [
+    "بيساو"
+   ],
+   "en": [
+    "Bissau"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوناكري",
+    "بانجول",
+    "داكار"
+   ],
+   "en": [
+    "Conakry",
+    "Banjul",
+    "Dakar"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0119",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ليسوتو؟",
+   "en": "What is the capital of Lesotho?"
+  },
+  "answers": {
+   "ar": [
+    "ماسيرو"
+   ],
+   "en": [
+    "Maseru"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مباباني",
+    "غابورون",
+    "هراري"
+   ],
+   "en": [
+    "Mbabane",
+    "Gaborone",
+    "Harare"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0120",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ليبيريا؟",
+   "en": "What is the capital of Liberia?"
+  },
+  "answers": {
+   "ar": [
+    "مونروفيا"
+   ],
+   "en": [
+    "Monrovia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فريتاون",
+    "كوناكري",
+    "ياموسوكرو"
+   ],
+   "en": [
+    "Freetown",
+    "Conakry",
+    "Yamoussoukro"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0121",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة مدغشقر؟",
+   "en": "What is the capital of Madagascar?"
+  },
+  "answers": {
+   "ar": [
+    "أنتاناناريفو",
+    "انتاناناريفو"
+   ],
+   "en": [
+    "Antananarivo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موروني",
+    "بورت لويس",
+    "مابوتو"
+   ],
+   "en": [
+    "Moroni",
+    "Port Louis",
+    "Maputo"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0122",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة مالاوي؟",
+   "en": "What is the capital of Malawi?"
+  },
+  "answers": {
+   "ar": [
+    "ليلونغوي",
+    "ليلونجوي"
+   ],
+   "en": [
+    "Lilongwe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لوساكا",
+    "مابوتو",
+    "دودوما"
+   ],
+   "en": [
+    "Lusaka",
+    "Maputo",
+    "Dodoma"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0123",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة موريشيوس؟",
+   "en": "What is the capital of Mauritius?"
+  },
+  "answers": {
+   "ar": [
+    "بورت لويس"
+   ],
+   "en": [
+    "Port Louis"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيكتوريا",
+    "أنتاناناريفو",
+    "موروني"
+   ],
+   "en": [
+    "Victoria",
+    "Antananarivo",
+    "Moroni"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0124",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ناميبيا؟",
+   "en": "What is the capital of Namibia?"
+  },
+  "answers": {
+   "ar": [
+    "ويندهوك"
+   ],
+   "en": [
+    "Windhoek"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غابورون",
+    "لواندا",
+    "لوساكا"
+   ],
+   "en": [
+    "Gaborone",
+    "Luanda",
+    "Lusaka"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0125",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة النيجر؟",
+   "en": "What is the capital of Niger?"
+  },
+  "answers": {
+   "ar": [
+    "نيامي"
+   ],
+   "en": [
+    "Niamey"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باماكو",
+    "نجامينا",
+    "واغادوغو"
+   ],
+   "en": [
+    "Bamako",
+    "N'Djamena",
+    "Ouagadougou"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0126",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ساو تومي وبرينسيب؟",
+   "en": "What is the capital of Sao Tome and Principe?"
+  },
+  "answers": {
+   "ar": [
+    "ساو تومي"
+   ],
+   "en": [
+    "Sao Tome",
+    "São Tomé"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مالابو",
+    "ليبرفيل",
+    "برايا"
+   ],
+   "en": [
+    "Malabo",
+    "Libreville",
+    "Praia"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0127",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سيشل؟",
+   "en": "What is the capital of Seychelles?"
+  },
+  "answers": {
+   "ar": [
+    "فيكتوريا"
+   ],
+   "en": [
+    "Victoria"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورت لويس",
+    "ماليه",
+    "موروني"
+   ],
+   "en": [
+    "Port Louis",
+    "Male",
+    "Moroni"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0128",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سيراليون؟",
+   "en": "What is the capital of Sierra Leone?"
+  },
+  "answers": {
+   "ar": [
+    "فريتاون"
+   ],
+   "en": [
+    "Freetown"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مونروفيا",
+    "كوناكري",
+    "بانجول"
+   ],
+   "en": [
+    "Monrovia",
+    "Conakry",
+    "Banjul"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0129",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة جنوب أفريقيا؟",
+   "en": "What is the capital of South Africa?"
+  },
+  "answers": {
+   "ar": [
+    "بريتوريا",
+    "كيب تاون",
+    "بلومفونتين"
+   ],
+   "en": [
+    "Pretoria",
+    "Cape Town",
+    "Bloemfontein"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوهانسبرغ",
+    "ديربان",
+    "هراري"
+   ],
+   "en": [
+    "Johannesburg",
+    "Durban",
+    "Harare"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0130",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة جنوب السودان؟",
+   "en": "What is the capital of South Sudan?"
+  },
+  "answers": {
+   "ar": [
+    "جوبا"
+   ],
+   "en": [
+    "Juba"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخرطوم",
+    "كمبالا",
+    "نيروبي"
+   ],
+   "en": [
+    "Khartoum",
+    "Kampala",
+    "Nairobi"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0131",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة تنزانيا؟",
+   "en": "What is the capital of Tanzania?"
+  },
+  "answers": {
+   "ar": [
+    "دودوما"
+   ],
+   "en": [
+    "Dodoma"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دار السلام",
+    "نيروبي",
+    "كمبالا"
+   ],
+   "en": [
+    "Dar es Salaam",
+    "Nairobi",
+    "Kampala"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0132",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة توغو؟",
+   "en": "What is the capital of Togo?"
+  },
+  "answers": {
+   "ar": [
+    "لومي"
+   ],
+   "en": [
+    "Lome",
+    "Lomé"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورتو نوفو",
+    "أكرا",
+    "واغادوغو"
+   ],
+   "en": [
+    "Porto-Novo",
+    "Accra",
+    "Ouagadougou"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0133",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة زامبيا؟",
+   "en": "What is the capital of Zambia?"
+  },
+  "answers": {
+   "ar": [
+    "لوساكا"
+   ],
+   "en": [
+    "Lusaka"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هراري",
+    "ليلونغوي",
+    "غابورون"
+   ],
+   "en": [
+    "Harare",
+    "Lilongwe",
+    "Gaborone"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0134",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بوتان؟",
+   "en": "What is the capital of Bhutan?"
+  },
+  "answers": {
+   "ar": [
+    "تيمفو",
+    "ثيمفو"
+   ],
+   "en": [
+    "Thimphu"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كاتماندو",
+    "دكا",
+    "أولان باتور"
+   ],
+   "en": [
+    "Kathmandu",
+    "Dhaka",
+    "Ulaanbaatar"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0135",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بروناي؟",
+   "en": "What is the capital of Brunei?"
+  },
+  "answers": {
+   "ar": [
+    "بندر سري بكاوان"
+   ],
+   "en": [
+    "Bandar Seri Begawan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوالالمبور",
+    "مانيلا",
+    "جاكرتا"
+   ],
+   "en": [
+    "Kuala Lumpur",
+    "Manila",
+    "Jakarta"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0136",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة قبرص؟",
+   "en": "What is the capital of Cyprus?"
+  },
+  "answers": {
+   "ar": [
+    "نيقوسيا"
+   ],
+   "en": [
+    "Nicosia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليماسول",
+    "لارنكا",
+    "أثينا"
+   ],
+   "en": [
+    "Limassol",
+    "Larnaca",
+    "Athens"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0137",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة قيرغيزستان؟",
+   "en": "What is the capital of Kyrgyzstan?"
+  },
+  "answers": {
+   "ar": [
+    "بشكيك"
+   ],
+   "en": [
+    "Bishkek"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أستانا",
+    "دوشنبه",
+    "طشقند"
+   ],
+   "en": [
+    "Astana",
+    "Dushanbe",
+    "Tashkent"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0138",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة لاوس؟",
+   "en": "What is the capital of Laos?"
+  },
+  "answers": {
+   "ar": [
+    "فيينتيان"
+   ],
+   "en": [
+    "Vientiane"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بنوم بنه",
+    "بانكوك",
+    "هانوي"
+   ],
+   "en": [
+    "Phnom Penh",
+    "Bangkok",
+    "Hanoi"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0139",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة جزر المالديف؟",
+   "en": "What is the capital of Maldives?"
+  },
+  "answers": {
+   "ar": [
+    "ماليه",
+    "مالي"
+   ],
+   "en": [
+    "Male",
+    "Malé"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولومبو",
+    "فيكتوريا",
+    "بورت لويس"
+   ],
+   "en": [
+    "Colombo",
+    "Victoria",
+    "Port Louis"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0140",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة ميانمار؟",
+   "en": "What is the capital of Myanmar?"
+  },
+  "answers": {
+   "ar": [
+    "نايبيداو",
+    "نايبيتاو"
+   ],
+   "en": [
+    "Naypyidaw"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يانغون",
+    "بانكوك",
+    "دكا"
+   ],
+   "en": [
+    "Yangon",
+    "Bangkok",
+    "Dhaka"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0141",
+  "category": "عواصم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما عاصمة سنغافورة؟",
+   "en": "What is the capital of Singapore?"
+  },
+  "answers": {
+   "ar": [
+    "سنغافورة"
+   ],
+   "en": [
+    "Singapore"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوالالمبور",
+    "جاكرتا",
+    "بانكوك"
+   ],
+   "en": [
+    "Kuala Lumpur",
+    "Jakarta",
+    "Bangkok"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0142",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سريلانكا؟",
+   "en": "What is the capital of Sri Lanka?"
+  },
+  "answers": {
+   "ar": [
+    "سري جاياواردنابورا كوتي",
+    "كوتي",
+    "كولومبو"
+   ],
+   "en": [
+    "Sri Jayawardenepura Kotte",
+    "Kotte",
+    "Colombo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماليه",
+    "نيودلهي",
+    "دكا"
+   ],
+   "en": [
+    "Male",
+    "New Delhi",
+    "Dhaka"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0143",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة طاجيكستان؟",
+   "en": "What is the capital of Tajikistan?"
+  },
+  "answers": {
+   "ar": [
+    "دوشنبه"
+   ],
+   "en": [
+    "Dushanbe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بشكيك",
+    "طشقند",
+    "عشق آباد"
+   ],
+   "en": [
+    "Bishkek",
+    "Tashkent",
+    "Ashgabat"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0144",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة تيمور الشرقية؟",
+   "en": "What is the capital of East Timor?"
+  },
+  "answers": {
+   "ar": [
+    "ديلي"
+   ],
+   "en": [
+    "Dili"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جاكرتا",
+    "بورت مورسبي",
+    "مانيلا"
+   ],
+   "en": [
+    "Jakarta",
+    "Port Moresby",
+    "Manila"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0145",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة تركمانستان؟",
+   "en": "What is the capital of Turkmenistan?"
+  },
+  "answers": {
+   "ar": [
+    "عشق آباد",
+    "عشق اباد"
+   ],
+   "en": [
+    "Ashgabat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "طشقند",
+    "دوشنبه",
+    "بشكيك"
+   ],
+   "en": [
+    "Tashkent",
+    "Dushanbe",
+    "Bishkek"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0146",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة أندورا؟",
+   "en": "What is the capital of Andorra?"
+  },
+  "answers": {
+   "ar": [
+    "أندورا لا فيلا",
+    "اندورا لا فيلا"
+   ],
+   "en": [
+    "Andorra la Vella"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موناكو",
+    "سان مارينو",
+    "فادوتس"
+   ],
+   "en": [
+    "Monaco",
+    "San Marino",
+    "Vaduz"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0147",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة إستونيا؟",
+   "en": "What is the capital of Estonia?"
+  },
+  "answers": {
+   "ar": [
+    "تالين"
+   ],
+   "en": [
+    "Tallinn"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريغا",
+    "فيلنيوس",
+    "هلسنكي"
+   ],
+   "en": [
+    "Riga",
+    "Vilnius",
+    "Helsinki"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0148",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة لاتفيا؟",
+   "en": "What is the capital of Latvia?"
+  },
+  "answers": {
+   "ar": [
+    "ريغا",
+    "ريجا"
+   ],
+   "en": [
+    "Riga"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تالين",
+    "فيلنيوس",
+    "مينسك"
+   ],
+   "en": [
+    "Tallinn",
+    "Vilnius",
+    "Minsk"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0149",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ليختنشتاين؟",
+   "en": "What is the capital of Liechtenstein?"
+  },
+  "answers": {
+   "ar": [
+    "فادوتس"
+   ],
+   "en": [
+    "Vaduz"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برن",
+    "فيينا",
+    "لوكسمبورغ"
+   ],
+   "en": [
+    "Bern",
+    "Vienna",
+    "Luxembourg"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0150",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة ليتوانيا؟",
+   "en": "What is the capital of Lithuania?"
+  },
+  "answers": {
+   "ar": [
+    "فيلنيوس"
+   ],
+   "en": [
+    "Vilnius"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريغا",
+    "تالين",
+    "مينسك"
+   ],
+   "en": [
+    "Riga",
+    "Tallinn",
+    "Minsk"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0151",
+  "category": "عواصم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما عاصمة لوكسمبورغ؟",
+   "en": "What is the capital of Luxembourg?"
+  },
+  "answers": {
+   "ar": [
+    "لوكسمبورغ"
+   ],
+   "en": [
+    "Luxembourg"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بروكسل",
+    "فادوتس",
+    "موناكو"
+   ],
+   "en": [
+    "Brussels",
+    "Vaduz",
+    "Monaco"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0152",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة مالطا؟",
+   "en": "What is the capital of Malta?"
+  },
+  "answers": {
+   "ar": [
+    "فاليتا"
+   ],
+   "en": [
+    "Valletta"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيقوسيا",
+    "سان مارينو",
+    "موناكو"
+   ],
+   "en": [
+    "Nicosia",
+    "San Marino",
+    "Monaco"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0153",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة مولدوفا؟",
+   "en": "What is the capital of Moldova?"
+  },
+  "answers": {
+   "ar": [
+    "كيشيناو"
+   ],
+   "en": [
+    "Chisinau",
+    "Chișinău"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوخارست",
+    "كييف",
+    "مينسك"
+   ],
+   "en": [
+    "Bucharest",
+    "Kyiv",
+    "Minsk"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0154",
+  "category": "عواصم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما عاصمة موناكو؟",
+   "en": "What is the capital of Monaco?"
+  },
+  "answers": {
+   "ar": [
+    "موناكو"
+   ],
+   "en": [
+    "Monaco"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مونت كارلو",
+    "نيس",
+    "سان مارينو"
+   ],
+   "en": [
+    "Monte Carlo",
+    "Nice",
+    "San Marino"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0155",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة الجبل الأسود؟",
+   "en": "What is the capital of Montenegro?"
+  },
+  "answers": {
+   "ar": [
+    "بودغوريتسا"
+   ],
+   "en": [
+    "Podgorica"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلغراد",
+    "سراييفو",
+    "تيرانا"
+   ],
+   "en": [
+    "Belgrade",
+    "Sarajevo",
+    "Tirana"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0156",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة مقدونيا الشمالية؟",
+   "en": "What is the capital of North Macedonia?"
+  },
+  "answers": {
+   "ar": [
+    "سكوبيه",
+    "سكوبيا"
+   ],
+   "en": [
+    "Skopje"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيرانا",
+    "صوفيا",
+    "بلغراد"
+   ],
+   "en": [
+    "Tirana",
+    "Sofia",
+    "Belgrade"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0157",
+  "category": "عواصم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما عاصمة سان مارينو؟",
+   "en": "What is the capital of San Marino?"
+  },
+  "answers": {
+   "ar": [
+    "سان مارينو"
+   ],
+   "en": [
+    "San Marino"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدينة الفاتيكان",
+    "موناكو",
+    "فادوتس"
+   ],
+   "en": [
+    "Vatican City",
+    "Monaco",
+    "Vaduz"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0158",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة سلوفينيا؟",
+   "en": "What is the capital of Slovenia?"
+  },
+  "answers": {
+   "ar": [
+    "ليوبليانا"
+   ],
+   "en": [
+    "Ljubljana"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زغرب",
+    "براتيسلافا",
+    "فيينا"
+   ],
+   "en": [
+    "Zagreb",
+    "Bratislava",
+    "Vienna"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0159",
+  "category": "عواصم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما عاصمة الفاتيكان؟",
+   "en": "What is the capital of Vatican City?"
+  },
+  "answers": {
+   "ar": [
+    "مدينة الفاتيكان",
+    "الفاتيكان"
+   ],
+   "en": [
+    "Vatican City"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روما",
+    "سان مارينو",
+    "موناكو"
+   ],
+   "en": [
+    "Rome",
+    "San Marino",
+    "Monaco"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0160",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة أنتيغوا وباربودا؟",
+   "en": "What is the capital of Antigua and Barbuda?"
+  },
+  "answers": {
+   "ar": [
+    "سانت جونز"
+   ],
+   "en": [
+    "St. John's",
+    "Saint John's"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بريدجتاون",
+    "باستير",
+    "روزو"
+   ],
+   "en": [
+    "Bridgetown",
+    "Basseterre",
+    "Roseau"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0161",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة جزر البهاما؟",
+   "en": "What is the capital of Bahamas?"
+  },
+  "answers": {
+   "ar": [
+    "ناساو"
+   ],
+   "en": [
+    "Nassau"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كينغستون",
+    "هافانا",
+    "بريدجتاون"
+   ],
+   "en": [
+    "Kingston",
+    "Havana",
+    "Bridgetown"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0162",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة باربادوس؟",
+   "en": "What is the capital of Barbados?"
+  },
+  "answers": {
+   "ar": [
+    "بريدجتاون"
+   ],
+   "en": [
+    "Bridgetown"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورت أوف سبين",
+    "كاستريس",
+    "سانت جورجز"
+   ],
+   "en": [
+    "Port of Spain",
+    "Castries",
+    "St. George's"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0163",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بليز؟",
+   "en": "What is the capital of Belize?"
+  },
+  "answers": {
+   "ar": [
+    "بلموبان"
+   ],
+   "en": [
+    "Belmopan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدينة بليز",
+    "مدينة غواتيمالا",
+    "تيغوسيغالبا"
+   ],
+   "en": [
+    "Belize City",
+    "Guatemala City",
+    "Tegucigalpa"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0164",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة كوستاريكا؟",
+   "en": "What is the capital of Costa Rica?"
+  },
+  "answers": {
+   "ar": [
+    "سان خوسيه"
+   ],
+   "en": [
+    "San Jose",
+    "San José"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدينة بنما",
+    "ماناغوا",
+    "سان سلفادور"
+   ],
+   "en": [
+    "Panama City",
+    "Managua",
+    "San Salvador"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0165",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة دومينيكا؟",
+   "en": "What is the capital of Dominica?"
+  },
+  "answers": {
+   "ar": [
+    "روزو"
+   ],
+   "en": [
+    "Roseau"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كاستريس",
+    "سانت جورجز",
+    "سانت جونز"
+   ],
+   "en": [
+    "Castries",
+    "St. George's",
+    "St. John's"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0166",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة الدومينيكان؟",
+   "en": "What is the capital of Dominican Republic?"
+  },
+  "answers": {
+   "ar": [
+    "سانتو دومينغو",
+    "سانتو دومينجو"
+   ],
+   "en": [
+    "Santo Domingo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورت أو برنس",
+    "هافانا",
+    "كينغستون"
+   ],
+   "en": [
+    "Port-au-Prince",
+    "Havana",
+    "Kingston"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0167",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة السلفادور؟",
+   "en": "What is the capital of El Salvador?"
+  },
+  "answers": {
+   "ar": [
+    "سان سلفادور"
+   ],
+   "en": [
+    "San Salvador"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مدينة غواتيمالا",
+    "تيغوسيغالبا",
+    "ماناغوا"
+   ],
+   "en": [
+    "Guatemala City",
+    "Tegucigalpa",
+    "Managua"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0168",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة غرينادا؟",
+   "en": "What is the capital of Grenada?"
+  },
+  "answers": {
+   "ar": [
+    "سانت جورجز"
+   ],
+   "en": [
+    "St. George's",
+    "Saint George's"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كينغستاون",
+    "كاستريس",
+    "بريدجتاون"
+   ],
+   "en": [
+    "Kingstown",
+    "Castries",
+    "Bridgetown"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0169",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة غواتيمالا؟",
+   "en": "What is the capital of Guatemala?"
+  },
+  "answers": {
+   "ar": [
+    "مدينة غواتيمالا",
+    "غواتيمالا"
+   ],
+   "en": [
+    "Guatemala City"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سان سلفادور",
+    "تيغوسيغالبا",
+    "بلموبان"
+   ],
+   "en": [
+    "San Salvador",
+    "Tegucigalpa",
+    "Belmopan"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0170",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة هايتي؟",
+   "en": "What is the capital of Haiti?"
+  },
+  "answers": {
+   "ar": [
+    "بورت أو برنس",
+    "بورتوبرنس"
+   ],
+   "en": [
+    "Port-au-Prince"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانتو دومينغو",
+    "كينغستون",
+    "هافانا"
+   ],
+   "en": [
+    "Santo Domingo",
+    "Kingston",
+    "Havana"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0171",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة هندوراس؟",
+   "en": "What is the capital of Honduras?"
+  },
+  "answers": {
+   "ar": [
+    "تيغوسيغالبا",
+    "تيجوسيجالبا"
+   ],
+   "en": [
+    "Tegucigalpa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سان سلفادور",
+    "ماناغوا",
+    "مدينة غواتيمالا"
+   ],
+   "en": [
+    "San Salvador",
+    "Managua",
+    "Guatemala City"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0172",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة جامايكا؟",
+   "en": "What is the capital of Jamaica?"
+  },
+  "answers": {
+   "ar": [
+    "كينغستون",
+    "كينجستون"
+   ],
+   "en": [
+    "Kingston"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناساو",
+    "بورت أو برنس",
+    "هافانا"
+   ],
+   "en": [
+    "Nassau",
+    "Port-au-Prince",
+    "Havana"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0173",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة نيكاراغوا؟",
+   "en": "What is the capital of Nicaragua?"
+  },
+  "answers": {
+   "ar": [
+    "ماناغوا",
+    "ماناجوا"
+   ],
+   "en": [
+    "Managua"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيغوسيغالبا",
+    "سان خوسيه",
+    "سان سلفادور"
+   ],
+   "en": [
+    "Tegucigalpa",
+    "San Jose",
+    "San Salvador"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0174",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة بنما؟",
+   "en": "What is the capital of Panama?"
+  },
+  "answers": {
+   "ar": [
+    "مدينة بنما",
+    "بنما"
+   ],
+   "en": [
+    "Panama City"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سان خوسيه",
+    "بوغوتا",
+    "ماناغوا"
+   ],
+   "en": [
+    "San Jose",
+    "Bogota",
+    "Managua"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0175",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سانت كيتس ونيفيس؟",
+   "en": "What is the capital of Saint Kitts and Nevis?"
+  },
+  "answers": {
+   "ar": [
+    "باستير"
+   ],
+   "en": [
+    "Basseterre"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانت جونز",
+    "روزو",
+    "كاستريس"
+   ],
+   "en": [
+    "St. John's",
+    "Roseau",
+    "Castries"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0176",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سانت لوسيا؟",
+   "en": "What is the capital of Saint Lucia?"
+  },
+  "answers": {
+   "ar": [
+    "كاستريس"
+   ],
+   "en": [
+    "Castries"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كينغستاون",
+    "سانت جورجز",
+    "روزو"
+   ],
+   "en": [
+    "Kingstown",
+    "St. George's",
+    "Roseau"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0177",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سانت فنسنت والغرينادين؟",
+   "en": "What is the capital of Saint Vincent and the Grenadines?"
+  },
+  "answers": {
+   "ar": [
+    "كينغستاون"
+   ],
+   "en": [
+    "Kingstown"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كاستريس",
+    "سانت جورجز",
+    "بريدجتاون"
+   ],
+   "en": [
+    "Castries",
+    "St. George's",
+    "Bridgetown"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0178",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ترينيداد وتوباغو؟",
+   "en": "What is the capital of Trinidad and Tobago?"
+  },
+  "answers": {
+   "ar": [
+    "بورت أوف سبين"
+   ],
+   "en": [
+    "Port of Spain"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بريدجتاون",
+    "سانت جورجز",
+    "جورجتاون"
+   ],
+   "en": [
+    "Bridgetown",
+    "St. George's",
+    "Georgetown"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0179",
+  "category": "عواصم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما عاصمة بوليفيا؟",
+   "en": "What is the capital of Bolivia?"
+  },
+  "answers": {
+   "ar": [
+    "سوكري",
+    "لاباز"
+   ],
+   "en": [
+    "Sucre",
+    "La Paz"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسونسيون",
+    "ليما",
+    "سانتياغو"
+   ],
+   "en": [
+    "Asuncion",
+    "Lima",
+    "Santiago"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0180",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة غيانا؟",
+   "en": "What is the capital of Guyana?"
+  },
+  "answers": {
+   "ar": [
+    "جورجتاون"
+   ],
+   "en": [
+    "Georgetown"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باراماريبو",
+    "بورت أوف سبين",
+    "كاراكاس"
+   ],
+   "en": [
+    "Paramaribo",
+    "Port of Spain",
+    "Caracas"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0181",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة باراغواي؟",
+   "en": "What is the capital of Paraguay?"
+  },
+  "answers": {
+   "ar": [
+    "أسونسيون",
+    "اسونسيون"
+   ],
+   "en": [
+    "Asuncion",
+    "Asunción"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مونتيفيديو",
+    "بوينس آيرس",
+    "ليما"
+   ],
+   "en": [
+    "Montevideo",
+    "Buenos Aires",
+    "Lima"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0182",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة سورينام؟",
+   "en": "What is the capital of Suriname?"
+  },
+  "answers": {
+   "ar": [
+    "باراماريبو"
+   ],
+   "en": [
+    "Paramaribo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورجتاون",
+    "كايين",
+    "بورت أوف سبين"
+   ],
+   "en": [
+    "Georgetown",
+    "Cayenne",
+    "Port of Spain"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0183",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة فيجي؟",
+   "en": "What is the capital of Fiji?"
+  },
+  "answers": {
+   "ar": [
+    "سوفا"
+   ],
+   "en": [
+    "Suva"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورت فيلا",
+    "آبيا",
+    "نوكوالوفا"
+   ],
+   "en": [
+    "Port Vila",
+    "Apia",
+    "Nuku'alofa"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0184",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة كيريباتي؟",
+   "en": "What is the capital of Kiribati?"
+  },
+  "answers": {
+   "ar": [
+    "تاراوا"
+   ],
+   "en": [
+    "Tarawa",
+    "South Tarawa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فونافوتي",
+    "ماجورو",
+    "يارين"
+   ],
+   "en": [
+    "Funafuti",
+    "Majuro",
+    "Yaren"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0185",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة جزر مارشال؟",
+   "en": "What is the capital of Marshall Islands?"
+  },
+  "answers": {
+   "ar": [
+    "ماجورو"
+   ],
+   "en": [
+    "Majuro"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باليكير",
+    "تاراوا",
+    "نغيرولمود"
+   ],
+   "en": [
+    "Palikir",
+    "Tarawa",
+    "Ngerulmud"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0186",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ميكرونيزيا؟",
+   "en": "What is the capital of Micronesia?"
+  },
+  "answers": {
+   "ar": [
+    "باليكير"
+   ],
+   "en": [
+    "Palikir"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نغيرولمود",
+    "ماجورو",
+    "تاراوا"
+   ],
+   "en": [
+    "Ngerulmud",
+    "Majuro",
+    "Tarawa"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0187",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ناورو؟",
+   "en": "What is the capital of Nauru?"
+  },
+  "answers": {
+   "ar": [
+    "يارين"
+   ],
+   "en": [
+    "Yaren"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فونافوتي",
+    "تاراوا",
+    "ماجورو"
+   ],
+   "en": [
+    "Funafuti",
+    "Tarawa",
+    "Majuro"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0188",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بالاو؟",
+   "en": "What is the capital of Palau?"
+  },
+  "answers": {
+   "ar": [
+    "نغيرولمود"
+   ],
+   "en": [
+    "Ngerulmud"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باليكير",
+    "ماجورو",
+    "هونيارا"
+   ],
+   "en": [
+    "Palikir",
+    "Majuro",
+    "Honiara"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0189",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة بابوا غينيا الجديدة؟",
+   "en": "What is the capital of Papua New Guinea?"
+  },
+  "answers": {
+   "ar": [
+    "بورت مورسبي"
+   ],
+   "en": [
+    "Port Moresby"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هونيارا",
+    "ديلي",
+    "سوفا"
+   ],
+   "en": [
+    "Honiara",
+    "Dili",
+    "Suva"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0190",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة ساموا؟",
+   "en": "What is the capital of Samoa?"
+  },
+  "answers": {
+   "ar": [
+    "آبيا",
+    "ابيا"
+   ],
+   "en": [
+    "Apia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نوكوالوفا",
+    "باغو باغو",
+    "سوفا"
+   ],
+   "en": [
+    "Nuku'alofa",
+    "Pago Pago",
+    "Suva"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0191",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة جزر سليمان؟",
+   "en": "What is the capital of Solomon Islands?"
+  },
+  "answers": {
+   "ar": [
+    "هونيارا"
+   ],
+   "en": [
+    "Honiara"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بورت مورسبي",
+    "بورت فيلا",
+    "سوفا"
+   ],
+   "en": [
+    "Port Moresby",
+    "Port Vila",
+    "Suva"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0192",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة تونغا؟",
+   "en": "What is the capital of Tonga?"
+  },
+  "answers": {
+   "ar": [
+    "نوكوالوفا"
+   ],
+   "en": [
+    "Nuku'alofa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آبيا",
+    "سوفا",
+    "فونافوتي"
+   ],
+   "en": [
+    "Apia",
+    "Suva",
+    "Funafuti"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0193",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة توفالو؟",
+   "en": "What is the capital of Tuvalu?"
+  },
+  "answers": {
+   "ar": [
+    "فونافوتي"
+   ],
+   "en": [
+    "Funafuti"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تاراوا",
+    "يارين",
+    "سوفا"
+   ],
+   "en": [
+    "Tarawa",
+    "Yaren",
+    "Suva"
+   ]
+  }
+ },
+ {
+  "id": "CAP-0194",
+  "category": "عواصم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما عاصمة فانواتو؟",
+   "en": "What is the capital of Vanuatu?"
+  },
+  "answers": {
+   "ar": [
+    "بورت فيلا"
+   ],
+   "en": [
+    "Port Vila"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوفا",
+    "هونيارا",
+    "نوميا"
+   ],
+   "en": [
+    "Suva",
+    "Honiara",
+    "Noumea"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0151",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "بنين"
+   ],
+   "en": [
+    "Benin"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇧🇯",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غينيا بيساو",
+    "توغو",
+    "الكاميرون"
+   ],
+   "en": [
+    "Guinea-Bissau",
+    "Togo",
+    "Cameroon"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0152",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "بوروندي"
+   ],
+   "en": [
+    "Burundi"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇧🇮",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رواندا",
+    "جامايكا",
+    "أفريقيا الوسطى"
+   ],
+   "en": [
+    "Rwanda",
+    "Jamaica",
+    "Central African Republic"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0153",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "الرأس الأخضر",
+    "كاب فيردي",
+    "جزر الرأس الأخضر"
+   ],
+   "en": [
+    "Cape Verde",
+    "Cabo Verde"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇨🇻",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ساو تومي وبرينسيب",
+    "غينيا بيساو",
+    "الصومال"
+   ],
+   "en": [
+    "Sao Tome and Principe",
+    "Guinea-Bissau",
+    "Somalia"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0154",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "أفريقيا الوسطى",
+    "جمهورية أفريقيا الوسطى"
+   ],
+   "en": [
+    "Central African Republic",
+    "CAR"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇨🇫",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكونغو",
+    "الكاميرون",
+    "تشاد"
+   ],
+   "en": [
+    "Republic of the Congo",
+    "Cameroon",
+    "Chad"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0155",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "الكونغو",
+    "الكونغو برازافيل",
+    "جمهورية الكونغو"
+   ],
+   "en": [
+    "Republic of the Congo",
+    "Congo",
+    "Congo-Brazzaville"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇨🇬",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكونغو الديمقراطية",
+    "تنزانيا",
+    "الغابون"
+   ],
+   "en": [
+    "DR Congo",
+    "Tanzania",
+    "Gabon"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0156",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "غينيا الاستوائية"
+   ],
+   "en": [
+    "Equatorial Guinea"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇬🇶",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ساو تومي وبرينسيب",
+    "الغابون",
+    "الكاميرون"
+   ],
+   "en": [
+    "Sao Tome and Principe",
+    "Gabon",
+    "Cameroon"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0157",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "إسواتيني",
+    "سوازيلاند"
+   ],
+   "en": [
+    "Eswatini",
+    "Swaziland"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇸🇿",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليسوتو",
+    "جنوب أفريقيا",
+    "بوتسوانا"
+   ],
+   "en": [
+    "Lesotho",
+    "South Africa",
+    "Botswana"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0158",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "غامبيا"
+   ],
+   "en": [
+    "Gambia"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇬🇲",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيراليون",
+    "الغابون",
+    "السنغال"
+   ],
+   "en": [
+    "Sierra Leone",
+    "Gabon",
+    "Senegal"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0159",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "غينيا"
+   ],
+   "en": [
+    "Guinea"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇬🇳",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مالي",
+    "السنغال",
+    "الكاميرون"
+   ],
+   "en": [
+    "Mali",
+    "Senegal",
+    "Cameroon"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0160",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "غينيا بيساو",
+    "غينيا-بيساو"
+   ],
+   "en": [
+    "Guinea-Bissau"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇬🇼",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غانا",
+    "بنين",
+    "السنغال"
+   ],
+   "en": [
+    "Ghana",
+    "Benin",
+    "Senegal"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0161",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ليسوتو"
+   ],
+   "en": [
+    "Lesotho"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇱🇸",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسواتيني",
+    "بوتسوانا",
+    "جنوب أفريقيا"
+   ],
+   "en": [
+    "Eswatini",
+    "Botswana",
+    "South Africa"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0162",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ساو تومي وبرينسيب",
+    "ساو تومي"
+   ],
+   "en": [
+    "Sao Tome and Principe",
+    "São Tomé and Príncipe"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇸🇹",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غينيا الاستوائية",
+    "الرأس الأخضر",
+    "غينيا بيساو"
+   ],
+   "en": [
+    "Equatorial Guinea",
+    "Cape Verde",
+    "Guinea-Bissau"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0163",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "جنوب السودان"
+   ],
+   "en": [
+    "South Sudan"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇸🇸",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كينيا",
+    "السودان",
+    "أوغندا"
+   ],
+   "en": [
+    "Kenya",
+    "Sudan",
+    "Uganda"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0164",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "توغو"
+   ],
+   "en": [
+    "Togo"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇹🇬",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليبيريا",
+    "زيمبابوي",
+    "بنين"
+   ],
+   "en": [
+    "Liberia",
+    "Zimbabwe",
+    "Benin"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0165",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "تيمور الشرقية",
+    "تيمور ليشتي"
+   ],
+   "en": [
+    "East Timor",
+    "Timor-Leste"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇹🇱",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إريتريا",
+    "موزمبيق",
+    "الفلبين"
+   ],
+   "en": [
+    "Eritrea",
+    "Mozambique",
+    "Philippines"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0166",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "أندورا"
+   ],
+   "en": [
+    "Andorra"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇦🇩",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مولدوفا",
+    "رومانيا",
+    "تشاد"
+   ],
+   "en": [
+    "Moldova",
+    "Romania",
+    "Chad"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0167",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ليختنشتاين"
+   ],
+   "en": [
+    "Liechtenstein"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇱🇮",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هايتي",
+    "لوكسمبورغ",
+    "النمسا"
+   ],
+   "en": [
+    "Haiti",
+    "Luxembourg",
+    "Austria"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0168",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "مولدوفا"
+   ],
+   "en": [
+    "Moldova"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇲🇩",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أندورا",
+    "رومانيا",
+    "تشاد"
+   ],
+   "en": [
+    "Andorra",
+    "Romania",
+    "Chad"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0169",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "موناكو"
+   ],
+   "en": [
+    "Monaco"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇲🇨",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إندونيسيا",
+    "بولندا",
+    "سنغافورة"
+   ],
+   "en": [
+    "Indonesia",
+    "Poland",
+    "Singapore"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0170",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "الجبل الأسود"
+   ],
+   "en": [
+    "Montenegro"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇲🇪",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألبانيا",
+    "مقدونيا الشمالية",
+    "صربيا"
+   ],
+   "en": [
+    "Albania",
+    "North Macedonia",
+    "Serbia"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0171",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "سان مارينو"
+   ],
+   "en": [
+    "San Marino"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇸🇲",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرجنتين",
+    "مالطا",
+    "اليونان"
+   ],
+   "en": [
+    "Argentina",
+    "Malta",
+    "Greece"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0172",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "الفاتيكان",
+    "دولة الفاتيكان"
+   ],
+   "en": [
+    "Vatican City",
+    "Vatican"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇻🇦",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سان مارينو",
+    "مالطا",
+    "أندورا"
+   ],
+   "en": [
+    "San Marino",
+    "Malta",
+    "Andorra"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0173",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "أنتيغوا وباربودا",
+    "أنتيغوا"
+   ],
+   "en": [
+    "Antigua and Barbuda",
+    "Antigua"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇦🇬",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باربادوس",
+    "سانت كيتس ونيفيس",
+    "دومينيكا"
+   ],
+   "en": [
+    "Barbados",
+    "Saint Kitts and Nevis",
+    "Dominica"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0174",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "جزر البهاما",
+    "البهاما"
+   ],
+   "en": [
+    "Bahamas",
+    "The Bahamas"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇧🇸",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جامايكا",
+    "باربادوس",
+    "ترينيداد وتوباغو"
+   ],
+   "en": [
+    "Jamaica",
+    "Barbados",
+    "Trinidad and Tobago"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0175",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "باربادوس"
+   ],
+   "en": [
+    "Barbados"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇧🇧",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جزر البهاما",
+    "سانت لوسيا",
+    "غرينادا"
+   ],
+   "en": [
+    "Bahamas",
+    "Saint Lucia",
+    "Grenada"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0176",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "بليز"
+   ],
+   "en": [
+    "Belize"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇧🇿",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هندوراس",
+    "غواتيمالا",
+    "نيكاراغوا"
+   ],
+   "en": [
+    "Honduras",
+    "Guatemala",
+    "Nicaragua"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0177",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "دومينيكا"
+   ],
+   "en": [
+    "Dominica"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇩🇲",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غرينادا",
+    "سانت لوسيا",
+    "سانت كيتس ونيفيس"
+   ],
+   "en": [
+    "Grenada",
+    "Saint Lucia",
+    "Saint Kitts and Nevis"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0178",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "غرينادا"
+   ],
+   "en": [
+    "Grenada"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇬🇩",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دومينيكا",
+    "سانت كيتس ونيفيس",
+    "سانت فنسنت والغرينادين"
+   ],
+   "en": [
+    "Dominica",
+    "Saint Kitts and Nevis",
+    "Saint Vincent and the Grenadines"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0179",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "سانت كيتس ونيفيس",
+    "سانت كيتس"
+   ],
+   "en": [
+    "Saint Kitts and Nevis",
+    "St Kitts and Nevis"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇰🇳",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ترينيداد وتوباغو",
+    "أنتيغوا وباربودا",
+    "غرينادا"
+   ],
+   "en": [
+    "Trinidad and Tobago",
+    "Antigua and Barbuda",
+    "Grenada"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0180",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "سانت لوسيا"
+   ],
+   "en": [
+    "Saint Lucia",
+    "St Lucia"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇱🇨",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باربادوس",
+    "سانت فنسنت والغرينادين",
+    "غرينادا"
+   ],
+   "en": [
+    "Barbados",
+    "Saint Vincent and the Grenadines",
+    "Grenada"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0181",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "سانت فنسنت والغرينادين",
+    "سانت فنسنت"
+   ],
+   "en": [
+    "Saint Vincent and the Grenadines",
+    "St Vincent"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇻🇨",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانت لوسيا",
+    "غرينادا",
+    "باربادوس"
+   ],
+   "en": [
+    "Saint Lucia",
+    "Grenada",
+    "Barbados"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0182",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ترينيداد وتوباغو",
+    "ترينيداد"
+   ],
+   "en": [
+    "Trinidad and Tobago",
+    "Trinidad"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇹🇹",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانت كيتس ونيفيس",
+    "أنتيغوا وباربودا",
+    "جزر البهاما"
+   ],
+   "en": [
+    "Saint Kitts and Nevis",
+    "Antigua and Barbuda",
+    "Bahamas"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0183",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "غيانا"
+   ],
+   "en": [
+    "Guyana"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇬🇾",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سورينام",
+    "ترينيداد وتوباغو",
+    "فنزويلا"
+   ],
+   "en": [
+    "Suriname",
+    "Trinidad and Tobago",
+    "Venezuela"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0184",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "سورينام"
+   ],
+   "en": [
+    "Suriname"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇸🇷",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غيانا",
+    "بوليفيا",
+    "ترينيداد وتوباغو"
+   ],
+   "en": [
+    "Guyana",
+    "Bolivia",
+    "Trinidad and Tobago"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0185",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "كيريباتي"
+   ],
+   "en": [
+    "Kiribati"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇰🇮",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توفالو",
+    "جزر مارشال",
+    "ناورو"
+   ],
+   "en": [
+    "Tuvalu",
+    "Marshall Islands",
+    "Nauru"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0186",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "جزر مارشال"
+   ],
+   "en": [
+    "Marshall Islands"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇲🇭",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناورو",
+    "ميكرونيزيا",
+    "كيريباتي"
+   ],
+   "en": [
+    "Nauru",
+    "Micronesia",
+    "Kiribati"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0187",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ميكرونيزيا",
+    "ولايات ميكرونيزيا المتحدة"
+   ],
+   "en": [
+    "Micronesia"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇫🇲",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصومال",
+    "بالاو",
+    "جزر مارشال"
+   ],
+   "en": [
+    "Somalia",
+    "Palau",
+    "Marshall Islands"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0188",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ناورو"
+   ],
+   "en": [
+    "Nauru"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇳🇷",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جزر مارشال",
+    "ميكرونيزيا",
+    "توفالو"
+   ],
+   "en": [
+    "Marshall Islands",
+    "Micronesia",
+    "Tuvalu"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0189",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "بالاو"
+   ],
+   "en": [
+    "Palau"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇵🇼",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بنغلاديش",
+    "اليابان",
+    "ميكرونيزيا"
+   ],
+   "en": [
+    "Bangladesh",
+    "Japan",
+    "Micronesia"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0190",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ساموا"
+   ],
+   "en": [
+    "Samoa"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇼🇸",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونغا",
+    "نيوزيلندا",
+    "فيجي"
+   ],
+   "en": [
+    "Tonga",
+    "New Zealand",
+    "Fiji"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0191",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "جزر سليمان"
+   ],
+   "en": [
+    "Solomon Islands"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇸🇧",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فانواتو",
+    "فيجي",
+    "بابوا غينيا الجديدة"
+   ],
+   "en": [
+    "Vanuatu",
+    "Fiji",
+    "Papua New Guinea"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0192",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "تونغا"
+   ],
+   "en": [
+    "Tonga"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇹🇴",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ساموا",
+    "فيجي",
+    "جورجيا"
+   ],
+   "en": [
+    "Samoa",
+    "Fiji",
+    "Georgia"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0193",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "توفالو"
+   ],
+   "en": [
+    "Tuvalu"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇹🇻",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيجي",
+    "أستراليا",
+    "نيوزيلندا"
+   ],
+   "en": [
+    "Fiji",
+    "Australia",
+    "New Zealand"
+   ]
+  }
+ },
+ {
+  "id": "FLG-0194",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم هذه الدولة؟",
+   "en": "Which country does this flag belong to?"
+  },
+  "answers": {
+   "ar": [
+    "فانواتو"
+   ],
+   "en": [
+    "Vanuatu"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇻🇺",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جزر سليمان",
+    "جنوب أفريقيا",
+    "بابوا غينيا الجديدة"
+   ],
+   "en": [
+    "Solomon Islands",
+    "South Africa",
+    "Papua New Guinea"
+   ]
+  }
  }
 ]

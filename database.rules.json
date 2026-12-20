@@ -394,6 +394,13 @@
           ".read": "auth != null && auth.uid === $u",
           ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous'",
           ".validate": "newData.isNumber() && newData.val() === now && (!data.exists() || now - data.val() >= 86340000)"
+        },
+        "qs": {
+          ".read": "auth != null",
+          "$px": {
+            ".write": "auth != null && auth.uid === $u",
+            ".validate": "$px.length <= 8 && newData.isString() && newData.val().length <= 400 && newData.val().matches(/^[A-Za-z0-9_-]*$/)"
+          }
         }
       },
       ".indexOn": [

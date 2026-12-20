@@ -55,8 +55,8 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 @keyframes shake{25%{translate:-6px}75%{translate:6px}}
 .seg{display:flex;gap:6px}.seg button{flex:1;padding:9px 4px;border:1px solid var(--bd);border-radius:12px;background:transparent;cursor:pointer;font-weight:700}
 .seg button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);border-color:transparent}
-.srow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.slots{display:flex;gap:6px;flex:1}
-.slot{flex:1;aspect-ratio:1;max-width:52px;border-radius:12px;border:1px solid #2a2a33;background:#0b0b10;padding:0;display:grid;place-items:center;font-size:1.5rem}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:8px}.slots{display:flex;gap:6px;flex:1;flex-wrap:wrap}.slot.opt{border-style:dashed;opacity:.7}.rpick{display:none;gap:6px;justify-content:center;margin:0 0 8px;flex-wrap:wrap;align-items:center}.rpick.show{display:flex}.rpick button{padding:8px 14px;border:0;border-radius:10px;background:var(--bd);color:var(--tx);font-weight:800;cursor:pointer}
+.slot{flex:0 0 calc(20% - 5px);aspect-ratio:1;max-width:46px;border-radius:12px;border:1px solid #2a2a33;background:#0b0b10;padding:0;display:grid;place-items:center;font-size:1.5rem}
 .slot.fill{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;cursor:pointer;box-shadow:0 0 14px -2px var(--glow)}
 .slot.new{animation:pop .35s}
 .dice{padding:10px 12px;border:0;border-radius:12px;background:var(--bd);color:var(--tx);font-weight:800;cursor:pointer;white-space:nowrap}
@@ -364,6 +364,13 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 ⚠️ وصلت للحد الأقصى: |⚠️ Limit reached: 
 ✗ غلط، جرّب مرة ثانية|✗ Wrong, try again
 اختر 6 مجالات لغرفة «|Choose 6 categories for room “
+اختر من 6 لـ10 مجالات لغرفة «|Choose 6 to 10 categories for room “
+كم مجال عشوائي؟|How many random categories?
+✏️ تغيير المجالات والإعدادات|✏️ Change categories & settings
+حفظ التغييرات ✅|Save changes ✅
+رجوع للوبي|Back to lobby
+🔄 المضيف غيّر المجالات والإعدادات|🔄 The host changed the categories & settings
+ (من 6 لـ10)| (6 to 10)
 🏆 تصفيات: أعلى 4 ثم 2|🏆 Playoffs: top 4 then top 2
 تعذّر تنفيذ العملية: |Couldn't complete the action: 
 بانتظار قرار المضيف…|Waiting for the host's decision…
@@ -940,7 +947,7 @@ async function loadExtra(){
      Object.entries(m.add||{}).forEach(([g,cs])=>{const G=GROUPS.find(x=>x[1]===g);if(G)cs.forEach(c=>{if(!G[2].includes(c))G[2].push(c)})})}
     const v=(await get(ref(db,'bank'))).val()||{},hide=v.hide||{};
     if(Object.keys(hide).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].filter(q=>!hide[qk(q[0],q[2])])});
-    const edt=v.edits||{};if(Object.keys(edt).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].map(q=>{const e=edt[qk(q[0],q[2])];if(!e)return q;const a=e.a?Object.values(e.a):q[1],qe=e.qe!==undefined?(e.qe||null):q[3],ae=e.ae?Object.values(e.ae):(q[4]||[]);return [e.q||q[0],a,q[2],qe,qe?ae:null,e.d==='e'||e.d==='m'||e.d==='h'?e.d:q[5],e.w?Object.values(e.w):(q[6]||null),e.we?Object.values(e.we):(q[7]||null)]})});
+    const edt=v.edits||{};if(Object.keys(edt).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].map(q=>{const e=edt[qk(q[0],q[2])];if(!e)return q;const a=e.a?Object.values(e.a):q[1],qe=e.qe!==undefined?(e.qe||null):q[3],ae=e.ae?Object.values(e.ae):(q[4]||[]);return [e.q||q[0],a,q[2],qe,qe?ae:null,e.d==='e'||e.d==='m'||e.d==='h'?e.d:q[5],e.w?Object.values(e.w):(q[6]||null),e.we?Object.values(e.we):(q[7]||null),q[8]]})});
     Object.entries(v.cats||{}).forEach(([k,c])=>{if(c&&c.i)ICON[k]=c.i;if(c&&c.en)CATEN[k]=c.en});
     Object.values(v.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a||x.s==='p')return;const a=Object.values(x.a);if(!a.length)return;(LIB[x.c]=LIB[x.c]||[]).push([x.q,a,x.i||null,x.qe||null,x.qe?Object.values(x.ae||{}):null,x.d==='m'||x.d==='h'?x.d:'e'])});
   }catch(e){console.error(e)}
@@ -951,7 +958,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=26;
+const APPV=27;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1543,22 +1550,24 @@ const catName=k=>LANG==='en'?(CATEN[k]||k):k;
 const enN=k=>(LIB[k]||[]).filter(q=>q[3]).length;
 const hasEN=k=>enN(k)>=10;
 function setup(){
-  const sel=[],MAX=6,keys=Object.keys(LIB).filter(k=>!COFF.has(k)),cards=[];
-  let num=10,secs=20,last=-1,nt,cntSeg=null;
+  const ED=!!(R.edcats&&R.meta),M0=ED?R.meta:{};
+  const sel=ED?(M0.cats||[]).filter(k=>LIB[k]):[],MAX=10,MIN=6,keys=Object.keys(LIB).filter(k=>!COFF.has(k)),cards=[];
+  let num=ED&&M0.n?M0.n:10,secs=ED&&M0.secs?M0.secs:20,last=-1,nt,cntSeg=null;
   const used=new Set(GROUPS.flatMap(g=>g[2])),rest=keys.filter(k=>!used.has(k));
   const groups=rest.length?[...GROUPS,['✨','مجالات أخرى',rest]]:GROUPS;
-  const btn=el('button','btn','تجهيز اللعبة وإنشاء الرابط ✨'),cnt=el('div','cnt'),note=el('div','note'),slots=el('div','slots'),rb=el('button','dice','🎲 عشوائي'),hint=el('div','mu');
+  const btn=el('button','btn',ED?'حفظ التغييرات ✅':'تجهيز اللعبة وإنشاء الرابط ✨'),cnt=el('div','cnt'),note=el('div','note'),slots=el('div','slots'),rb=el('button','dice','🎲 عشوائي'),hint=el('div','mu'),rp=el('div','rpick');
   const seg=(vals,def,unit,cb)=>{const d=el('div','seg');vals.forEach(v=>{const b=el('button',v===def?'on':null,LANG==='en'?String(v):v+' '+unit);b.onclick=()=>{[...d.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(v);upd()};d.append(b)});return d};
   const upd=()=>{
     slots.replaceChildren();
-    for(let i=0;i<MAX;i++){const k=sel[i],s=el('button','slot'+(k?' fill':'')+(k&&i===last?' new':''),k?(ICON[k]||'❓'):'');if(k)s.onclick=()=>{sel.splice(i,1);last=-1;upd()};slots.append(s)}
-    cnt.textContent=tr('المحدد: ')+sel.length+' من '+MAX;btn.disabled=sel.length!==MAX;
+    for(let i=0;i<MAX;i++){const k=sel[i],s=el('button','slot'+(k?' fill':'')+(k&&i===last?' new':'')+(!k&&i>=MIN?' opt':''),k?(ICON[k]||'❓'):'');if(k)s.onclick=()=>{sel.splice(i,1);last=-1;upd()};slots.append(s)}
+    cnt.textContent=tr('المحدد: ')+sel.length+tr(' (من 6 لـ10)');btn.disabled=sel.length<MIN||sel.length>MAX;
     cards.forEach(c=>{const on=sel.includes(c.dataset.k);c.classList.toggle('on',on);c.classList.toggle('lock',sel.length>=MAX&&!on)});
     const tot=sel.reduce((a,k)=>a+LIB[k].length,0);
     hint.textContent=sel.length&&tot<num?'⚠️ المتاح في المجالات المختارة '+tot+' سؤال فقط':'';
   };
   const warn=()=>{note.textContent=tr('⚠️ وصلت للحد الأقصى: ')+MAX+' مجالات. ألغِ مجالاً لتختار غيره.';note.classList.add('show');clearTimeout(nt);nt=setTimeout(()=>note.classList.remove('show'),2600)};
-  rb.onclick=()=>{sel.length=0;sel.push(...shuffle(keys).slice(0,MAX));last=-1;upd()};
+  rp.append(el('span','mu',tr('كم مجال عشوائي؟')));[6,7,8,9,10].forEach(n=>{const b=el('button',null,String(n));b.type='button';b.onclick=()=>{const ks=keys.filter(k=>LANG!=='en'||hasEN(k));sel.length=0;sel.push(...shuffle(ks).slice(0,n));last=-1;rp.classList.remove('show');upd()};rp.append(b)});
+  rb.onclick=()=>rp.classList.toggle('show');
   const body=el('div');
   groups.forEach(g=>{
     const sec=el('div','card'),grid=el('div','grid');sec.append(el('h2',null,g[0]+' '+g[1]),grid);
@@ -1567,9 +1576,9 @@ function setup(){
       c.onclick=()=>{if(sel.includes(k)){sel.splice(sel.indexOf(k),1);last=-1}else if(sel.length>=MAX){warn();return}else{sel.push(k);last=sel.length-1}upd()};
       cards.push(c);grid.append(c)});
     body.append(sec)});
-  let mode=(R.regame&&R.meta&&R.meta.mode)||'classic';QT=(R.regame&&R.meta&&R.meta.qt)||QT||'mix';let lvl=(R.regame&&R.meta&&R.meta.lv)||1;
+  let mode=((R.regame||ED)&&R.meta&&R.meta.mode)||'classic';QT=((R.regame||ED)&&R.meta&&R.meta.qt)||QT||'mix';let lvl=((R.regame||ED)&&R.meta&&R.meta.lv)||1;
   btn.onclick=()=>makeRoom([...sel],mode==='elim'?ELIM_N:num,secs,mode,lvl);
-  const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),(cntSeg=seg([5,10,15,20],10,'سؤال',v=>num=v)),hint,el('h2',null,'مدة كل سؤال'),seg([10,15,20],20,'ثانية',v=>secs=v));
+  const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),(cntSeg=seg([5,10,15,20],num,'سؤال',v=>num=v)),hint,el('h2',null,'مدة كل سؤال'),seg([10,15,20],secs,'ثانية',v=>secs=v));
   {const LH={1:tr('أسئلة سهلة ومعروفة فقط.'),2:tr('أسئلة سهلة ومتوسطة.'),3:tr('كل المستويات، وفيها أسئلة صعبة.')},lh=el('div','mu',LH[lvl]),ld=el('div','seg');
     [[1,'😊 '+tr('سهل')],[2,'🙂 '+tr('وسط')],[3,'🔥 '+tr('صعب')]].forEach(([k,t])=>{const b=el('button',k===lvl?'on':null,t);b.type='button';b.onclick=()=>{[...ld.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');lvl=k;lh.textContent=LH[k]};ld.append(b)});
     c1.append(el('h2',null,'مستوى الأسئلة'),ld,lh)}
@@ -1581,13 +1590,14 @@ function setup(){
     const mh=el('div','mu',MH[mode]);
     c1.append(el('h2',null,'نمط اللعب'),md,mh,qtd);qtShow()}
   const row=el('div','srow');row.append(slots,rb);
-  const bar=el('div','sticky');bar.append(note,row,cnt,btn);
-  show(el('h1',null,'🎯 تحدّي الأسئلة'),c1,el('h2',null,'اختر 6 مجالات لغرفة «'+(ROOM?ROOM.name:'')+'»'),body,bar);
+  const bar=el('div','sticky');bar.append(note,rp,row,cnt,btn);if(ED){const bk=el('button','btn ghost','رجوع للوبي');bk.onclick=()=>{R.edcats=false;R.view=null;render()};bar.append(bk)}
+  show(el('h1',null,'🎯 تحدّي الأسئلة'),c1,el('h2',null,'اختر من 6 لـ10 مجالات لغرفة «'+(ROOM?ROOM.name:'')+'»'),body,bar);
   upd();
 }
 
 let QT='mix';
 async function makeRoom(cats,n,secs,mode,lv){
+  if(R.edcats){R.edcats=false;R.view=null;try{await update(rr('meta'),{cats,n,secs,mode:mode||'classic',qt:mode==='quick'?(QT||'mix'):null,lv:lv||1})}catch(e){fail(e);return}render();return}
   if(R.regame){R.regame=false;launch({cats,n,secs,mode,lv});return}
   R.id=rnd(6);const e=myEmo(new Set());
   try{
@@ -1642,7 +1652,7 @@ function render(){
   if(m.pv!==APPV){clearSubs();show(el('h1',null,'🔄'),el('p','mu c','هذه الغرفة تعمل بنسخة مختلفة من اللعبة. أنشئ غرفة جديدة، أو حدّث الصفحة إذا كانت نسختك قديمة.'),btn('القائمة الرئيسية',()=>home()));return}
   syncFr();
   if(R.hostSeen!==m.host){R.hostSeen=m.host;if(R.view==='lobby'||R.view==='final')R.view=null}
-  if(m.state==='lobby'){if(R.view!=='lobby'){R.view='lobby';drawLobby()}updLobby();return}
+  if(m.state==='lobby'){if(R.edcats&&m.host===UID)return;const ls=JSON.stringify([m.cats,m.n,m.secs,m.mode,m.qt||'',m.lv||1]);if(R.view==='lobby'&&R.lsig&&R.lsig!==ls&&m.host!==UID){R.view=null;toast(tr('🔄 المضيف غيّر المجالات والإعدادات'))}R.lsig=ls;if(R.view!=='lobby'){R.view='lobby';drawLobby()}updLobby();return}
   const g=R.game;if(!g)return;
   if(m.state==='finished'){if(R.view!=='final'){R.view='final';drawFinal()}return}
   const key=(g.phase==='question'?'q':'r')+':'+g.qi;
@@ -1688,7 +1698,7 @@ function drawLobby(){
   if(m.mode==='war'){R.teamEl=el('div','card');items.push(R.teamEl)}else R.teamEl=null;
   items.push(pc);if(FL.chat!==false)items.push(chatCard());
   R.startBtn=null;
-  if(host){R.startBtn=btn('ابدأ اللعبة ▶️',startGame);R.hint=el('p','mu c','');items.push(R.hint,R.startBtn)}else items.push(el('p','mu c','بانتظار المضيف ليبدأ اللعبة…'));
+  if(host){R.startBtn=btn('ابدأ اللعبة ▶️',startGame);R.hint=el('p','mu c','');items.push(R.hint,R.startBtn,btn('✏️ تغيير المجالات والإعدادات',()=>{R.edcats=true;ROOM={name:m.name};setup()},'btn ghost'))}else items.push(el('p','mu c','بانتظار المضيف ليبدأ اللعبة…'));
   items.push(btn(host?'إلغاء الغرفة':'خروج',leaveRoom,'btn ghost'));
   show(...items);
 }
@@ -1745,14 +1755,30 @@ function elimTip(g){
 const qpart=g=>(g&&g.tb&&g.tb.m)?g.tb.m:part();
 const qh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
 const qk=(t,i)=>qh(i?t+'|'+i:t);
+// 🧠 ذاكرة الأسئلة لكل لاعب: users/{uid}/qs/{بادئة المجال} = بتات (base64url) لأرقام الأسئلة اللي شافها
+let MYQS={};
+const qsDec=s=>{try{const b=atob(String(s||'').replace(/-/g,'+').replace(/_/g,'/'));const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}catch(e){return new Uint8Array(0)}};
+const qsEnc=a=>{let b='';a.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const qsHas=(a,n)=>(n>>3)<a.length&&!!(a[n>>3]&(1<<(n&7)));
+async function loadMyQs(){MYQS={};if(!UID)return;try{const v=(await get(ref(db,'users/'+UID+'/qs'))).val()||{};Object.entries(v).forEach(([k,x])=>MYQS[k]=qsDec(x))}catch(e){}}
+function markSeen(q){
+  try{if(!UID||!q||q.id==null||!BANKMETA.px)return;const p=BANKMETA.px[q.c];if(!p||!LIB[q.c])return;
+    let a=MYQS[p]||new Uint8Array(0);if(qsHas(a,q.id))return;if((q.id>>3)>=a.length){const b=new Uint8Array((q.id>>3)+1);b.set(a);a=b}
+    a[q.id>>3]|=1<<(q.id&7);
+    if(LIB[q.c].every(x=>x[8]==null||qsHas(a,x[8]))){a=new Uint8Array((q.id>>3)+1);a[q.id>>3]|=1<<(q.id&7)}
+    MYQS[p]=a;set(ref(db,'users/'+UID+'/qs/'+p),qsEnc(a)).catch(()=>{});
+  }catch(e){}
+}
+async function loadPSeen(us){R.pseen={};await Promise.all(us.map(u=>Promise.race([get(ref(db,'users/'+u+'/qs')).then(s=>{const v=s.val()||{},m={};Object.entries(v).forEach(([k,x])=>m[k]=qsDec(x));R.pseen[u]=m}).catch(()=>{}),new Promise(r=>setTimeout(r,2500))])))}
 const DIFF={e:1,m:2,h:3},curLv=()=>{const l=R&&R.meta&&R.meta.lv;return l>=1&&l<=3?l:3};
 function pickQs(cats,n,used,lv0,strict){
   used=used||new Set();const lv=lv0||curLv();
+  const sc=x=>{const q=LIB[x[0]][x[1]],p=BANKMETA.px&&BANKMETA.px[x[0]];if(!p||q[8]==null||!R.pseen)return 0;let c=0;Object.values(R.pseen).forEach(m=>{if(m&&m[p]&&qsHas(m[p],q[8]))c++});return c};
   const build=L=>{const pool=[],seenT=new Set();cats.forEach(k=>LIB[k].forEach((q,i)=>{if(LANG==='en'&&!q[3])return;if((DIFF[q[5]]||1)>L)return;if(!used.has(qk(q[0],q[2]))&&!seenT.has(q[0]+'|'+(q[2]||''))){seenT.add(q[0]+'|'+(q[2]||''));pool.push([k,i])}}));
-    const by=cats.map(k=>shuffle(pool.filter(x=>x[0]===k))),qs=[];
+    const by=cats.map(k=>shuffle(pool.filter(x=>x[0]===k)).map(x=>[x,sc(x)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])),qs=[];
     for(let r=0;qs.length<n&&by.some(a=>a.length>r);r++)shuffle(by).forEach(a=>{if(a[r]&&qs.length<n)qs.push(a[r])});return qs};
   let qs=build(lv);if(!strict)for(let L=lv+1;qs.length<n&&L<=3;L++)qs=build(L);
-  return shuffle(qs).map(([k,i])=>{const q=LIB[k][i];return Object.assign({c:k,q:q[0],a:q[1]},q[2]?{i:q[2]}:{},q[3]?{qe:q[3],ae:q[4]||[]}:{},q[6]&&q[6].length?{w:q[6]}:{},q[7]&&q[7].length?{we:q[7]}:{})});
+  return shuffle(qs).map(([k,i])=>{const q=LIB[k][i];return Object.assign({c:k,q:q[0],a:q[1]},q[2]?{i:q[2]}:{},q[3]?{qe:q[3],ae:q[4]||[]}:{},q[6]&&q[6].length?{w:q[6]}:{},q[7]&&q[7].length?{we:q[7]}:{},q[8]!=null?{id:q[8]}:{})});
 }
 async function launch(o){
   if(!o.part&&activeCount()<2){toast('يلزم لاعب واحد آخر على الأقل');return}
@@ -1762,6 +1788,7 @@ async function launch(o){
   Object.keys(R.players).forEach(u=>{if(!o.part||o.part.includes(u))upd['players/'+u+'/score']=0});
   Object.keys(R.cardsData||{}).forEach(u=>{if(!o.part||o.part.includes(u))upd['cards/'+u+'/u']=false});
   Object.keys(R.cd2||{}).forEach(u=>{if(!o.part||o.part.includes(u))upd['cards2/'+u+'/u']=false});
+  await loadPSeen(Object.keys(R.players).filter(u=>R.players[u].on!==false&&(!o.part||o.part.includes(u))));
   const cats=o.cats||m.cats,n=((o.part?'classic':(o.mode||m.mode))==='elim')?ELIM_N:(o.n||m.n),lvl=o.lv||(m.lv>=1&&m.lv<=3?m.lv:3);let qs=pickQs(cats,n,new Set(Object.keys(R.qmem||{})),lvl,true),reset=false;
   if(qs.length<n){qs=pickQs(cats,n,null,lvl,true);reset=true}
   if(qs.length<n){qs=pickQs(cats,n,null,lvl,false)}
@@ -2255,6 +2282,7 @@ function supervise(){
 function drawQ(){
   clearView();
   const g=R.game,qi=g.qi,qk=g.gid+'_'+qi,q=Qd(g,qi),P=qpart(g),fx=g.fx||{};
+  markSeen(g.qs&&g.qs[qi]);
   const ghost=isGhost(g,UID),rested=!!(fx.rest&&fx.rest[UID]),spec=(!P.includes(UID)&&!ghost)||rested,early=fx.early||null;
   let elDanger=null;if(g.elim&&!g.tb&&!ghost&&!spec){const sc=u=>(R.players[u]&&R.players[u].score)||0,act=(g.elim.act||[]).filter(u=>R.players[u]),c=elimN(g,qi,act.length);if(c&&elimPick(g,sc,g.fa,c).includes(UID)){document.body.classList.add('danger');sfx('bad');elDanger=qi>=g.qs.length-1?'🏁 '+tr('المواجهة الأخيرة! اللي بيجاوب أسرع بيفوز'):'⚠️ '+tr('إنت مهدد بالخروج بعد هالسؤال! فرصة نجاتك تقريباً ')+elimChance(g,UID,sc,c)+'%'}}
   const waiting=()=>typeof g.startAt==='number'&&sNow()<showAtFor(g,UID);
@@ -2645,7 +2673,7 @@ function drawFinal(){
       if(/^#room-[a-z0-9]{6}$/.test(location.hash)&&!gBlk()){try{await signInAnonymously(auth)}catch(e){loginScreen()}return}
       if(WOFF){WOFF();WOFF=null}WAL={};updCoins();loginScreen();return
     }
-    UID=u.uid;await loadProfile();await loadPrefs();track();await loadBan();await loadConfig();try{if(FL.guest===false)localStorage.setItem('gg_gb',String(Date.now()));else localStorage.removeItem('gg_gb')}catch(e){}if(FL.guest===false&&u.isAnonymous){await wait();hideSplash();try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}return}await loadSpin();await loadExtra();startFriends();watchWallet();await wait();if(!BANK_OK){bankErr();return}hideSplash();route();
+    UID=u.uid;await loadProfile();loadMyQs();await loadPrefs();track();await loadBan();await loadConfig();try{if(FL.guest===false)localStorage.setItem('gg_gb',String(Date.now()));else localStorage.removeItem('gg_gb')}catch(e){}if(FL.guest===false&&u.isAnonymous){await wait();hideSplash();try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}return}await loadSpin();await loadExtra();startFriends();watchWallet();await wait();if(!BANK_OK){bankErr();return}hideSplash();route();
   });
 })();
 
