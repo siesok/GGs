@@ -126,7 +126,7 @@ import {getDatabase,ref,get,set,push} from 'https://www.gstatic.com/firebasejs/1
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 // محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـescape.html)
-const EDV=3,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
+const EDV=4,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
 const TYPES={lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض'};
 const root=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
