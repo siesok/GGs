@@ -160,7 +160,7 @@ async function cleanup(out){
 }
 function dashboard(u){
   const S={mg:{},ag:'all',rg:'all',rf:'all',uf:'all',dr:null,cfg:{},log:{},cs:'few',cneed:false,lk:{},extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null};
-  const TABS=[['ov','📊 عام'],['an','📈 إحصائيات'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['cat','🏷️ المجالات'],['qs','📚 الأسئلة'],['st','🛒 المتجر'],['ct','⚙️ تحكم'],['lg','📜 السجل']];
+  const TABS=[['ov','📊 عام'],['an','📈 إحصائيات'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['cat','🏷️ المجالات'],['qs','📚 الأسئلة'],['st','🛒 المتجر'],['ct','⚙️ تحكم'],['es','🚪 يلا نهرب'],['lg','📜 السجل']];
   const nav=el('div','seg nav8'),body=el('div'),top=el('div','row'),qin=el('input');
   top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
   qin.placeholder='🔎 بحث بالاسم…';qin.oninput=()=>draw();
@@ -697,10 +697,41 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     l.forEach(x=>{const r=el('div','card');r.style.margin='6px 0';r.append(el('div','mu',new Date(x.t).toLocaleString('ar')+' · '+x.u),el('div',null,x.a));c.append(r)});
     v.append(c);return v;
   };
+  // 🚪 يلا نهرب: استيراد الغرف (الحلول والأدلة الخاصة بتنحفظ بـescsec اللي ما حدا بيقرأه غير الأدمن)
+  const esv=el('div'),esList=el('div'),esMsg=el('div','status'),esTa=el('textarea'),esF=el('input');
+  esF.type='file';esF.accept='.json,application/json';esTa.placeholder='أو الصق محتوى ملف الغرفة (JSON) هون';esTa.style.minHeight='90px';
+  const esSay=(t,ok)=>{esMsg.style.color=ok?'var(--ok)':'var(--bad)';esMsg.textContent=t};
+  const esImport=async txt=>{
+    let d;try{d=JSON.parse(txt)}catch(e){esSay('الملف مش JSON صالح');return}
+    if(!d||typeof d.id!=='string'||!/^[a-z0-9_]{1,12}$/.test(d.id)||!d.pub||!d.sec||!d.pub.pz||!d.sec.s){esSay('هاد مش ملف غرفة هروب (لازم id و pub و sec)');return}
+    const bad=Object.keys(d.pub.pz).filter(p=>d.pub.pz[p].t!=='vote'&&d.sec.s[p]==null);
+    if(bad.length){esSay('ناقص حل للألغاز: '+bad.join(', '));return}
+    if(!confirm('استيراد الغرفة «'+(d.pub.n||d.id)+'»؟ إذا موجودة بنفس المعرّف بتنستبدل.'))return;
+    try{await set(ref(db,'escsec/'+d.id),d.sec);await set(ref(db,'escpub/'+d.id),d.pub);L_('استيراد غرفة هروب: '+d.id);esSay('تم الاستيراد ✓ «'+(d.pub.n||d.id)+'»',true);esTa.value='';esLoad()}
+    catch(e){esSay('تعذّر: '+(e.code||e.message))}
+  };
+  esF.onchange=()=>{const f=esF.files[0];if(!f)return;if(f.size>900000){esSay('الملف كبير كثير');return}f.text().then(esImport);esF.value=''};
+  const esLoad=async()=>{
+    esList.replaceChildren(el('div','mu','جارٍ التحميل…'));
+    try{const v=(await get(ref(db,'escpub'))).val()||{};const ids=Object.keys(v);
+      if(!ids.length){esList.replaceChildren(el('div','mu','ما في غرف لسا. استورد ملف غرفة.'));return}
+      esList.replaceChildren(...ids.map(id=>{const r=v[id],c=el('div','card');c.style.margin='6px 0';
+        const onB=mini(r.on===false?'▶️ إظهار':'⏸️ إخفاء',async()=>{try{await set(ref(db,'escpub/'+id+'/on'),r.on===false);L_('غرفة هروب '+id+': '+(r.on===false?'ظاهرة':'مخفية'));esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
+        const pr=el('input');pr.type='number';pr.min=0;pr.max=2000;pr.value=r.price||0;pr.style.width='90px';
+        const prB=mini('حفظ السعر',async()=>{const n=Math.max(0,Math.min(2000,Math.round(+pr.value||0)));try{await set(ref(db,'escpub/'+id+'/price'),n);L_('سعر غرفة هروب '+id+': '+n);esSay('تم ✓',true)}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
+        const del=mini('🗑️ حذف',async()=>{if(!confirm('حذف الغرفة «'+(r.n||id)+'» نهائياً؟'))return;try{await remove(ref(db,'escpub/'+id));await remove(ref(db,'escsec/'+id));L_('حذف غرفة هروب: '+id);esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
+        const row=el('div','row');row.append(el('span','mu','السعر (0 = مجانية):'),pr,prB);
+        c.append(el('h3',null,(r.e||'🚪')+' '+(r.n||id)+(r.on===false?' · مخفية':'')),el('div','mu','المعرّف: '+id+' · '+(r.minP||2)+'–'+(r.maxP||4)+' لاعبين · '+(r.mins||40)+' دقيقة · '+Object.keys(r.pz||{}).length+' ألغاز'),row,el('div','row'));
+        c.lastChild.append(onB,del);return c}))}
+    catch(e){esList.replaceChildren(el('div','mu','تعذّر التحميل: '+(e.code||e.message)))}
+  };
+  {const c=el('div','card');c.append(el('h2',null,'🚪 غرف «يلا نهرب»'),el('p','mu','استورد ملف الغرفة اللي بعثلك إياه Claude. الحلول والأدلة الخاصة بتنحفظ بمكان ما بيقرأه غير الأدمن، واللعبة بتتأكد من الإجابات بقواعد Firebase. لا تحط ملف الغرفة بالمستودع لأنه فيه الحلول.'),esF,esTa,btn('استيراد من النص',()=>esImport(esTa.value)),esMsg);
+   const l=el('div','card');l.append(el('h2',null,'الغرف الموجودة'),esList);esv.append(c,l)}
   const draw=()=>{
     nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;S.dr=null;draw()};return b}));
     if(S.tab==='qs'){if(body.firstChild!==qv)body.replaceChildren(qv);refreshQs();return}
     if(S.tab==='st'){if(body.firstChild!==stv)body.replaceChildren(stv);return}
+    if(S.tab==='es'){if(body.firstChild!==esv){body.replaceChildren(esv);esLoad()}return}
     body.replaceChildren(S.tab==='an'?viewAn():S.tab==='ov'?(S.dr?viewDrill():viewOv()):S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():S.tab==='cat'?viewCat():S.tab==='lg'?viewLog():ctl);
   };
   const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()});
