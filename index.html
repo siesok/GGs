@@ -370,6 +370,7 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 ✏️ تغيير المجالات والإعدادات|✏️ Change categories & settings
 حفظ التغييرات ✅|Save changes ✅
 رجوع للوبي|Back to lobby
+⏱️ الوقت ثابت بنمط ع السريع: صح وخطأ 8 ثواني، والاختيار من متعدد 12 ثانية.|⏱️ Fixed time in Quick mode: True/False 8 s, multiple choice 12 s.
 🔄 المضيف غيّر المجالات والإعدادات|🔄 The host changed the categories & settings
  (من 6 لـ10)| (6 to 10)
 🏆 تصفيات: أعلى 4 ثم 2|🏆 Playoffs: top 4 then top 2
@@ -959,7 +960,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=29;
+const APPV=30;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -992,7 +993,7 @@ function dedupe(pl){
 const playersSorted=()=>Object.entries(R.players||{}).sort((a,b)=>(a[1].j||0)-(b[1].j||0));
 // صور الأسئلة: Q:رمز = qi/رمز.webp (صور Fluent 3D)، وغير هيك إيموجي
 function picNode(v){const d=el('div','pic');const m=/^Q:([0-9a-f-]+)$/.exec(String(v));if(m){const im=document.createElement('img');im.className='qimg';im.src='qi/'+m[1]+'.webp';im.alt='';im.draggable=false;d.append(im)}else d.textContent=v;return d}
-const Qd=(g,i)=>{const o=g.qs[i];return {cat:o.c,q:o.q,a:o.a,img:o.i,qe:o.qe,ae:o.ae,w:o.w,we:o.we}};
+const qDec=o=>({cat:o.c,q:o.q,a:o.a,img:o.i,qe:o.qe,ae:o.ae,w:o.w,we:o.we}),Qd=(g,i)=>qDec(g.qs[i]);
 // ⚡ ع السريع: صح وخطأ / اختيار من متعدد
 const isQuick=()=>!!(R.meta&&R.meta.mode==='quick');
 const hsh=t=>{let h=2166136261;for(const c of String(t)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
@@ -1009,10 +1010,11 @@ function qWrong(q,en,rnd){
 }
 function quickQ(g,qi,q){
   const en=LANG==='en'&&!!q.qe,rnd=srng(hsh(g.gid+'_'+qi+'|'+q.q)),right=String(((en?q.ae:q.a)||[])[0]||''),wr=qWrong(q,en,rnd);
-  const qt=(R.meta&&R.meta.qt)||'mix',tf=qt==='tf'||(qt==='mix'&&rnd()<0.5)||wr.length<1;
+  const qt=(R.meta&&R.meta.qt)||'mix',tf=qt==='tf'||(qt==='mix'&&srng(hsh(g.gid+'_'+qi+'|'+q.q+'|tf'))()<0.5)||wr.length<1;
   if(tf){const t=wr.length<1||rnd()<0.5;const cand=t?right:wr[Math.floor(rnd()*wr.length)];return {tf:true,cand,truth:t,neg:rnd()<0.5,right}}
   const o=[right,...wr];for(let i=o.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {tf:false,opts:o,right};
 }
+const QSEC={tf:8,mc:12},qSecs=(g,qi,o)=>o?(quickQ(g,qi,qDec(o)).tf?QSEC.tf:QSEC.mc):QSEC.mc;
 const quickOk=(q,x)=>{const m=qAns(q).map(a=>norm(String(a).slice(0,28)));if(/^[TF]\|/.test(x)){const c=norm(x.slice(2));return (x[0]==='T')===m.includes(c)}return m.includes(norm(String(x).slice(0,28)))};
 const quickPts=(g,u,t,flip)=>{const sa=showAtFor(g,u),en=qEndFor(g,u),tt=t+Math.min(2000,(R.players[u]&&R.players[u].vb)||0),s=Math.floor(Math.max(0,flip?tt-sa:en-tt)/1000);return 50*Math.max(1,s)};
 const qText=q=>LANG==='en'&&q.qe?q.qe:q.q;
@@ -1555,7 +1557,7 @@ const hasEN=k=>enN(k)>=10;
 function setup(){
   const ED=!!(R.edcats&&R.meta),M0=ED?R.meta:{};
   const sel=ED?(M0.cats||[]).filter(k=>LIB[k]):[],MAX=10,MIN=6,keys=Object.keys(LIB).filter(k=>!COFF.has(k)),cards=[];
-  let num=ED&&M0.n?M0.n:10,secs=ED&&M0.secs?M0.secs:20,last=-1,nt,cntSeg=null;
+  let tsH,tsg,tsQ,num=ED&&M0.n?M0.n:10,secs=ED&&M0.secs?M0.secs:20,last=-1,nt,cntSeg=null;
   const used=new Set(GROUPS.flatMap(g=>g[2])),rest=keys.filter(k=>!used.has(k));
   const groups=rest.length?[...GROUPS,['✨','مجالات أخرى',rest]]:GROUPS;
   const btn=el('button','btn',ED?'حفظ التغييرات ✅':'تجهيز اللعبة وإنشاء الرابط ✨'),cnt=el('div','cnt'),note=el('div','note'),slots=el('div','slots'),rb=el('button','dice','🎲 عشوائي'),hint=el('div','mu'),rp=el('div','rpick');
@@ -1581,14 +1583,14 @@ function setup(){
     body.append(sec)});
   let mode=((R.regame||ED)&&R.meta&&R.meta.mode)||'classic';QT=((R.regame||ED)&&R.meta&&R.meta.qt)||QT||'mix';let lvl=((R.regame||ED)&&R.meta&&R.meta.lv)||1;
   btn.onclick=()=>makeRoom([...sel],mode==='elim'?ELIM_N:num,secs,mode,lvl);
-  const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),(cntSeg=seg([5,10,15,20],num,'سؤال',v=>num=v)),hint,el('h2',null,'مدة كل سؤال'),seg([10,15,20],secs,'ثانية',v=>secs=v));
+  const c1=el('div','card');c1.append(el('h2',null,'عدد الأسئلة'),(cntSeg=seg([5,10,15,20],num,'سؤال',v=>num=v)),hint,(tsH=el('h2',null,'مدة كل سؤال')),(tsg=seg([10,15,20],secs,'ثانية',v=>secs=v)),(tsQ=el('div','mu',tr('⏱️ الوقت ثابت بنمط ع السريع: صح وخطأ 8 ثواني، والاختيار من متعدد 12 ثانية.'))));
   {const LH={1:tr('أسئلة سهلة ومعروفة فقط.'),2:tr('أسئلة سهلة ومتوسطة.'),3:tr('كل المستويات، وفيها أسئلة صعبة.')},lh=el('div','mu',LH[lvl]),ld=el('div','seg');
     [[1,'😊 '+tr('سهل')],[2,'🙂 '+tr('وسط')],[3,'🔥 '+tr('صعب')]].forEach(([k,t])=>{const b=el('button',k===lvl?'on':null,t);b.type='button';b.onclick=()=>{[...ld.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');lvl=k;lh.textContent=LH[k]};ld.append(b)});
     c1.append(el('h2',null,'مستوى الأسئلة'),ld,lh)}
   {const MH={classic:tr('الأعلى نقاطاً بنهاية الأسئلة هو الفائز.'),elim:tr('20 سؤال ثابتين: أول 10 أمان، ومن السؤال 11 الأقل نقاطاً بيطلع بالتدريج، وآخر سؤال مواجهة بين اثنين. اللي بيطلع بيكمّل كشبح 👻 وأحسن شبح بيرجع مرة وحدة بعد السؤال 15.'),war:tr('فريقان أحمر وأزرق. بكل سؤال الفريق اللي معدّل نقاط لاعبيه أعلى بياخد نقطة (المعدّل = مجموع نقاط الفريق ÷ عدد لاعبيه)، وإذا تساوى المعدّل بياخدها الأسرع بمعدّل وقت الإجابة. الفريق الأكثر نقاطاً بيفوز.'),quick:tr('صح وخطأ أو اختيار من متعدد. محاولة وحدة بكل سؤال، والنقاط = 50 × الثواني الباقية: كل ما جاوبت أسرع أخذت أكثر.')};
     const md=el('div','seg');[['classic','🎯 كلاسيكي'],['elim','💥 استبعاد'],['war','⚔️ حرب'],['quick','⚡ ع السريع']].filter(x=>!(x[0]==='elim'&&FL.elim===false)&&!(x[0]==='war'&&FL.war===false)&&!(x[0]==='quick'&&FL.quick===false)).forEach(([k,t])=>{const b=el('button',k===mode?'on':null,t);b.type='button';b.onclick=()=>{[...md.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=k;mh.textContent=MH[k];elimLock();qtShow()};md.append(b)});
     const qtd=el('div','seg');[['mix','🔀 '+tr('مخلوط')],['tf','✅ '+tr('صح وخطأ')],['mc','🔢 '+tr('متعدد')]].forEach(([k,t])=>{const b=el('button',k===QT?'on':null,t);b.type='button';b.onclick=()=>{[...qtd.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');QT=k};qtd.append(b)});
-    const qtShow=()=>{qtd.style.display=mode==='quick'?'':'none'};
+    const qtShow=()=>{const q=mode==='quick';qtd.style.display=q?'':'none';if(tsg){tsg.style.display=q?'none':'';tsQ.style.display=q?'':'none'}};
     const elimLock=()=>{if(!cntSeg)return;const on=mode==='elim';[...cntSeg.children].forEach(x=>{x.disabled=on;if(on)x.classList.toggle('on',x.textContent.startsWith('20'))});if(on)num=ELIM_N;cntSeg.style.opacity=on?.55:1;upd()};setTimeout(elimLock,0);
     const mh=el('div','mu',MH[mode]);
     c1.append(el('h2',null,'نمط اللعب'),md,mh,qtd);qtShow()}
@@ -1696,7 +1698,7 @@ function drawLobby(){
   const st=el('div','status'),sh=btn('مشاركة الرابط 📤',()=>shareRoom(m.name,R.id,link,st));
   R.list=el('div');R.cnt=el('div','cnt');
   const tags=el('div','tags');(m.cats||[]).forEach(k=>tags.append(el('span',null,(ICON[k]||'')+' '+catName(k))));
-  const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',LANG==='en'?m.n+' Q · '+m.secs+' s':m.n+' سؤال · '+m.secs+' ثانية لكل سؤال'));
+  const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',m.mode==='quick'?(LANG==='en'?m.n+' Q · T/F 8 s · MC 12 s':m.n+' سؤال · صح وخطأ 8 ث · متعدد 12 ث'):LANG==='en'?m.n+' Q · '+m.secs+' s':m.n+' سؤال · '+m.secs+' ثانية لكل سؤال'));
   const items=[el('h1',null,'⏳ اللوبي'),card,sh,st,inviteCard()];
   if(m.mode==='war'){R.teamEl=el('div','card');items.push(R.teamEl)}else R.teamEl=null;
   items.push(pc);if(FL.chat!==false)items.push(chatCard());
@@ -1798,7 +1800,7 @@ async function launch(o){
   const mem={};qs.forEach(q=>mem[qk(q.q,q.i)]=true);
   if(reset)upd['qmem']=mem;else Object.keys(mem).forEach(h=>upd['qmem/'+h]=true);
   const mode=o.part?'classic':(o.mode||m.mode||'classic');if(o.mode)upd['meta/mode']=o.mode;if(o.mode==='quick')upd['meta/qt']=QT||'mix';
-  upd.game=Object.assign({gid:Date.now().toString(36),qi:0,phase:'question',startAt:sNow()+5200,cd:true,secs:o.secs||m.secs,qs,kind:o.kind||'normal',stage:o.stage||0},o.part?{part:o.part}:{},o.cin&&Object.keys(o.cin).length?{cin:o.cin}:{});
+  const gid0=Date.now().toString(36);upd.game=Object.assign({gid:gid0,qi:0,phase:'question',startAt:sNow()+5200,cd:true,secs:isQuick()?qSecs({gid:gid0},0,qs[0]):(o.secs||m.secs),qs,kind:o.kind||'normal',stage:o.stage||0},o.part?{part:o.part}:{},o.cin&&Object.keys(o.cin).length?{cin:o.cin}:{});
   if(mode==='war'){
     const act=Object.keys(R.players).filter(u=>R.players[u].on!==false),tm={};let nr=0,nb=0;
     act.forEach(u=>{const t=R.players[u].tm;if(t==='r'){tm[u]='r';nr++}else if(t==='b'){tm[u]='b';nb++}});
@@ -2489,13 +2491,13 @@ async function nextQ(){
     }
     if(E&&!dud&&g.qi+1>=g.qs.length){
       const nq=freshQ(g),idx=g.qs.length;
-      if(nq){await update(rr(),Object.assign({['game/qs/'+idx]:nq,['qmem/'+qk(nq.q,nq.i)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null},eu));return}
+      if(nq){await update(rr(),Object.assign({['game/qs/'+idx]:nq,['qmem/'+qk(nq.q,nq.i)]:true,'game/qi':idx,'game/phase':'question',...(isQuick()?{'game/secs':qSecs(g,idx,nq)}:{}),'game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null},eu));return}
       await update(rr(),{'meta/state':'finished'});logGame();return}
     if(!E&&!dud&&g.qi+1>=g.qs.length){
       const tg=g.war?null:tieNext(g);
       if(tg){
         const nq=freshQ(g),idx=g.qs.length;
-        if(nq){await update(rr(),{['game/qs/'+idx]:nq,['qmem/'+qk(nq.q,nq.i)]:true,'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null,'game/tb':{m:tg,f:0}});return}
+        if(nq){await update(rr(),{['game/qs/'+idx]:nq,['qmem/'+qk(nq.q,nq.i)]:true,'game/qi':idx,'game/phase':'question',...(isQuick()?{'game/secs':qSecs(g,idx,nq)}:{}),'game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':null,'game/rested':null,'game/tb':{m:tg,f:0}});return}
       }
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
@@ -2504,6 +2506,7 @@ async function nextQ(){
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
     if(nq){u['game/qs/'+idx]=nq;u['qmem/'+qk(nq.q,nq.i)]=true}
+    if(isQuick())u['game/secs']=qSecs({gid:u['game/gid']||g.gid},idx,nq||(g.qs||[])[idx]);
     await update(rr(),u);
   }catch(e){R.next=null;console.error(e);toast('خطأ بالانتقال للسؤال التالي ['+((e&&e.code)||'خطأ')+']')}
 }
