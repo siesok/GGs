@@ -345,6 +345,8 @@ function dashboard(u){
   // الحل بأسماء مفهومة بدل الرموز الداخلية
   const esSol=(d,q,sol)=>{const c=q.cfg||{};if(typeof sol==='object')return Object.values(sol).map(z=>((d.seats||{})[z]||{}).n||z).join(' ← ');const ps=String(sol).split(',');
     if(q.t==='order')return ps.map(k=>((c.it||{})[k]||{}).n||k).join(' ← ');
+    if(q.t==='laser')return '(وضع المرايا، سري)';if(q.t==='pipes')return '(لفّ الأنابيب لحد ما المي توصل)';if(q.t==='lights')return String(sol).split('').map(b=>b==='1'?'💡':'⚫').join('');
+    if(q.t==='fuse')return ps.map((k,i)=>(i+1)+': '+(((c.f||{})[k]||{}).n||k)).join(' · ');if(q.t==='jig')return ps.map(k=>((d.items||{})[k]||{}).n||k).join(' · ');if(q.t==='dial')return ps.join(' ↻ ');
     if(q.t==='simul')return '(توقيت، ما إله حل)';if(q.t==='pick')return ((c.o||{})[sol]||{}).n||sol;
     if(q.t==='turn')return ps.map(k=>c.seat?(((d.seats||{})[k]||{}).n||k):(((c.opts||{})[k]||{}).n||k)).join(' ← ');
     if(q.t==='grid')return ps.join(' ← ');if(q.t==='multi')return ps.map((x,i)=>(((c.f||[])[i]||{}).l||('#'+(i+1)))+': '+x).join(' · ');

@@ -115,6 +115,10 @@ input[type=color]{height:44px;padding:4px}input[type=checkbox]{width:auto;accent
 details{margin-top:8px}summary{cursor:pointer;font-weight:800;color:#99f6e4}.clued{border:1px solid var(--bd);border-radius:12px;padding:8px;margin:6px 0;background:rgba(0,0,0,.2)}
 .shared{background:rgba(20,184,166,.12);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:.88rem}
 .chk-l>div{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.9rem}.er{color:#fca5a5}.wr{color:#fcd34d}.okk{color:#86efac;font-weight:800}
+.pgrid.ed{display:grid;gap:3px;max-width:340px;margin:6px auto}.pgrid.ed .pt{position:relative;padding:0;border:1px solid #334155;background:#0f172a;border-radius:6px;cursor:pointer;aspect-ratio:1}.pgrid.ed .pt svg{width:100%;height:100%}.pgrid.ed .pp{stroke:#64748b;stroke-width:2.6;fill:none;stroke-linecap:square}.pgrid.ed .pw{stroke:#0000;stroke-width:1.4;fill:none}.pgrid.ed .wet .pw{stroke:#38bdf8}.pgrid.ed .src{box-shadow:inset 0 0 0 2px #38bdf8}.pgrid.ed .dst{box-shadow:inset 0 0 0 2px #4ade80}
+svg.lprev{width:100%;max-width:420px;display:block;margin:6px auto;background:#071417;border-radius:10px}
+.scene.pp{cursor:default;touch-action:none}.parea{position:absolute;border:2px dashed #fbbf24;background:#fbbf2418;border-radius:6px;cursor:move;touch-action:none;z-index:1}.parea span{position:absolute;top:2px;right:4px;font-size:.62rem;font-weight:800;background:#000a;border-radius:6px;padding:0 5px}
+.pdot{touch-action:none}.pdot i{width:18px;height:18px;border-radius:50%;background:#f43f5e;border:2px solid #fff;box-shadow:0 0 8px #f43f5e;display:block}
 </style>
 </head>
 <body>
@@ -126,8 +130,8 @@ import {getDatabase,ref,get,set,push} from 'https://www.gstatic.com/firebasejs/1
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 // محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـescape.html)
-const EDV=4,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
-const TYPES={lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين'};
+const EDV=5,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
+const TYPES={lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين',lights:'💡 أضواء بتنقلب (كود ضوئي)',cipher:'🔐 شاشة مشفّرة + قرص',fuse:'⚡ لوحة فيوزات',uv:'🔦 كتابة مخفية بالكشاف',laser:'🪞 ليزر ومرايا',dial:'🎛️ خزنة بقرص دوّار',jig:'🧩 بزل بقطع',pipes:'🚰 أنابيب بتتلف'};
 const root=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const show=(...n)=>root.replaceChildren(...n);
@@ -154,11 +158,11 @@ function norm(d){d=clone(d);const p=d.pub=d.pub||{};['chars','seats','items','sc
   let sec=d.sec||{};if(!sec.v){const one={s:sec.s||{},c:sec.c||{},h:sec.h||{},f:{}};Object.entries(p.pz).forEach(([k,z])=>{if(z.give&&z.give.f!=null){one.f[k]=String(z.give.f);delete z.give.f}});sec={v:{'1':one}}}
   const vv={};vals(Object.keys(sec.v).sort((a,b)=>a-b).map(k=>sec.v[k])).forEach((x,i)=>{vv[String(i+1)]={s:x.s||{},c:x.c||{},h:x.h||{},f:x.f||{}};const y=vv[String(i+1)];
     if(x.td){y.td={};Object.entries(x.td).forEach(([k,t])=>{if(!t)return;y.td[k]=Object.assign({},t);if(t.sq)y.td[k].sq=vals(t.sq);if(t.hz)y.td[k].hz=vals(t.hz)})}
-    if(x.m)y.m=clone(x.m);if(x.sq)y.sq=clone(x.sq);
+    if(x.m)y.m=clone(x.m);if(x.sq)y.sq=clone(x.sq);if(x.uv)y.uv=clone(x.uv);if(x.pr)y.pr=clone(x.pr);
     Object.keys(y.h).forEach(k=>{const h=y.h[k];if(h&&typeof h==='object'){const o={};(Array.isArray(h)?h.map((t,j)=>[j,t]):Object.entries(h)).forEach(([j,t])=>{if(t!=null)o[String(j)]=t});y.h[k]=o}})});d.sec={v:vv};p.nv=Object.keys(vv).length;
   Object.values(vv).forEach(x=>Object.entries(x.s).forEach(([k,a])=>{if(a&&typeof a==='object'){const o={};(Array.isArray(a)?a.map((s,i)=>[i,s]):Object.entries(a)).forEach(([i,s])=>{if(s!=null)o[String(i)]=s});x.s[k]=o}}));
   Object.values(p.scenes).forEach(s=>{s.spots=s.spots||{};Object.values(s.spots).forEach(sp=>{if(sp.need)sp.need=vals(sp.need)})});
-  Object.values(p.pz).forEach(z=>{z.cfg=z.cfg||{};if(z.sub)z.sub=vals(z.sub);if(z.cfg.st)z.cfg.st=vals(z.cfg.st)});
+  Object.values(p.pz).forEach(z=>{z.cfg=z.cfg||{};if(z.sub)z.sub=vals(z.sub);if(z.t==='order'&&z.cfg.st)z.cfg.st=vals(z.cfg.st);['pos','c','it'].forEach(q=>{if(z.cfg[q]&&typeof z.cfg[q]==='object'&&!Array.isArray(z.cfg[q])&&['lights','fuse','jig'].includes(z.t))z.cfg[q]=vals(z.cfg[q])})});
   Object.values(vv).forEach(x=>Object.values(x.c).forEach(cs=>Object.values(cs||{}).forEach(c=>{if(c&&c.radio&&c.radio.sig)c.radio.sig=vals(c.radio.sig)})));
   return d}
 
@@ -268,7 +272,43 @@ function tItems(b){const p=P();const l=el('div','glist');ent(p.items).forEach(([
   b.append(card('🎒 العناصر (أشياء بيلاقوها وبيحتاجوها لفتح لغز)',l,mini('➕ عنصر',()=>{const k=nk(p.items,'it');p.items[k]={n:'',e:'🔑'};dirty();render()})))}
 
 // ---- الألغاز ----
-function newCfg(t){return{lock:{len:4,k:'num'},order:{it:{a:{n:'',e:'🅰️'},b:{n:'',e:'🅱️'},c:{n:'',e:'©️'}}},seq:{len:4,op:{a:{e:'★',n:'نجمة'},b:{e:'●',n:'دائرة'},c:{e:'▲',n:'مثلث'},d:{e:'■',n:'مربع'}}},wires:{np:3,w:{a:{n:'أحمر',c:'#ef4444',o:1},b:{n:'أخضر',c:'#22c55e',o:2},c:{n:'أزرق',c:'#3b82f6',o:3}}},vote:{tie:'a',o:{a:{t:'',d:''},b:{t:'',d:''}}},sync:{gap:2000},pick:{o:{'1':{n:'',t:''},'2':{n:'',t:''}}},grid:{c:5,r:5,mode:'cell'},multi:{f:[{l:''},{l:''}]},turn:{n:4,opts:{r:{n:'أحمر',e:'🔴',c:'#ef4444'},g:{n:'أخضر',e:'🟢',c:'#22c55e'},b:{n:'أزرق',e:'🔵',c:'#3b82f6'}}},simul:{w1:800,w2:1200}}[t]}
+// ===== أدوات الألغاز التفاعلية (نفس حسابات اللعبة) =====
+const STG=new Set(['lights','cipher','fuse','uv','laser','dial','jig','pipes']);
+function beam(c,st){const C=c.c||6,Rw=c.r||6,mm={};ent(c.mr||{}).forEach(([m,q])=>mm[q.x+','+q.y]=m);const wl=new Set(vals(c.wall||[]));let x=c.src.x,y=c.src.y,d=c.src.d||'R';const pts=[[x,y]];
+  const D={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};for(let k=0;k<200;k++){x+=D[d][0];y+=D[d][1];if(c.dst&&x===c.dst.x&&y===c.dst.y){pts.push([x,y]);return{pts,hit:true}}
+    if(x<0||y<0||x>=C||y>=Rw||wl.has(x+','+y)){pts.push([x,y]);break}const m=mm[x+','+y];if(m!=null){pts.push([x,y]);const o=st[m]||0;d=o===0?{R:'U',U:'R',L:'D',D:'L'}[d]:{R:'D',D:'R',L:'U',U:'L'}[d]}}return{pts,hit:false}}
+const PB={I:[0,2],L:[0,1],T:[0,1,2],X:[0,1,2,3],'.':[]};
+function flow(c,T,rot){const C=c.c||4,open=i=>(PB[T[i]]||[]).map(d=>(d+(rot[i]||0))%4),wet=new Set(),q=[];const s=c.src||{x:0,y:0,d:3},e=c.dst||{x:C-1,y:0,d:1};const si=s.y*C+s.x;
+  if(open(si).includes(+s.d)){wet.add(si);q.push(si)}let ok=false;while(q.length){const i=q.shift(),x=i%C,y=Math.floor(i/C);if(i===e.y*C+e.x&&open(i).includes(+e.d))ok=true;
+    open(i).forEach(d=>{const nx=x+[0,1,0,-1][d],ny=y+[-1,0,1,0][d];if(nx<0||ny<0||nx>=C||ny>=(c.r||4))return;const j=ny*C+nx;if(wet.has(j))return;if(open(j).includes((d+2)%4)){wet.add(j);q.push(j)}})}return{ok,wet}}
+function pipeAns(c,T,rot){return vals(c.path||[]).map(i=>T[i]==='I'?(rot[i]||0)%2:T[i]==='X'?0:(rot[i]||0)).join('')}
+function pipeSvg(t){const NS='http://www.w3.org/2000/svg',g=document.createElementNS(NS,'svg');g.setAttribute('viewBox','0 0 10 10');const P={I:'M5 0V10',L:'M5 0V5H10',T:'M5 0V10M5 5H10',X:'M5 0V10M0 5H10','.':''}[t]||'';
+  ['pp','pw'].forEach(k=>{const x=document.createElementNS(NS,'path');x.setAttribute('d',P);x.setAttribute('class',k);g.append(x)});return g}
+function pipeGrid(c,T,rot,f,tap){const C=c.c||4,g=el('div','pgrid ed');g.dir='ltr';g.style.gridTemplateColumns='repeat('+C+',1fr)';T.forEach((t,i)=>{const b=el('button','pt'+(f.wet.has(i)?' wet':''));b.type='button';const s=pipeSvg(t);s.style.transform='rotate('+(rot[i]||0)*90+'deg)';b.append(s);const x=i%C,y=Math.floor(i/C);
+  if(c.src&&+c.src.x===x&&+c.src.y===y)b.classList.add('src');if(c.dst&&+c.dst.x===x&&+c.dst.y===y)b.classList.add('dst');b.onclick=()=>tap(i);g.append(b)});return g}
+function lightsOk(st,tg,n){const enc=x=>String(x||'').padEnd(n,'0').slice(0,n).split('').reduce((a,b,i)=>a|(b==='1'?1<<i:0),0),s=enc(st),t=enc(tg),seen=new Set([s]),q=[s];
+  while(q.length){const x=q.shift();if(x===t)return true;for(let i=0;i<n;i++){let y=x;[i-1,i,i+1].forEach(j=>{if(j>=0&&j<n)y^=1<<j});if(!seen.has(y)){seen.add(y);q.push(y)}}}return false}
+// شبكة الليزر بالمحرّر: اضغط على مراية لتقلبها
+function laserPrev(c,st,tap){const C=c.c||6,Rw=c.r||6,b=beam(c,st),NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-1 -1 '+(C+2)+' '+(Rw+2));svg.setAttribute('class','lprev');svg.style.aspectRatio=(C+2)+'/'+(Rw+2);
+  const E=(t,a)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));svg.append(e);return e};const wl=vals(c.wall||[]);
+  for(let x=0;x<C;x++)for(let y=0;y<Rw;y++)E('rect',{x:x+.04,y:y+.04,width:.92,height:.92,rx:.08,fill:wl.includes(x+','+y)?'#64748b':'#0f2a30'});
+  E('polyline',{points:b.pts.map(q=>(q[0]+.5)+','+(q[1]+.5)).join(' '),fill:'none',stroke:'#f43f5e',['stroke-width']:.14,['stroke-linejoin']:'round'});
+  ent(c.mr||{}).forEach(([m,q])=>{const o=st[m]||0;E('line',{x1:q.x+(o?.15:.85),y1:q.y+.15,x2:q.x+(o?.85:.15),y2:q.y+.85,stroke:'#e2e8f0',['stroke-width']:.14,['stroke-linecap']:'round'});const t=E('text',{x:q.x+.5,y:q.y+1.32,fill:'#94a3b8',['font-size']:.32,['text-anchor']:'middle'});t.textContent=m+(q.own?' '+((P().seats[q.own]||{}).n||q.own):'');
+    const h=E('rect',{x:q.x,y:q.y,width:1,height:1,fill:'transparent'});h.style.cursor='pointer';h.onclick=()=>tap(m)});
+  [[c.src,'#f43f5e'],[c.dst,b.hit?'#4ade80':'#fbbf24']].forEach(([q,col])=>{if(q)E('circle',{cx:+q.x+.5,cy:+q.y+.5,r:.3,fill:col})});
+  const w=el('div');w.append(svg,el('span','fh',b.hit?'🎯 الشعاع واصل للحسّاس':'❌ الشعاع مش واصل'));return w}
+// 📍 نقاط ومساحات على الصورة المكبّرة: بتنسحب بالإصبع
+function posPick(z,pts,areas){const box=el('div','scene ed pp'+(z.zimg?' img':''));if(z.zimg)box.append(pic(z.zimg,'bgim'));
+  const pos=e=>{const r=box.getBoundingClientRect();return{x:(r.right-e.clientX)/r.width*100,y:(e.clientY-r.top)/r.height*100}};
+  const drag=(d,on)=>{let st=null;d.onpointerdown=e=>{e.stopPropagation();e.preventDefault();st=pos(e);d.setPointerCapture(e.pointerId)};d.onpointermove=e=>{if(!st)return;const q=pos(e);on(q,st);st=q};d.onpointerup=()=>{if(st){st=null;dirty()}};d.onpointercancel=()=>{st=null}};
+  (areas||[]).forEach(([lab,o])=>{const a=el('div','parea');const put=()=>{a.style.right=o.x+'%';a.style.top=o.y+'%';a.style.width=o.w+'%';a.style.height=o.h+'%'};put();a.append(el('span',null,lab));
+    drag(a,(q,s)=>{o.x=Math.round(Math.max(0,Math.min(100-o.w,o.x+q.x-s.x)));o.y=Math.round(Math.max(0,Math.min(100-o.h,o.y+q.y-s.y)));put()});box.append(a)});
+  (pts||[]).forEach(([lab,o])=>{const d=el('div','spot pdot');const put=()=>{d.style.right=o.x+'%';d.style.top=o.y+'%'};put();d.append(el('i'),el('span','sl',lab));drag(d,q=>{o.x=Math.round(Math.max(0,Math.min(100,q.x)));o.y=Math.round(Math.max(0,Math.min(100,q.y)));put()});box.append(d)});
+  const w=el('div');w.append(el('p','mu','📍 اسحب النقاط والمربعات لمكانها'+(z.zimg?' على الصورة المكبّرة.':' (ضيف «صورة مكبّرة» فوق عشان تشوف وين).')),box);
+  (areas||[]).forEach(([lab,o])=>w.append(grid(el('b',null,lab),F('العرض %',o,'w',{num:1,min:5,max:100,on:()=>render()}),F('الطول %',o,'h',{num:1,min:5,max:100,on:()=>render()}))));return w}
+const itemSrc=q=>{const p=P();return Object.values(p.scenes).some(s=>Object.values(s.spots||{}).some(sp=>sp.hid&&sp.item===q))||Object.values(p.pz).some(z=>z.give&&z.give.it===q)};
+const LCOL=['#ef4444','#3b82f6','#22c55e','#eab308','#a855f7','#f8fafc','#f97316','#14b8a6'];
+function newCfg(t){return{lock:{len:4,k:'num'},order:{it:{a:{n:'',e:'🅰️'},b:{n:'',e:'🅱️'},c:{n:'',e:'©️'}}},seq:{len:4,op:{a:{e:'★',n:'نجمة'},b:{e:'●',n:'دائرة'},c:{e:'▲',n:'مثلث'},d:{e:'■',n:'مربع'}}},wires:{np:3,w:{a:{n:'أحمر',c:'#ef4444',o:1},b:{n:'أخضر',c:'#22c55e',o:2},c:{n:'أزرق',c:'#3b82f6',o:3}}},vote:{tie:'a',o:{a:{t:'',d:''},b:{t:'',d:''}}},sync:{gap:2000},pick:{o:{'1':{n:'',t:''},'2':{n:'',t:''}}},grid:{c:5,r:5,mode:'cell'},multi:{f:[{l:''},{l:''}]},turn:{n:4,opts:{r:{n:'أحمر',e:'🔴',c:'#ef4444'},g:{n:'أخضر',e:'🟢',c:'#22c55e'},b:{n:'أزرق',e:'🔵',c:'#3b82f6'}}},simul:{w1:800,w2:1200},lights:{n:6,st:'000000',sz:9},cipher:{len:5},fuse:{f:{a:{n:'5A',c:'#ef4444'},b:{n:'10A',c:'#3b82f6'},c:{n:'15A',c:'#22c55e'}}},uv:{len:4,k:'num'},laser:{c:6,r:4,src:{x:-1,y:0,d:'R'},dst:{x:6,y:3},mr:{m1:{x:2,y:0},m2:{x:2,y:3}},st:{m1:1,m2:0}},dial:{n:3,max:40},jig:{cols:3,rows:2,it:[]},pipes:{c:4,r:3}}[t]}
 function tPuzzles(b){const p=P();if(PZ&&!p.pz[PZ])PZ=null;
   const l=el('div','plist');mainPz().forEach(([k,z])=>{l.append(pzRow(k,z,0));kids(k).forEach(q=>l.append(pzRow(q,p.pz[q],1)))});if(!l.children.length)l.append(el('p','mu c','لسا ما في ألغاز.'));
   const ty=el('select');Object.entries(TYPES).forEach(([k,t])=>ty.append(new Option(t,k)));
@@ -277,13 +317,14 @@ function tPuzzles(b){const p=P();if(PZ&&!p.pz[PZ])PZ=null;
 function pzRow(k,z,sub){const r=el('div','prow'+(sub?' sub':'')+(PZ===k?' on':''));r.append(el('span',null,(sub?'↳ ':'')+(z.e||'🧩')+' '+(z.n||'(بدون اسم)')),el('span','tag',TYPES[z.t]||z.t),el('span','tag',k));if(P().fin===k)r.append(el('span','tag','🏁'));r.onclick=()=>{PZ=k;render()};return r}
 function pzForm(k){const p=P(),z=p.pz[k];z.cfg=z.cfg||{};const ch=kids(k);
   const c=card('✏️ '+k+' · '+(TYPES[z.t]||z.t));
-  c.append(grid(F('الاسم',z,'n',{ml:30}),F('إيموجي',z,'e',{ml:8}),F('ترتيبه',z,'o',{num:1,min:0,max:999})),F('الوصف (شو قدّامهم)',z,'d',{rows:3}),F('طريقة الحل للفريق (اختياري)',z,'sc',{rows:2}),IMG('صورة اللغز (اختياري)',z,'img',960,100));
+  c.append(grid(F('الاسم',z,'n',{ml:30}),F('إيموجي',z,'e',{ml:8}),F('ترتيبه',z,'o',{num:1,min:0,max:999})),F('الوصف (شو قدّامهم)',z,'d',{rows:3}),F('طريقة الحل للفريق (اختياري)',z,'sc',{rows:2}),IMG('صورة اللغز (اختياري)',z,'img',960,100),IMG('🔍 صورة مكبّرة (بتطلع لما يضغطوا، والحركة فوقها)',z,'zimg',1280,150,{on:render}));
   c.append(S('🧩 لغز صغير جوّا لغز أكبر؟',z,'par',mainPz().filter(([q,x])=>q!==k&&!x.par&&kids(k).length===0).map(([q])=>[q,pzN(q)]),{none:'لا، لغز عادي',hint:'الألغاز الصغيرة بتنحل بالمكاتب وبتفتح القفل الكبير. كل لغز كبير لحد 3 ألغاز صغيرة.'}));
   c.append(S('🗂️ مكتب واحد بس بيحله؟',z,'own',seatOpts(),{none:'أي حدا بالفريق',hint:z.par?'اللغز الصغير لازم يكون إله مكتب.':''}));
   if(ch.length)c.append(el('div','shared','🔗 بيفتح لما تنحل الألغاز الصغيرة: '+ch.map(pzN).join('، ')));
   else{const o=pzOpts(k).filter(([q])=>!p.pz[q].par||p.pz[q].par!==k);c.append(grid(S('🔒 بيفتح بعد حل',z,'rq',o),S('و بعد حل',z,'rq2',o),S('و بعد حل',z,'rq3',o)))}
   c.append(S('🎒 بدو عنصر معهم',z,'nd',ent(p.items).map(([q,it])=>[q,(it.e||'')+' '+(it.n||q)])));
-  if(z.t!=='vote'){const g={v:z.give&&z.give.i||''};c.append(F('🧩 بيعطي قطعة كود رقم (فاضي = لا)',g,'v',{num:1,min:1,max:9,hint:'للقفل الأخير: القطعة نفسها بتكتبها بكل نسخة.',on:v=>{if(v)z.give={i:v};else delete z.give}}))}
+  if(z.t!=='vote'){const g={v:z.give&&z.give.i||''};c.append(F('🧩 بيعطي قطعة كود رقم (فاضي = لا)',g,'v',{num:1,min:1,max:9,hint:'للقفل الأخير: القطعة نفسها بتكتبها بكل نسخة.',on:v=>{z.give=z.give||{};if(v)z.give.i=v;else delete z.give.i;if(!Object.keys(z.give).length)delete z.give}}));
+    const gi={v:z.give&&z.give.it||''};c.append(S('🎁 لما ينحل بيعطي عنصر للي حله (مثلاً كشاف)',gi,'v',ent(p.items).map(([q,it])=>[q,(it.e||'')+' '+(it.n||q)]),{on:v=>{z.give=z.give||{};if(v)z.give.it=v;else delete z.give.it;if(!Object.keys(z.give).length)delete z.give;render()}}))}
   const fn=el('label','chk');const fi=el('input');fi.type='checkbox';fi.checked=p.fin===k;fi.onchange=()=>{if(fi.checked)p.fin=k;else if(p.fin===k)p.fin='';dirty();render()};fn.append(fi,document.createTextNode(' 🏁 هاد القفل الأخير (لما ينحل الفريق بيهرب)'));if(!z.par&&z.t!=='vote')c.append(fn);
   c.append(cfgForm(k,z));
   c.append(mini('🗑️ احذف اللغز',()=>{if(!confirm('حذف «'+(z.n||k)+'» مع حلوله وأدلته بكل النسخ؟'))return;delPz(k);dirty();render()},'bad'));return c}
@@ -315,6 +356,39 @@ function cfgForm(k,z){const c=z.cfg,w=el('div','cfg');w.append(el('div','fl','�
       ent(P().seats).forEach(([se,x])=>{m.loc[se]=m.loc[se]||{x:50,y:50,n:+se.slice(1)};w.append(grid(el('b',null,(x.e||'')+' '+(x.n||se)),F('من اليمين %',m.loc[se],'x',{num:1,min:0,max:100}),F('من فوق %',m.loc[se],'y',{num:1,min:0,max:100}),F('الرقم',m.loc[se],'n',{num:1,min:1,max:9})))});
       w.append(el('p','mu','شو بيشوف كل مكتب بتكتبه بالنسخ. إعادة العرض بتخصم ثواني «إعادة العرض» من إعدادات العقوبات.'))}}
   if(z.t==='lock'){const tl=el('label','chk');const ti=el('input');ti.type='checkbox';ti.checked=!!c.tones;ti.onchange=()=>{if(ti.checked)c.tones=true;else delete c.tones;dirty();render()};tl.append(ti,document.createTextNode(' 🎵 نغمات (صوت وأعمدة والتردد مكتوب)'));w.append(tl)}
+  if(z.t==='lights'){c.n=c.n||6;const n=c.n;c.c=vals(c.c||[]);c.pos=vals(c.pos||[]);for(let i=0;i<n;i++){c.c[i]=c.c[i]||LCOL[i%LCOL.length];c.pos[i]=c.pos[i]||{x:Math.round(88-i*(76/Math.max(1,n-1))),y:50}}c.c.length=n;c.pos.length=n;
+    const st=String(c.st||'').padEnd(n,'0').slice(0,n).split('');c.st=st.join('');
+    w.append(grid(F('عدد الأضواء',c,'n',{num:1,min:3,max:8,on:()=>render()}),F('حجم الضو (% من عرض الصورة)',c,'sz',{num:1,min:4,max:16})));
+    const cr=el('div','row');c.c.forEach((col,i)=>{const q=el('input');q.type='color';q.value=col;q.oninput=()=>{c.c[i]=q.value;dirty()};cr.append(q)});
+    const sr=el('div','chips');st.forEach((b,i)=>sr.append(btn((b==='1'?'💡':'⚫')+' '+(i+1),()=>{st[i]=st[i]==='1'?'0':'1';c.st=st.join('');dirty();render()},'chip'+(b==='1'?' on':''))));
+    w.append(el('div','fl','ألوان الأضواء (1 = اليمين)'),cr,el('div','fl','شو منوّر بالبداية'),sr,posPick(z,c.pos.map((q,i)=>['💡'+(i+1),q])),el('p','mu','كل كبسة بتقلب الضو والضوين اللي جنبه. الشكل الصح بالنسخ، والفحص بيتأكد إنه ممكن توصله.'))}
+  if(z.t==='cipher'){c.scr=c.scr||{x:20,y:18,w:60,h:30};w.append(F('طول الكلمة',c,'len',{num:1,min:2,max:12}),posPick(z,[],[['🖥️ الشاشة',c.scr]]),el('p','mu','الرسالة المشفّرة بتطلع على الشاشة، وتحتها قرص تشفير بيلف. الكلمة (إنجليزي) والرسالة بالنسخ، ومفتاح الإزاحة خبّيه بأدلة المكاتب.'))}
+  if(z.t==='fuse'){c.f=c.f||{};const n=Object.keys(c.f).length;c.n=n;c.pos=vals(c.pos||[]);for(let i=0;i<n;i++)c.pos[i]=c.pos[i]||{x:50,y:Math.round(15+i*(70/Math.max(1,n-1)))};c.pos.length=n;c.gpos=c.gpos||{x:5,y:70,w:40,h:22};
+    w.append(el('p','mu','الفيوزات، وكل وحدة إلها خانة. الترتيب الصح بالنسخ.'),mapList(c.f,[['n','المكتوب عليه (مثلاً 10A)',{ml:8}],['c','اللون','color']],()=>({n:'',c:'#94a3b8'})),posPick(z,c.pos.map((q,i)=>['خانة '+(i+1),q]),[['📟 العدّادات',c.gpos]]))}
+  if(z.t==='uv'){c.area=c.area||{x:10,y:15,w:80,h:60};w.append(grid(F('عدد الخانات',c,'len',{num:1,min:1,max:12}),S('النوع',c,'k',[['num','🔢 أرقام'],['txt','🔤 كلمة/أحرف']],{none:false,re:false})),posPick(z,[],[['🔦 مكان الكتابة',c.area]]),el('p','mu','اختار فوق «🎒 بدو عنصر معهم» = الكشاف. بس اللي ماسك الكشاف بيشوف الكتابة (بتكتبها بالنسخ)، وبيقدر يبعت الكشاف لغيره.'))}
+  if(z.t==='laser'){c.c=c.c||6;c.r=c.r||4;c.src=c.src||{x:-1,y:0,d:'R'};c.dst=c.dst||{x:c.c,y:c.r-1};c.mr=c.mr||{};c.st=c.st||{};c.area=c.area||{x:10,y:10,w:80,h:80};const wl={v:vals(c.wall||[]).join(' ')};
+    w.append(grid(F('أعمدة',c,'c',{num:1,min:2,max:10,on:()=>render()}),F('صفوف',c,'r',{num:1,min:2,max:8,on:()=>render()})),
+      grid(el('b',null,'🔴 الليزر'),F('عمود (−1 = من برّا)',c.src,'x',{num:1,min:-1,max:10,on:()=>render()}),F('صف',c.src,'y',{num:1,min:-1,max:8,on:()=>render()}),S('رايح',c.src,'d',[['R','➡️ يمين'],['L','⬅️ شمال'],['D','⬇️ تحت'],['U','⬆️ فوق']],{none:false})),
+      grid(el('b',null,'🎯 الحسّاس'),F('عمود',c.dst,'x',{num:1,min:-1,max:10,on:()=>render()}),F('صف',c.dst,'y',{num:1,min:-1,max:8,on:()=>render()})),
+      F('🧱 حيطان: عمود,صف وبينهم مسافة (مثلاً 2,1 3,0)',wl,'v',{dir:'ltr',on:x=>{const a=String(x||'').split(/\s+/).filter(q=>/^\d+,\d+$/.test(q));if(a.length)c.wall=a;else delete c.wall}}));
+    const ml=el('div','glist');ent(c.mr).forEach(([m,q])=>{if(c.st[m]==null)c.st[m]=0;const r=el('div','ent');r.append(el('b',null,'🪞 '+m),grid(F('عمود',q,'x',{num:1,min:0,max:9,on:()=>render()}),F('صف',q,'y',{num:1,min:0,max:7,on:()=>render()}),S('مع مكتب',q,'own',seatOpts(),{none:'أي حدا'})),mini('🗑️',()=>{delete c.mr[m];delete c.st[m];dirty();render()},'bad'));ml.append(r)});
+    if(Object.keys(c.mr).length<8)ml.append(mini('➕ مراية',()=>{let i=1;while(c.mr['m'+i])i++;c.mr['m'+i]={x:Math.min(i,c.c-1),y:0};c.st['m'+i]=0;dirty();render()}));
+    w.append(ml,el('div','fl','وضع البداية (اضغط على المراية لتقلبها):'),laserPrev(c,c.st,m=>{c.st[m]=c.st[m]?0:1;dirty();render()}),posPick(z,[],[['🪞 شبكة الليزر',c.area]]),el('p','mu','كل مراية مع مكتب، وصاحبها بس بيلفّها. الوضع الصح سري وبتحدده بالنسخ.'))}
+  if(z.t==='dial'){c.pos=c.pos||{x:50,y:50};w.append(grid(F('كم رقم بالقفل',c,'n',{num:1,min:1,max:6}),F('عدد أرقام القرص',c,'max',{num:1,min:10,max:100})),posPick(z,[['🎛️ القرص',c.pos]]),el('p','mu','بيلفّوا القرص بإصبعهم وبيثبّتوا كل رقم.'))}
+  if(z.t==='jig'){c.cols=c.cols||3;c.rows=c.rows||2;const n=c.cols*c.rows;c.it=vals(c.it||[]).slice(0,n);c.area=c.area||{x:20,y:15,w:60,h:70};const its=ent(P().items);
+    w.append(grid(F('أعمدة',c,'cols',{num:1,min:1,max:4,on:()=>render()}),F('صفوف',c,'rows',{num:1,min:1,max:3,on:()=>render()})),IMG('🖼️ الصورة اللي بتتركّب',c,'img',960,120));
+    for(let i=0;i<n;i++){const g={v:c.it[i]||''};w.append(S('🧩 القطعة '+(i+1)+' (مكانها الصح)',g,'v',its.map(([q,x])=>[q,(x.e||'')+' '+(x.n||q)]),{on:v=>{c.it[i]=v;dirty();render()}}))}
+    w.append(posPick(z,[],[['🧩 إطار البزل',c.area]]),el('p','mu','كل قطعة = عنصر (تبويب المشاهد ← العناصر) مخبّى بمشهد. اللي بيلاقيها بتصير معه وبيبعتها للي بيركّب. الحل بينحسب لحاله.'))}
+  if(z.t==='pipes'){c.c=c.c||4;c.r=c.r||3;const n=c.c*c.r;c.t=String(c.t||'').padEnd(n,'I').slice(0,n);c.st=String(c.st||'').padEnd(n,'0').slice(0,n);c.src=c.src||{x:0,y:0,d:3};c.dst=c.dst||{x:c.c-1,y:c.r-1,d:1};c.area=c.area||{x:10,y:10,w:80,h:80};
+    const T=c.t.split(''),rot=c.st.split('').map(Number),DIRS=[['0','⬆️ فوق'],['1','➡️ يمين'],['2','⬇️ تحت'],['3','⬅️ شمال']];
+    w.append(grid(F('أعمدة',c,'c',{num:1,min:2,max:7,on:()=>render()}),F('صفوف',c,'r',{num:1,min:1,max:6,on:()=>render()})),
+      grid(el('b',null,'💧 البداية'),F('عمود (0 من الشمال)',c.src,'x',{num:1,min:0,max:6,on:()=>render()}),F('صف (0 من فوق)',c.src,'y',{num:1,min:0,max:5,on:()=>render()}),S('المي داخلة من',c.src,'d',DIRS,{none:false,num:1})),
+      grid(el('b',null,'🏁 المضخة'),F('عمود',c.dst,'x',{num:1,min:0,max:6,on:()=>render()}),F('صف',c.dst,'y',{num:1,min:0,max:5,on:()=>render()}),S('المي طالعة من',c.dst,'d',DIRS,{none:false,num:1})),
+      el('div','fl','🔧 شكل القطع (اضغط لتغيّر: │ └ ┬ ┼ فاضي)'),pipeGrid(c,T,rot,flow(c,T,rot),i=>{T[i]='ILTX.'['ILTX.'.indexOf(T[i])+1]||'I';c.t=T.join('');dirty();render()}),
+      el('div','fl','↻ وضع البداية (اضغط لتلف)'),pipeGrid(c,T,rot,flow(c,T,rot),i=>{rot[i]=(rot[i]+1)%4;c.st=rot.join('');dirty();render()}),posPick(z,[],[['🚰 الأنابيب',c.area]]),el('p','mu','الحل (وين لازم تلف) بالنسخ.'))}
+  if(z.t==='turn'&&c.seat){const ll=el('label','chk');const li=el('input');li.type='checkbox';li.checked=c.look==='lever';li.onchange=()=>{if(li.checked){c.look='lever';c.pos=c.pos||{};c.ring=c.ring||{x:20,y:40}}else{delete c.look;delete c.pos;delete c.ring}dirty();render()};ll.append(li,document.createTextNode(' 🎚️ رافعات على الصورة المكبّرة (مع حلقة بتتعبّى)'));w.append(ll);
+    if(c.look==='lever'){c.pos=c.pos||{};c.ring=c.ring||{x:20,y:40};const SS=ent(P().seats);SS.forEach(([q],j)=>{c.pos[q]=c.pos[q]||{x:Math.round(90-j*(80/Math.max(1,SS.length-1))),y:55}});w.append(posPick(z,[...SS.map(([q,x])=>['🎚️ '+(x.n||q),c.pos[q]]),['⭕ الحلقة',c.ring]]))}}
+  if(z.t==='lock'){const mo=el('label','chk');const mi2=el('input');mi2.type='checkbox';mi2.checked=!!c.morse;mi2.onchange=()=>{if(mi2.checked)c.morse=true;else delete c.morse;dirty();render()};mo.append(mi2,document.createTextNode(' 📡 إشارة مورس (ضو وصوت والنقاط مكتوبة)'));w.append(mo)}
   if(z.t==='sync'){const g={v:(c.gap||2000)/1000};w.append(F('أقصى فرق بين ضغطة والتانية (ثواني)',g,'v',{num:1,min:1,max:10,on:v=>{c.gap=Math.round((+v||2)*1000)}}),el('p','mu','كل مكتب إله مفتاح، ولازم ينضغطوا بالترتيب (بتحدده بالنسخ).'))}
   return w}
 
@@ -342,10 +416,12 @@ function tVersions(b){const p=P(),vs=VS();if(!vs[CV])CV='1';
     c.append(dl);b.append(c)})}
 // محرّر الحل حسب نوع اللغز (نفس الصيغة اللي بتبعتها اللعبة)
 function solEd(k,z,v){const c=z.cfg||{},w=el('div','sol');const set_=a=>{if(a==null||a==='')delete v.s[k];else v.s[k]=a;dirty()};const cur=v.s[k];
-  if(z.t==='lock'){const i=el('input');i.dir='ltr';i.value=cur||'';i.placeholder=c.k==='txt'?'الكلمة':'الأرقام';i.maxLength=24;i.oninput=()=>{const a=c.k==='txt'?i.value.toUpperCase().replace(/[^A-Z0-9\u0600-\u06FF]/g,''):i.value.replace(/\D/g,'');set_(a)};i.onblur=()=>{i.value=v.s[k]||''};w.append(i,el('span','fh',(c.len||4)+' '+(c.k==='txt'?'أحرف':'أرقام')));return w}
-  if(z.t==='order'||z.t==='seq'){const it=z.t==='order'?c.it||{}:c.op||{},len=z.t==='order'?Object.keys(it).length:(c.len||4);let a=cur?String(cur).split(','):[];
+  if(z.t==='lock'||z.t==='uv'){const i=el('input');i.dir='ltr';i.value=cur||'';i.placeholder=c.k==='txt'?'الكلمة':'الأرقام';i.maxLength=24;i.oninput=()=>{const a=c.k==='txt'?i.value.toUpperCase().replace(/[^A-Z0-9\u0600-\u06FF]/g,''):i.value.replace(/\D/g,'');set_(a)};i.onblur=()=>{i.value=v.s[k]||''};w.append(i,el('span','fh',(c.len||4)+' '+(c.k==='txt'?'أحرف':'أرقام')));
+    if(z.t==='uv'){v.uv=v.uv||{};w.append(F('🔦 الكتابة المخفية (بس اللي معه الكشاف بيشوفها)',v.uv,k,{rows:2}))}
+    if(c.morse){v.td=v.td||{};v.td[k]=v.td[k]||{};w.append(F('📡 إشارة المورس (حروف إنجليزي وأرقام)',v.td[k],'mo',{dir:'ltr',ml:24,on:x=>{v.td[k].mo=String(x||'').toUpperCase().replace(/[^A-Z0-9 ]/g,'')}}))}return w}
+  if(z.t==='order'||z.t==='seq'||z.t==='fuse'){const it=z.t==='order'?c.it||{}:z.t==='fuse'?c.f||{}:c.op||{},len=z.t==='seq'?(c.len||4):Object.keys(it).length;let a=cur?String(cur).split(','):[];
     const sh=el('div','seqv');const paint=()=>{sh.replaceChildren(...a.map((q,i)=>el('span','pill',(i+1)+'. '+((it[q]||{}).e||'')+' '+((it[q]||{}).n||q))));if(!a.length)sh.append(el('span','mu','اضغط بالترتيب الصح…'))};paint();
-    const ops=el('div','chips');ent(it).forEach(([q,x])=>ops.append(btn((x.e||'')+' '+(x.n||q),()=>{if(a.length>=len)return;if(z.t==='order'&&a.includes(q))return;a.push(q);if(a.length===len)set_(a.join(','));else delete v.s[k],dirty();paint()},'chip')));
+    const ops=el('div','chips');ent(it).forEach(([q,x])=>ops.append(btn((x.e||'')+' '+(x.n||q),()=>{if(a.length>=len)return;if(z.t!=='seq'&&a.includes(q))return;a.push(q);if(a.length===len)set_(a.join(','));else delete v.s[k],dirty();paint()},'chip')));
     w.append(sh,ops,mini('↺ من جديد',()=>{a=[];delete v.s[k];dirty();paint()}));return w}
   if(z.t==='wires'){const W=ent(c.w||{}),np=c.np||W.length,m={};String(cur||'').split(',').forEach(x=>{const r=x.match(/^(.+?)(\d+)$/);if(r)m[r[1]]=+r[2]});
     const upd=()=>{const by=[];Object.entries(m).forEach(([q,i])=>{if(i)by[i]=q});const ok=W.every(([q])=>m[q])&&new Set(W.map(([q])=>m[q])).size===W.length;set_(ok?by.map((q,i)=>q?q+i:'').filter(Boolean).join(','):null)};
@@ -357,6 +433,16 @@ function solEd(k,z,v){const c=z.cfg||{},w=el('div','sol');const set_=a=>{if(a==n
     const paint=()=>{sh.replaceChildren(...a.map((q,i)=>el('span','pill',(i+1)+'. '+((it[q]||{}).e||'')+' '+((it[q]||{}).n||q))));if(!a.length)sh.append(el('span','mu','اضغط بالترتيب الصح…'))};paint();
     const ops=el('div','chips');ent(it).forEach(([q,x])=>ops.append(btn((x.e||'')+' '+(x.n||q),()=>{if(c.seat&&a.includes(q))return;a.push(q);set_(a.join(','));paint()},'chip')));
     w.append(sh,ops,mini('↺ من جديد',()=>{a=[];delete v.s[k];dirty();paint()}),el('span','fh',c.seat?'كل مكتب مرة وحدة.':'الطول بيصير عدد الضغطات.'));return w}
+  if(z.t==='lights'){const n=c.n||6;let a=String(cur||'').padEnd(n,'0').slice(0,n).split('');if(cur==null)set_(a.join(''));const r=el('div','chips');const paint=()=>r.replaceChildren(...a.map((b,i)=>btn((b==='1'?'💡':'⚫')+' '+(i+1),()=>{a[i]=a[i]==='1'?'0':'1';set_(a.join(''));paint()},'chip'+(b==='1'?' on':''))));paint();
+    w.append(r,el('span','fh','شو لازم يكون منوّر بالآخر'));return w}
+  if(z.t==='cipher'){v.td=v.td||{};const t=v.td[k]=v.td[k]||{};const i=el('input');i.dir='ltr';i.value=cur||'';i.placeholder='الكلمة (إنجليزي)';i.oninput=()=>set_(i.value.toUpperCase().replace(/[^A-Z]/g,''));i.onblur=()=>{i.value=v.s[k]||''};
+    const g={sh:3};w.append(i,grid(F('الإزاحة',g,'sh',{num:1,min:1,max:25}),mini('🔐 شفّر الكلمة',()=>{const x=String(v.s[k]||'');t.msg=[...x].map(ch=>String.fromCharCode((ch.charCodeAt(0)-65+(+g.sh||3))%26+65)).join('');dirty();render()})),F('🖥️ الرسالة المشفّرة على الشاشة',t,'msg',{dir:'ltr',ml:40}),el('span','fh','الإزاحة ما بتنحفظ: خبّيها بأدلة المكاتب.'));return w}
+  if(z.t==='dial'){const n=c.n||3,a=cur?String(cur).split(','):[];for(let i=0;i<n;i++){const x=el('input');x.type='number';x.min=0;x.max=(c.max||40)-1;x.value=a[i]??'';x.oninput=()=>{a[i]=x.value;const all=Array.from({length:n},(_,j)=>a[j]);set_(all.every(y=>y!==''&&y!=null)?all.map(y=>String(+y)).join(','):null)};w.append(x)}
+    w.append(el('span','fh','الأرقام بالترتيب، كل رقم من 0 لـ'+((c.max||40)-1)));return w}
+  if(z.t==='laser'){v.sq=v.sq||{};const q=v.sq[k]=v.sq[k]||{};Object.keys(c.mr||{}).forEach(m=>{if(q[m]==null)q[m]=0});Object.keys(q).forEach(m=>{if(!(c.mr||{})[m])delete q[m]});w.append(laserPrev(c,q,m=>{q[m]=q[m]?0:1;dirty();render()}),el('span','fh','اضغط على المرايا لحد ما الشعاع يوصل الحسّاس: هاد الوضع السري الصح.'));return w}
+  if(z.t==='pipes'){v.pr=v.pr||{};const T=String(c.t||'').split(''),n=T.length;let rot=String(v.pr[k]||c.st||'').padEnd(n,'0').slice(0,n).split('').map(Number);const f=flow(c,T,rot);
+    w.append(pipeGrid(c,T,rot,f,i=>{rot[i]=(rot[i]+1)%4;v.pr[k]=rot.join('');dirty();render()}),el('span','fh',f.ok?'💧 المي واصلة: هاد الحل.':'لفّ القطع لحد ما المي توصل للمضخة.'));return w}
+  if(z.t==='jig'){w.append(el('span','mu','الحل بينحسب لحاله من ترتيب القطع.'));return w}
   if(z.t==='simul'){if(cur!=='-')set_('-');w.append(el('span','mu','ما إله حل (التوقيت بس).'));return w}
   if(z.t==='sync'){const ss=ent(P().seats).map(([s])=>s);let a=cur?Object.keys(cur).sort((x,y)=>x-y).map(i=>cur[i]):[];const sh=el('div','seqv');
     const paint=()=>{sh.replaceChildren(...a.map((s,i)=>el('span','pill',(i+1)+'. '+((P().seats[s]||{}).n||s))));if(!a.length)sh.append(el('span','mu','اضغط المكاتب بترتيب الضغط…'))};paint();
@@ -392,10 +478,23 @@ function checks(){const p=P(),vs=VS(),E=[],W=[];const er=t=>E.push(t),wr=t=>W.pu
     if(kids(k).length>3)er(N+': أكثر من 3 ألغاز صغيرة');
     ['rq','rq2','rq3'].forEach(r=>{if(z[r]&&!p.pz[z[r]])er(N+': بيفتح بعد لغز محذوف');if(z[r]===k)er(N+': ما بيفتح بعد حاله')});
     if(z.nd&&!p.items[z.nd])er(N+': العنصر المطلوب محذوف');
-    if(z.nd&&!Object.values(p.scenes).some(s=>Object.values(s.spots||{}).some(sp=>sp.hid&&sp.item===z.nd)))er(N+': العنصر المطلوب مش مخبّى بأي مشهد');
+    if(z.nd&&p.items[z.nd]&&!itemSrc(z.nd))er(N+': العنصر المطلوب مش مخبّى بأي مشهد ولا بيعطيه لغز');
+    if(STG.has(z.t)&&!z.zimg)wr(N+': بدون صورة مكبّرة (الحركة بتطلع على خلفية فاضية)');if(z.give&&z.give.it&&!p.items[z.give.it])er(N+': العنصر اللي بيعطيه محذوف');
     const c=z.cfg||{};if(z.t==='order'&&Object.keys(c.it||{}).length<2)er(N+': بدو عنصرين على الأقل');if(z.t==='seq'&&Object.keys(c.op||{}).length<2)er(N+': بدو رمزين على الأقل');
     if(z.t==='wires'&&(c.np||0)<Object.keys(c.w||{}).length)er(N+': الأطراف أقل من الأسلاك');if(z.t==='vote'&&Object.keys(c.o||{}).length<2)er(N+': التصويت بدو خيارين');
-    Object.entries(vs).forEach(([vk,v])=>{const a=(v.s||{})[k],T=N+' بنسخة '+vk+': ';if(z.t==='vote'||z.t==='simul')return;if(a==null||a===''){er(T+'ناقص الحل');return}
+    if(z.t==='uv'&&!z.nd)er(N+': اختار «🎒 بدو عنصر معهم» = الكشاف');if(z.t==='fuse'&&Object.keys(c.f||{}).length<2)er(N+': بدو فيوزين على الأقل');
+    if(z.t==='laser'){if(!Object.keys(c.mr||{}).length)er(N+': بدو مراية وحدة على الأقل');else if(beam(c,c.st||{}).hit)er(N+': الشعاع واصل من البداية، غيّر وضع البداية')}
+    if(z.t==='jig'){const it=vals(c.it||[]);if(it.length!==(c.cols||3)*(c.rows||2)||it.some(q=>!q||!p.items[q]))er(N+': حدّد كل القطع');if(new Set(it).size!==it.length)er(N+': في قطعة مكررة');if(!c.img)er(N+': ناقصة صورة البزل');it.forEach(q=>{if(p.items[q]&&!itemSrc(q))er(N+': القطعة «'+(p.items[q].n||q)+'» مش مخبّاية بأي مشهد')})}
+    if(z.t==='pipes'&&String(c.t||'').length===(c.c||4)*(c.r||3)&&flow(c,String(c.t||'').split(''),String(c.st||'').split('').map(Number)).ok)er(N+': المي واصلة من البداية، غيّر وضع البداية');
+    Object.entries(vs).forEach(([vk,v])=>{const a=(v.s||{})[k],T=N+' بنسخة '+vk+': ';if(z.t==='vote'||z.t==='simul')return;const auto=['laser','pipes','jig'].includes(z.t);if(!auto&&(a==null||a==='')){er(T+'ناقص الحل');return}
+      if(z.t==='laser'){const q=(v.sq||{})[k]||{};if(Object.keys(c.mr||{}).some(m=>q[m]==null)||!beam(c,q).hit)er(T+'حدّد وضع المرايا الصح (الشعاع لازم يوصل)')}
+      if(z.t==='pipes'&&!flow(c,String(c.t||'').split(''),String((v.pr||{})[k]||'').split('').map(Number)).ok)er(T+'لفّ الأنابيب للحل (المي لازم توصل)');
+      if(z.t==='lights'){const n=c.n||6;if(!new RegExp('^[01]{'+n+'}$').test(String(a)))er(T+'الحل لازم '+n+' أضواء');else if(a===String(c.st||'').padEnd(n,'0'))er(T+'الحل نفس البداية');else if(!lightsOk(c.st,a,n))er(T+'ما في كبسات بتوصل لهاد الشكل، جرّب شكل ثاني')}
+      if(z.t==='cipher'){if(!/^[A-Z]+$/.test(String(a))||String(a).length!==(c.len||5))er(T+'الكلمة إنجليزي وطولها '+(c.len||5));if(!((v.td||{})[k]||{}).msg)er(T+'ناقصة الرسالة المشفّرة')}
+      if(z.t==='fuse'&&String(a).split(',').sort().join()!==Object.keys(c.f||{}).sort().join())er(T+'رتّب كل الفيوزات');
+      if(z.t==='uv'){if(String(a).length!==(c.len||4))er(T+'الحل لازم '+(c.len||4)+' خانات');if(!String((v.uv||{})[k]||'').trim())er(T+'ناقصة الكتابة المخفية')}
+      if(z.t==='dial'){const xs=String(a).split(',');if(xs.length!==(c.n||3)||xs.some(x=>!(+x>=0&&+x<(c.max||40))))er(T+'لازم '+(c.n||3)+' أرقام وكل رقم من 0 لـ'+((c.max||40)-1))}
+      if(c.morse&&!((v.td||{})[k]||{}).mo)er(T+'ناقصة إشارة المورس');
       if(z.t==='lock'&&String(a).length!==(c.len||4))er(T+'الحل لازم '+(c.len||4)+' خانات');
       if(z.t==='order'&&String(a).split(',').sort().join()!==Object.keys(c.it||{}).sort().join())er(T+'الترتيب لازم فيه كل العناصر');
       if(z.t==='seq'&&(String(a).split(',').length!==(c.len||4)||String(a).split(',').some(q=>!(c.op||{})[q])))er(T+'الرموز ناقصة أو محذوفة');
@@ -412,7 +511,7 @@ function checks(){const p=P(),vs=VS(),E=[],W=[];const er=t=>E.push(t),wr=t=>W.pu
       if(z.t==='sync'&&Object.values(a).sort().join()!==Object.keys(p.seats).sort().join())er(T+'لازم كل المكاتب بالترتيب');
       if(z.give&&z.give.i&&!String((v.f||{})[k]||'').trim())er(T+'ناقص قطعة الكود');
       if(!p.pen&&!String((v.h||{})[k]||'').trim())wr(T+'ما إله تلميح')});
-    if(z.t!=='vote'){const seen={};Object.entries(vs).forEach(([vk,v])=>{const a=JSON.stringify((v.s||{})[k]);if(a&&seen[a])wr(N+': نسخة '+seen[a]+' ونسخة '+vk+' نفس الحل');else seen[a]=vk})}
+    if(z.t!=='vote'&&z.t!=='jig'&&z.t!=='laser'&&z.t!=='pipes'){const seen={};Object.entries(vs).forEach(([vk,v])=>{const a=JSON.stringify((v.s||{})[k]);if(a&&seen[a])wr(N+': نسخة '+seen[a]+' ونسخة '+vk+' نفس الحل');else seen[a]=vk})}
     if(z.t==='order'&&Object.keys(c.it||{}).length>=2&&!derange(c.it,Object.values(vs).map(v=>(v.s||{})[k])))er(N+': ما قدرت ألاقي ترتيب بداية مختلف عن كل الحلول (زيد عناصر أو غيّر الحلول)')});
   const fins=Object.values(p.pz).filter(z=>z.give&&z.give.i).map(z=>z.give.i);if(new Set(fins).size!==fins.length)wr('في قطعتين كود بنفس الرقم');
   Object.entries(vs).forEach(([vk,v])=>Object.keys(p.seats).forEach(s=>{if(!Object.keys((v.c||{})[s]||{}).length)wr('نسخة '+vk+': '+(p.seats[s].n||s)+' ما فيه ولا دليل')}));
@@ -423,9 +522,11 @@ function build(){const d=clone(D),p=d.pub;p.v=EDV;p.nv=Object.keys(d.sec.v).leng
     if(ch.length){z.sub=ch;['rq','rq2','rq3'].forEach((r,i)=>{if(ch[i])z[r]=ch[i];else delete z[r]})}else delete z.sub;
     if(z.t==='order'){const st=derange(z.cfg.it,Object.values(d.sec.v).map(v=>(v.s||{})[k]));if(st)z.cfg.st=st}
     if(z.t==='turn')Object.values(d.sec.v).forEach(v=>{const a=String((v.s||{})[k]||'').split(',').filter(Boolean);v.sq=v.sq||{};v.sq[k]=Object.fromEntries(a.map((x,i)=>[String(i),x]));z.cfg.n=a.length;if(z.cfg.show){v.td=v.td||{};v.td[k]=Object.assign({},v.td[k],{sq:a})}});
-    if(z.t==='simul')Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]='-'});
+    if(z.t==='simul'||z.t==='laser')Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]='-'});
+    if(z.t==='jig'){const it=vals(z.cfg.it||[]);z.cfg.it=it;it.forEach((q,i)=>{if(p.items[q])p.items[q].pi=i});Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]=it.join(',')})}
+    if(z.t==='pipes'){const T=String(z.cfg.t||'').split(''),r1=String(((d.sec.v['1']||{}).pr||{})[k]||'').split('').map(Number);z.cfg.path=[...flow(z.cfg,T,r1).wet].sort((a,b)=>a-b);Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]=pipeAns(z.cfg,T,String((v.pr||{})[k]||'').split('').map(Number))})}
     if(z.cfg&&z.cfg.mem)Object.values(d.sec.v).forEach(v=>{Object.keys(v.m||{}).forEach(s=>{const x=(v.m[s]||{})[k];if(x&&!x.e&&!x.t)delete v.m[s][k]})});
-    if(z.give&&!z.give.i)delete z.give;Object.keys(z).forEach(q=>{if(z[q]===''||z[q]==null)delete z[q]})});
+    if(z.give&&!z.give.i&&!z.give.it)delete z.give;Object.keys(z).forEach(q=>{if(z[q]===''||z[q]==null)delete z[q]})});
   const vk=Object.keys(p.pz).find(k=>p.pz[k].t==='vote');if(vk)p.vote=vk;else{delete p.vote;delete p.end.v;delete p.end.vi}
   Object.values(d.sec.v).forEach(v=>Object.keys(v.c).forEach(s=>{if(!p.seats[s]||!Object.keys(v.c[s]||{}).length)delete v.c[s]}));
   return d}
