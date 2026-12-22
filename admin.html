@@ -783,7 +783,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
         const edB=mini('✏️ تعديل بالمحرّر',()=>{location.href='escedit.html#edit-'+id});const del=mini('🗑️ حذف',async()=>{if(!confirm('حذف الغرفة «'+(r.n||id)+'» نهائياً؟'))return;try{await remove(ref(db,'escpub/'+id));await remove(ref(db,'escsec/'+id));L_('حذف غرفة هروب: '+id);esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
         const row=el('div','row');row.append(el('span','mu','السعر (0 = مجانية):'),pr,prB);
         const mk=(opts,cur)=>{const x=el('select');opts.forEach(([v,t])=>x.append(new Option(t,v)));x.value=String(cur);return x};
-        const df=mk([[1,'🟢 سهلة'],[2,'🟡 متوسطة'],[3,'🟠 صعبة'],[4,'🔴 خبراء']],r.diff||1),th=mk([['','الأصلي (فيروزي)'],['war','📜 حرب قديمة'],['zero','🛰️ خيال علمي']],r.theme||'');
+        const df=mk([[1,'🟢 سهلة'],[2,'🟡 متوسطة'],[3,'🟠 صعبة'],[4,'🔴 خبراء']],r.diff||1),th=mk([['','الأصلي (فيروزي)'],['war','📜 حرب قديمة'],['zero','🛰️ خيال علمي'],['petra','🏜️ البتراء']],r.theme||'');
         const dfB=mini('حفظ',async()=>{try{await set(ref(db,'escpub/'+id+'/diff'),+df.value);await set(ref(db,'escpub/'+id+'/theme'),th.value||null);L_('غرفة هروب '+id+': صعوبة '+df.value+' ثيم '+(th.value||'أصلي'));esSay('تم ✓',true)}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
         const row2=el('div','row');row2.append(el('span','mu','📊 الصعوبة:'),df,el('span','mu','🎨 الثيم:'),th,dfB);
         c.append(el('h3',null,(r.e||'🚪')+' '+(r.n||id)+(r.on===false?' · مخفية':'')),el('div','mu','المعرّف: '+id+' · '+(r.minP||2)+'–'+(r.maxP||4)+' لاعبين · '+(r.mins||40)+' دقيقة · '+Object.keys(r.pz||{}).length+' ألغاز'),row,row2,el('div','row'));
