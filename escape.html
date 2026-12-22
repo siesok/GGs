@@ -221,6 +221,13 @@ body.immode .sheet.full .in{position:absolute;inset:0;width:100%;height:100%;max
 .fsh .ftf{position:relative;height:100%;aspect-ratio:1/2.4;border:0;background:transparent;padding:0;cursor:pointer;opacity:.5;filter:grayscale(.6) brightness(.8);transition:transform .2s,opacity .2s}
 .fsh .ftf .fzi{inset:0}.fsh .ftf.my{opacity:1;filter:none}.fsh .ftf.my::after{content:'';position:absolute;inset:-6%;border-radius:8px;box-shadow:0 0 0 2px #fbbf24aa,0 0 14px #fbbf2488}
 .fsh .ftf.sel{transform:translateY(-14%) scale(1.12);filter:drop-shadow(0 0 10px #fde047)}
+/* 📻 مورس على الصورة */
+.mstg .mlp{position:absolute;aspect-ratio:1;transform:translate(50%,-50%);border-radius:50%;pointer-events:none;transition:background .05s,box-shadow .05s}
+.mstg .mlp.dot,.mstg .mlp.dash{background:radial-gradient(circle,#fff 0 30%,#fefce8cc 45%,#fff0 70%);box-shadow:0 0 50px 18px #ffffffaa}
+.mstg .mlp.sep{background:radial-gradient(circle,#fdba74 0 30%,#fb923ccc 45%,#fb923c00 70%);box-shadow:0 0 50px 18px #fb923c99}
+.mstg .mdsp{position:absolute;overflow:hidden;border-radius:4px}.mstg .mdsp i{position:absolute;left:0;top:30%;bottom:30%;width:0;border-radius:3px}
+.mstg .mdsp i.dot,.mstg .mdsp i.dash{background:#e0f2fe;box-shadow:0 0 10px #7dd3fc;animation:mbar linear forwards}.mstg .mdsp i.sep{background:#fb923c;width:100%;opacity:.6}
+@keyframes mbar{to{width:100%}}
 /* 🔆 لوحة الضو */
 .stg .glamp{position:absolute;transform:translate(50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;transition:background .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
 .glamp[data-s="1"]{background:radial-gradient(circle,rgba(255,205,120,.8) 0%,rgba(255,170,60,.4) 45%,transparent 70%);box-shadow:0 0 16px 4px rgba(255,170,60,.35)}
@@ -608,12 +615,12 @@ function renderSheet(){const p=R.open,d=DEF();if(!p||!d)return;const pz=d.pz[p];
   if(solved(p)){const x=R.xv[p];const ok=el('div','shared c');ok.append(el('div',null,'✅ انحل! ('+pname(x.u)+')'));if(pz.give&&pz.give.i){ok.append(el('div','mu','🔢 لقيتوا قطعة كود رقم '+pz.give.i+':'),el('span','frag',fragOf(p,pz)||'…'))}if(pz.t==='vote'){const o=(pz.cfg.o||{})[x.a];if(o)ok.append(el('div',null,'القرار: '+o.t))}inn.append(ok)}
   else if(!itemOk(pz)){}
   else if(pz.sub&&!reqOk(pz)){inn.append(subsEl(pz));inn.append(el('div','mu c','🔒 لما تنحل الألغاز الصغيرة، بيفتح القفل الكبير هون.'))}
-  else{if(pz.sub)inn.append(subsEl(pz));if(pz.cfg&&pz.cfg.mem)inn.append(memEl(p,pz));if(pz.cfg&&pz.cfg.tones)inn.append(tonesEl(p));if(pz.zimg&&!STAGED.has(pz.t))inn.append(pic(pz.zimg,'pzimg'));if(pz.cfg&&pz.cfg.morse)inn.append(morseEl(p));const blk=BLOCKS[pz.t];inn.append(blk?blk(p,pz):el('div','mu','هاد النوع من الألغاز لسا مش جاهز.'));const at=el('div','att');at.id='att';inn.append(at);setTimeout(paintAtt,0)}
+  else{if(pz.sub)inn.append(subsEl(pz));if(pz.cfg&&pz.cfg.mem)inn.append(memEl(p,pz));if(pz.cfg&&pz.cfg.tones)inn.append(tonesEl(p));if(pz.zimg&&!STAGED.has(pz.t)&&!(pz.cfg&&pz.cfg.morse&&pz.cfg.morse.pos))inn.append(pic(pz.zimg,'pzimg'));if(pz.cfg&&pz.cfg.morse)inn.append(morseEl(p,pz));const blk=BLOCKS[pz.t];{const bo=blk?blk(p,pz):el('div','mu','هاد النوع من الألغاز لسا مش جاهز.');if(!STAGED.has(pz.t))bo.classList.add('toctl');inn.append(bo)}const at=el('div','att');at.id='att';inn.append(at);setTimeout(paintAtt,0)}
   if(!solved(p))inn.append(hintEl(p,pz));
   if(document.body.classList.contains('immode')&&d.ui!=='v2'){const ch=[...inn.children],hd=ch[0],mn=ch.find(c=>c!==hd&&(c.classList.contains('stg')||c.querySelector('.stg')));if(mn){const g=el('div','sgrid'),a=el('div','smain'),b=el('div','sside');ch.slice(1).forEach(c=>(c===mn?a:b).append(c));g.append(a,b);inn.append(g)}}
   else if(document.body.classList.contains('immode')){const ch=[...inn.children],hd=ch[0],mn=ch.find(c=>c!==hd&&(c.classList.contains('stg')||c.querySelector('.stg')));if(mn){const g=mn.classList.contains('stg')?mn:mn.querySelector('.stg'),a=el('div','smain'),dr=el('div','sdrw'),ct=el('div','sctl'+(pz.cfg&&pz.cfg.ctl==='r'?' r':''));
       s.classList.add('full');if(R.drw===p)s.classList.add('dopen');if(pz.zimg){const bg=pic(pz.zimg,'sbg');inn.append(bg)}a.append(g);
-      ch.slice(1).forEach(c=>{if(c===mn){if(c!==g&&c.childNodes.length)ct.append(c)}else if(c.id==='att'||c.classList.contains('att'))ct.append(c);else dr.append(c)});
+      ch.slice(1).forEach(c=>{if(c===mn){if(c!==g&&c.childNodes.length)ct.append(c)}else if(c.id==='att'||c.classList.contains('att')||c.classList.contains('toctl'))ct.append(c);else dr.append(c)});
       const nc=dr.querySelectorAll('.clue,.shared,.hint,.hl').length,db=btn('📜 الأدلة والتلميحات'+(nc?' ('+nc+')':''),()=>{const o=s.classList.toggle('dopen');R.drw=o?p:null;db.textContent=o?'✕ سكّر الأدلة':'📜 الأدلة والتلميحات'+(nc?' ('+nc+')':'');SFX.tap()},'sdbtn');if(R.drw===p)db.textContent='✕ سكّر الأدلة';
       inn.append(a,dr,db);if(ct.childNodes.length)inn.append(ct);inn.append(hd)}}
   s.querySelectorAll('.dview').forEach(x=>s.append(x));
@@ -907,9 +914,17 @@ function wheelEl(p,ro,ri){const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ',w=el('div','whee
   w.append(o,i,lab);return w}
 // 📡 شيفرة مورس: صوت وضو وموجة، والنقاط مكتوبة للي ما بيسمع
 const MO={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.'};
-function morseEl(p){const w=el('div','mrs'),lamp=el('div','mlamp'),wave=el('div','mwave'),txt=el('div','mu c mtx'),td=R.td&&R.td[p];if(td===undefined)tdata(p);const m=String((td&&td.mo)||'').toUpperCase();let busy=false,showT=false;
+function morseEl(p,pz){const c=(pz&&pz.cfg&&pz.cfg.morse)||{};if(c.pos)return morseStg(p,pz,c);const w=el('div','mrs'),lamp=el('div','mlamp'),wave=el('div','mwave'),txt=el('div','mu c mtx'),td=R.td&&R.td[p];if(td===undefined)tdata(p);const m=String((td&&td.mo)||'').toUpperCase();let busy=false,showT=false;
   const play=async()=>{if(busy||!m)return;busy=true;const u=.13;for(const ch of m){if(ch===' '){await sleep(u*7000);continue}for(const s of (MO[ch]||'')){const d=s==='.'?u:u*3;lamp.classList.add('on');wave.classList.add('on');tone(700,d,'sine',.16);await sleep(d*1000);lamp.classList.remove('on');wave.classList.remove('on');await sleep(u*1000)}await sleep(u*2000)}busy=false};
   w.append(rowOf(lamp,wave),rowOf(btn('📡 شغّل الإشارة',play),btn('👁️ اكتب النقاط',()=>{showT=!showT;txt.textContent=showT?[...m].map(ch=>ch===' '?' / ':MO[ch]||'').join('  '):''},'btn ghost')),txt);return w}
+// 📻 مورس على الصورة: ضو أبيض للنقطة والشرطة، ومضة برتقالية بين الحروف، وبدون كتابة
+function morseStg(p,pz,c){const td=R.td&&R.td[p];if(td===undefined)tdata(p);const m=String((td&&td.mo)||'').toUpperCase(),{s,ov}=stage(pz,'mstg'),lamp=el('div','mlp'),dsp=el('div','mdsp'),bar=el('i');
+  lamp.style.width=(c.pos.s||16)+'%';pl(lamp,c.pos);ov.append(lamp);dsp.append(bar);area(dsp,c.disp||{x:31,y:77,w:38,h:8});ov.append(dsp);
+  const u=(c.u||.25)*1000,cur=()=>[document.querySelector('#sheet .mstg .mlp')||lamp,document.querySelector('#sheet .mstg .mdsp i')||bar],on=(cls,ms,hz)=>{const [L,B]=cur();L.className='mlp '+cls;if(hz)tone(hz,ms/1000,'sine',.16);B.className=cls;B.style.animationDuration=ms+'ms';return sleep(ms).then(()=>{const [L2,B2]=cur();L2.className='mlp';B2.className=''})};
+  let busy=R.mbusy===p;const b=btn(busy?'📡 الإشارة شغّالة…':'📡 شغّل الإشارة',async()=>{if(R.mbusy||!m)return;R.mbusy=p;b.textContent='📡 الإشارة شغّالة…';b.disabled=true;
+    try{for(let i=0;i<m.length;i++){const ch=m[i];if(ch===' '){await sleep(u*7);continue}for(const sy of (MO[ch]||'')){await on(sy==='.'?'dot':'dash',sy==='.'?u:u*3,650);await sleep(u)}
+      if(i<m.length-1){await sleep(u);await on('sep',u*2);await sleep(u)}}}finally{R.mbusy=null;b.textContent='🔁 شغّلها كمان مرة';b.disabled=false}});b.disabled=busy;
+  const w=el('div');w.append(s,b);return w}
 // 🔢 أرقام عربية ← إنجليزية
 const nd=x=>String(x||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 // بيانات الفريق السرية (الإشارة، النغمات…): بتنقرأ لأي حدا بالغرفة
