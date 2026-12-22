@@ -152,6 +152,9 @@ body[data-th=petra] .btn.ghost{background:rgba(0,0,0,.22);box-shadow:none}
 body[data-th=petra] .card{border-radius:22px;border-width:2px;box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,230,200,.06)}
 body[data-th=petra] .jframe{border-color:#fbbf8a;background:rgba(60,25,15,.25);box-shadow:0 0 18px rgba(251,191,138,.45)}
 body[data-th=petra] .tag{background:rgba(245,158,122,.18);border-radius:12px}
+/* ❌ وهج الغلط */
+.redfx{position:fixed;inset:0;z-index:300;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,30,30,.05) 30%,rgba(255,0,0,.55) 100%);box-shadow:inset 0 0 120px 40px rgba(255,0,0,.75);animation:redfx 1.3s ease-out forwards}
+@keyframes redfx{0%{opacity:0}8%{opacity:1}25%{opacity:.35}40%{opacity:.95}100%{opacity:0}}
 /* ☀️ مرايا و🌟 نجوم */
 .bmsv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .bmg{fill:none;stroke:rgba(255,214,102,.55);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:blur(1.4px)}
@@ -243,7 +246,7 @@ const vals=o=>Array.isArray(o)?o.filter(x=>x!=null):o?Object.keys(o).sort((a,b)=
 let AC=null;const actx=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
 function tone(f,d,tp,v,at){try{const a=actx(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(at||0);o.type=tp||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.14,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
 function noise(d,v){try{const a=actx(),n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),g=a.createGain();g.gain.value=v||.08;s.buffer=b;s.connect(g);g.connect(a.destination);s.start()}catch(e){}}
-const SFX={ok:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.09)),bad:()=>{tone(160,.35,'sawtooth',.12);tone(120,.4,'square',.06,.08)},tap:()=>tone(880,.06,'square',.05),find:()=>[660,990,1320].forEach((f,i)=>tone(f,.2,'sine',.12,i*.07)),door:()=>{tone(70,1.2,'sawtooth',.1);noise(1.1,.06)},tick:()=>tone(1200,.05,'square',.05),win:()=>[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.14,i*.14)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.5,'sawtooth',.1,i*.25)),vote:()=>[440,554].forEach((f,i)=>tone(f,.2,'sine',.1,i*.1))};
+const SFX={ok:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.09)),bad:()=>{[0,.28,.56].forEach(d=>{tone(880,.22,'square',.07,d);tone(587,.22,'square',.07,d+.14)});tone(110,.8,'sawtooth',.08)},tap:()=>tone(880,.06,'square',.05),find:()=>[660,990,1320].forEach((f,i)=>tone(f,.2,'sine',.12,i*.07)),door:()=>{tone(70,1.2,'sawtooth',.1);noise(1.1,.06)},tick:()=>tone(1200,.05,'square',.05),win:()=>[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.14,i*.14)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.5,'sawtooth',.1,i*.25)),vote:()=>[440,554].forEach((f,i)=>tone(f,.2,'sine',.1,i*.1))};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const RTONES=[330,440,587,784];
 
@@ -345,7 +348,7 @@ async function enter(id){
   sub('meta',v=>{const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
   sub('players',v=>{R.players=v||{};if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
   sub('xs',v=>{R.xs=v||{};loadClues();draw()});
-  sub('xv',v=>{const old=R.xv||{};R.xv=v||{};onSolved(old,R.xv);Object.keys(R.xv).forEach(p=>loadFrag(p));draw()});
+  sub('xv',v=>{R.xvRaw=v||{};applyXv()});
   sub('xi',v=>{const old=R.xi||{};R.xi=v||{};Object.keys(R.xi).filter(k=>!old[k]&&R.loaded).forEach(k=>{const it=(DEF().items||{})[k]||{};toast('🎒 '+pname(R.xi[k].u)+' لقى '+(it.e||'')+' '+(it.n||k));SFX.find()});draw()});
   sub('xh',v=>{R.xh=v||{};draw()});
   sub('xhu',v=>{R.xhu=v||0;draw()});
@@ -530,19 +533,25 @@ function paintAtt(){const a=document.getElementById('att');if(!a||!R.open)return
 function prettyAns(p,a){const pz=DEF().pz[p];if(pz.t==='order')return String(a).split(',').map(k=>(pz.cfg.it[k]||{}).n||k).join(' ← ');if(pz.t==='seq')return String(a).split(',').map(k=>(pz.cfg.op[k]||{}).e||k).join(' ');if(pz.t==='wires')return String(a).split(',').map(x=>((pz.cfg.w[x[0]]||{}).n||x[0])+'→'+x.slice(1)).join('، ');return a}
 
 // إرسال إجابة: محاولة (كل 5 ث) وبعدين الحل. القاعدة بتقارن مع الحل المخبّى.
-async function submit(p,a,node){if(DEF()&&DEF().pen)return ladSubmit(p,a,node);if((R.cool||0)>Date.now()){toast('⏳ استنى '+Math.ceil((R.cool-Date.now())/1000)+' ث');return false}
+// الحل بيبان بس بعد ما السيرفر يقبله (Firebase بيعرض الكتابة عالجوال قبل الرد، فالغلط كان يبان صح لحظة)
+function applyXv(){const raw=R.xvRaw||{},f={};Object.keys(raw).forEach(p=>{if(!(R.pend&&R.pend[p]))f[p]=raw[p]});const old=R.xv||{};R.xv=f;onSolved(old,R.xv);Object.keys(R.xv).forEach(p=>loadFrag(p));draw()}
+async function putXv(p,val){R.pend=R.pend||{};R.pend[p]=1;try{await set(rr('xv/'+p),val)}catch(e){delete R.pend[p];if(R.xvRaw&&R.xvRaw[p]&&R.xvRaw[p].u===UID&&!(R.xv||{})[p]){R.xvRaw={...R.xvRaw};delete R.xvRaw[p]}applyXv();throw e}delete R.pend[p];applyXv()}
+async function already(p){if(solved(p))return true;try{return !!(await get(rr('xv/'+p))).val()}catch(e){return false}}
+async function submit(p,a,node){if(solved(p))return true;if(DEF()&&DEF().pen)return ladSubmit(p,a,node);if((R.cool||0)>Date.now()){toast('⏳ استنى '+Math.ceil((R.cool-Date.now())/1000)+' ث');return false}
   try{await set(rr('xa/'+UID),{p,a,t:serverTimestamp()})}catch(e){toast('⏳ استنى شوي بين كل محاولة');return false}
   R.cool=Date.now()+5000;
-  try{await set(rr('xv/'+p),{u:UID,a,t:serverTimestamp()});return true}
-  catch(e){set(rr('xwr/'+p),increment(1)).catch(()=>{});SFX.bad();vib([80,60,80]);const s=node||document.querySelector('#sheet .in');if(s){s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}toast('❌ غلط');return false}}
-function wrongFx(p,node){set(rr('xwr/'+p),increment(1)).catch(()=>{});SFX.bad();vib([80,60,80]);const s=node||document.querySelector('#sheet .in');if(s){s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}toast('❌ غلط')}
+  try{await putXv(p,{u:UID,a,t:serverTimestamp()});return true}
+  catch(e){if(await already(p))return true;set(rr('xwr/'+p),increment(1)).catch(()=>{});badFx(node);toast('❌ غلط');return false}}
+// ❌ الغلط: وهج أحمر عالشاشة كلها + إنذار + رجّة + هزّة
+function badFx(node){SFX.bad();vib([140,70,140,70,200]);const o=el('div','redfx');document.body.append(o);setTimeout(()=>o.remove(),1300);const s=node||document.querySelector('#sheet .in');[s,document.getElementById('app')].forEach(x=>{if(x){x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')}})}
+function wrongFx(p,node){set(rr('xwr/'+p),increment(1)).catch(()=>{});badFx(node);toast('❌ غلط')}
 async function ladSubmit(p,a,node){const P=DEF().pen,n=(R.xn&&R.xn[p])||0;
-  if(n){const lq=((R.xq||{})[p]||{})[n]||{};if(!lq.w){if(lq.u!==UID&&sNow()-(lq.t||0)<20000){toast('⏳ في محاولة شغّالة، استنى ثانية');return false}try{await ladClose(p,n)}catch(e){try{await set(rr('xv/'+p),{u:UID,a:String(lq.a||''),t:serverTimestamp()});return true}catch(e2){toast('🔒 آخر محاولة كانت صح بس ناقصها شرط (مثلاً قطعة مش معك). كمّلوا الشرط وجرّبوا.');return false}}}
+  if(n){const lq=((R.xq||{})[p]||{})[n]||{};if(!lq.w){if(lq.u!==UID&&sNow()-(lq.t||0)<20000){toast('⏳ في محاولة شغّالة، استنى ثانية');return false}try{await ladClose(p,n)}catch(e){try{await putXv(p,{u:UID,a:String(lq.a||''),t:serverTimestamp()});return true}catch(e2){toast('🔒 آخر محاولة كانت صح بس ناقصها شرط (مثلاً قطعة مش معك). كمّلوا الشرط وجرّبوا.');return false}}}
     const lock=((R.xpp||{})[p]||0)>=P.cap?P.lk*1000:3000,wait=lock-(sNow()-(lq.t||0));if(wait>0){toast('⏳ استنى '+Math.ceil(wait/1000)+' ث');return false}}
   const k=((R.xn&&R.xn[p])||0)+1;
   try{await update(rr(),{['xn/'+p]:k,['xq/'+p+'/'+k]:{u:UID,a:String(a),t:serverTimestamp()}})}catch(e){console.error(e);toast('⏳ استنى شوي وجرّب');return false}
-  try{await set(rr('xv/'+p),{u:UID,a:String(a),t:serverTimestamp()});return true}
-  catch(e){try{await ladClose(p,k)}catch(er){console.error('close',er)}wrongFx(p,node);return false}}
+  try{await putXv(p,{u:UID,a:String(a),t:serverTimestamp()});return true}
+  catch(e){if(await already(p))return true;try{await ladClose(p,k)}catch(er){console.error('close',er)}wrongFx(p,node);return false}}
 async function ladClose(p,n){const P=DEF().pen,k=((R.xk&&R.xk[p])||0)+1,m=(R.xmr&&R.xmr[p])||0,old=(R.xpp&&R.xpp[p])||0,np=penOf(p,k,m),nt=(R.xpt||0)+np-old;
   await update(rr(),{['xq/'+p+'/'+n+'/w']:serverTimestamp(),['xk/'+p]:k,['xpp/'+p]:np,xlp:p,xpt:nt});
   R.xq=Object.assign({},R.xq);R.xq[p]=Object.assign({},R.xq[p]);R.xq[p][n]=Object.assign({},R.xq[p][n],{w:Date.now()});
@@ -550,7 +559,7 @@ async function ladClose(p,n){const P=DEF().pen,k=((R.xk&&R.xk[p])||0)+1,m=(R.xmr
   const hx=(R.xh||{})[p]||{};let L=0;for(let l=1;l<=3;l++){if(hx[l])continue;if(k>=thrOf(l,P)&&(l===1||hx[l-1]))L=l;break}
   if(L){try{await set(rr('xh/'+p+'/'+L),{u:UID,t:serverTimestamp()})}catch(e){console.error('autohint',e)}}
   if(np>old)toast('⏱️ عقوبة −'+(np-old)+' ث'+(L?' · 💡 انفتح تلميح '+L:''),3500);else if(L)toast('💡 انفتح تلميح '+L)}
-function onSolved(old,nw){if(!R.loaded)return;const d=DEF();if(!d)return;Object.keys(nw).filter(p=>!old[p]).forEach(p=>{const pz=d.pz[p]||{};if(pz.give&&pz.give.it&&nw[p].u===UID&&!(R.xi||{})[pz.give.it])update(rr(),{['xi/'+pz.give.it]:{u:UID,t:serverTimestamp()},['xhd/'+pz.give.it]:UID}).catch(e=>console.error(e));SFX.ok();vib(120);const msg='✅ '+pname(nw[p].u)+' حلّ «'+(pz.n||p)+'»';if(pz.give&&pz.give.i)loadFrag(p).then(f=>toast(msg+(f?' · قطعة كود: '+f:'')));else toast(msg);const s=document.querySelector('#sheet .in');if(s&&R.open===p){s.classList.add('okflash')}})}
+function onSolved(old,nw){if(!R.loaded)return;const d=DEF();if(!d)return;Object.keys(nw).filter(p=>!old[p]).forEach(p=>{const pz=d.pz[p]||{};if(pz.give&&pz.give.it&&nw[p].u===UID&&!(R.xi||{})[pz.give.it])update(rr(),{['xi/'+pz.give.it]:{u:UID,t:serverTimestamp()},['xhd/'+pz.give.it]:UID}).catch(e=>console.error(e));SFX.ok();vib(120);const msg='✅ '+pname(nw[p].u)+' حلّ «'+(pz.n||p)+'»';if(pz.give&&pz.give.i)loadFrag(p).then(f=>toast(msg+(f?' · قطعة كود: '+f:'')));else toast(msg);const s=document.querySelector('#sheet .in');if(s&&R.open===p){s.classList.add('okflash');setTimeout(()=>{if(R.open===p)closeSheet()},1100)}})}
 
 // ====== الكتل (كل نوع لغز مرة وحدة، بيشتغل بأي غرفة) ======
 const inp=(p,v)=>{R.inp=R.inp||{};if(v!==undefined)R.inp[p]=v;return R.inp[p]};
@@ -793,11 +802,11 @@ function paintSync(){const w=document.getElementById('swl');if(!w)return;const d
 async function trySync(p){if(solved(p))return;const ts=Object.keys(R.xs||{}).map(s=>(R.xw||{})[s]&&R.xw[s].t);if(ts.some(t=>!t||sNow()-t>15000))return;
   if(DEF().pen){const ls=Object.keys(R.xs).sort((a,b)=>R.xw[b].t-R.xw[a].t)[0],w=R.xw[ls];if(!(w.px?w.px===UID:R.xs[ls]===UID))return;const sig=p+':'+w.t;if(R.syncSig===sig)return;R.syncSig=sig;
     const ok=await ladSubmit(p,'',document.getElementById('swl'));if(!ok&&!solved(p))toast('❌ الترتيب أو التوقيت مش صح. جرّبوا من جديد مع بعض.');return}
-  try{await set(rr('xv/'+p),{u:UID,t:serverTimestamp()})}catch(e){if(R.syncFail!==Math.max(...ts)){R.syncFail=Math.max(...ts);SFX.bad();toast('❌ الترتيب أو التوقيت مش صح. جرّبوا من جديد مع بعض.')}}}
+  try{await putXv(p,{u:UID,t:serverTimestamp()})}catch(e){if(await already(p))return;if(R.syncFail!==Math.max(...ts)){R.syncFail=Math.max(...ts);badFx();toast('❌ الترتيب أو التوقيت مش صح. جرّبوا من جديد مع بعض.')}}}
 // التصويت: لما الكل يصوّت بنقرأ الأصوات (القاعدة بتسمح بس بعد ما الكل صوّت) وبنثبّت النتيجة
 async function maybeVote(){const d=DEF();if(!d||!R.meta||R.meta.state!=='play')return;for(const [p,pz] of ent(d.pz)){if(pz.t!=='vote'||solved(p))continue;const vd=(R.xvd||{})[p]||{},nS=Object.keys(R.xs||{}).length;if(!nS||Object.keys(vd).length<nS)continue;
   try{const v=(await get(rr('xvt/'+p))).val()||{},c={};Object.values(v).forEach(k=>c[k]=(c[k]||0)+1);const ks=Object.keys(pz.cfg.o);let best=pz.cfg.tie||ks[0],bn=-1;ks.forEach(k=>{const n=c[k]||0;if(n>bn||(n===bn&&k===pz.cfg.tie)){best=k;bn=n}});
-    R.vres=R.vres||{};R.vres[p]=c;await set(rr('xv/'+p),{u:UID,a:best,t:serverTimestamp()}).catch(()=>{})}catch(e){console.error(e)}}}
+    R.vres=R.vres||{};R.vres[p]=c;await putXv(p,{u:UID,a:best,t:serverTimestamp()}).catch(()=>{})}catch(e){console.error(e)}}}
 // 📻 الراديو: ضبط التردد، نغمات المقارنة (من الأوطى للأعلى)، والإشارة
 function radioEl(r,powered){const w=el('div','radio');if(!powered){w.append(el('div','mu c','🔌 الراديو مطفي… بدو فيوز.'));return w}
   let f=R.rf||5.0;const fq=el('div','fq',f.toFixed(1)+' MHz');const sl=el('input');sl.type='range';sl.min='0';sl.max='9.9';sl.step='0.1';sl.value=String(f);sl.oninput=()=>{f=+sl.value;R.rf=f;fq.textContent=f.toFixed(1)+' MHz';tone(200+f*40,.05,'sine',.03)};
