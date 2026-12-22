@@ -280,7 +280,7 @@ function spotForm(s,k){const p=P(),sp=s.spots[k],ty=sp.hid?'hid':sp.go?'go':'pz'
   if(ty==='hid'){c.append(S('العنصر اللي بيلاقوه',sp,'item',ent(p.items).map(([q,it])=>[q,(it.e||'')+' '+(it.n||q)]),{hint:'العناصر بتنضاف تحت 🎒'}),F('حجم المنطقة (4–15)',sp,'r',{num:1,min:4,max:15,on:()=>{}}),el('p','mu','الشي المخبّى ما بيبيّن للاعبين، بيلاقوه لما يضغطوا جوّا الدائرة.'))}
   else c.append(grid(F('الاسم تحت الدائرة',sp,'n',{ml:24}),F('إيموجي',sp,'e',{ml:8})));
   c.append(mini('🗑️ احذف المكان',()=>{delete s.spots[k];SPOT=null;dirty();render()},'bad'));return c}
-function tItems(b){const p=P();const l=el('div','glist');ent(p.items).forEach(([k,it])=>{const r=el('div','ent');r.append(el('b',null,k),grid(F('الاسم',it,'n',{ml:20}),F('إيموجي',it,'e',{ml:8})),mini('🗑️',()=>{delete p.items[k];Object.values(p.scenes).forEach(s=>Object.values(s.spots||{}).forEach(sp=>{if(sp.item===k)delete sp.item}));Object.values(p.pz).forEach(z=>{if(z.nd===k)delete z.nd});dirty();render()},'bad'));l.append(r)});
+function tItems(b){const p=P();const l=el('div','glist');ent(p.items).forEach(([k,it])=>{const r=el('div','ent');r.append(el('b',null,k),grid(F('الاسم',it,'n',{ml:20}),F('إيموجي',it,'e',{ml:8})),IMG('🖼️ صورة (اختياري، بدل الإيموجي)',it,'img',420,40),mini('🗑️',()=>{delete p.items[k];Object.values(p.scenes).forEach(s=>Object.values(s.spots||{}).forEach(sp=>{if(sp.item===k)delete sp.item}));Object.values(p.pz).forEach(z=>{if(z.nd===k)delete z.nd});dirty();render()},'bad'));l.append(r)});
   b.append(card('🎒 العناصر (أشياء بيلاقوها وبيحتاجوها لفتح لغز)',l,mini('➕ عنصر',()=>{const k=nk(p.items,'it');p.items[k]={n:'',e:'🔑'};dirty();render()})))}
 
 // ---- الألغاز ----
