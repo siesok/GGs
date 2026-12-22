@@ -256,7 +256,7 @@
         "xs": {
           ".read": "auth != null",
           "$s": {
-            ".validate": "newData.isString() && root.child('rooms/'+$r+'/players/'+newData.val()).exists() && (root.child('rooms/'+$r+'/meta/state').val() !== 'play' || root.child('rooms/'+$r+'/players/'+data.val()+'/on').val() === false || !root.child('rooms/'+$r+'/players/'+data.val()).exists())"
+            ".validate": "newData.isString() && root.child('rooms/'+$r+'/players/'+newData.val()).exists() && (root.child('rooms/'+$r+'/meta/state').val() !== 'play' || root.child('rooms/'+$r+'/players/'+data.val()+'/on').val() === false || !root.child('rooms/'+$r+'/players/'+data.val()).exists() || newData.val() === root.child('rooms/'+$r+'/xso/'+$s).val() || (((root.child('rooms/'+$r+'/xs/s1').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s2').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s3').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s4').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s5').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s6').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s7').val() === data.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s8').val() === data.val() ? 1 : 0)) > 1 && ((root.child('rooms/'+$r+'/xs/s1').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s2').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s3').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s4').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s5').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s6').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s7').val() === newData.val() ? 1 : 0) + (root.child('rooms/'+$r+'/xs/s8').val() === newData.val() ? 1 : 0)) === 0))"
           }
         },
         "xa": {
@@ -639,6 +639,12 @@
                 ".validate": "false"
               }
             }
+          }
+        },
+        "xso": {
+          ".read": "auth != null",
+          "$s": {
+            ".validate": "newData.isString() && $s.matches(/^s[1-8]$/) && newData.parent().parent().child('xs/'+$s).val() === newData.val()"
           }
         }
       }

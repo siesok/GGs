@@ -458,18 +458,18 @@ async function enter(id){
   if(m.ev!==EV){show(el('h1',null,'🔄'),el('div','card c','هذه الغرفة بنسخة مختلفة من اللعبة. حدّث الصفحة أو أنشئ غرفة جديدة.'),btn('رجوع',()=>{location.hash=''}));return}
   try{await loadDef(m.rm)}catch(e){console.error(e)}
   try{const pr=(await get(rr('players/'+UID))).val();
-    if(!pr){if(m.state==='lobby'){const sl=(await get(rr('slot'))).val()||{},dd=(await get(ref(db,'escpub/'+m.rm))).val()||{},mx=Math.min(8,dd.maxP||8);let k=0;for(let i=1;i<=mx;i++){if(!sl[i]){k=i;break}}
+    if(!pr){if(m.state==='lobby'||m.state==='play'){const sl=(await get(rr('slot'))).val()||{},dd=(await get(ref(db,'escpub/'+m.rm))).val()||{},mx=Math.min(8,dd.maxP||8);let k=0;for(let i=1;i<=mx;i++){if(!sl[i]){k=i;break}}
       if(!k){toast('🚫 الغرفة مليانة ('+mx+' لاعبين)',4000);location.hash='';return}
       await update(rr(),{['slot/'+k]:UID,['players/'+UID]:me()})}}
     else if(pr.on===false)await set(rr('players/'+UID+'/on'),true);
-    if(pr||m.state==='lobby'){onDisconnect(rr('players/'+UID+'/on')).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp())}
+    if(pr||m.state==='lobby'||m.state==='play'){onDisconnect(rr('players/'+UID+'/on')).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp())}
     await set(ref(db,'users/'+UID+'/xr'),id);
   }catch(e){console.error(e);toast('تعذّر الانضمام ['+((e&&e.code)||'خطأ')+']')}
   R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
   sub('meta',v=>{const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
   sub('players',v=>{R.players=v||{};if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
-  sub('xs',v=>{R.xs=v||{};loadClues();draw()});
+  sub('xs',v=>{R.xs=v||{};loadClues();draw()});sub('xso',v=>{R.xso=v||{}});
   sub('xv',v=>{R.xvRaw=v||{};applyXv()});
   sub('xi',v=>{const old=R.xi||{};R.xi=v||{};Object.keys(R.xi).filter(k=>!old[k]&&R.loaded).forEach(k=>{const it=(DEF().items||{})[k]||{};toast('🎒 '+pname(R.xi[k].u)+' لقى '+(it.e||'')+' '+(it.n||k));SFX.find()});draw()});
   sub('xh',v=>{R.xh=v||{};draw()});
@@ -499,7 +499,14 @@ function sup(){const m=R.meta,P=R.players;if(!m||!P||!P[UID])return;
 function hostTick(){if(!isHost()||!R.meta||R.meta.state!=='play'||!DEF()||R.hbusy)return;const d=DEF(),P=R.players||{};
   if(!R.xe){const win=solved(d.fin),dl=deadline();if(win||(dl&&sNow()>dl+1500)){R.hbusy=1;update(rr(),{xe:{w:!!win,t:serverTimestamp()},'meta/state':'end'}).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}
   R.offT=R.offT||{};const on=Object.keys(P).filter(u=>P[u].on!==false);if(!on.length)return;
-  if(!d.prx)for(const [s,u] of Object.entries(R.xs||{})){if(!P[u]||P[u].on===false){R.offT[u]=R.offT[u]||(P[u]?Date.now():1);if(Date.now()-R.offT[u]>20000){const cnt=u2=>Object.values(R.xs).filter(x=>x===u2).length,to=on.slice().sort((a,b)=>cnt(a)-cnt(b))[0];R.hbusy=1;set(rr('xs/'+s),to).then(()=>toast('🪑 مقعد '+seatName(s)+' انتقل لـ'+pname(to)+' لأن '+pname(u)+' مش متصل')).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}else if(P[u])R.offT[u]=0}}
+  if(!d.prx)for(const [s,u] of Object.entries(R.xs||{})){if(!P[u]||P[u].on===false){R.offT[u]=R.offT[u]||(P[u]?Date.now():1);if(Date.now()-R.offT[u]>20000){const cnt=u2=>Object.values(R.xs).filter(x=>x===u2).length,to=on.slice().sort((a,b)=>cnt(a)-cnt(b))[0];R.hbusy=1;set(rr('xs/'+s),to).then(()=>toast('🪑 مقعد '+seatName(s)+' انتقل لـ'+pname(to)+' لأن '+pname(u)+' مش متصل')).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}else if(P[u])R.offT[u]=0}
+  const xs=R.xs||{},xso=R.xso||{},cnt=u=>Object.values(xs).filter(x=>x===u).length,done=(pr,msg)=>{R.hbusy=1;pr.then(()=>toast(msg,4000)).catch(e=>console.error(e)).finally(()=>{R.hbusy=0})};
+  for(const [s,o] of Object.entries(xso)){if(xs[s]&&xs[s]!==o&&P[o]&&P[o].on!==false){done(set(rr('xs/'+s),o),'🪑 '+pname(o)+' رجع واستلم '+seatName(s));return}}
+  const nw=on.filter(u=>!cnt(u)).sort((a,b)=>(P[a].j||0)-(P[b].j||0))[0];
+  if(nw){const rich=on.filter(u=>cnt(u)>1).sort((a,b)=>cnt(b)-cnt(a))[0];if(rich){const ss=Object.keys(xs).filter(q=>xs[q]===rich).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),s=ss.find(q=>xso[q]!==rich)||ss[ss.length-1],u={['xs/'+s]:nw,['xso/'+s]:nw};
+    if(d.chars&&!(P[nw].ch&&d.chars[P[nw].ch])){const used=new Set(Object.values(P).map(x=>x.ch)),c=Object.keys(d.chars).find(k=>!used.has(k));if(c)u['players/'+nw+'/ch']=c}
+    done(update(rr(),u),'🪑 '+pname(nw)+' انضم واستلم '+seatName(s)+' من '+pname(rich));return}}
+  if(d.prx)for(const [s,u] of Object.entries(xs)){if(!P[u]){const to=on.slice().sort((a,b)=>cnt(a)-cnt(b))[0];done(set(rr('xs/'+s),to),'🪑 '+seatName(s)+' انتقل لـ'+pname(to));return}}}
 
 // 📈 إحصائيات (المضيف، مرة وحدة لكل لعبة): stats/eg/{غرفة_x0} + عدّادات يومية
 function escT(win){const xe=R.xe||{},d=DEF();return xe.t||(win&&R.xv&&R.xv[d.fin]&&R.xv[d.fin].t)||(win?sNow():Math.min(sNow(),deadline()))}
@@ -564,7 +571,7 @@ async function pickVr(d,on){const n=d.nv||0;if(!n)return null;const cnt={};for(l
 async function startGame(solo){solo=solo===true&&ADM;const d=DEF(),P=R.players;const on=Object.keys(P).filter(u=>P[u].on!==false).sort((a,b)=>(P[a].j||0)-(P[b].j||0));
   if((!solo&&on.length<d.minP)||on.length>d.maxP||!on.length)return;const xs={};ent(d.seats).forEach(([s],i)=>xs[s]=on[i%on.length]);
   try{if(d.chars){const free=Object.keys(d.chars).filter(k=>!on.some(u=>P[u].ch===k)),fix={};const seen={};on.forEach(u=>{let c=P[u].ch;if(!c||!d.chars[c]||seen[c]){c=free.shift();if(c)fix['players/'+u+'/ch']=c}if(c)seen[c]=1});if(Object.keys(fix).length)await update(rr(),fix)}
-    const vr=await pickVr(d,on);await update(rr(),{xs:null,xv:null,xa:null,xi:null,xh:null,xvd:null,xvt:null,xw:null,xe:null,xwr:null,'meta/xt':null,'meta/vr':null,xn:null,xq:null,xk:null,xpp:null,xmr:null,xlp:null,xsh:null,xpx:null,xtp:null,xtc:null,xtl:null,xrp:null,xsp:null,xgo:null,xmv:null,xmt:null,xro:null,xhd:null,xpt:null,xhv:null});const st={'meta/state':'play','meta/x0':serverTimestamp(),'meta/solo':solo||null,xs,xhu:0,xpt:0};if(vr)st['meta/vr']=vr;await update(rr(),st)}catch(e){console.error(e);toast('تعذّر البدء ['+((e&&e.code)||'')+']')}}
+    const vr=await pickVr(d,on);await update(rr(),{xs:null,xso:null,xv:null,xa:null,xi:null,xh:null,xvd:null,xvt:null,xw:null,xe:null,xwr:null,'meta/xt':null,'meta/vr':null,xn:null,xq:null,xk:null,xpp:null,xmr:null,xlp:null,xsh:null,xpx:null,xtp:null,xtc:null,xtl:null,xrp:null,xsp:null,xgo:null,xmv:null,xmt:null,xro:null,xhd:null,xpt:null,xhv:null});const st={'meta/state':'play','meta/x0':serverTimestamp(),'meta/solo':solo||null,xs,xso:xs,xhu:0,xpt:0};if(vr)st['meta/vr']=vr;await update(rr(),st)}catch(e){console.error(e);toast('تعذّر البدء ['+((e&&e.code)||'')+']')}}
 
 function storyOverlay(){if(R.storyDone||sessionStorage.getItem('xs_'+R.id+'_'+R.meta.x0))return;R.storyDone=1;const d=DEF();
   const o=el('div','story'),p=el('p');if(d.img)o.append(pic(d.img,'sbg'));o.append(el('div','se',d.e||'🔓'),el('h1',null,d.n),p);const txt=d.d||'';let i=0;const tt=setInterval(()=>{i+=2;p.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(tt)},35);
@@ -1151,7 +1158,7 @@ function vEnd(){const d=DEF(),xe=R.xe||{},win=xe.w===true||solved(d.fin);const k
   const tot=mainPz().length,solvedN=mainPz().filter(([p])=>solved(p)).length;
   const hn=d.pen?Object.values(R.xh||{}).reduce((a,h)=>a+Object.keys(h||{}).length,0):(R.xhu||0);c.append(el('div','mu','🧩 '+solvedN+' / '+tot+' ألغاز · 💡 '+hn+' تلميحات'));
   const parts=[el('h1',null,'🔓 يلا نهرب'),c];
-  if(isHost())parts.push(btn('🔁 نلعب مرة ثانية',async()=>{try{await update(rr(),{'meta/state':'lobby',xs:null,xv:null,xa:null,xi:null,xh:null,xhu:null,xvd:null,xvt:null,xw:null,xe:null,xwr:null,'meta/xt':null,xn:null,xq:null,xk:null,xpp:null,xmr:null,xlp:null,xsh:null,xpx:null,xtp:null,xtc:null,xtl:null,xrp:null,xsp:null,xgo:null,xmv:null,xmt:null,xro:null,xhd:null,xpt:null,xhv:null});R.lastStg=null;R.clues=null;R.td=null;R.uv=null;R.hints=null;R.hl=null;R.frag=null;R.inp=null;R.scene=null;R.visited=null}catch(e){toast('تعذّر')}},'btn amb'));
+  if(isHost())parts.push(btn('🔁 نلعب مرة ثانية',async()=>{try{await update(rr(),{'meta/state':'lobby',xs:null,xso:null,xv:null,xa:null,xi:null,xh:null,xhu:null,xvd:null,xvt:null,xw:null,xe:null,xwr:null,'meta/xt':null,xn:null,xq:null,xk:null,xpp:null,xmr:null,xlp:null,xsh:null,xpx:null,xtp:null,xtc:null,xtl:null,xrp:null,xsp:null,xgo:null,xmv:null,xmt:null,xro:null,xhd:null,xpt:null,xhv:null});R.lastStg=null;R.clues=null;R.td=null;R.uv=null;R.hints=null;R.hl=null;R.frag=null;R.inp=null;R.scene=null;R.visited=null}catch(e){toast('تعذّر')}},'btn amb'));
   parts.push(chatBox(),btn('🏠 الرئيسية',()=>{location.hash=''},'btn ghost'));show(...parts)}
 function tickUI(){const t=document.getElementById('tmr');if(!t||!R.meta||R.meta.state!=='play')return;const dl=deadline();if(!dl)return;const l=Math.max(0,Math.round((dl-sNow())/1000));t.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');t.classList.toggle('low',l<=120);const sn=document.getElementById('stn');if(sn)sn.textContent=stageNudge();if(R.xhv&&R.xhv.p)voteCheck();if(l<=60&&l>0&&R.lt!==l&&l%10===0){R.lt=l;SFX.tick()}}
 
