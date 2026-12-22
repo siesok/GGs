@@ -154,7 +154,7 @@ function dirty(){UNSAVED=true;clearTimeout(DT);DT=setTimeout(()=>{try{localStora
 window.addEventListener('beforeunload',e=>{if(UNSAVED){e.preventDefault();e.returnValue=''}});
 function blank(){return{id:'',pub:{v:EDV,n:'',e:'🔓',on:false,o:9,price:0,diff:1,d:'',mins:30,minP:2,maxP:4,hm:3,hc:120,chars:{},seats:{s1:{n:'مكتب 1',e:'🗂️'},s2:{n:'مكتب 2',e:'🗂️'}},start:'',fin:'',items:{},scenes:{},pz:{},end:{},nv:1},sec:{v:{'1':{s:{},c:{},h:{},f:{}}}}}}
 // بيرتّب أي غرفة (من الفايربيس أو ملف) لشكل المحرّر
-function norm(d){d=clone(d);const p=d.pub=d.pub||{};['chars','seats','items','scenes','pz','end'].forEach(k=>{if(!p[k]||typeof p[k]!=='object')p[k]={}});
+function norm(d){d=clone(d);const p=d.pub=d.pub||{};if(p.stages&&typeof p.stages==='object'){const o={};Object.entries(p.stages).forEach(([k,v])=>{if(v)o[k]=v});p.stages=Object.keys(o).length?o:undefined;if(!p.stages)delete p.stages}if(p.roles&&typeof p.roles==='object'){const o={};Object.entries(p.roles).forEach(([k,v])=>{if(v)o[k]=v});p.roles=o}['chars','seats','items','scenes','pz','end'].forEach(k=>{if(!p[k]||typeof p[k]!=='object')p[k]={}});
   let sec=d.sec||{};if(!sec.v){const one={s:sec.s||{},c:sec.c||{},h:sec.h||{},f:{}};Object.entries(p.pz).forEach(([k,z])=>{if(z.give&&z.give.f!=null){one.f[k]=String(z.give.f);delete z.give.f}});sec={v:{'1':one}}}
   const vv={};vals(Object.keys(sec.v).sort((a,b)=>a-b).map(k=>sec.v[k])).forEach((x,i)=>{vv[String(i+1)]={s:x.s||{},c:x.c||{},h:x.h||{},f:x.f||{}};const y=vv[String(i+1)];
     if(x.td){y.td={};Object.entries(x.td).forEach(([k,t])=>{if(!t)return;y.td[k]=Object.assign({},t);if(t.sq)y.td[k].sq=vals(t.sq);if(t.hz)y.td[k].hz=vals(t.hz)})}
@@ -228,8 +228,20 @@ function tBasic(b){const p=P();
         w.append(grid(F('🤝 بعد كم ثانية فصل حدا غيره بيضغط عنه (فاضي = مكاتبه بتنتقل)',p,'prx',{num:1,min:5,max:600})));
         const sl=el('label','chk');const si=el('input');si.type='checkbox';si.checked=!!p.share;si.onchange=()=>{if(si.checked)p.share=true;else delete p.share;dirty()};sl.append(si,document.createTextNode(' 📤 زر «شارك مع الفريق» على الأدلة السرية'));w.append(sl);return w})(),
       S('🚪 المشهد اللي بيبلّشوا فيه',p,'start',ent(p.scenes).map(([k,s])=>[k,(s.e||'')+' '+(s.n||k)])),
-      S('🏁 القفل الأخير (لما ينحل بيهربوا)',p,'fin',mainPz().filter(([,z])=>z.t!=='vote').map(([k])=>[k,pzN(k)]))))}
+      S('🏁 القفل الأخير (لما ينحل بيهربوا)',p,'fin',mainPz().filter(([,z])=>z.t!=='vote').map(([k])=>[k,pzN(k)]))),stgCard())}
 
+// 🧭 المراحل والأدوار والنقاط
+function stgCard(){const p=P(),w=el('div');
+  const sl=el('label','chk');const si=el('input');si.type='checkbox';si.checked=!!p.stages;si.onchange=()=>{if(si.checked)p.stages={'1':{n:'المرحلة الأولى',e:'🚪',m:10}};else{delete p.stages;Object.values(p.pz).forEach(z=>delete z.stg)}dirty();render()};sl.append(si,document.createTextNode(' 🧭 الغرفة مقسومة لمراحل (كل لغز إله مرحلة)'));w.append(sl);
+  if(p.stages){const ks=Object.keys(p.stages).sort((a,b)=>a-b);ks.forEach(k=>{const s=p.stages[k];w.append(grid(el('b',null,'المرحلة '+k),F('الاسم',s,'n',{ml:24}),F('إيموجي',s,'e',{ml:8}),F('الوقت المقترح (د)',s,'m',{num:1,min:1,max:60})))});
+    const r=el('div','row');if(ks.length<8)r.append(mini('➕ مرحلة',()=>{p.stages[String(ks.length+1)]={n:'',e:'🧭',m:10};dirty();render()}));if(ks.length>1)r.append(mini('🗑️ آخر مرحلة',()=>{const L=ks[ks.length-1];delete p.stages[L];Object.values(p.pz).forEach(z=>{if(String(z.stg)===L)delete z.stg});dirty();render()},'bad'));w.append(r)}
+  const rl=el('label','chk');const ri=el('input');ri.type='checkbox';ri.checked=!!p.roles;ri.onchange=()=>{if(ri.checked)p.roles={r1:{n:'منسق الفريق',e:'🧭',d:'بيطلب تصويت على تلميح',tool:'vote'},r2:{n:'مسؤول الأرقام',e:'🔢',d:'آلة حاسبة',tool:'calc'},r3:{n:'مسؤول الخرائط',e:'🗺️',d:'ورقة شبكة',tool:'grid'},r4:{n:'مهندس الطاقة',e:'⚡',d:'حاسبة مجموع',tool:'sum'},r5:{n:'جامع الأدلة',e:'🗂️',d:'لوح الأدلة المشتركة',tool:'board'},r6:{n:'محلل الإشارات',e:'📡',d:'مولّد ترددات',tool:'hz'}};else delete p.roles;dirty();render()};
+  rl.append(ri,document.createTextNode(' 🎭 أدوار بتتبدّل كل مرحلة (كل دور إله أداة مساعدة)'));w.append(rl);
+  if(p.roles){const TL=[['vote','📣 تصويت على تلميح'],['calc','🔢 آلة حاسبة'],['grid','🗺️ ورقة شبكة'],['sum','⚡ حاسبة مجموع'],['board','🗂️ لوح الأدلة'],['hz','📡 مولّد ترددات']];
+    ent(p.roles).forEach(([k,r])=>{const e=el('div','ent');e.append(el('b',null,k),grid(F('الدور',r,'n',{ml:24}),F('إيموجي',r,'e',{ml:8}),F('شرح قصير',r,'d',{ml:60}),S('الأداة',r,'tool',TL,{none:'بدون'})));if(Object.keys(p.roles).length>2)e.append(mini('🗑️',()=>{delete p.roles[k];dirty();render()},'bad'));w.append(e)});
+    if(Object.keys(p.roles).length<8)w.append(mini('➕ دور',()=>{let i=1;while(p.roles['r'+i])i++;p.roles['r'+i]={n:'',e:'🎭',d:'',o:i};dirty();render()}));w.append(el('p','mu','الدور = (رقم المكتب + رقم المرحلة) بالدور، فكل لاعب بياخد دور جديد كل مرحلة. الأدوار أدوات بس، ما بتكشف أدلة.'))}
+  const cl=el('label','chk');const ci=el('input');ci.type='checkbox';ci.checked=!!p.score;ci.onchange=()=>{if(ci.checked)p.score={full:900};else delete p.score;dirty();render()};cl.append(ci,document.createTextNode(' 🏅 نقاط من 1000 (ألغاز 600، وقت 200، مساهمة 100، بدون تلميحات 100)'));w.append(cl);
+  if(p.score)w.append(F('⏱️ مكافأة الوقت كاملة إذا ضل (ثواني)',p.score,'full',{num:1,min:60,max:3600}));return card('🧭 المراحل والأدوار والنقاط',w)}
 // ---- الشخصيات والمكاتب ----
 function tPeople(b){const p=P();
   const cl=el('div','glist');ent(p.chars).forEach(([k,c])=>{const r=el('div','ent');r.append(IMG('',c,'img',256,30),grid(F('الاسم',c,'n',{ml:14}),S('',c,'g',[['m','👦 شب'],['f','👧 بنت']],{none:false,re:false})),mini('🗑️ احذف',()=>{delete p.chars[k];dirty();render()},'bad'));cl.append(r)});
@@ -322,6 +334,7 @@ function pzForm(k){const p=P(),z=p.pz[k];z.cfg=z.cfg||{};const ch=kids(k);
   c.append(S('🗂️ مكتب واحد بس بيحله؟',z,'own',seatOpts(),{none:'أي حدا بالفريق',hint:z.par?'اللغز الصغير لازم يكون إله مكتب.':''}));
   if(ch.length)c.append(el('div','shared','🔗 بيفتح لما تنحل الألغاز الصغيرة: '+ch.map(pzN).join('، ')));
   else{const o=pzOpts(k).filter(([q])=>!p.pz[q].par||p.pz[q].par!==k);c.append(grid(S('🔒 بيفتح بعد حل',z,'rq',o),S('و بعد حل',z,'rq2',o),S('و بعد حل',z,'rq3',o)))}
+  if(p.stages&&!z.par)c.append(S('🧭 المرحلة',z,'stg',Object.keys(p.stages).sort((a,b)=>a-b).map(q=>[q,q+'. '+(p.stages[q].n||'')]),{num:1}));
   c.append(S('🎒 بدو عنصر معهم',z,'nd',ent(p.items).map(([q,it])=>[q,(it.e||'')+' '+(it.n||q)])));
   if(z.t!=='vote'){const g={v:z.give&&z.give.i||''};c.append(F('🧩 بيعطي قطعة كود رقم (فاضي = لا)',g,'v',{num:1,min:1,max:9,hint:'للقفل الأخير: القطعة نفسها بتكتبها بكل نسخة.',on:v=>{z.give=z.give||{};if(v)z.give.i=v;else delete z.give.i;if(!Object.keys(z.give).length)delete z.give}}));
     const gi={v:z.give&&z.give.it||''};c.append(S('🎁 لما ينحل بيعطي عنصر للي حله (مثلاً كشاف)',gi,'v',ent(p.items).map(([q,it])=>[q,(it.e||'')+' '+(it.n||q)]),{on:v=>{z.give=z.give||{};if(v)z.give.it=v;else delete z.give.it;if(!Object.keys(z.give).length)delete z.give;render()}}))}
@@ -472,6 +485,8 @@ function checks(){const p=P(),vs=VS(),E=[],W=[];const er=t=>E.push(t),wr=t=>W.pu
     if(sp.hid){if(!sp.item||!p.items[sp.item])er('في شي مخبّى بمشهد «'+(s.n||sk)+'» بدون عنصر')}else if(sp.go){if(!p.scenes[sp.go])er('باب بمشهد «'+(s.n||sk)+'» مش موصول لمشهد')}else if(sp.pz){if(!p.pz[sp.pz])er('مكان بمشهد «'+(s.n||sk)+'» على لغز محذوف');spotPz.add(sp.pz)}else er('مكان بمشهد «'+(s.n||sk)+'» ما إله شغلة (اختار لغز أو باب)')})});
   Object.keys(p.scenes).forEach(sk=>{if(sk!==p.start&&!Object.values(p.scenes).some(s=>Object.values(s.spots||{}).some(sp=>sp.go===sk)))er('المشهد «'+(p.scenes[sk].n||sk)+'» ما في باب بيوصّله')});
   if(!Object.keys(p.pz).length)er('ما في ألغاز');
+  if(p.stages){mainPz().forEach(([k,z])=>{if(!z.stg||!p.stages[z.stg])er('«'+(z.n||k)+'» بدون مرحلة')});Object.keys(p.stages).forEach(q=>{if(!mainPz().some(([,z])=>String(z.stg)===q))wr('المرحلة '+q+' ما فيها ألغاز')})}
+  if(p.roles&&!p.stages)wr('الأدوار بتتبدّل مع المراحل: بدون مراحل كل واحد بيضل على دوره');if(p.roles&&Object.keys(p.roles).length<Object.keys(p.seats).length)wr('الأدوار أقل من المكاتب: في دور بيتكرر بنفس المرحلة');
   Object.entries(p.pz).forEach(([k,z])=>{const N='«'+(z.n||k)+'»';if(!String(z.n||'').trim())er('اللغز '+k+' بدون اسم');
     if(!z.par&&!spotPz.has(k))er(N+' مش موجود بأي مشهد (ضيفله مكان ضغط)');
     if(z.par){if(!p.pz[z.par])er(N+': اللغز الكبير محذوف');if(!z.own)er(N+': اللغز الصغير لازم يكون إله مكتب')}

@@ -544,6 +544,28 @@
             ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/meta/state').val() === 'play' && (root.child('rooms/'+$r+'/xs/s1').val() === auth.uid || root.child('rooms/'+$r+'/xs/s2').val() === auth.uid || root.child('rooms/'+$r+'/xs/s3').val() === auth.uid || root.child('rooms/'+$r+'/xs/s4').val() === auth.uid || root.child('rooms/'+$r+'/xs/s5').val() === auth.uid || root.child('rooms/'+$r+'/xs/s6').val() === auth.uid || root.child('rooms/'+$r+'/xs/s7').val() === auth.uid || root.child('rooms/'+$r+'/xs/s8').val() === auth.uid)",
             ".validate": "newData.isString() && root.child('rooms/'+$r+'/players/'+newData.val()).exists() && root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/items/'+$it).exists() && ((!data.exists() && newData.parent().parent().child('xi/'+$it+'/u').val() === auth.uid) || data.val() === auth.uid)"
           }
+        },
+        "xhv": {
+          ".read": "auth != null",
+          ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/meta/state').val() === 'play' && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
+          ".validate": "!newData.exists() || (data.exists() && newData.child('u').val() === data.child('u').val() && newData.child('p').val() === data.child('p').val() && newData.child('t').val() === data.child('t').val()) || (newData.child('u').val() === auth.uid && newData.child('t').val() === now && newData.child('p').isString() && root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pz/'+newData.child('p').val()).exists())",
+          "u": {
+            ".validate": "newData.isString()"
+          },
+          "p": {
+            ".validate": "newData.isString()"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "y": {
+            "$u": {
+              ".validate": "$u === auth.uid && newData.isBoolean()"
+            }
+          },
+          "$o": {
+            ".validate": "false"
+          }
         }
       }
     },
@@ -965,6 +987,9 @@
             "$p": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
             }
+          },
+          "sc": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
           },
           "$o": {
             ".validate": "false"
