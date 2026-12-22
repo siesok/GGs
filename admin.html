@@ -345,6 +345,11 @@ function dashboard(u){
   // الحل بأسماء مفهومة بدل الرموز الداخلية
   const esSol=(d,q,sol)=>{const c=q.cfg||{};if(typeof sol==='object')return Object.values(sol).map(z=>((d.seats||{})[z]||{}).n||z).join(' ← ');const ps=String(sol).split(',');
     if(q.t==='order')return ps.map(k=>((c.it||{})[k]||{}).n||k).join(' ← ');
+    if(q.t==='laser')return '(وضع المرايا، سري)';if(q.t==='pipes')return '(لفّ الأنابيب لحد ما المي توصل)';if(q.t==='lights')return String(sol).split('').map(b=>b==='1'?'💡':'⚫').join('');
+    if(q.t==='fuse')return ps.map((k,i)=>(i+1)+': '+(((c.f||{})[k]||{}).n||k)).join(' · ');if(q.t==='jig')return ps.map(k=>((d.items||{})[k]||{}).n||k).join(' · ');if(q.t==='dial')return ps.join(' ↻ ');
+    if(q.t==='simul')return '(توقيت، ما إله حل)';if(q.t==='pick')return ((c.o||{})[sol]||{}).n||sol;
+    if(q.t==='turn')return ps.map(k=>c.seat?(((d.seats||{})[k]||{}).n||k):(((c.opts||{})[k]||{}).n||k)).join(' ← ');
+    if(q.t==='grid')return ps.join(' ← ');if(q.t==='multi')return ps.map((x,i)=>(((c.f||[])[i]||{}).l||('#'+(i+1)))+': '+x).join(' · ');
     if(q.t==='seq')return ps.map(k=>{const o=(c.op||{})[k]||{};return ((o.e||'')+' '+(o.n||k)).trim()}).join(' ← ');
     if(q.t==='wires')return ps.map(z=>{const k=z.replace(/\d+$/,'');return (((c.w||{})[k]||{}).n||k)+' = '+z.slice(k.length)}).join('، ');
     return String(sol)};
@@ -353,9 +358,9 @@ function dashboard(u){
     const SK=m.rm+'|'+(m.vr||'');if(S.esSec[SK]===undefined){S.esSec[SK]=null;get(ref(db,'escsec/'+m.rm+(m.vr?'/v/'+m.vr:'')+'/s')).then(v=>{S.esSec[SK]=v.val()||{};draw()}).catch(()=>{S.esSec[SK]={}})}
     const sec=S.esSec[SK]||{},xv=r.xv||{},xh=r.xh||{},xwr=r.xwr||{},xs=r.xs||{},P=r.players||{},R0='rooms/'+x.id+'/';
     const mm=t=>{t=Math.max(0,Math.round(t/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-    const dl=m.x0?m.x0+d.mins*60000+(m.xt||0)*60000-(r.xhu||0)*(d.hc||120)*1000:0,byO=(a,c)=>(a[1].o||0)-(c[1].o||0);
+    const dl=m.x0?m.x0+d.mins*60000+(m.xt||0)*60000-(r.xhu||0)*(d.hc||120)*1000-(d.pen?(r.xpt||0)*1000:0):0,byO=(a,c)=>(a[1].o||0)-(c[1].o||0);
     const main=Object.entries(d.pz).filter(([,q])=>!q.par).sort(byO),err=e=>alert('تعذّر: '+(e.code||e.message));
-    b.append(el('div','mu','⏱️ '+(m.state==='play'&&dl?'باقي '+mm(dl-Date.now()):m.state==='end'?(r.xe&&r.xe.w?'🏆 هربوا':'⌛ ما لحقوا')+(r.xe&&r.xe.a?' (أنهتها الإدارة)':''):'🟡 باللوبي')+' · 🧩 '+main.filter(([k])=>xv[k]).length+'/'+main.length+' · 💡 '+(r.xhu||0)+'/'+(d.hm||0)+(m.xt?' · ➕ '+m.xt+' د من الإدارة':'')+(m.vr?' · 🔀 النسخة '+m.vr+(d.nv?' من '+d.nv:''):'')));
+    b.append(el('div','mu','⏱️ '+(m.state==='play'&&dl?'باقي '+mm(dl-Date.now()):m.state==='end'?(r.xe&&r.xe.w?'🏆 هربوا':'⌛ ما لحقوا')+(r.xe&&r.xe.a?' (أنهتها الإدارة)':''):'🟡 باللوبي')+' · 🧩 '+main.filter(([k])=>xv[k]).length+'/'+main.length+' · 💡 '+(r.xhu||0)+'/'+(d.hm||0)+(d.pen&&r.xpt?' · ⏱️ عقوبات −'+r.xpt+' ث':'')+(m.xt?' · ➕ '+m.xt+' د من الإدارة':'')+(m.vr?' · 🔀 النسخة '+m.vr+(d.nv?' من '+d.nv:''):'')));
     if(m.state==='play'){const a=el('div','acts');
       a.append(mini('⏱️ +5 دقائق',()=>set(ref(db,R0+'meta/xt'),Math.min(120,(m.xt||0)+5)).then(()=>L_('زيادة 5 دقائق لغرفة هروب '+x.id)).catch(err)),
         mini('🏁 إنهاء اللعبة',()=>{if(!confirm('إنهاء اللعبة؟ بتنحسب خسارة للفريق.'))return;update(ref(db,'rooms/'+x.id),{xe:{w:false,t:serverTimestamp(),a:true},'meta/state':'end'}).then(()=>L_('إنهاء غرفة هروب '+x.id)).catch(err)}));b.append(a)}
@@ -368,9 +373,9 @@ function dashboard(u){
     main.forEach(([k,q])=>[[k,q]].concat(q.sub?Object.values(q.sub).map(s=>[s,d.pz[s]]).filter(z=>z[1]):[]).forEach(([k2,q2])=>{
       const v=xv[k2],st=v?'✅':(q2.par||open(q2))?'🔓':'🔒',sol=sec[k2];
       const solT=q2.t==='vote'?'(تصويت، ما إله حل)':sol==null?(S.esSec[SK]?'—':'…'):esSol(d,q2,sol);
-      const rw=el('div','ep');rw.append(el('div',null,st+' '+(q2.par?'↳ ':'')+(q2.e||'')+' '+(q2.n||k2)+(v?' — '+((P[v.u]||{}).name||'؟')+' · '+mm(v.t-m.x0):'')+(xh[k2]?' · 💡 تلميح':'')+(xwr[k2]?' · ❌ '+xwr[k2]+' غلط':'')),
+      const rw=el('div','ep');rw.append(el('div',null,st+' '+(q2.par?'↳ ':'')+(q2.e||'')+' '+(q2.n||k2)+(v?' — '+((P[v.u]||{}).name||'؟')+' · '+mm(v.t-m.x0):'')+(xh[k2]?' · 💡 تلميح'+(typeof xh[k2]==='object'?' '+Object.keys(xh[k2]).length+'/3':''):'')+(d.pen&&(r.xk||{})[k2]?' · ⏱️ '+((r.xpp||{})[k2]||0)+' ث':'')+(xwr[k2]?' · ❌ '+xwr[k2]+' غلط':'')),
         el('div','mu','🔑 '+solT+(q2.t==='vote'&&v?' · القرار: '+(((q2.cfg||{}).o||{})[v.a]||{}).t:'')));
-      if(m.state==='play'&&!v&&!xh[k2]&&q2.t!=='vote'){const a=el('div','acts');a.append(mini('💡 اكشف تلميح مجاني',()=>set(ref(db,R0+'xh/'+k2),true).then(()=>L_('تلميح مجاني لغرفة هروب '+x.id+': '+k2)).catch(err)));rw.append(a)}
+      const hL=d.pen?[1,2,3].find(l=>!(xh[k2]||{})[l]):0;if(m.state==='play'&&!v&&(d.pen?hL:!xh[k2])&&q2.t!=='vote'){const a=el('div','acts');a.append(mini('💡 اكشف تلميح مجاني'+(hL?' ('+hL+')':''),()=>set(ref(db,R0+'xh/'+k2+(hL?'/'+hL:'')),hL?{u:auth.currentUser.uid,t:serverTimestamp()}:true).then(()=>L_('تلميح مجاني لغرفة هروب '+x.id+': '+k2)).catch(err)));rw.append(a)}
       b.append(rw)}));
     const it=Object.keys(r.xi||{}).map(k=>{const z=(d.items||{})[k]||{};return (z.e||'')+' '+(z.n||k)});if(it.length)b.append(el('div','mu','🎒 لقوا: '+it.join('، ')));
     const ch=Object.values(r.chat||{}).sort((a,c)=>(a.t||0)-(c.t||0)).slice(-6);if(ch.length){b.append(el('h3',null,'💬 آخر الشات'));ch.forEach(c=>b.append(el('div','mu',(c.n||'؟')+': '+(c.m||''))))}
@@ -777,7 +782,11 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
         const prB=mini('حفظ السعر',async()=>{const n=Math.max(0,Math.min(2000,Math.round(+pr.value||0)));try{await set(ref(db,'escpub/'+id+'/price'),n);L_('سعر غرفة هروب '+id+': '+n);esSay('تم ✓',true)}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
         const edB=mini('✏️ تعديل بالمحرّر',()=>{location.href='escedit.html#edit-'+id});const del=mini('🗑️ حذف',async()=>{if(!confirm('حذف الغرفة «'+(r.n||id)+'» نهائياً؟'))return;try{await remove(ref(db,'escpub/'+id));await remove(ref(db,'escsec/'+id));L_('حذف غرفة هروب: '+id);esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
         const row=el('div','row');row.append(el('span','mu','السعر (0 = مجانية):'),pr,prB);
-        c.append(el('h3',null,(r.e||'🚪')+' '+(r.n||id)+(r.on===false?' · مخفية':'')),el('div','mu','المعرّف: '+id+' · '+(r.minP||2)+'–'+(r.maxP||4)+' لاعبين · '+(r.mins||40)+' دقيقة · '+Object.keys(r.pz||{}).length+' ألغاز'),row,el('div','row'));
+        const mk=(opts,cur)=>{const x=el('select');opts.forEach(([v,t])=>x.append(new Option(t,v)));x.value=String(cur);return x};
+        const df=mk([[1,'🟢 سهلة'],[2,'🟡 متوسطة'],[3,'🟠 صعبة'],[4,'🔴 خبراء']],r.diff||1),th=mk([['','الأصلي (فيروزي)'],['war','📜 حرب قديمة'],['zero','🛰️ خيال علمي']],r.theme||'');
+        const dfB=mini('حفظ',async()=>{try{await set(ref(db,'escpub/'+id+'/diff'),+df.value);await set(ref(db,'escpub/'+id+'/theme'),th.value||null);L_('غرفة هروب '+id+': صعوبة '+df.value+' ثيم '+(th.value||'أصلي'));esSay('تم ✓',true)}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
+        const row2=el('div','row');row2.append(el('span','mu','📊 الصعوبة:'),df,el('span','mu','🎨 الثيم:'),th,dfB);
+        c.append(el('h3',null,(r.e||'🚪')+' '+(r.n||id)+(r.on===false?' · مخفية':'')),el('div','mu','المعرّف: '+id+' · '+(r.minP||2)+'–'+(r.maxP||4)+' لاعبين · '+(r.mins||40)+' دقيقة · '+Object.keys(r.pz||{}).length+' ألغاز'),row,row2,el('div','row'));
         c.lastChild.append(onB,edB,del);return c}))}
     catch(e){esList.replaceChildren(el('div','mu','تعذّر التحميل: '+(e.code||e.message)))}
   };
