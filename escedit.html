@@ -130,8 +130,8 @@ import {getDatabase,ref,get,set,push} from 'https://www.gstatic.com/firebasejs/1
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 // محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـescape.html)
-const EDV=6,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
-const TYPES={lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين',lights:'💡 أضواء بتنقلب (كود ضوئي)',cipher:'🔐 شاشة مشفّرة + قرص',fuse:'⚡ لوحة فيوزات',uv:'🔦 كتابة مخفية بالكشاف',laser:'🪞 ليزر ومرايا',dial:'🎛️ خزنة بقرص دوّار',jig:'🧩 بزل بقطع',pipes:'🚰 أنابيب بتتلف',scale:'⚖️ ميزان بأوزان',beam:'☀️ مرايا وشعاع شمس',stars:'🌟 نجوم بالترتيب'};
+const EDV=7,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
+const TYPES={glow:'🔆 لوحة ضو (ذاكرة بثلاث حالات)',lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين',lights:'💡 أضواء بتنقلب (كود ضوئي)',cipher:'🔐 شاشة مشفّرة + قرص',fuse:'⚡ لوحة فيوزات',uv:'🔦 كتابة مخفية بالكشاف',laser:'🪞 ليزر ومرايا',dial:'🎛️ خزنة بقرص دوّار',jig:'🧩 بزل بقطع',pipes:'🚰 أنابيب بتتلف',scale:'⚖️ ميزان بأوزان',beam:'☀️ مرايا وشعاع شمس',stars:'🌟 نجوم بالترتيب'};
 // ☀️ نفس حساب اللعبة: لكل مراية الوضع (0..n-1) اللي بيعكس الشعاع للنقطة الجاية
 function beamSolve(c){const M=ent(c.m||{}).filter(([,v])=>v),N=c.n||12,P=q=>[(100-(q.x??50))*1.6,(q.y??50)*.9],pts=[P(c.src||{}),...M.map(([,v])=>P(v)),P(c.dst||{})],out=[];
   const u=(a,b)=>{const v=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...v)||1;return[v[0]/l,v[1]/l]};for(let i=1;i<pts.length-1;i++){const d=u(pts[i-1],pts[i]),t=u(pts[i],pts[i+1]);let best=-2,bk=0;
@@ -162,7 +162,7 @@ function norm(d){d=clone(d);const p=d.pub=d.pub||{};if(p.stages&&typeof p.stages
   let sec=d.sec||{};if(!sec.v){const one={s:sec.s||{},c:sec.c||{},h:sec.h||{},f:{}};Object.entries(p.pz).forEach(([k,z])=>{if(z.give&&z.give.f!=null){one.f[k]=String(z.give.f);delete z.give.f}});sec={v:{'1':one}}}
   const vv={};vals(Object.keys(sec.v).sort((a,b)=>a-b).map(k=>sec.v[k])).forEach((x,i)=>{vv[String(i+1)]={s:x.s||{},c:x.c||{},h:x.h||{},f:x.f||{}};const y=vv[String(i+1)];
     if(x.td){y.td={};Object.entries(x.td).forEach(([k,t])=>{if(!t)return;y.td[k]=Object.assign({},t);if(t.sq)y.td[k].sq=vals(t.sq);if(t.hz)y.td[k].hz=vals(t.hz)})}
-    if(x.m)y.m=clone(x.m);if(x.sq)y.sq=clone(x.sq);if(x.uv)y.uv=clone(x.uv);if(x.pr)y.pr=clone(x.pr);
+    if(x.m)y.m=clone(x.m);if(x.gp)y.gp=clone(x.gp);if(x.sq)y.sq=clone(x.sq);if(x.uv)y.uv=clone(x.uv);if(x.pr)y.pr=clone(x.pr);
     Object.keys(y.h).forEach(k=>{const h=y.h[k];if(h&&typeof h==='object'){const o={};(Array.isArray(h)?h.map((t,j)=>[j,t]):Object.entries(h)).forEach(([j,t])=>{if(t!=null)o[String(j)]=t});y.h[k]=o}})});d.sec={v:vv};p.nv=Object.keys(vv).length;
   Object.values(vv).forEach(x=>Object.entries(x.s).forEach(([k,a])=>{if(a&&typeof a==='object'){const o={};(Array.isArray(a)?a.map((s,i)=>[i,s]):Object.entries(a)).forEach(([i,s])=>{if(s!=null)o[String(i)]=s});x.s[k]=o}}));
   Object.values(p.scenes).forEach(s=>{s.spots=s.spots||{};Object.values(s.spots).forEach(sp=>{if(sp.need)sp.need=vals(sp.need)})});
@@ -289,7 +289,7 @@ function tItems(b){const p=P();const l=el('div','glist');ent(p.items).forEach(([
 
 // ---- الألغاز ----
 // ===== أدوات الألغاز التفاعلية (نفس حسابات اللعبة) =====
-const STG=new Set(['lights','cipher','fuse','uv','laser','dial','jig','pipes','scale','beam','stars']);
+const STG=new Set(['glow','lights','cipher','fuse','uv','laser','dial','jig','pipes','scale','beam','stars']);
 function beam(c,st){const C=c.c||6,Rw=c.r||6,mm={};ent(c.mr||{}).forEach(([m,q])=>mm[q.x+','+q.y]=m);const wl=new Set(vals(c.wall||[]));let x=c.src.x,y=c.src.y,d=c.src.d||'R';const pts=[[x,y]];
   const D={R:[1,0],L:[-1,0],U:[0,-1],D:[0,1]};for(let k=0;k<200;k++){x+=D[d][0];y+=D[d][1];if(c.dst&&x===c.dst.x&&y===c.dst.y){pts.push([x,y]);return{pts,hit:true}}
     if(x<0||y<0||x>=C||y>=Rw||wl.has(x+','+y)){pts.push([x,y]);break}const m=mm[x+','+y];if(m!=null){pts.push([x,y]);const o=st[m]||0;d=o===0?{R:'U',U:'R',L:'D',D:'L'}[d]:{R:'D',D:'R',L:'U',U:'L'}[d]}}return{pts,hit:false}}
@@ -362,6 +362,9 @@ function cfgForm(k,z){const c=z.cfg,w=el('div','cfg');w.append(el('div','fl','�
     const sl=beamSolve(c);if(sl){c.st={};Object.keys(c.m).forEach((q,i)=>c.st[q]=(sl[i]+6)%12)}
     w.append(F('عدد المرايا',c,'k',{num:1,min:1,max:6,on:()=>render()}),posPick(z,[['☀️ مصدر الشعاع',c.src],...Object.entries(c.m).map(([q,v],i)=>['🪞'+(i+1),v]),['🎯 الهدف',c.dst]]),
       el('p',sl?'mu':'er',sl?'الشعاع بيمشي من المصدر على المرايا بالترتيب (1، 2، …) للهدف. الحل بينحسب لحاله من أماكنهم.':'⚠️ ما في وضع مراية بيوصل الشعاع بهالأماكن. حرّك المرايا شوي.'))}
+  if(z.t==='glow'){const op=c.pos||{};c.pos={};for(let i=0;i<9;i++)c.pos[i]=op[i]||{x:Math.round(65-(i%3)*15),y:Math.round(23+Math.floor(i/3)*27)};c.mv=c.mv||3;c.show=c.show||10;c.wait=c.wait||3;c.np=c.np||20;c.lo=c.lo||6;c.hi=c.hi||10;c.sz=c.sz||8;
+    w.append(grid(F('حركات كل مكتب',c,'mv',{num:1,min:1,max:8}),F('ثواني عرض النمط',c,'show',{num:1,min:3,max:30}),F('ثواني قبل النمط الجديد',c,'wait',{num:1,min:2,max:15}),F('كم نمط لكل نسخة',c,'np',{num:1,min:3,max:40}),F('أقل عدد كبسات للنمط',c,'lo',{num:1,min:2,max:18}),F('أكثر عدد كبسات',c,'hi',{num:1,min:2,max:18}),F('حجم اللمبة %',c,'sz',{num:1,min:4,max:16})),
+      posPick(z,Object.entries(c.pos).map(([q,v])=>['💡'+(+q+1),v])),el('p','mu','حط كل لمبة فوق لمبة بالصورة (1 فوق يمين … 9 تحت شمال حسب ما بتحطهم). الأنماط بتتولّد لحالها عند الحفظ: كل نمط فيه لمبات طافية وخافتة وساطعة، والخافتة كبسة والساطعة كبستين.'))}
   if(z.t==='stars'){c.k=c.k||Object.keys(c.pos||{}).length||9;const L='abcdefghijkl',op=c.pos||{};c.pos={};for(let i=0;i<c.k;i++)c.pos[L[i]]=op[L[i]]||{x:Math.round(85-(i%4)*22),y:Math.round(20+Math.floor(i/4)*25)};c.n=Math.min(c.n||5,c.k);
     w.append(grid(F('عدد النجوم بالصورة',c,'k',{num:1,min:3,max:12,on:()=>render()}),F('كم نجمة بتنكبس بالترتيب',c,'n',{num:1,min:2,max:12})),posPick(z,Object.entries(c.pos).map(([q,v])=>['⭐'+q.toUpperCase(),v])),el('p','mu','حط كل نجمة فوق نجمة بالصورة. اللاعبين بيكبسوا النجوم بالترتيب الصح والخط بينرسم.'))}
   if(z.t==='scale'){c.l=c.l||{e:'💰',n:''};c.w=c.w||{};w.append(el('p','mu','الكفة الشمال فيها شي ثابت، واللاعبين بيختاروا أوزان للكفة اليمين حتى تتوازن. الحل = الأوزان الصح. خلّي توليفة وحدة بس بتوصل للوزن.'),grid(F('إيموجي الكفة الشمال',c.l,'e',{ml:8}),F('المكتوب عليها (اختياري)',c.l,'n',{ml:20})),mapList(c.w,[['n','اسم الوزن (مثلاً 5)',{ml:12}],['e','إيموجي',{ml:8}]],()=>({n:'',e:'⚖️'})))}
@@ -438,6 +441,9 @@ function tVersions(b){const p=P(),vs=VS();if(!vs[CV])CV='1';
       if(cc.radio){const g={s:vals(cc.radio.sig).join(',')};box.append(grid(F('التردد الصح (0–9.9)',cc.radio,'f',{num:0,on:x=>{cc.radio.f=Math.max(0,Math.min(9.9,Math.round((+x||0)*10)/10));dirty()}}),F('النغمات (1 الأوطى لـ4 الأعلى)',g,'s',{dir:'ltr',ph:'2,4,1,3',on:x=>{cc.radio.sig=String(x||'').split(/[,\s]+/).map(Number).filter(n=>n>=1&&n<=4);dirty()}})))}
       dl.append(box)});
     c.append(dl);b.append(c)})}
+// 🔆 أنماط لوحة الضو: كل نمط فيه الحالات الثلاث، ومجموع الكبسات بين lo وhi، وما في نمطين زي بعض
+function glowOk(x,c){x=String(x);return /^[012]{9}$/.test(x)&&/0/.test(x)&&/1/.test(x)&&/2/.test(x)&&(()=>{const n=[...x].reduce((a,b)=>a+ +b,0);return n>=(c.lo||6)&&n<=(c.hi||10)})()}
+function glowGen(c){const o={},seen=new Set();let g=0;while(seen.size<(c.np||20)&&g++<20000){const x=[...Array(9)].map(()=>Math.floor(Math.random()*3)).join('');if(glowOk(x,c)&&!seen.has(x)){o[String(seen.size)]=x;seen.add(x)}}return o}
 // محرّر الحل حسب نوع اللغز (نفس الصيغة اللي بتبعتها اللعبة)
 function solEd(k,z,v){const c=z.cfg||{},w=el('div','sol');const set_=a=>{if(a==null||a==='')delete v.s[k];else v.s[k]=a;dirty()};const cur=v.s[k];
   if(z.t==='lock'||z.t==='uv'){const i=el('input');i.dir='ltr';i.value=cur||'';i.placeholder=c.k==='txt'?'الكلمة':'الأرقام';i.maxLength=24;i.oninput=()=>{const a=c.k==='txt'?i.value.toUpperCase().replace(/[^A-Z0-9\u0600-\u06FF]/g,''):i.value.replace(/\D/g,'');set_(a)};i.onblur=()=>{i.value=v.s[k]||''};w.append(i,el('span','fh',(c.len||4)+' '+(c.k==='txt'?'أحرف':'أرقام')));
@@ -450,6 +456,7 @@ function solEd(k,z,v){const c=z.cfg||{},w=el('div','sol');const set_=a=>{if(a==n
   if(z.t==='wires'){const W=ent(c.w||{}),np=c.np||W.length,m={};String(cur||'').split(',').forEach(x=>{const r=x.match(/^(.+?)(\d+)$/);if(r)m[r[1]]=+r[2]});
     const upd=()=>{const by=[];Object.entries(m).forEach(([q,i])=>{if(i)by[i]=q});const ok=W.every(([q])=>m[q])&&new Set(W.map(([q])=>m[q])).size===W.length;set_(ok?by.map((q,i)=>q?q+i:'').filter(Boolean).join(','):null)};
     W.forEach(([q,x])=>{const r=el('div','row');const sw=el('span','wsw');sw.style.background=x.c;const s=el('select');s.append(new Option('الطرف؟',''));for(let i=1;i<=np;i++)s.append(new Option('طرف '+i,i));s.value=m[q]||'';s.onchange=()=>{m[q]=+s.value||0;upd()};r.append(sw,el('span',null,x.n||q),s);w.append(r)});w.append(el('span','fh','كل سلك على طرف مختلف.'));return w}
+  if(z.t==='glow'){if(cur!=='@')set_('@');const n=Object.keys((v.gp||{})[k]||{}).length;w.append(el('p','mu','✅ ما إله حل ثابت: الأنماط بتتولّد لحالها لكل نسخة ('+(c.np||20)+' نمط) عند الحفظ. '+(n?'هلأ في '+n+' نمط محفوظ.':'')),mini('🎲 ولّد أنماط جديدة لهالنسخة',()=>{v.gp=v.gp||{};v.gp[k]=glowGen(c);dirty();render()}));return w}
   if(z.t==='beam'){const sl=beamSolve(c);if(sl&&cur!==sl.join(','))set_(sl.join(','));w.append(el('p','mu',sl?'✅ الحل بينحسب لحاله من أماكن المرايا: '+sl.map(x=>x*15+'°').join('، '):'⚠️ حرّك المرايا بتبويب الإعدادات.'));return w}
   if(z.t==='stars'){let a=cur?String(cur).split(','):[];const r=el('div','chips'),sh=el('div','mu');const paint=()=>{sh.textContent=a.length?'الترتيب: '+a.map(x=>x.toUpperCase()).join(' ← '):'اكبس النجوم بالترتيب';r.replaceChildren(...Object.keys(c.pos||{}).map(q=>btn('⭐'+q.toUpperCase(),()=>{if(a.includes(q)||a.length>=(c.n||5))return;a.push(q);set_(a.join(','));paint()},'chip'+(a.includes(q)?' on':''))),btn('↺',()=>{a=[];set_(null);paint()},'chip'))};paint();w.append(sh,r);return w}
   if(z.t==='scale'){const a=new Set(cur?String(cur).split(','):[]);ent(c.w||{}).filter(([,x])=>x).forEach(([q,x])=>{const l=el('label','chk'),cb=el('input');cb.type='checkbox';cb.checked=a.has(q);cb.onchange=()=>{cb.checked?a.add(q):a.delete(q);set_(a.size?[...a].sort().join(','):null)};l.append(cb,document.createTextNode(' '+(x.e||'')+' '+(x.n||q)));w.append(l)});return w}
@@ -512,6 +519,7 @@ function checks(){const p=P(),vs=VS(),E=[],W=[];const er=t=>E.push(t),wr=t=>W.pu
     const c=z.cfg||{};if(z.t==='order'&&Object.keys(c.it||{}).length<2)er(N+': بدو عنصرين على الأقل');if(z.t==='seq'&&Object.keys(c.op||{}).length<2)er(N+': بدو رمزين على الأقل');
     if(z.t==='wires'&&(c.np||0)<Object.keys(c.w||{}).length)er(N+': الأطراف أقل من الأسلاك');if(z.t==='vote'&&Object.keys(c.o||{}).length<2)er(N+': التصويت بدو خيارين');
     if(z.t==='uv'&&!z.nd)er(N+': اختار «🎒 بدو عنصر معهم» = الكشاف');if(z.t==='fuse'&&Object.keys(c.f||{}).length<2)er(N+': بدو فيوزين على الأقل');
+    if(z.t==='glow'){if((c.lo||6)>(c.hi||10))er(N+': أقل عدد كبسات أكبر من الأكثر');if((c.hi||10)>(c.mv||3)*Object.keys(p.seats).length)er(N+': النمط بدو كبسات أكثر من حركات كل المكاتب مع بعض')}
     if(z.t==='laser'){if(!Object.keys(c.mr||{}).length)er(N+': بدو مراية وحدة على الأقل');else if(beam(c,c.st||{}).hit)er(N+': الشعاع واصل من البداية، غيّر وضع البداية')}
     if(z.t==='jig'){const it=vals(c.it||[]);if(it.length!==(c.cols||3)*(c.rows||2)||it.some(q=>!q||!p.items[q]))er(N+': حدّد كل القطع');if(new Set(it).size!==it.length)er(N+': في قطعة مكررة');if(!c.img)er(N+': ناقصة صورة البزل');it.forEach(q=>{if(p.items[q]&&!itemSrc(q))er(N+': القطعة «'+(p.items[q].n||q)+'» مش مخبّاية بأي مشهد')})}
     if(z.t==='pipes'&&String(c.t||'').length===(c.c||4)*(c.r||3)&&flow(c,String(c.t||'').split(''),String(c.st||'').split('').map(Number)).ok)er(N+': المي واصلة من البداية، غيّر وضع البداية');
@@ -555,6 +563,7 @@ function build(){const d=clone(D),p=d.pub;p.v=EDV;p.nv=Object.keys(d.sec.v).leng
     if(z.t==='order'){const st=derange(z.cfg.it,Object.values(d.sec.v).map(v=>(v.s||{})[k]));if(st)z.cfg.st=st}
     if(z.t==='turn')Object.values(d.sec.v).forEach(v=>{const a=String((v.s||{})[k]||'').split(',').filter(Boolean);v.sq=v.sq||{};v.sq[k]=Object.fromEntries(a.map((x,i)=>[String(i),x]));z.cfg.n=a.length;if(z.cfg.show){v.td=v.td||{};v.td[k]=Object.assign({},v.td[k],{sq:a})}});
     if(z.t==='simul'||z.t==='laser')Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]='-'});
+    if(z.t==='glow'){const c=z.cfg;Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]='@';v.gp=v.gp||{};const old=vals(v.gp[k]||{}).filter(Boolean);if(old.length===c.np&&old.every(x=>glowOk(x,c)))v.gp[k]=Object.fromEntries(old.map((x,i)=>[String(i),x]));else v.gp[k]=glowGen(c)})}
     if(z.t==='jig'){const it=vals(z.cfg.it||[]);z.cfg.it=it;it.forEach((q,i)=>{if(p.items[q])p.items[q].pi=i});Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]=it.join(',')})}
     if(z.t==='pipes'){const T=String(z.cfg.t||'').split(''),r1=String(((d.sec.v['1']||{}).pr||{})[k]||'').split('').map(Number);z.cfg.path=[...flow(z.cfg,T,r1).wet].sort((a,b)=>a-b);Object.values(d.sec.v).forEach(v=>{v.s=v.s||{};v.s[k]=pipeAns(z.cfg,T,String((v.pr||{})[k]||'').split('').map(Number))})}
     if(z.cfg&&z.cfg.mem)Object.values(d.sec.v).forEach(v=>{Object.keys(v.m||{}).forEach(s=>{const x=(v.m[s]||{})[k];if(x&&!x.e&&!x.t)delete v.m[s][k]})});
