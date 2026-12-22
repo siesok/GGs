@@ -180,6 +180,11 @@ body.immode .sgrid .sside{max-height:calc(96dvh - 60px);overflow:auto}
 @media (orientation:portrait){body.immode .sgrid{grid-template-columns:1fr}}
 .sheet.zout{pointer-events:none;animation:fdo .28s forwards}.sheet.zout .in{animation:zout .28s forwards;transform-origin:var(--ox,50%) var(--oy,50%)}@keyframes zout{to{transform:scale(.15);opacity:0;filter:blur(6px)}}@keyframes fdo{to{background:transparent}}
 .fly{position:fixed;z-index:400;pointer-events:none;font-size:2.4rem;filter:drop-shadow(0 0 14px #fde68a)}.fly .flyi{width:90px;height:90px;object-fit:contain}
+/* 🖥️ قرص التشفير فوق الصورة */
+.stg .wheel.ondisc{position:absolute;height:auto;aspect-ratio:1;margin:0;transform:translate(50%,-50%);box-shadow:0 0 0 2px #5eead466,0 0 26px #2dd4bf55,0 8px 20px #000c;opacity:.96}
+.stg .wheel.ondisc .wr span{font-size:clamp(6px,1.3vw,13px)}.stg .wheel.ondisc .wlab{font-size:clamp(7px,1.2vw,12px)}
+.stg .wheel.ondisc{background:radial-gradient(circle closest-side,#06222a 0 30%,#22d3ee 31% 32.5%,#0b2f38 33.5% 64%,#5eead4 65% 66.5%,#04161b 67.5%)}.stg .wheel.ondisc .wo span{color:#a5f3fc}.stg .wheel.ondisc .wi span{color:#fde68a}
+.stg .wheel.ondisc.dimg{background-size:100% 100%;background-color:transparent}.stg .wheel.ondisc.dimg .wi{background-size:100% 100%;clip-path:circle(33% at 50% 50%);border-radius:50%}
 /* 🔆 لوحة الضو */
 .stg .glamp{position:absolute;transform:translate(50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;transition:background .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
 .glamp[data-s="1"]{background:radial-gradient(circle,rgba(255,205,120,.8) 0%,rgba(255,170,60,.4) 45%,transparent 70%);box-shadow:0 0 16px 4px rgba(255,170,60,.35)}
@@ -709,7 +714,7 @@ Object.assign(BLOCKS,{
     const w=el('div');w.append(s,el('div','mu c','كل كبسة بتقلب الضو والضوين اللي جنبه.'),rowOf(btn('↺ من الأول',()=>{st=st0();inp(p,st);paint()},'btn ghost'),btn('⚡ ثبّت النمط',()=>submit(p,st.join(''),s))));return w},
   // 🔐 رسالة مشفّرة على الشاشة + قرص تشفير بيلف
   cipher(p,pz){const c=pz.cfg||{},td=R.td&&R.td[p];if(td===undefined)tdata(p);const {s,ov}=stage(pz,'cph');const scr=el('div','scrt',(td&&td.msg)||'…');area(scr,c.scr||{x:20,y:18,w:60,h:30});ov.append(scr);
-    const w=el('div');w.append(s,wheelEl(p),BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}));return w},
+    const w=el('div');if(c.disc){const wh=wheelEl(p);wh.classList.add('ondisc');wh.style.width=(c.disc.s||24)+'%';if(c.disc.img){wh.classList.add('dimg');const im=pic(c.disc.img),sb=()=>{const u='url("'+im.src+'")';wh.style.backgroundImage=u;wh.querySelector('.wi').style.backgroundImage=u};im.onload=sb;if(im.src)sb()}pl(wh,c.disc);ov.append(wh);w.append(s,BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}))}else w.append(s,wheelEl(p),BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}));return w},
   // ⚡ لوحة فيوزات: اختار فيوز وحطه بخانة
   fuse(p,pz){const c=pz.cfg||{},F=ent(c.f||{}),n=c.n||F.length,{s,ov}=stage(pz,'fus');let cur=inp(p)||{};let sel=null;
     const pos=c.pos?vals(c.pos):Array.from({length:n},(_,i)=>({x:50,y:15+i*(70/Math.max(1,n-1))}));const sl=[];
