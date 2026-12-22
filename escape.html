@@ -185,6 +185,30 @@ body.immode .sgrid .sside{max-height:calc(96dvh - 60px);overflow:auto}
 .stg .wheel.ondisc .wr span{font-size:clamp(6px,1.3vw,13px)}.stg .wheel.ondisc .wlab{font-size:clamp(7px,1.2vw,12px)}
 .stg .wheel.ondisc{background:radial-gradient(circle closest-side,#06222a 0 30%,#22d3ee 31% 32.5%,#0b2f38 33.5% 64%,#5eead4 65% 66.5%,#04161b 67.5%)}.stg .wheel.ondisc .wo span{color:#a5f3fc}.stg .wheel.ondisc .wi span{color:#fde68a}
 .stg .wheel.ondisc.dimg{background-size:100% 100%;background-color:transparent}.stg .wheel.ondisc.dimg .wi{background-size:100% 100%;clip-path:circle(33% at 50% 50%);border-radius:50%}
+/* 🖼️ شاشة اللغز الكاملة */
+body.immode .sheet.full{background:#000;backdrop-filter:none}
+body.immode .sheet.full .in{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;background:#000}
+.sheet.full .sbg,.dview .sbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(.4);transform:scale(1.1)}
+.sheet.full .smain{position:absolute;inset:0;display:grid;place-items:center}
+.sheet.full .smain .stg{margin:0;border-radius:0;max-width:none;box-shadow:0 0 40px #000}
+.sheet.full .in>.sh{position:absolute;top:6px;right:8px;z-index:6;gap:6px;background:#021317d9;border:1px solid var(--bd);border-radius:999px;padding:2px 6px 2px 12px;box-shadow:0 4px 14px #000a}
+.sheet.full .in>.sh .pe{font-size:1.2rem}.sheet.full .in>.sh h2{font-size:.95rem;white-space:nowrap}.sheet.full .in>.sh .x{font-size:1.15rem}
+.sheet.full .sdbtn{position:absolute;top:6px;left:8px;z-index:7;background:#021317e6;color:#fde68a;border:1px solid #fbbf2477;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer;box-shadow:0 4px 14px #000a}
+.sheet.full .sdrw{position:absolute;top:0;bottom:0;left:0;z-index:6;width:min(380px,48vw);overflow:auto;padding:46px 10px 14px;background:linear-gradient(90deg,#020e12f7,#031a1ff0);border-right:1px solid var(--bd);transform:translateX(-104%);transition:transform .28s;box-shadow:8px 0 24px #000a}
+.sheet.full.dopen .sdrw{transform:none}
+.sheet.full .sctl{position:absolute;left:8px;bottom:8px;z-index:5;width:min(290px,38vw);max-height:calc(100dvh - 60px);overflow:auto;padding:8px;border-radius:14px;background:#021317d9;border:1px solid var(--bd);box-shadow:0 6px 18px #000b;backdrop-filter:blur(4px)}
+.sheet.full .sctl .stg{display:none}.sheet.full .sctl input{font-size:1rem}
+.scrt{container-type:size;overflow:hidden;white-space:nowrap}.scrt span{font-size:min(42cqh,calc(100cqw / (var(--n,7) * 1.12)));letter-spacing:.18em;padding-inline-start:.18em}
+.dhot{position:absolute;aspect-ratio:1;transform:translate(50%,-50%);border-radius:50%;border:2px solid #5eead4aa;background:radial-gradient(circle,#5eead422,#0000 70%);box-shadow:0 0 18px #2dd4bf88,inset 0 0 18px #2dd4bf55;cursor:pointer;animation:dpulse 1.8s infinite;display:grid;place-items:end center;padding:0}
+.dhot span{transform:translateY(130%);background:#021317e6;color:#a5f3fc;border-radius:999px;padding:2px 8px;font-size:.72rem;font-weight:800;white-space:nowrap}
+@keyframes dpulse{50%{box-shadow:0 0 30px #2dd4bfcc,inset 0 0 24px #2dd4bf88}}
+.dview{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#01080b;padding:44px 8px 8px min(300px,40vw)}
+.dview .dmsg{position:relative;font:900 clamp(1.1rem,4vh,1.8rem) monospace;letter-spacing:.3em;color:#86efac;text-shadow:0 0 8px #22c55e;background:#000c;border:1px solid #22c55e66;border-radius:10px;padding:4px 14px 4px calc(14px + .3em)}
+.dview .wheel.big{position:relative;width:min(calc(100dvh - 140px),52vw);height:auto;aspect-ratio:1;margin:0;container-type:inline-size;box-shadow:0 0 0 2px #5eead466,0 0 40px #2dd4bf55,0 12px 30px #000}
+.dview .wheel.big .wr span{font-size:5.4cqw}.dview .wheel.big .wlab{font-size:4.4cqw}
+.dview .wheel.big:not(.dimg){background:radial-gradient(circle closest-side,#06222a 0 30%,#22d3ee 31% 32.5%,#0b2f38 33.5% 64%,#5eead4 65% 66.5%,#04161b 67.5%)}.dview .wheel.big .wo span{color:#a5f3fc}.dview .wheel.big .wi span{color:#fde68a}
+.dview .wheel.big.dimg{background-size:100% 100%;background-color:transparent}.dview .wheel.big.dimg .wi{background-size:100% 100%;clip-path:circle(33% at 50% 50%);border-radius:50%}
+.dview .dback{position:relative;width:auto;padding:6px 18px;flex:0 0 auto}
 /* 🔆 لوحة الضو */
 .stg .glamp{position:absolute;transform:translate(50%,-50%);width:8%;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer;transition:background .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
 .glamp[data-s="1"]{background:radial-gradient(circle,rgba(255,205,120,.8) 0%,rgba(255,170,60,.4) 45%,transparent 70%);box-shadow:0 0 16px 4px rgba(255,170,60,.35)}
@@ -517,7 +541,7 @@ function vPlay(){const d=DEF();storyOverlay();
 function panel(k){R.panel=k&&R.panel!==k?k:null;const w=document.querySelector('.imm');if(!w)return;w.classList.toggle('pon',!!R.panel);w.querySelectorAll('.ipan>section').forEach(x=>x.classList.toggle('on',x.dataset.p===R.panel));w.querySelectorAll('.ib[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===R.panel));if(R.panel==='chat'){R.chatSeen=(R.chat||[]).length;paintChat();const i=w.querySelector('.ipan section.on input');if(i)setTimeout(()=>i.focus(),260)}else paintChat()}
 // ↩️ زر الرجوع: جوّا لغز بيرجع للمشهد، وبالمشهد بيسأل قبل ما يطلع
 function backGuard(){if(R.bkOn)return;R.bkOn=1;try{history.pushState({esc:1},'')}catch(e){}}
-addEventListener('popstate',()=>{if(!R.bkOn)return;if(!R.meta||R.meta.state!=='play'||R.xe){R.bkOn=0;return}const re=()=>{try{history.pushState({esc:1},'')}catch(e){}};
+addEventListener('popstate',()=>{if(!R.bkOn)return;if(R.disc&&R.open){R.disc=null;R.sv=null;try{history.pushState({esc:1},'')}catch(e){}renderSheet();return}if(!R.meta||R.meta.state!=='play'||R.xe){R.bkOn=0;return}const re=()=>{try{history.pushState({esc:1},'')}catch(e){}};
   if(R.open){closeSheet();re();return}if(R.panel){panel(null);re();return}
   if(confirm('متأكد بدك تطلع من اللعبة؟ فريقك رح يكمّل بدونك.')){R.bkOn=0;location.hash=''}else re()});
 // 🎒 العنصر اللي بتلاقيه بيكبر بنص الشاشة وبعدين بيطير للشنطة
@@ -555,7 +579,7 @@ function teamCard(){const P=R.players||{},c=el('div','card');c.append(el('h2',nu
 
 // ====== لوحة اللغز ======
 function openSheet(p,sp){R.open=p;R.sv=null;R.zo=sp?{x:100-sp.x,y:sp.y,p}:null;R.zoL=R.zo;renderSheet()}
-function closeSheet(){R.open=null;const s=document.getElementById('sheet');if(s){s.id='';if(R.zoL){s.style.setProperty('--ox',R.zoL.x+'%');s.style.setProperty('--oy',R.zoL.y+'%')}s.classList.add('zout');setTimeout(()=>s.remove(),300)}}
+function closeSheet(){R.open=null;R.disc=null;const s=document.getElementById('sheet');if(s){s.id='';if(R.zoL){s.style.setProperty('--ox',R.zoL.x+'%');s.style.setProperty('--oy',R.zoL.y+'%')}s.classList.add('zout');setTimeout(()=>s.remove(),300)}}
 function renderSheet(){const p=R.open,d=DEF();if(!p||!d)return;const pz=d.pz[p];
   const sk=JSON.stringify([p,(pz.sub?vals(pz.sub).map(q=>solved(q)):0),solved(p),R.xh&&R.xh[p],R.hints&&R.hints[p],mySeats(),(R.xn||{})[p],(R.xk||{})[p],(R.xpp||{})[p],(R.xsh||{})[p],R.hl,proxySeats(),Object.keys(R.clues||{}),R.xvd&&R.xvd[p],R.vres&&R.vres[p],R.xs,(R.xtc||{})[p],(R.xsp||{})[p],(R.xgo||{})[p],(R.xmv||{})[p],(R.xmt||{})[p],(R.xrp||{})[p],R.td&&R.td[p]!=null,(R.xmr||{})[p],(R.xro||{})[p],R.xhd,(R.xlr||{})[p],(R.xlb||{})[p],(R.xlm||{})[p],R.glp,R.uv&&R.uv[p]!=null]);
   let s=document.getElementById('sheet');if(s&&R.sv===sk)return;R.sv=sk;const keep=s&&s.querySelector('.in')?s.querySelector('.in').scrollTop:0;if(s)s.remove();
@@ -571,10 +595,15 @@ function renderSheet(){const p=R.open,d=DEF();if(!p||!d)return;const pz=d.pz[p];
   else if(pz.sub&&!reqOk(pz)){inn.append(subsEl(pz));inn.append(el('div','mu c','🔒 لما تنحل الألغاز الصغيرة، بيفتح القفل الكبير هون.'))}
   else{if(pz.sub)inn.append(subsEl(pz));if(pz.cfg&&pz.cfg.mem)inn.append(memEl(p,pz));if(pz.cfg&&pz.cfg.tones)inn.append(tonesEl(p));if(pz.zimg&&!STAGED.has(pz.t))inn.append(pic(pz.zimg,'pzimg'));if(pz.cfg&&pz.cfg.morse)inn.append(morseEl(p));const blk=BLOCKS[pz.t];inn.append(blk?blk(p,pz):el('div','mu','هاد النوع من الألغاز لسا مش جاهز.'));const at=el('div','att');at.id='att';inn.append(at);setTimeout(paintAtt,0)}
   if(!solved(p))inn.append(hintEl(p,pz));
-  if(document.body.classList.contains('immode')){const ch=[...inn.children],hd=ch[0],mn=ch.find(c=>c!==hd&&(c.classList.contains('stg')||c.querySelector('.stg')));if(mn){const g=el('div','sgrid'),a=el('div','smain'),b=el('div','sside');ch.slice(1).forEach(c=>(c===mn?a:b).append(c));g.append(a,b);inn.append(g)}}
+  if(document.body.classList.contains('immode')){const ch=[...inn.children],hd=ch[0],mn=ch.find(c=>c!==hd&&(c.classList.contains('stg')||c.querySelector('.stg')));if(mn){const g=mn.classList.contains('stg')?mn:mn.querySelector('.stg'),a=el('div','smain'),dr=el('div','sdrw'),ct=el('div','sctl');
+      s.classList.add('full');if(R.drw===p)s.classList.add('dopen');if(pz.zimg){const bg=pic(pz.zimg,'sbg');inn.append(bg)}a.append(g);
+      ch.slice(1).forEach(c=>{if(c===mn){if(c!==g&&c.childNodes.length)ct.append(c)}else if(c.id==='att'||c.classList.contains('att'))ct.append(c);else dr.append(c)});
+      const nc=dr.querySelectorAll('.clue,.shared,.hint,.hl').length,db=btn('📜 الأدلة والتلميحات'+(nc?' ('+nc+')':''),()=>{const o=s.classList.toggle('dopen');R.drw=o?p:null;db.textContent=o?'✕ سكّر الأدلة':'📜 الأدلة والتلميحات'+(nc?' ('+nc+')':'');SFX.tap()},'sdbtn');if(R.drw===p)db.textContent='✕ سكّر الأدلة';
+      inn.append(a,dr,db);if(ct.childNodes.length)inn.append(ct);inn.append(hd)}}
+  s.querySelectorAll('.dview').forEach(x=>s.append(x));
   {const o=document.getElementById('sheet');if(o)o.remove()}document.body.append(s);inn.scrollTop=keep;fitStage(s)}
 // الصورة بتصغر لحالها لحد ما اللغز كله (الصورة والأزرار) يوسع بالشاشة بدون سكرول
-function fitStage(s){const m=s.querySelector('.smain'),g=m&&m.querySelector('.stg'),inn=s.querySelector('.in');if(!g||!inn)return;g.style.width='';const hd=inn.querySelector('.sh'),H=(innerHeight*.96)-(hd?hd.offsetHeight:40)-30,oth=m.scrollHeight-g.offsetHeight,w=Math.max(240,Math.min(m.clientWidth,(H-oth)*16/9));g.style.width=w+'px'}
+function fitStage(s){if(s.classList.contains('full')){const g=s.querySelector('.smain .stg');if(g)g.style.width=Math.min(innerWidth,innerHeight*16/9)+'px';return}const m=s.querySelector('.smain'),g=m&&m.querySelector('.stg'),inn=s.querySelector('.in');if(!g||!inn)return;g.style.width='';const hd=inn.querySelector('.sh'),H=(innerHeight*.96)-(hd?hd.offsetHeight:40)-30,oth=m.scrollHeight-g.offsetHeight,w=Math.max(240,Math.min(m.clientWidth,(H-oth)*16/9));g.style.width=w+'px'}
 addEventListener('resize',()=>{const s=document.getElementById('sheet');if(s)fitStage(s)});
 // الألغاز الصغيرة جوّا لغز كبير: كل واحد إله صاحب (مكتب)، صاحبه بس بيشوف لغزه وبيحلّه، والجواب بيبيّن للكل
 function subsEl(pz){const d=DEF(),w=el('div','subs');vals(pz.sub).forEach(q=>{const sp=d.pz[q];if(!sp)return;const c=el('div','sub'+(solved(q)?' ok':''));c.append(el('div','st',(sp.e||'🧩')+' '+sp.n+' · '+seatName(sp.own)));
@@ -713,8 +742,13 @@ Object.assign(BLOCKS,{
     for(let i=0;i<n;i++){const b=el('button','lamp2');b.type='button';b.style.setProperty('--c',cols[i]||'#fde047');if(c.sz)b.style.width=c.sz+'%';pl(b,pos[i]);b.onclick=()=>{[i-1,i,i+1].forEach(j=>{if(j>=0&&j<n)st[j]^=1});inp(p,st);tone(500+i*90,.08,'square',.05);vib(15);paint()};ls.push(b);ov.append(b)}paint();
     const w=el('div');w.append(s,el('div','mu c','كل كبسة بتقلب الضو والضوين اللي جنبه.'),rowOf(btn('↺ من الأول',()=>{st=st0();inp(p,st);paint()},'btn ghost'),btn('⚡ ثبّت النمط',()=>submit(p,st.join(''),s))));return w},
   // 🔐 رسالة مشفّرة على الشاشة + قرص تشفير بيلف
-  cipher(p,pz){const c=pz.cfg||{},td=R.td&&R.td[p];if(td===undefined)tdata(p);const {s,ov}=stage(pz,'cph');const scr=el('div','scrt',(td&&td.msg)||'…');area(scr,c.scr||{x:20,y:18,w:60,h:30});ov.append(scr);
-    const w=el('div');if(c.disc){const wh=wheelEl(p);wh.classList.add('ondisc');wh.style.width=(c.disc.s||24)+'%';if(c.disc.img){wh.classList.add('dimg');const im=pic(c.disc.img),sb=()=>{const u='url("'+im.src+'")';wh.style.backgroundImage=u;wh.querySelector('.wi').style.backgroundImage=u};im.onload=sb;if(im.src)sb()}pl(wh,c.disc);ov.append(wh);w.append(s,BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}))}else w.append(s,wheelEl(p),BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}));return w},
+  cipher(p,pz){const c=pz.cfg||{},td=R.td&&R.td[p];if(td===undefined)tdata(p);const {s,ov}=stage(pz,'cph');const scr=el('div','scrt');scr.append(el('span',null,(td&&td.msg)||'…'));scr.style.setProperty('--n',String(((td&&td.msg)||'…').length));area(scr,c.scr||{x:20,y:18,w:60,h:30});ov.append(scr);
+    const w=el('div');if(c.disc){const ht=el('button','dhot');ht.type='button';ht.style.width=(c.disc.s||24)+'%';pl(ht,c.disc);ht.append(el('span',null,'👆 لفّ القرص'));ht.onclick=()=>{R.disc=p;R.sv=null;SFX.tap();renderSheet()};ov.append(ht);
+      if(R.disc===p){const dv=el('div','dview');if(pz.zimg)dv.append(pic(pz.zimg,'sbg'));const top=el('div','dmsg',(td&&td.msg)||'…');const wh=wheelEl(p);wh.classList.add('big');
+        if(c.disc.img){wh.classList.add('dimg');const im=pic(c.disc.img),sb=()=>{const u='url("'+im.src+'")';wh.style.backgroundImage=u;wh.querySelector('.wi').style.backgroundImage=u};im.onload=sb;if(im.src)sb()}
+        dv.append(top,wh,btn('↩️ رجوع للشاشة',()=>{R.disc=null;R.sv=null;SFX.tap();renderSheet()},'btn ghost dback'));w.append(dv)}
+      w.append(s,BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}));return w}
+    if(false){const wh=wheelEl(p);wh.classList.add('ondisc');wh.style.width=(c.disc.s||24)+'%';if(c.disc.img){wh.classList.add('dimg');const im=pic(c.disc.img),sb=()=>{const u='url("'+im.src+'")';wh.style.backgroundImage=u;wh.querySelector('.wi').style.backgroundImage=u};im.onload=sb;if(im.src)sb()}pl(wh,c.disc);ov.append(wh);w.append(s,BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}))}else w.append(s,wheelEl(p),BLOCKS.lock(p,{cfg:{k:'txt',len:c.len||6}}));return w},
   // ⚡ لوحة فيوزات: اختار فيوز وحطه بخانة
   fuse(p,pz){const c=pz.cfg||{},F=ent(c.f||{}),n=c.n||F.length,{s,ov}=stage(pz,'fus');let cur=inp(p)||{};let sel=null;
     const pos=c.pos?vals(c.pos):Array.from({length:n},(_,i)=>({x:50,y:15+i*(70/Math.max(1,n-1))}));const sl=[];
