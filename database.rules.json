@@ -1275,7 +1275,10 @@
             },
             "uv": {
               "$p": {
-                ".read": "auth != null && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/players/'+auth.uid).exists() && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/vr').val() === $v && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/xhd/'+root.child('escpub/'+$rm+'/pz/'+$p+'/nd').val()).val() === auth.uid"
+                ".read": "auth != null && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/players/'+auth.uid).exists() && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/vr').val() === $v && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/xhd/'+root.child('escpub/'+$rm+'/pz/'+$p+'/nd').val()).val() === auth.uid",
+                "$it": {
+                  ".read": "auth != null && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/players/'+auth.uid).exists() && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/vr').val() === $v && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/xhd/'+$it).val() === auth.uid && root.child('escpub/'+$rm+'/pz/'+$p+'/cfg/tq/'+$it).exists()"
+                }
               }
             },
             "gp": {
@@ -1301,7 +1304,10 @@
         },
         "uv": {
           "$p": {
-            ".read": "auth != null && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/players/'+auth.uid).exists() && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/xhd/'+root.child('escpub/'+$rm+'/pz/'+$p+'/nd').val()).val() === auth.uid"
+            ".read": "auth != null && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/players/'+auth.uid).exists() && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/xhd/'+root.child('escpub/'+$rm+'/pz/'+$p+'/nd').val()).val() === auth.uid",
+            "$it": {
+              ".read": "auth != null && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/players/'+auth.uid).exists() && root.child('rooms/'+root.child('users/'+auth.uid+'/xr').val()+'/xhd/'+$it).val() === auth.uid && root.child('escpub/'+$rm+'/pz/'+$p+'/cfg/tq/'+$it).exists()"
+            }
           }
         },
         "gp": {
