@@ -327,6 +327,7 @@ body[data-th=zero] .btn{background:linear-gradient(180deg,#0891b2,#1e3a8a);borde
 body[data-th=zero] .btn.ghost{background:rgba(0,0,0,.3);box-shadow:none}
 body[data-th=zero] .card{border-radius:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 body[data-th=zero] .tag{background:rgba(34,211,238,.12)}
+.mtc .mtbar{height:12px;border-radius:99px;background:#0006;overflow:hidden;margin:8px 0;border:1px solid #fff3}.mtc .mtbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);transition:width .08s}.mtc .mtok{color:#86efac;font-weight:700;margin:6px 0}.mtc .mtw{color:#fca5a5;font-weight:700;margin:6px 0}.mtc .mtl{border:1px solid #fff3;border-radius:12px;padding:8px;margin:8px 0;display:grid;gap:6px}
 </style>
 </head>
 <body>
@@ -471,6 +472,7 @@ async function enter(id){
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
   sub('meta',v=>{const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
   sub('players',v=>{R.players=v||{};if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
+  sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('xs',v=>{R.xs=v||{};loadClues();draw()});sub('xso',v=>{R.xso=v||{}});
   sub('xv',v=>{R.xvRaw=v||{};applyXv()});
   sub('xi',v=>{const old=R.xi||{};R.xi=v||{};Object.keys(R.xi).filter(k=>!old[k]&&R.loaded).forEach(k=>{const it=(DEF().items||{})[k]||{};toast('🎒 '+pname(R.xi[k].u)+' لقى '+(it.e||'')+' '+(it.n||k));SFX.find()});draw()});
@@ -551,7 +553,7 @@ function inviteCard(){const c=el('div','card');c.append(el('h2',null,'📨 اد�
       const b=btn(R.invSent[x.id]?'✓ انبعتت':'📨 ادعيه',async()=>{b.disabled=true;try{await set(ref(db,'invites/'+x.id+'/'+UID),{r:R.id,n:'🔓 يلا نهرب',f:String(PROFILE.name||'صديق').slice(0,14),t:serverTimestamp()});b.textContent='✓ انبعتت';R.invSent[x.id]=1;SFX.tick()}catch(e){console.error(e);b.disabled=false;b.textContent='تعذّر'}},'btn');b.style.flex='0 0 110px';b.style.marginTop='0';b.style.padding='10px';r.append(nm,b);r.style.marginBottom='8px';list.append(r)})}
   return c}
 function vLobby(){const m=R.meta,d=DEF(),P=R.players,host=isHost();
-  const k='L'+JSON.stringify(P)+m.host;if(R.vk===k)return;R.vk=k;
+  const k='L'+JSON.stringify(P)+m.host+mtKey();if(R.vk===k)return;R.vk=k;
   const ids=Object.keys(P).sort((a,b)=>(P[a].j||0)-(P[b].j||0)),on=ids.filter(u=>P[u].on!==false);
   const top=el('div','card c');top.append(el('div','re',d.e||''),el('h2',null,d.n),el('div','mu',d.d||''));const tg=el('div','tags');tg.style.justifyContent='center';tg.append(el('span','tag','👥 '+d.minP+'–'+d.maxP),el('span','tag','⏱️ '+d.mins+' دقيقة'),el('span','tag dif d'+(d.diff||1),DIFF[(d.diff||1)-1]||DIFF[0]),el('span','tag','💡 '+(d.hm||0)+' تلميحات'));top.append(tg);if(d.img)top.prepend(pic(d.img,'cover'));
   const code=el('div','card c');code.append(el('div','mu','رمز الغرفة'),el('div','code',R.id),btn('📤 شارك الرابط',async()=>{const u=location.origin+location.pathname+'#room-'+R.id;try{if(navigator.share)await navigator.share({title:'يلا نهرب',text:'تعال نهرب سوا! 🔓',url:u});else{await navigator.clipboard.writeText(u);toast('انسخ الرابط ✓')}}catch(e){}},'btn ghost'));
@@ -560,7 +562,7 @@ function vLobby(){const m=R.meta,d=DEF(),P=R.players,host=isHost();
   const parts0=[];if(d.chars){const cc=el('div','card');cc.append(el('h2',null,'🧑 اختار شخصيتك'));const taken={};ids.forEach(u=>{if(P[u].ch&&u!==UID)taken[P[u].ch]=u});const g=el('div','chars');
     ent(d.chars).forEach(([k,v])=>{const b=el('button','chr'+((P[UID]||{}).ch===k?' on':'')+(taken[k]?' tk':''));b.type='button';b.append(pic(v.img,'seatav'),el('span',null,v.n),el('small',null,taken[k]?pname(taken[k]):''));b.onclick=async()=>{if(taken[k]){toast('هاي الشخصية مع '+pname(taken[k]));return}SFX.tap();try{await set(rr('players/'+UID+'/ch'),k)}catch(e){console.error(e);toast('تعذّر')}};g.append(b)});
     cc.append(g,el('div','mu c',(P[UID]||{}).ch?'✅ اخترت '+d.chars[P[UID].ch].n:'👆 اختار شخصية، واللي ما بيختار بتنختارله وحدة'));parts0.push(cc)}
-  const parts=[el('h1',null,'🔓 يلا نهرب'),top,code,...parts0,pl];if(ISREG)parts.push(inviteCard());
+  const parts=[el('h1',null,'🔓 يلا نهرب'),top,code,...parts0,pl,mtCard()];if(ISREG)parts.push(inviteCard());
   if(host){const ok=on.length>=d.minP&&on.length<=d.maxP;parts.push(btn(ok?'🚀 ابدأ اللعبة':on.length<d.minP?'⏳ لازم '+d.minP+' لاعبين على الأقل':'⚠️ الحد الأقصى '+d.maxP+' لاعبين',()=>startGame(),'btn amb'));parts[parts.length-1].disabled=!ok;
     if(ADM&&on.length<=d.maxP)parts.push(btn('🧪 جرّب لوحدك (للأدمن): كل المكاتب بتتوزّع على الموجودين',()=>startGame(true),'btn ghost'))}
   else parts.push(el('div','card c mu','⏳ استنى المضيف يبدأ اللعبة…'));
@@ -1182,6 +1184,46 @@ function paintChat(){const b=document.getElementById('chat');if(!b)return;b.repl
 // ====== 🎙️ صوت جماعي (كل واحد بيسمع الكل، WebRTC مباشر بين الجوالات) ======
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
 function waitIce(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
+// 🛰️ سيرفر وسيط (TURN) من لوحة التحكم (config/turn): لما الطريق المباشر بين الجوالات يسكّر (شبكات الموبايل)، الصوت بيمر من خلاله
+let TURNP=null;function loadTurn(){if(TURNP)return TURNP;TURNP=(async()=>{try{const v=(await get(ref(db,'config/turn'))).val();if(!v)return;const c=JSON.parse(v);let L=[];
+  if(c.u){const r=await fetch(c.u);const j=await r.json();L=Array.isArray(j)?j:(j.iceServers||[])}if(Array.isArray(c.s))L=L.concat(c.s);
+  L=L.filter(x=>x&&x.urls);if(L.length)ICE.iceServers=ICE.iceServers.filter(x=>String(x.urls).includes('stun:')).concat(L)}catch(e){console.error('turn',e)}})();return TURNP}
+// 🎙️ اختبار المايك باللوبي: واحد بيحكي لحد 12 ث، والكل بيسمعه وبيكبس «👂 سامعك» (mt/{u} = {t,e,o/{l},a/{l},h/{l}})
+const MT={t:0,st:null,pcs:{},subs:[],ac:null,an:null,raf:0,max:0,lp:{},els:{}};
+async function mtStart(){if(MT.t)return;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){MT.bad=1;toast('🎙️ الجوال ما سمح بالمايك: افتح إعدادات المتصفح واسمح للموقع، وجرّب كمان مرة');mtRender();return}
+  await loadTurn();MT.bad=0;MT.st=st;MT.max=0;MT.t=Math.round(sNow());const t=MT.t;
+  try{await set(rr('mt/'+UID),{t})}catch(e){console.error(e);mtStop();toast('تعذّر');return}
+  try{const AC=window.AudioContext||window.webkitAudioContext;MT.ac=new AC();const src=MT.ac.createMediaStreamSource(st);MT.an=MT.ac.createAnalyser();MT.an.fftSize=512;src.connect(MT.an);const buf=new Uint8Array(MT.an.fftSize);
+    const loop=()=>{if(!MT.an)return;MT.an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));MT.max=Math.max(MT.max,m);const b=document.getElementById('mtlv');if(b)b.style.width=Math.min(100,m*1.8)+'%';MT.raf=requestAnimationFrame(loop)};loop()}catch(e){}
+  Object.keys(R.players||{}).filter(u=>u!==UID&&R.players[u].on!==false).forEach(u=>mtOffer(u,t));MT.T=setTimeout(mtStop,12000);mtRender()}
+async function mtOffer(u,t){const pc=new RTCPeerConnection(ICE);MT.pcs[u]=pc;MT.st.getTracks().forEach(x=>pc.addTrack(x,MT.st));
+  try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(MT.t!==t)return;await set(rr('mt/'+UID+'/o/'+u),pc.localDescription.sdp);
+    MT.subs.push(onValue(rr('mt/'+UID+'/a/'+u),async s=>{const a=s.val();if(!a||pc.remoteDescription||MT.t!==t)return;try{await pc.setRemoteDescription({type:'answer',sdp:a})}catch(e){console.error(e)}}))}catch(e){console.error(e)}}
+function mtStop(){clearTimeout(MT.T);cancelAnimationFrame(MT.raf);MT.subs.forEach(f=>{try{f()}catch(e){}});MT.subs=[];Object.values(MT.pcs).forEach(p=>{try{p.close()}catch(e){}});MT.pcs={};
+  if(MT.st)MT.st.getTracks().forEach(x=>x.stop());MT.st=null;try{MT.ac&&MT.ac.close()}catch(e){}MT.ac=null;MT.an=null;
+  if(MT.t){MT.lastMax=MT.max;MT.lastT=MT.t;MT.t=0;if(R.id)set(rr('mt/'+UID+'/e'),true).catch(()=>{})}mtRender()}
+// المستمع: بيرد على عرض اللي عم يجرّب وبيشغّل صوته
+function mtSync(){const M=R.mt||{};Object.entries(M).forEach(([u,x])=>{if(u===UID||!x||!x.t)return;const key=u+'_'+x.t,live=!x.e&&Math.abs(sNow()-x.t)<20000;
+    if(live&&!MT.lp[key]){MT.lp[key]=1;mtListen(u,x.t,key)}else if(!live&&MT.els[key]){const z=MT.els[key];try{z.pc.close()}catch(e){}z.a.remove();delete MT.els[key]}});mtRender()}
+async function mtListen(u,t,key){await loadTurn();const off=onValue(rr('mt/'+u+'/o/'+UID),async s=>{const o=s.val();if(!o||MT.els[key])return;off();const pc=new RTCPeerConnection(ICE),a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.append(a);MT.els[key]={pc,a};
+    pc.ontrack=e=>{a.srcObject=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);a.play().then(()=>{MT.blk=0;mtRender()}).catch(()=>{MT.blk=1;mtRender()})};
+    try{await pc.setRemoteDescription({type:'offer',sdp:o});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);await set(rr('mt/'+u+'/a/'+UID),pc.localDescription.sdp)}catch(e){console.error(e)}});setTimeout(()=>{try{off()}catch(e){}},20000)}
+function mtCard(){const M=R.mt||{},P=R.players||{},c=el('div','card mtc');c.append(el('h2',null,'🎙️ جرّب المايك'));
+  const live=Object.entries(M).filter(([u,x])=>x&&x.t&&!x.e&&Math.abs(sNow()-x.t)<20000&&u!==UID);
+  if(MT.t){const h=Object.keys((M[UID]||{}).h||{}).filter(l=>M[UID].h[l]===true);const bar=el('div','mtbar');const lv=el('i');lv.id='mtlv';bar.append(lv);
+    c.append(el('div','mu','🗣️ احكي هلأ… الكل عم يسمعك. الخط بيتحرّك لما المايك يلقط صوتك.'),bar,el('div','mtok',h.length?'👂 سامعينك: '+h.map(pname).join('، '):'⏳ ننتظر حدا يقول «سامعك»…'),btn('⏹️ خلصت',mtStop,'btn ghost'))}
+  else{const b=btn('🎙️ جرّب صوتي (12 ثانية)',mtStart,'btn');if(live.length)b.disabled=true;c.append(b);
+    if(MT.bad)c.append(el('div','mtw','⚠️ المايك ما اشتغل: اسمح للموقع يستخدم الميكروفون من إعدادات المتصفح.'));
+    else if(MT.lastT){const h=Object.keys(((M[UID]||{}).h)||{}).filter(l=>M[UID].h[l]===true),n=Object.keys(P).filter(u=>u!==UID&&P[u].on!==false).length;
+      c.append(el('div',MT.lastMax<3?'mtw':'mtok',MT.lastMax<3?'⚠️ المايك ما لقط ولا صوت. تأكد إنه مش مسكّر، أو جرّب سمّاعات ثانية.':h.length?'✅ سمعك '+h.length+' من '+n+(h.length<n?' (اللي ما سمعك يجرّب يرفع الصوت، أو نته ضعيف)':''):'⚠️ ما حدا قال إنه سمعك. جرّب كمان مرة.'))}}
+  live.forEach(([u,x])=>{const r=el('div','mtl');const me=((x.h||{})[UID]);r.append(el('b',null,'🔊 '+pname(u)+' عم يجرّب صوته'));
+    if(MT.blk)r.append(btn('🔊 اضغط هون لتسمع',()=>{Object.values(MT.els).forEach(z=>z.a.play().catch(()=>{}));MT.blk=0;mtRender()},'btn amb'));
+    r.append(btn(me===true?'✅ قلتله سامعك':'👂 سامعك',()=>set(rr('mt/'+u+'/h/'+UID),true).catch(()=>toast('تعذّر')),'btn'+(me===true?' ghost':'')),btn(me===false?'❌ قلتله مش سامع':'🔇 مش سامع',()=>set(rr('mt/'+u+'/h/'+UID),false).catch(()=>toast('تعذّر')),'btn ghost'));c.append(r)});
+  const done=Object.entries(M).filter(([u,x])=>x&&x.t&&(x.e||u===UID&&!MT.t));if(done.length){const s=el('div','mu');s.append('🎧 جرّبوا: ');done.forEach(([u,x],i)=>{const h=Object.values(x.h||{}).filter(v=>v===true).length;s.append((i?' · ':'')+pname(u)+(h?' ✅'+h:' ⚠️'))});c.append(s)}
+  return c}
+const mtKey=()=>JSON.stringify([R.mt||{},MT.t,MT.bad,MT.lastT,MT.blk]);
+
+function mtRender(){if(R.meta&&R.meta.state==='lobby')draw()}
 function voiceCard(){const c=el('div','card c');c.id='vcard';c.append(el('h2',null,'🎙️ الصوت'),el('div','mu','احكوا مع بعض مباشرة. اللي بيضغط «انضم» بيسمع الكل وبيحكي.'));const b=btn('',()=>R.voice?voiceStop():voiceStart(),'btn ghost');b.id='vbtn';c.append(b);setTimeout(paintMic,0);return c}
 function paintMic(){const n=Object.keys(R.xmp||{}).length,on=!!R.voice;const b=document.getElementById('vbtn');if(b)b.textContent=on?'🔇 اطلع من الصوت ('+n+')':'🎙️ انضم للصوت'+(n?' ('+n+' جوّا)':'');const m=document.getElementById('micb');if(m){m.textContent=(on?'🎙️ ':'🔇 ')+n;m.classList.toggle('on',on)}}
 async function voiceStart(){if(R.voice)return;let st=null;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('ما قدرنا نفتح المايك: رح تسمع بس')}
