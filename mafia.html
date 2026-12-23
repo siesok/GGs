@@ -117,10 +117,10 @@ body.night .fc .bk{background:linear-gradient(180deg,#121a30,#060912)}
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onChildChanged,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
 // ====== لعبة ٢: المافيا ======
-const MAFV=12;
+const MAFV=13;
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0;
@@ -289,7 +289,7 @@ const micOn=()=>!!(R.meta&&R.meta.mic!==false);
 function auEl(){if(!AU.el){AU.el=document.createElement('audio');AU.el.autoplay=true;AU.el.setAttribute('playsinline','');document.body.append(AU.el)}return AU.el}
 function auStop(){AU.subs.forEach(f=>{try{f()}catch(e){}});AU.subs=[];Object.values(AU.pcs).forEach(p=>{try{p.close()}catch(e){}});AU.pcs={};clearTimeout(AU.fbT);
   if(AU.rec){const r=AU.rec;AU.rec=null;try{if(r.state!=='inactive')r.stop();else r.onstop&&r.onstop()}catch(e){}}else if(AU.stream)AU.stream.getTracks().forEach(t=>t.stop());
-  AU.stream=null;AU.k=null;AU.live=false;AU.fb=false;AU.blk=false;AU.err=false;if(AU.el)AU.el.srcObject=null}
+  AU.stream=null;AU.k=null;AU.live=false;AU.fb=false;AU.blk=false;AU.err=false;AU.rc=0;AU.try=0;AU.an={};clearTimeout(AU.rcT);AU.rcT=null;if(AU.el)AU.el.srcObject=null}
 function waitIce(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
 // 🛰️ سيرفر وسيط (TURN) من لوحة التحكم (config/turn): لما الطريق المباشر بين الجوالات يسكّر (شبكات الموبايل)، الصوت بيمر من خلاله
 let TURNP=null;function loadTurn(){if(TURNP)return TURNP;TURNP=(async()=>{try{const v=(await get(ref(db,'config/turn'))).val();if(!v)return;const c=JSON.parse(v);let L=[];
@@ -343,17 +343,29 @@ async function auSpeak(k){AU.k=k;
     rec.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};let done=false;
     rec.onstop=()=>{if(done)return;done=true;st.getTracks().forEach(t=>t.stop());uploadVM(k,ch,rec.mimeType||mt,Date.now()-t0)};
     rec.start(1000);AU.rec=rec}}catch(e){console.error(e)}
-  AU.subs.push(onChildAdded(rr('rtc/'+k),s=>answerTo(k,s.key,s.val())));updView()}
-async function answerTo(k,l,v){if(!v||!v.o||AU.k!==k||AU.pcs[l]||!AU.stream)return;
-  const pc=new RTCPeerConnection(ICE);AU.pcs[l]=pc;AU.stream.getTracks().forEach(t=>pc.addTrack(t,AU.stream));
-  try{await pc.setRemoteDescription({type:'offer',sdp:v.o});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);if(AU.k!==k)return;await set(rr('rtc/'+k+'/'+l+'/a'),pc.localDescription.sdp)}catch(e){console.error(e)}}
-async function auListen(k,sp){AU.k=k;
-  const pc=new RTCPeerConnection(ICE);AU.pcs[sp]=pc;pc.addTransceiver('audio',{direction:'recvonly'});
+  AU.an={};AU.subs.push(onChildAdded(rr('rtc/'+k),s=>answerTo(k,s.key,s.val())));AU.subs.push(onChildChanged(rr('rtc/'+k),s=>answerTo(k,s.key,s.val())));updView()}
+// كل محاولة اتصال إلها رقم (n|sdp)، فإذا الصوت انقطع المستمع بيعرض من جديد والمتكلّم بيرد على العرض الأجدد
+const splitO=x=>{const m=/^(\d+)\|/.exec(x||'');return m?[+m[1],x.slice(m[0].length)]:[0,x||'']};
+async function answerTo(k,l,v){if(!v||!v.o||AU.k!==k||!AU.stream)return;const [n,sdp]=splitO(v.o);AU.an=AU.an||{};if((AU.an[l]||-1)>=n&&AU.pcs[l])return;AU.an[l]=n;
+  if(AU.pcs[l]){try{AU.pcs[l].close()}catch(e){}}const pc=new RTCPeerConnection(ICE);AU.pcs[l]=pc;AU.stream.getTracks().forEach(t=>pc.addTrack(t,AU.stream));
+  try{await pc.setRemoteDescription({type:'offer',sdp});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);if(AU.k!==k||AU.an[l]!==n)return;await set(rr('rtc/'+k+'/'+l+'/a'),n+'|'+pc.localDescription.sdp)}catch(e){console.error(e)}}
+async function auListen(k,sp){AU.k=k;AU.try=0;AU.rc=0;AU.fbT=setTimeout(()=>{if(AU.k===k&&!AU.live)auFallback(k)},12000);
+  AU.subs.push(onValue(rr('rtc/'+k+'/'+UID+'/a'),async s=>{const a=s.val();if(!a||AU.k!==k)return;const [n,sdp]=splitO(a),pc=AU.pcs[sp];if(n!==AU.try||!pc||pc.remoteDescription)return;try{await pc.setRemoteDescription({type:'answer',sdp})}catch(e){console.error(e)}}));
+  auConnect(k,sp)}
+async function auConnect(k,sp){if(AU.k!==k)return;const n=++AU.try;if(AU.pcs[sp]){try{AU.pcs[sp].close()}catch(e){}}
+  const pc=new RTCPeerConnection(ICE);AU.pcs[sp]=pc;pc.addTransceiver('audio',{direction:'recvonly'});let dT=null;
   pc.ontrack=e=>{const a=auEl();a.srcObject=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);a.play().then(()=>{AU.blk=false;updView()}).catch(()=>{AU.blk=true;updView()})};
-  pc.onconnectionstatechange=()=>{if(AU.k!==k)return;if(pc.connectionState==='connected'){AU.live=true;AU.fb=false;clearTimeout(AU.fbT);updView()}else if(pc.connectionState==='failed')auFallback(k)};
-  AU.fbT=setTimeout(()=>{if(AU.k===k&&!AU.live)auFallback(k)},12000);
-  try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(AU.k!==k)return;await set(rr('rtc/'+k+'/'+UID+'/o'),pc.localDescription.sdp)}catch(e){console.error(e);auFallback(k);return}
-  AU.subs.push(onValue(rr('rtc/'+k+'/'+UID+'/a'),async s=>{const a=s.val();if(!a||pc.remoteDescription||AU.k!==k)return;try{await pc.setRemoteDescription({type:'answer',sdp:a})}catch(e){console.error(e)}}));updView()}
+  pc.onconnectionstatechange=()=>{if(AU.k!==k||AU.pcs[sp]!==pc)return;const st=pc.connectionState;
+    if(st==='connected'){clearTimeout(dT);AU.live=true;AU.fb=false;AU.rc=0;clearTimeout(AU.fbT);clearTimeout(AU.rcT);AU.rcT=null;updView()}
+    else if(st==='disconnected'){clearTimeout(dT);dT=setTimeout(()=>{if(AU.pcs[sp]===pc&&pc.connectionState!=='connected')auDrop(k,sp)},3000)}
+    else if(st==='failed'){clearTimeout(dT);auDrop(k,sp)}};
+  try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(AU.k!==k||AU.pcs[sp]!==pc)return;await set(rr('rtc/'+k+'/'+UID+'/o'),n+'|'+pc.localDescription.sdp)}catch(e){console.error(e);auDrop(k,sp);return}
+  updView()}
+// 🔄 إعادة الاتصال: لحد 5 محاولات، وإذا ما رجع الصوت خلال 12 ث بيوصله التسجيل بعد ما يخلص الدور
+function auDrop(k,sp){if(AU.k!==k)return;const was=AU.live;AU.live=false;AU.rc=(AU.rc||0)+1;updView();
+  if(AU.rc>5){auFallback(k);return}
+  if(was&&!AU.rcT)AU.rcT=setTimeout(()=>{AU.rcT=null;if(AU.k===k&&!AU.live)auFallback(k)},12000);
+  setTimeout(()=>auConnect(k,sp),AU.rc===1?300:2000)}
 function auFallback(k){if(AU.k!==k||AU.live)return;AU.fb=true;const g=G();if(g.ph==='day'&&HK(g)===k&&amAlive()&&!isNar()&&(R.hear||{})[UID]===undefined)set(rr('hear/'+k+'/'+UID),false).catch(()=>{});updView()}
 async function uploadVM(k,ch,mt,ms){if(!ch.length||!R.id)return;const b=new Blob(ch,{type:mt||'audio/webm'});if(b.size>1000000){console.error('vm too big');return}
   const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=()=>r('');f.readAsDataURL(b)});if(!d||!R.id)return;
@@ -643,7 +655,7 @@ function updView(){
     const hb=document.getElementById('hearb'),db2=document.getElementById('deafb');if(hb){hb.textContent=H[UID]===true?'✅ سامعك':'👂 سامعك';if(db2)db2.textContent=H[UID]===false?'✅ مش سامع':'🔇 مش سامع'}}
   const as=document.getElementById('aust');if(as){const g2=G();let t='',c='aust';
     if(g2.spk===UID){t=AU.err?'⚠️ ما قدرنا نفتح الميكروفون، اكتب بالشات':AU.self?'🔇 مايكك مسكّر: افتحه لما تكون جاهز':AU.stream?'🔴 الميكروفون شغّال: الكل عم يسمعك، وعم ينسجّل للي ما بيسمع':'⏳ عم نفتح الميكروفون…';c+=AU.err?' bad':AU.stream?' live':''}
-    else{t=AU.blk?'':AU.live?'🔊 عم تسمع مباشر':AU.fb?'🔇 الصوت المباشر ما وصلك، رح يوصلك تسجيل بعد ما يخلص':'⏳ عم نوصّل الصوت…';c+=AU.live?' live':AU.fb?' bad':''}
+    else{t=AU.blk?'':AU.live?'🔊 عم تسمع مباشر':AU.rc&&!AU.fb?'🔄 الصوت انقطع، عم نرجّع نوصّله…':AU.fb?'🔇 الصوت المباشر ما وصلك، رح يوصلك تسجيل بعد ما يخلص':'⏳ عم نوصّل الصوت…';c+=AU.live?' live':AU.fb?' bad':''}
     if(as.dataset.t!==t+c){as.dataset.t=t+c;as.className=c;as.replaceChildren(t);if(AU.blk&&g2.spk!==UID)as.append(btn('🔊 اضغط هون لتسمع',()=>{auEl().play().then(()=>{AU.blk=false;AU.live=true;updView()}).catch(()=>{})},'btn hearb'))}}
   const nn=document.getElementById('narn');if(nn){const roles=R.allRoles||{};nn.replaceChildren(...Object.entries(R.narN||{}).map(([u,x])=>el('div',null,(ROLE[roles[u]]?ROLE[roles[u]].e:'')+' '+pname(u)+' ← '+pname(x))))}
 }

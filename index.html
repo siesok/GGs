@@ -982,7 +982,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=34;
+const APPV=35;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1368,7 +1368,7 @@ function home(){
   head.append(av,who,br);head.onclick=()=>profileScreen(false);
   const nreq=isReg()?Object.keys(FR.reqs).length:0,g=el('div','tiles'),wt=TILE('🎡','عجلة الحظ',guest?'للمسجّلين':spinDue()?'جاهزة! 🎁':'بعد '+spinLeft(),'#facc15',wheelScreen);if(!guest&&spinDue())wt.classList.add('due');
   const big=TILE('🎮','الألعاب','ابدأ اللعب مع أصدقائك','#8b5cf6',gamesScreen);big.classList.add('wide');
-  g.append(big,TILE('🔑','انضم بكود','','#06b6d4',joinScreen),TILE('👥','الأصدقاء','','#22c55e',friendsScreen,nreq),TILE('👤','الملف الشخصي','','#ec4899',()=>profileScreen(false)),TILE('🏆','الإنجازات','','#f59e0b',achScreen),wt,...(FL.store===false?[]:[TILE('🛒','المتجر','قريباً','#ef4444',storeScreen)]));
+  g.append(big,TILE('🔑','انضم بكود','','#06b6d4',joinScreen),TILE('👥','الأصدقاء','','#22c55e',friendsScreen,nreq),TILE('👤','الملف الشخصي','','#ec4899',()=>profileScreen(false)),TILE('🏆','الإنجازات','','#f59e0b',achScreen),wt,...(FL.store===false?[]:[TILE('🛒','المتجر','','#ef4444',storeScreen)]));
   show(head,...(guest?[regCard()]:[]),g,...(CONFIG.announcement?[el('div','card',CONFIG.announcement)]:[]));
   SCR='home';showInvites();
   if(!guest&&spinDue()&&!WHL_AUTO){WHL_AUTO=true;setTimeout(()=>{if(SCR==='home'&&spinDue())wheelScreen()},900)}
@@ -1490,7 +1490,7 @@ function storeScreen(tab){
       grid.append(c)});
     sec.append(grid);
   }
-  show(el('h1',null,'🛒 المتجر'),top,vet,tabs,sec,el('p','mu c','الثيمات والأصوات قريباً 🎨'),...(STAB==='avatars'?[el('p','mu c','الصور: Microsoft Fluent Emoji (MIT) · Avataaars – Pablo Stanley · Adventurer – Lisa Wischofsky (CC BY 4.0) عبر DiceBear')]:[]),btn('رجوع',()=>home(),'btn ghost'));
+  show(el('h1',null,'🛒 المتجر'),top,vet,tabs,sec,...(STAB==='avatars'?[el('p','mu c','الصور: Microsoft Fluent Emoji (MIT) · Avataaars – Pablo Stanley · Adventurer – Lisa Wischofsky (CC BY 4.0) عبر DiceBear')]:[]),btn('رجوع',()=>home(),'btn ghost'));
   if(!isReg())sec.prepend(el('p','mu c','سجّل بحساب Google لتكسب عملات وتشتري من المتجر.'));
 }
 function settingsCard(){

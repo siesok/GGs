@@ -1231,15 +1231,23 @@ async function voiceStart(){if(R.voice)return;let st=null;try{st=await navigator
   try{await set(rr('xmp/'+UID),R.voice.sid);onDisconnect(rr('xmp/'+UID)).remove()}catch(e){console.error(e);toast('تعذّر');voiceStop(true);return}paintMic();voiceSync()}
 function voiceStop(local){const v=R.voice;if(!v)return;v.subs.forEach(f=>{try{f()}catch(e){}});Object.values(v.pcs).forEach(p=>{try{p.pc.close()}catch(e){}});Object.values(v.els).forEach(a=>a.remove());if(v.st)v.st.getTracks().forEach(t=>t.stop());R.voice=null;if(!local&&R.id)set(rr('xmp/'+UID),null).catch(()=>{});paintMic()}
 function voiceSync(){const v=R.voice;if(!v)return;const mp=R.xmp||{};
-  Object.keys(v.pcs).forEach(u=>{if(!mp[u]||v.pcs[u].k!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
-  Object.keys(mp).filter(u=>u!==UID).forEach(u=>{const k=pairKey(u);if(v.pcs[u]&&v.pcs[u].k===k)return;if(UID<u)voiceOffer(u,k);else voiceWait(u,k)})}
+  Object.keys(v.pcs).forEach(u=>{if(!mp[u]||kBase(v.pcs[u].k)!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
+  Object.keys(mp).filter(u=>u!==UID).forEach(u=>{const k=pairKey(u);if(v.pcs[u]&&kBase(v.pcs[u].k)===k)return;if(UID<u)voiceOffer(u,k);else voiceWait(u,k)})}
+// 🔄 إعادة الاتصال: اللي بيعرض (الأصغر بالمعرّف) بيرجع يعرض بمفتاح جديد «#رقم» لما الاتصال ينقطع
+const kBase=k=>String(k||'').split('#')[0];
+// اللي بيعرض بيعيد العرض، واللي بيستقبل بيطلب منه يعيد (rq بالرد)
+function voiceLost(u,k){if(UID<u)voiceRetry(u);else set(rr('xm/'+u+'/'+UID+'/a'),JSON.stringify({k,rq:Date.now()})).catch(()=>{})}
+function voiceRetry(u){const v=R.voice;if(!v||!(R.xmp||{})[u])return;v.rt=v.rt||{};v.rt[u]=(v.rt[u]||0)+1;if(v.rt[u]>6)return;v.sq=(v.sq||0)+1;const k=pairKey(u)+'#'+v.sq;
+  setTimeout(()=>{if(R.voice!==v||!(R.xmp||{})[u])return;voiceOffer(u,k)},v.rt[u]===1?300:2000)}
 const pairKey=u=>{const a=UID<u?UID:u,b=UID<u?u:UID;return (R.xmp[a]||'')+'_'+(R.xmp[b]||'')};
-function mkPc(u,k){const v=R.voice,pc=new RTCPeerConnection(ICE);v.pcs[u]={pc,k};if(v.st)v.st.getTracks().forEach(t=>pc.addTrack(t,v.st));else pc.addTransceiver('audio',{direction:'recvonly'});
+function mkPc(u,k){const v=R.voice;if(v.pcs[u]){try{v.pcs[u].pc.close()}catch(e){}}const pc=new RTCPeerConnection(ICE);v.pcs[u]={pc,k};let dT=null;
+  pc.onconnectionstatechange=()=>{if(R.voice!==v||!v.pcs[u]||v.pcs[u].pc!==pc)return;const st=pc.connectionState;if(st==='connected'){clearTimeout(dT);if(v.rt)v.rt[u]=0}
+    else if(st==='disconnected'){clearTimeout(dT);dT=setTimeout(()=>{if(v.pcs[u]&&v.pcs[u].pc===pc&&pc.connectionState!=='connected')voiceLost(u,k)},3000)}else if(st==='failed'){clearTimeout(dT);voiceLost(u,k)}};if(v.st)v.st.getTracks().forEach(t=>pc.addTrack(t,v.st));else pc.addTransceiver('audio',{direction:'recvonly'});
   pc.ontrack=e=>{let a=v.els[u];if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.append(a);v.els[u]=a}a.srcObject=e.streams[0]||new MediaStream([e.track]);a.play&&a.play().catch(()=>{})};return pc}
 async function voiceOffer(u,k){const v=R.voice;const pc=mkPc(u,k);try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(!R.voice||v.pcs[u].k!==k)return;await set(rr('xm/'+UID+'/'+u+'/o'),JSON.stringify({k,s:pc.localDescription.sdp}));
-  v.subs.push(onValue(rr('xm/'+UID+'/'+u+'/a'),async s=>{const x=s.val();if(!x||pc.remoteDescription)return;try{const o=JSON.parse(x);if(o.k!==k)return;await pc.setRemoteDescription({type:'answer',sdp:o.s})}catch(e){console.error(e)}}))}catch(e){console.error(e)}}
+  v.subs.push(onValue(rr('xm/'+UID+'/'+u+'/a'),async s=>{const x=s.val();if(!x||!v.pcs[u]||v.pcs[u].pc!==pc)return;try{const o=JSON.parse(x);if(o.k!==k)return;if(o.rq){voiceRetry(u);return}if(pc.remoteDescription)return;await pc.setRemoteDescription({type:'answer',sdp:o.s})}catch(e){console.error(e)}}))}catch(e){console.error(e)}}
 function voiceWait(u,k){const v=R.voice;if(v.waitK&&v.waitK[u]===k)return;v.waitK=v.waitK||{};v.waitK[u]=k;
-  v.subs.push(onValue(rr('xm/'+u+'/'+UID+'/o'),async s=>{const x=s.val();if(!x||!R.voice)return;let o;try{o=JSON.parse(x)}catch(e){return}if(o.k!==pairKey(u)||(v.pcs[u]&&v.pcs[u].k===o.k))return;
+  v.subs.push(onValue(rr('xm/'+u+'/'+UID+'/o'),async s=>{const x=s.val();if(!x||!R.voice)return;let o;try{o=JSON.parse(x)}catch(e){return}if(kBase(o.k)!==pairKey(u)||(v.pcs[u]&&v.pcs[u].k===o.k))return;
     const pc=mkPc(u,o.k);try{await pc.setRemoteDescription({type:'offer',sdp:o.s});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);await set(rr('xm/'+u+'/'+UID+'/a'),JSON.stringify({k:o.k,s:pc.localDescription.sdp}))}catch(e){console.error(e)}}))}
 
 // ====== رسومات المشاهد الافتراضية (لحد ما تنضاف صور الغرفة) ======
