@@ -412,7 +412,7 @@ const deadline=()=>{const d=DEF(),m=R.meta||{};if(!d||!m.x0)return 0;return m.x0
 function stale(v){if(!v||!((v.v||0)>EV)||document.getElementById('stale'))return;const b=el('div','card c');b.id='stale';b.style.cssText='position:fixed;inset:auto 10px 10px 10px;z-index:99;border:2px solid #facc15';b.append(el('div',null,'🔄 في نسخة أحدث من اللعبة'),btn('حدّث الصفحة',()=>location.replace(location.pathname+'?v='+Date.now()+location.hash)));document.body.append(b)}
 async function loadDef(rm){if(D[rm])return D[rm];const v=(await get(ref(db,'escpub/'+rm))).val();if(v)D[rm]=v;stale(v);return v}
 
-function leave(){try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{});set(rr('players/'+UID+'/off'),serverTimestamp()).catch(()=>{})}}catch(e){}
+function leave(){clearInterval(R.hbT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{});set(rr('players/'+UID+'/off'),serverTimestamp()).catch(()=>{})}}catch(e){}
   try{voiceStop(true)}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});R.subs=[];clearInterval(R.tick);Object.keys(R).forEach(k=>{if(k!=='subs')delete R[k]});closeSheet()}
 
 onAuthStateChanged(auth,async u=>{
@@ -452,6 +452,15 @@ async function createRoom(rm){
 }
 
 // ====== دخول الغرفة ======
+// 🔒 قفل الغرفة: صاحبها بيقفلها، والمتروكة (ما حدا فيها ساعة، meta/hb) بتنقفل أول ما حدا يحاول يدخلها
+const STALE=36e5,isStale=m=>!!m&&!m.cz&&sNow()-(m.hb||m.createdAt||0)>STALE;
+function czMsg(m){const r=m&&m.cz&&m.cz.r;return r==='o'?'صاحب الغرفة قفلها.':r==='m'?'الإدارة قفلت هالغرفة.':'الغرفة انقفلت لأنه ما حدا كان فيها أكثر من ساعة.'}
+async function czTry(m){if(!isStale(m))return false;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'a'});m.cz={r:'a'};return true}catch(e){return false}}
+const isOwner=()=>!!R.meta&&R.meta.owner===UID&&R.meta.host===UID&&!R.meta.cz;
+async function czAsk(pl){if(!confirm(pl?'متأكد بدك تقفل الغرفة؟ اللعبة رح تنتهي للكل وما حدا رح ياخد عملات عنها.':'متأكد بدك تقفل الغرفة؟ ما حدا رح يقدر يدخلها بعدها.'))return;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}catch(e){toast('تعذّر قفل الغرفة ['+((e&&e.code)||'خطأ')+']')}}
+function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
+function czBtn(){return btn('🔒 اقفل الغرفة',()=>czAsk(R.meta&&R.meta.state==='play'&&!R.xe),'btn ghost')}
+function czScreen(m){show(el('h1',null,'🔒 الغرفة مقفلة'),el('div','card c',czMsg(m)),btn('رجوع',()=>{location.hash=''}))}
 async function enter(id){
   leave();R.id=id;R.subs=[];
   show(el('h1',null,'🔓 يلا نهرب'),el('p','c mu','جاري الدخول…'));
@@ -459,6 +468,7 @@ async function enter(id){
   if(!m){show(el('h1',null,'😕'),el('div','card c','هذه الغرفة غير موجودة أو انتهت.'),btn('رجوع',()=>{location.hash=''}));return}
   if(m.game!=='escape'){location.href=(m.game==='mafia'?'mafia.html':'index.html')+'#room-'+id;return}
   if(m.ev!==EV){show(el('h1',null,'🔄'),el('div','card c','هذه الغرفة بنسخة مختلفة من اللعبة. حدّث الصفحة أو أنشئ غرفة جديدة.'),btn('رجوع',()=>{location.hash=''}));return}
+  if(m.cz||await czTry(m)){czScreen(m);return}
   try{await loadDef(m.rm)}catch(e){console.error(e)}
   try{const pr=(await get(rr('players/'+UID))).val();
     if(!pr){if(m.state==='lobby'||m.state==='play'){const sl=(await get(rr('slot'))).val()||{},dd=(await get(ref(db,'escpub/'+m.rm))).val()||{},mx=Math.min(8,dd.maxP||8);let k=0;for(let i=1;i<=mx;i++){if(!sl[i]){k=i;break}}
@@ -468,9 +478,10 @@ async function enter(id){
     if(pr||m.state==='lobby'||m.state==='play'){onDisconnect(rr('players/'+UID+'/on')).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp())}
     await set(ref(db,'users/'+UID+'/xr'),id);
   }catch(e){console.error(e);toast('تعذّر الانضمام ['+((e&&e.code)||'خطأ')+']')}
+  hbStart(id);
   R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
-  sub('meta',v=>{const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
+  sub('meta',v=>{if(v&&v.cz){leave();czScreen(v);return}const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
   sub('players',v=>{R.players=v||{};if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
   sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('xs',v=>{R.xs=v||{};loadClues();draw()});sub('xso',v=>{R.xso=v||{}});
@@ -566,7 +577,7 @@ function vLobby(){const m=R.meta,d=DEF(),P=R.players,host=isHost();
   if(host){const ok=on.length>=d.minP&&on.length<=d.maxP;parts.push(btn(ok?'🚀 ابدأ اللعبة':on.length<d.minP?'⏳ لازم '+d.minP+' لاعبين على الأقل':'⚠️ الحد الأقصى '+d.maxP+' لاعبين',()=>startGame(),'btn amb'));parts[parts.length-1].disabled=!ok;
     if(ADM&&on.length<=d.maxP)parts.push(btn('🧪 جرّب لوحدك (للأدمن): كل المكاتب بتتوزّع على الموجودين',()=>startGame(true),'btn ghost'))}
   else parts.push(el('div','card c mu','⏳ استنى المضيف يبدأ اللعبة…'));
-  parts.push(voiceCard(),chatBox(),btn('🚪 اطلع من الغرفة',async()=>{R.joined=null;try{if(!host){const k=Object.keys(R.slot||{}).find(x=>R.slot[x]===UID);const u={['players/'+UID]:null};if(k)u['slot/'+k]=null;await update(rr(),u)}}catch(e){}location.hash=''},'btn ghost'));
+  parts.push(voiceCard(),chatBox(),...(isOwner()?[czBtn()]:[]),btn('🚪 اطلع من الغرفة',async()=>{R.joined=null;try{if(!host){const k=Object.keys(R.slot||{}).find(x=>R.slot[x]===UID);const u={['players/'+UID]:null};if(k)u['slot/'+k]=null;await update(rr(),u)}}catch(e){}location.hash=''},'btn ghost'));
   show(...parts)}
 // 🔀 نسخة الغرفة: النسخة اللي أقل عدد من الفريق لعبها (users/{u}/xp/{غرفة}/{نسخة})، والتعادل عشوائي
 async function pickVr(d,on){const n=d.nv||0;if(!n)return null;const cnt={};for(let i=1;i<=n;i++)cnt[i]=0;
@@ -600,7 +611,7 @@ function vPlay(){const d=DEF();storyOverlay();
   const bar=el('nav','ibar');bar.append(tm,el('div','iprog','🧩 '+done+'/'+pzs.length));
   [['bag','🎒','الشنطة'],['chat','💬','الشات'],['team','👥','الفريق'],['desk','🗂️','مكتبي'],['info','🧭','المهمة']].forEach(([k,e,n])=>{const b=el('button','ib'+(R.panel===k?' on':''));b.type='button';b.dataset.p=k;b.append(el('span',null,e),el('small',null,n));if(k==='chat'){const bd=el('b','bd');bd.id='chbd';b.append(bd)}b.onclick=()=>{SFX.tap();panel(k)};bar.append(b);if(k==='chat'){mic.className='ib micb';bar.append(mic)}});if(FSOK){const fb=el('button','ib fsb');fb.type='button';fb.append(el('span',null,isFs()?'🗗':'⛶'),el('small',null,isFs()?'صغّر':'شاشة كاملة'));fb.onclick=toggleFs;bar.append(fb)}
   const sec=(k,...n)=>{const x=el('section',R.panel===k?'on':'');x.dataset.p=k;x.append(...n.filter(Boolean));return x};
-  const pan=el('aside','ipan');pan.append(btn('✕',()=>panel(null),'x ipx'),sec('bag',inv),sec('chat',chatBox()),sec('team',team,voiceCard()),sec('desk',roleCard(),myc),sec('info',(()=>{const c=el('div','card');c.append(el('h2',null,'🧭 '+(d.n||'المهمة')),el('div','mu',d.story||''),el('div','mu','👆 اضغط على الأشياء اللي بتلمع بالصورة. وفي أشياء مخبّاية… دوّر بالضغط على أي مكان.'),el('div','mu','🧩 '+done+' / '+pzs.length+' · 💡 '+Math.max(0,(d.hm||0)-(R.xhu||0))));return c})(),btn('🚪 اطلع من اللعبة',()=>{if(confirm('متأكد بدك تطلع من اللعبة؟ فريقك رح يكمّل بدونك.')){R.bkOn=0;location.hash=''}},'btn ghost')));
+  const pan=el('aside','ipan');pan.append(btn('✕',()=>panel(null),'x ipx'),sec('bag',inv),sec('chat',chatBox()),sec('team',team,voiceCard()),sec('desk',roleCard(),myc),sec('info',(()=>{const c=el('div','card');c.append(el('h2',null,'🧭 '+(d.n||'المهمة')),el('div','mu',d.story||''),el('div','mu','👆 اضغط على الأشياء اللي بتلمع بالصورة. وفي أشياء مخبّاية… دوّر بالضغط على أي مكان.'),el('div','mu','🧩 '+done+' / '+pzs.length+' · 💡 '+Math.max(0,(d.hm||0)-(R.xhu||0))));return c})(),btn('🚪 اطلع من اللعبة',()=>{if(confirm('متأكد بدك تطلع من اللعبة؟ فريقك رح يكمّل بدونك.')){R.bkOn=0;location.hash=''}},'btn ghost'),...(isOwner()?[czBtn()]:[])));
   const st=el('div','ist'),simg=d.scenes[R.scene].img;if(simg)st.append(pic(simg,'ibg'));st.append(sc);const top=el('div','itop');top.append(...[tabs,stageBar(),voteBar()].filter(Boolean));st.append(top);
   const rot=el('div','rotov');rot.append(el('div','ph','📱'),el('h2',null,'لفّ الجوال بالعرض'),el('div','mu','اللعبة معمولة للشاشة العريضة، والصورة بتطلع كاملة.'),btn('⛶ شاشة كاملة',async()=>{try{await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape')}catch(e){}},'btn'),btn('كمّل بالطول',()=>document.body.classList.add('pok'),'btn ghost'));
   const wrap=el('div','imm'+(R.panel?' pon':''));wrap.append(bar,st,pan,rot);
@@ -1231,15 +1242,23 @@ async function voiceStart(){if(R.voice)return;let st=null;try{st=await navigator
   try{await set(rr('xmp/'+UID),R.voice.sid);onDisconnect(rr('xmp/'+UID)).remove()}catch(e){console.error(e);toast('تعذّر');voiceStop(true);return}paintMic();voiceSync()}
 function voiceStop(local){const v=R.voice;if(!v)return;v.subs.forEach(f=>{try{f()}catch(e){}});Object.values(v.pcs).forEach(p=>{try{p.pc.close()}catch(e){}});Object.values(v.els).forEach(a=>a.remove());if(v.st)v.st.getTracks().forEach(t=>t.stop());R.voice=null;if(!local&&R.id)set(rr('xmp/'+UID),null).catch(()=>{});paintMic()}
 function voiceSync(){const v=R.voice;if(!v)return;const mp=R.xmp||{};
-  Object.keys(v.pcs).forEach(u=>{if(!mp[u]||v.pcs[u].k!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
-  Object.keys(mp).filter(u=>u!==UID).forEach(u=>{const k=pairKey(u);if(v.pcs[u]&&v.pcs[u].k===k)return;if(UID<u)voiceOffer(u,k);else voiceWait(u,k)})}
+  Object.keys(v.pcs).forEach(u=>{if(!mp[u]||kBase(v.pcs[u].k)!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
+  Object.keys(mp).filter(u=>u!==UID).forEach(u=>{const k=pairKey(u);if(v.pcs[u]&&kBase(v.pcs[u].k)===k)return;if(UID<u)voiceOffer(u,k);else voiceWait(u,k)})}
+// 🔄 إعادة الاتصال: اللي بيعرض (الأصغر بالمعرّف) بيرجع يعرض بمفتاح جديد «#رقم» لما الاتصال ينقطع
+const kBase=k=>String(k||'').split('#')[0];
+// اللي بيعرض بيعيد العرض، واللي بيستقبل بيطلب منه يعيد (rq بالرد)
+function voiceLost(u,k){if(UID<u)voiceRetry(u);else set(rr('xm/'+u+'/'+UID+'/a'),JSON.stringify({k,rq:Date.now()})).catch(()=>{})}
+function voiceRetry(u){const v=R.voice;if(!v||!(R.xmp||{})[u])return;v.rt=v.rt||{};v.rt[u]=(v.rt[u]||0)+1;if(v.rt[u]>6)return;v.sq=(v.sq||0)+1;const k=pairKey(u)+'#'+v.sq;
+  setTimeout(()=>{if(R.voice!==v||!(R.xmp||{})[u])return;voiceOffer(u,k)},v.rt[u]===1?300:2000)}
 const pairKey=u=>{const a=UID<u?UID:u,b=UID<u?u:UID;return (R.xmp[a]||'')+'_'+(R.xmp[b]||'')};
-function mkPc(u,k){const v=R.voice,pc=new RTCPeerConnection(ICE);v.pcs[u]={pc,k};if(v.st)v.st.getTracks().forEach(t=>pc.addTrack(t,v.st));else pc.addTransceiver('audio',{direction:'recvonly'});
+function mkPc(u,k){const v=R.voice;if(v.pcs[u]){try{v.pcs[u].pc.close()}catch(e){}}const pc=new RTCPeerConnection(ICE);v.pcs[u]={pc,k};let dT=null;
+  pc.onconnectionstatechange=()=>{if(R.voice!==v||!v.pcs[u]||v.pcs[u].pc!==pc)return;const st=pc.connectionState;if(st==='connected'){clearTimeout(dT);if(v.rt)v.rt[u]=0}
+    else if(st==='disconnected'){clearTimeout(dT);dT=setTimeout(()=>{if(v.pcs[u]&&v.pcs[u].pc===pc&&pc.connectionState!=='connected')voiceLost(u,k)},3000)}else if(st==='failed'){clearTimeout(dT);voiceLost(u,k)}};if(v.st)v.st.getTracks().forEach(t=>pc.addTrack(t,v.st));else pc.addTransceiver('audio',{direction:'recvonly'});
   pc.ontrack=e=>{let a=v.els[u];if(!a){a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.append(a);v.els[u]=a}a.srcObject=e.streams[0]||new MediaStream([e.track]);a.play&&a.play().catch(()=>{})};return pc}
 async function voiceOffer(u,k){const v=R.voice;const pc=mkPc(u,k);try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(!R.voice||v.pcs[u].k!==k)return;await set(rr('xm/'+UID+'/'+u+'/o'),JSON.stringify({k,s:pc.localDescription.sdp}));
-  v.subs.push(onValue(rr('xm/'+UID+'/'+u+'/a'),async s=>{const x=s.val();if(!x||pc.remoteDescription)return;try{const o=JSON.parse(x);if(o.k!==k)return;await pc.setRemoteDescription({type:'answer',sdp:o.s})}catch(e){console.error(e)}}))}catch(e){console.error(e)}}
+  v.subs.push(onValue(rr('xm/'+UID+'/'+u+'/a'),async s=>{const x=s.val();if(!x||!v.pcs[u]||v.pcs[u].pc!==pc)return;try{const o=JSON.parse(x);if(o.k!==k)return;if(o.rq){voiceRetry(u);return}if(pc.remoteDescription)return;await pc.setRemoteDescription({type:'answer',sdp:o.s})}catch(e){console.error(e)}}))}catch(e){console.error(e)}}
 function voiceWait(u,k){const v=R.voice;if(v.waitK&&v.waitK[u]===k)return;v.waitK=v.waitK||{};v.waitK[u]=k;
-  v.subs.push(onValue(rr('xm/'+u+'/'+UID+'/o'),async s=>{const x=s.val();if(!x||!R.voice)return;let o;try{o=JSON.parse(x)}catch(e){return}if(o.k!==pairKey(u)||(v.pcs[u]&&v.pcs[u].k===o.k))return;
+  v.subs.push(onValue(rr('xm/'+u+'/'+UID+'/o'),async s=>{const x=s.val();if(!x||!R.voice)return;let o;try{o=JSON.parse(x)}catch(e){return}if(kBase(o.k)!==pairKey(u)||(v.pcs[u]&&v.pcs[u].k===o.k))return;
     const pc=mkPc(u,o.k);try{await pc.setRemoteDescription({type:'offer',sdp:o.s});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);await set(rr('xm/'+u+'/'+UID+'/a'),JSON.stringify({k:o.k,s:pc.localDescription.sdp}))}catch(e){console.error(e)}}))}
 
 // ====== رسومات المشاهد الافتراضية (لحد ما تنضاف صور الغرفة) ======
