@@ -120,7 +120,7 @@ import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.
 import {getDatabase,ref,set,get,update,remove,push,onValue,onChildAdded,onChildChanged,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 
 // ====== لعبة ٢: المافيا ======
-const MAFV=13;
+const MAFV=14;
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0;
@@ -162,7 +162,7 @@ const NIGHT_MS=35000,VOTE_MS=35000,ROLES_MS=12000,ANN_MS=9000;
 // ====== الحالة ======
 const R={};
 const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
-function leave(){try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}try{auStop();hmStop(true);hmListenStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});R.subs=[];clearInterval(R.tick);Object.keys(R).forEach(k=>{if(k!=='subs')delete R[k]});document.body.classList.remove('night')}
+function leave(){clearInterval(R.hbT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}try{auStop();hmStop(true);hmListenStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});R.subs=[];clearInterval(R.tick);Object.keys(R).forEach(k=>{if(k!=='subs')delete R[k]});document.body.classList.remove('night')}
 const isHost=()=>R.meta&&R.meta.host===UID;
 const isNar=()=>R.meta&&R.meta.nar==='human'&&R.meta.host===UID;
 const G=()=>R.game||{};
@@ -214,6 +214,15 @@ async function createRoom(st){
 }
 
 // ====== دخول الغرفة ======
+// 🔒 قفل الغرفة: صاحبها بيقفلها، والمتروكة (ما حدا فيها ساعة، meta/hb) بتنقفل أول ما حدا يحاول يدخلها
+const STALE=36e5,isStale=m=>!!m&&!m.cz&&sNow()-(m.hb||m.createdAt||0)>STALE;
+function czMsg(m){const r=m&&m.cz&&m.cz.r;return r==='o'?'صاحب الغرفة قفلها.':r==='m'?'الإدارة قفلت هالغرفة.':'الغرفة انقفلت لأنه ما حدا كان فيها أكثر من ساعة.'}
+async function czTry(m){if(!isStale(m))return false;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'a'});m.cz={r:'a'};return true}catch(e){return false}}
+function czBtn(){return btn('🔒 اقفل الغرفة',()=>czAsk(R.meta&&R.meta.state==='playing'&&!(R.game&&R.game.ph==='end')),'btn ghost')}
+const isOwner=()=>!!R.meta&&R.meta.owner===UID&&R.meta.host===UID&&!R.meta.cz;
+async function czAsk(pl){if(!confirm(pl?'متأكد بدك تقفل الغرفة؟ اللعبة رح تنتهي للكل وما حدا رح ياخد عملات عنها.':'متأكد بدك تقفل الغرفة؟ ما حدا رح يقدر يدخلها بعدها.'))return;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}catch(e){toast('تعذّر قفل الغرفة ['+((e&&e.code)||'خطأ')+']')}}
+function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
+function czScreen(m){show(el('h1',null,'🔒 الغرفة مقفلة'),el('div','card c',czMsg(m)),btn('رجوع',()=>{location.hash=''}))}
 async function enter(id){
   leave();R.id=id;R.subs=[];
   show(el('h1',null,'🕵️ المافيا'),el('p','c mu','جاري الدخول…'));
@@ -221,15 +230,17 @@ async function enter(id){
   if(!m){show(el('h1',null,'😕'),el('div','card c','هذه الغرفة غير موجودة أو انتهت.'),btn('رجوع',()=>{location.hash=''}));return}
   if(m.game!=='mafia'){location.href=(m.game==='escape'?'escape.html':'index.html')+'#room-'+id;return}
   if(m.mv!==MAFV){show(el('h1',null,'🔄'),el('div','card c','هذه الغرفة بنسخة مختلفة من اللعبة. حدّث الصفحة أو أنشئ غرفة جديدة.'),btn('رجوع',()=>{location.hash=''}));return}
+  if(m.cz||await czTry(m)){czScreen(m);return}
   try{const pr=(await get(rr('players/'+UID))).val();
     if(!pr){if(m.state==='lobby')await set(rr('players/'+UID),me())}
     else if(pr.on===false)await set(rr('players/'+UID+'/on'),true);
     if(pr||m.state==='lobby')onDisconnect(rr('players/'+UID+'/on')).set(false);
   }catch(e){console.error(e);toast('تعذّر الانضمام ['+((e&&e.code)||'خطأ')+']')}
+  hbStart(id);
   // لما الاتصال يرجع (بعد ما الجوال يطلع من الصفحة أو يقطع النت) رجّع اللاعب «متصل»
   R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
-  sub('meta',v=>{R.meta=v;draw()});
+  sub('meta',v=>{if(v&&v.cz){leave();czScreen(v);return}R.meta=v;draw()});
   sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('hm',v=>{R.hm=v;try{hmSync()}catch(e){console.error(e)}hmPaint()});
   sub('players',v=>{R.players=v||{};watchMafia();draw()});
@@ -468,6 +479,7 @@ function draw(){
   if(isHost()&&micOn()&&g.ph!=='end')parts.push(hmButton());
   if(isHost()&&g.ph!=='end'&&g.ph!=='roles')parts.push(el('p','mu c','💡 إنت المدير: اضغط على صورة أي لاعب (أو ⋯) لتسأله إذا سامع، أو تعطيه إنذار، أو توقّف مايكه.'));
   parts.push(vVoiceToggle());
+  if(isOwner())parts.push(czBtn());
   show(...parts);updView();
 }
 function vVoiceToggle(){const b=btn(VOICE?'🔊 صوت الراوي: شغّال':'🔇 صوت الراوي: طافي',()=>{VOICE=!VOICE;localStorage.setItem('mf_voice',VOICE?'1':'0');b.textContent=VOICE?'🔊 صوت الراوي: شغّال':'🔇 صوت الراوي: طافي'},'btn ghost');return b}
@@ -497,6 +509,7 @@ function drawLobby(){
   const parts=[el('h1',null,'🕵️ المافيا'),c,inviteCard(),s,...(m.mic!==false?[mtCard()]:[]),pc,info];
   if(host){const b=btn('▶️ ابدأ اللعبة',startGame);b.disabled=n<5;parts.push(b)}else parts.push(el('p','mu c','⏳ ننتظر المضيف يبدأ…'));
   if(host&&m.mic!==false)parts.push(hmButton());
+  if(isOwner())parts.push(czBtn());
   parts.push(btn('🚪 اطلع من الغرفة',async()=>{try{if(!host)await remove(rr('players/'+UID))}catch(e){}location.hash=''},'btn ghost'));
   show(...parts);
 }

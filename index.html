@@ -60,6 +60,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .slot.sf{background:linear-gradient(145deg,var(--ac),var(--ac2));border-color:rgba(255,255,255,.35);color:#fff;cursor:pointer;box-shadow:0 4px 14px -4px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)}
 .slot.new{animation:pop .35s}
 .dice{flex:0 0 auto;width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;perspective:240px;display:grid;place-items:center;filter:drop-shadow(0 8px 10px var(--glow))}.cube{position:relative;width:44px;height:44px;transform-style:preserve-3d;animation:dspin 7s linear infinite}.dice.roll .cube{animation:droll .8s cubic-bezier(.2,.7,.3,1)}.cube i{position:absolute;inset:0;border-radius:9px;background:radial-gradient(circle at 30% 25%,#fff,#ece7ff 70%,#d6ccff);box-shadow:inset 0 0 6px rgba(124,58,237,.35);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;backface-visibility:hidden}.cube b{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a78bfa,#4c1d95);place-self:center}.cube i:nth-child(1){transform:translateZ(22px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(22px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(22px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(22px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(22px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(22px)}@keyframes dspin{0%{transform:rotateX(-22deg) rotateY(0) translateY(0)}25%{transform:rotateX(-22deg) rotateY(90deg) translateY(-4px)}50%{transform:rotateX(-22deg) rotateY(180deg) translateY(0)}75%{transform:rotateX(-22deg) rotateY(270deg) translateY(-4px)}100%{transform:rotateX(-22deg) rotateY(360deg) translateY(0)}}@keyframes droll{0%{transform:rotateX(0) rotateY(0) scale(1)}50%{transform:rotateX(400deg) rotateY(300deg) scale(1.2) translateY(-8px)}100%{transform:rotateX(698deg) rotateY(720deg) scale(1)}}@media (prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(-30deg)}}
+#czf{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-end:10px;z-index:31;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(10,8,30,.6);color:#fff;font:600 .8rem system-ui,sans-serif;cursor:pointer}
 .snd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-start:10px;z-index:9;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:1.2rem;cursor:pointer;backdrop-filter:blur(8px)}
 .pic{font-size:5.5rem;text-align:center;line-height:1.2;margin:10px 0 0;filter:drop-shadow(0 0 16px var(--glow))}.pic img.qimg{width:140px;height:140px;object-fit:contain;display:block;margin:0 auto;-webkit-user-drag:none;user-select:none}
 .fb{min-height:1.6em;margin:8px 0;font-weight:800}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
@@ -360,6 +361,15 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 اللعبة بدأت بالفعل في هذه الغرفة.|The game has already started in this room.
 ⚠️ المتاح في المجالات المختارة |⚠️ Available in the selected categories: 
 هذه الغرفة غير موجودة أو انتهت.|This room doesn't exist or has ended.
+🔒 الغرفة مقفلة|🔒 Room closed
+صاحب الغرفة قفلها.|The room owner closed it.
+الإدارة قفلت هالغرفة.|The admins closed this room.
+الغرفة انقفلت لأنه ما حدا كان فيها أكثر من ساعة.|The room was closed because nobody was in it for over an hour.
+🔒 اقفل الغرفة|🔒 Close room
+اقفل الغرفة|Close room
+متأكد بدك تقفل الغرفة؟ اللعبة رح تنتهي للكل وما حدا رح ياخد عملات عنها.|Close the room? The game ends for everyone and nobody gets coins for it.
+متأكد بدك تقفل الغرفة؟ ما حدا رح يقدر يدخلها بعدها.|Close the room? Nobody will be able to join it after that.
+تعذّر قفل الغرفة|Couldn't close the room
 ✓ تم الاختيار! ننتظر بدء السؤال|✓ Chosen! Waiting for the question to start
 تم تعليق حسابك من قبل الإدارة.|Your account has been suspended by the admins.
 تم إلغاء الطلب، أعد المحاولة.|Request cancelled, try again.
@@ -982,7 +992,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=35;
+const APPV=36;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1003,7 +1013,7 @@ async function shareRoom(name,code,link,out){
   try{await navigator.clipboard.writeText(d.text+'\n'+d.url);out.textContent=tr('تم نسخ الرابط ✓')}catch(e){out.textContent=tr('انسخ الرابط يدوياً: ')+d.url}
 }
 function clearView(){document.body.classList.remove('danger');{const mb=document.getElementById('msgb');if(mb)mb.remove();const mo=document.querySelector('.msgov');if(mo)mo.remove()}clearInterval(R.tick);R.curQ=null;if(R.cdov){R.cdov.remove();R.cdov=null}if(R.chatSub){R.chatSub();R.chatSub=null}R.qsubs.forEach(f=>f());R.qsubs=[];R.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});R.timers=[]}
-function clearSubs(){clearInterval(R.sup);if(R.qmSub){R.qmSub();R.qmSub=null}if(R.cardSub){R.cardSub();R.cardSub=null}if(R.actSub){R.actSub();R.actSub=null}if(R.act2Sub){R.act2Sub();R.act2Sub=null}if(R.c2Sub){R.c2Sub();R.c2Sub=null}R.actKey=null;clearView();R.subs.forEach(f=>f());R.subs=[];R.id=null}
+function clearSubs(){clearInterval(R.sup);clearInterval(R.hbT);czFab(false);if(R.qmSub){R.qmSub();R.qmSub=null}if(R.cardSub){R.cardSub();R.cardSub=null}if(R.actSub){R.actSub();R.actSub=null}if(R.act2Sub){R.act2Sub();R.act2Sub=null}if(R.c2Sub){R.c2Sub();R.c2Sub=null}R.actKey=null;clearView();R.subs.forEach(f=>f());R.subs=[];R.id=null}
 function dedupe(pl){
   return pl;
   const used=new Set(),out={};
@@ -1666,6 +1676,7 @@ async function joinFlow(id){
     if(m.game==='mafia'){location.href='mafia.html#room-'+id;return}
     if(m.game==='escape'){location.href='escape.html#room-'+id;return}
     if(m.pv!==APPV){show(el('h1',null,'🔄'),el('p','mu c','هذه الغرفة تعمل بنسخة مختلفة من اللعبة. أنشئ غرفة جديدة، أو حدّث الصفحة إذا كانت نسختك قديمة.'),btn('القائمة الرئيسية',()=>home()));return}
+    if(m.cz||await czTry(m)){czScreen(m);return}
     const pl=(await get(rr('players'))).val()||{};
     if(pl[UID]){attach();return}
     if(m.state!=='lobby'){show(el('h1',null,'🚫'),el('p','mu c','اللعبة بدأت بالفعل في هذه الغرفة.'),btn('القائمة الرئيسية',()=>home()));return}
@@ -1682,6 +1693,17 @@ async function joinFlow(id){
     show(el('h1',null,'مرحباً بك!'),c,pc,go,btn('رجوع',()=>home(),'btn ghost'));
   }catch(err){fail(err)}
 }
+// 🔒 قفل الغرفة: صاحبها بيقفلها، والمتروكة (ما حدا فيها ساعة، meta/hb) بتنقفل أول ما حدا يحاول يدخلها
+const STALE=36e5,isStale=m=>!!m&&!m.cz&&sNow()-(m.hb||m.createdAt||0)>STALE;
+function czMsg(m){const r=m&&m.cz&&m.cz.r;return r==='o'?tr('صاحب الغرفة قفلها.'):r==='m'?tr('الإدارة قفلت هالغرفة.'):tr('الغرفة انقفلت لأنه ما حدا كان فيها أكثر من ساعة.')}
+async function czTry(m){if(!isStale(m))return false;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'a'});m.cz={r:'a'};return true}catch(e){return false}}
+const isOwner=()=>!!R.meta&&R.meta.owner===UID&&R.meta.host===UID&&!R.meta.cz;
+async function czAsk(pl){if(!confirm(tr(pl?'متأكد بدك تقفل الغرفة؟ اللعبة رح تنتهي للكل وما حدا رح ياخد عملات عنها.':'متأكد بدك تقفل الغرفة؟ ما حدا رح يقدر يدخلها بعدها.')))return;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}catch(e){toast(tr('تعذّر قفل الغرفة')+' ['+((e&&e.code)||'خطأ')+']')}}
+function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
+function czScreen(m){czFab(false);show(el('h1',null,'🔒 الغرفة مقفلة'),el('p','mu c',czMsg(m)),btn('القائمة الرئيسية',()=>home()))}
+function czBtn(){return btn('🔒 اقفل الغرفة',()=>czAsk(false),'btn ghost')}
+// زر صغير وقت اللعب لصاحب الغرفة
+function czFab(on){let b=document.getElementById('czf');if(!on){if(b)b.remove();return}if(b)return;b=el('button',null,'🔒 '+tr('اقفل الغرفة'));b.id='czf';b.type='button';b.onclick=()=>czAsk(R.meta&&R.meta.state==='playing');document.body.append(b)}
 function attach(){
   clearView();R.subs.forEach(f=>f());clearInterval(R.sup);
   Object.assign(R,{meta:null,players:{},game:null,view:null,rd:{},ended:null,next:null,sv:{},vd:{},jd:{},gone:0,hostSeen:null,myCard:null,cardsData:{},acts:{},acts2:{},cd2:{},myCard2:null,qmem:{}});
@@ -1696,12 +1718,14 @@ function attach(){
     onValue(rr('cards2/'+UID),s=>{R.myCard2=s.val()},()=>{}),
     onChildAdded(query(rr('msgs'),limitToLast(5)),s=>onMsg(s.val()),()=>{})
   ];
-  R.msgFrom=sNow()-1500;
+  R.msgFrom=sNow()-1500;hbStart(R.id);
 }
 function render(){
   if(!R.rd.m||!R.rd.p||!R.rd.g)return;
   const m=R.meta;
   if(!m){clearSubs();show(el('h1',null,'😕'),el('p','mu c','تم إلغاء الغرفة.'),btn('القائمة الرئيسية',()=>home()));return}
+  if(m.cz){clearSubs();czScreen(m);return}
+  czFab(isOwner()&&m.state==='playing');
   if(m.pv!==APPV){clearSubs();show(el('h1',null,'🔄'),el('p','mu c','هذه الغرفة تعمل بنسخة مختلفة من اللعبة. أنشئ غرفة جديدة، أو حدّث الصفحة إذا كانت نسختك قديمة.'),btn('القائمة الرئيسية',()=>home()));return}
   syncFr();
   if(R.hostSeen!==m.host){R.hostSeen=m.host;if(R.view==='lobby'||R.view==='final')R.view=null}
@@ -1752,7 +1776,7 @@ function drawLobby(){
   items.push(pc);if(FL.chat!==false)items.push(chatCard());
   R.startBtn=null;
   if(host){R.startBtn=btn('ابدأ اللعبة ▶️',startGame);R.hint=el('p','mu c','');items.push(R.hint,R.startBtn,btn('✏️ تغيير المجالات والإعدادات',()=>{R.edcats=true;ROOM={name:m.name};setup()},'btn ghost'))}else items.push(el('p','mu c','بانتظار المضيف ليبدأ اللعبة…'));
-  items.push(btn(host?'إلغاء الغرفة':'خروج',leaveRoom,'btn ghost'));
+  items.push(isOwner()?czBtn():btn(host?'إلغاء الغرفة':'خروج',leaveRoom,'btn ghost'));
   show(...items);
 }
 function updLobby(){
