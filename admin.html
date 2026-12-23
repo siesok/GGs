@@ -112,6 +112,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd
 .sw{display:flex;align-items:center;gap:10px;margin:8px 0}.sw input{width:auto}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#6b7280;margin-inline-end:6px}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.mini{width:auto;padding:6px 12px;margin:0;font-size:.82rem}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ur{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ur .i{flex:1;min-width:0}
 .sti.dead{opacity:.45}.sti.dead b{text-decoration:line-through}details.card>summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:4px 0}.sti input{min-width:0}
+.fld{display:grid;gap:4px;margin:6px 0}.fld input{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -189,13 +190,21 @@ function dashboard(u){
   const fillFlags=f=>{FLG.forEach(([k])=>{fin[k].checked=f[k]!==false});if(document.activeElement!==cm)cm.value=typeof f.coinMul==='number'?f.coinMul:1};
   fbox.append(btn('حفظ المفاتيح',async()=>{fst.textContent='';const o={};FLG.forEach(([k])=>o[k]=fin[k].checked);const mv=cm.value===''?1:Number(cm.value);o.coinMul=Math.max(0,Math.min(10,isNaN(mv)?1:mv));
     try{await set(ref(db,'config/flags'),o);L_('حفظ مفاتيح التطبيق: '+JSON.stringify(o));fst.style.color='var(--ok)';fst.textContent='تم الحفظ ✓'}catch(e){fst.style.color='var(--bad)';fst.textContent='تعذّر: '+(e.code||e.message)}}),fst);
-  const tbox=el('div','card'),tin=el('input'),tst=el('div','status');tin.dir='ltr';tin.placeholder='https://اسمك.metered.live/api/v1/turn/credentials?apiKey=…';
-  tbox.append(el('h2',null,'🛰️ سيرفر وسيط للصوت (TURN)'),el('p','mu','لما الصوت ما بيوصل بين جوالين (خصوصاً على نت الموبايل)، بيمر من خلال هالسيرفر. الصق رابط المفاتيح من حسابك المجاني، أو قائمة iceServers بصيغة JSON. فاضي = بدون سيرفر وسيط.'),tin,
-    btn('حفظ السيرفر الوسيط',async()=>{const v=tin.value.trim();let val=null;try{if(v){if(/^https:\/\//.test(v))val=JSON.stringify({u:v});else{const j=JSON.parse(v);val=JSON.stringify({s:Array.isArray(j)?j:(j.iceServers||[j])})}if(val.length>4000)throw new Error('طويل كثير')}
-      await set(ref(db,'config/turn'),val);L_(v?'حفظ السيرفر الوسيط للصوت':'مسح السيرفر الوسيط للصوت');tst.style.color='var(--ok)';tst.textContent=v?'تم الحفظ ✓ (اللاعبين بياخدوه لما يفتحوا الصفحة من جديد)':'انمسح ✓'}catch(e){tst.style.color='var(--bad)';tst.textContent='ما زبط: '+(e.code||e.message)}},'btn ghost'),
-    btn('🧪 افحص السيرفر',async()=>{tst.style.color='';tst.textContent='⏳ عم نفحص…';try{const v=tin.value.trim();let L=[];if(/^https:\/\//.test(v)){const r=await fetch(v);const j=await r.json();L=Array.isArray(j)?j:(j.iceServers||[])}else{const j=JSON.parse(v);L=Array.isArray(j)?j:(j.iceServers||[j])}
+  const tbox=el('div','card'),tin=el('input'),th=el('input'),tu=el('input'),tp=el('input'),tst=el('div','status');[tin,th,tu,tp].forEach(x=>{x.dir='ltr';x.autocomplete='off'});tp.type='password';
+  th.placeholder='free.expressturn.com:3478';tu.placeholder='Username';tp.placeholder='Password';tin.placeholder='رابط https://… أو JSON (اختياري، للمتقدمين)';
+  const lab=(t,x)=>{const w=el('label','fld');w.append(el('span','mu',t),x);return w};
+  // القائمة من الخانات: اسم مستخدم وكلمة سر (ExpressTURN وغيره)، أو رابط/JSON متقدم
+  const tList=async()=>{const h=th.value.trim().replace(/^turns?:/,'')||'free.expressturn.com:3478',u=tu.value.trim(),pw=tp.value.trim(),v=tin.value.trim();
+    if(u||pw){if(!u||!pw)throw new Error('لازم اسم المستخدم وكلمة السر الاثنين');return {s:[{urls:['turn:'+h+'?transport=udp','turn:'+h+'?transport=tcp'],username:u,credential:pw}]}}
+    if(!v)return null;if(/^https:\/\//.test(v))return {u:v};const j=JSON.parse(v);return {s:Array.isArray(j)?j:(j.iceServers||[j])}};
+  const tIce=async c=>{if(!c)return [];let L=[];if(c.u){const r=await fetch(c.u);const j=await r.json();L=Array.isArray(j)?j:(j.iceServers||[])}if(Array.isArray(c.s))L=L.concat(c.s);return L};
+  tbox.append(el('h2',null,'🛰️ سيرفر وسيط للصوت (TURN)'),el('p','mu','لما الصوت ما بيوصل بين جوالين (خصوصاً على نت الموبايل)، بيمر من خلال هالسيرفر. انسخ من لوحة حسابك المجاني (ExpressTURN): عنوان السيرفر واسم المستخدم وكلمة السر. كل الخانات فاضية = بدون سيرفر وسيط.'),
+    lab('🌐 عنوان السيرفر (TURN Servers)',th),lab('👤 اسم المستخدم (Username)',tu),lab('🔑 كلمة السر (Password)',tp),lab('⚙️ متقدم: رابط أو JSON (بدل الخانات اللي فوق)',tin),
+    btn('حفظ السيرفر الوسيط',async()=>{try{const c=await tList(),val=c?JSON.stringify(c):null;if(val&&val.length>4000)throw new Error('طويل كثير');
+      await set(ref(db,'config/turn'),val);L_(val?'حفظ السيرفر الوسيط للصوت':'مسح السيرفر الوسيط للصوت');tst.style.color='var(--ok)';tst.textContent=val?'تم الحفظ ✓ (اللاعبين بياخدوه لما يفتحوا الصفحة من جديد). اكبس «افحص» تتأكد.':'انمسح ✓'}catch(e){tst.style.color='var(--bad)';tst.textContent='ما زبط: '+(e.code||e.message)}},'btn'),
+    btn('🧪 افحص السيرفر',async()=>{tst.style.color='';tst.textContent='⏳ عم نفحص (5 ثواني)…';try{const L=await tIce(await tList());if(!L.length)throw new Error('ما في سيرفر بالخانات');
       const pc=new RTCPeerConnection({iceServers:L,iceTransportPolicy:'relay'});pc.createDataChannel('t');let ok=false;pc.onicecandidate=e=>{if(e.candidate&&/ relay /.test(e.candidate.candidate))ok=true};await pc.setLocalDescription(await pc.createOffer());await new Promise(r=>setTimeout(r,5000));pc.close();
-      tst.style.color=ok?'var(--ok)':'var(--bad)';tst.textContent=ok?'✅ السيرفر شغّال وبيمرّر الصوت':'❌ السيرفر ما رد. تأكد من الرابط أو المفتاح.'}catch(e){tst.style.color='var(--bad)';tst.textContent='❌ ما زبط: '+(e.message||e)}},'btn ghost'),tst);
+      tst.style.color=ok?'var(--ok)':'var(--bad)';tst.textContent=ok?'✅ السيرفر شغّال وبيمرّر الصوت':'❌ السيرفر ما رد. تأكد من العنوان واسم المستخدم وكلمة السر.'}catch(e){tst.style.color='var(--bad)';tst.textContent='❌ ما زبط: '+(e.message||e)}},'btn ghost'),tst);
   ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,fbox,cbox,tbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
   const cls=x=>x.state==='finished'?'fin':(x.online>0?(x.state==='playing'?'live':'lob'):'dead');
   const CL={live:'🟢 جارية',lob:'🟡 في اللوبي',fin:'🏁 منتهية',dead:'⚪ متروكة'},ORDER={live:0,lob:1,fin:2,dead:3};
@@ -814,7 +823,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
     on(ref(db,'bank'),v=>S.bk=v),on(query(ref(db,'adminlog'),limitToLast(80)),v=>S.log=v),
     on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
-    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==tin){try{const t=v.turn?JSON.parse(v.turn):null;tin.value=t?(t.u||JSON.stringify(t.s)):''}catch(e){tin.value=''}}if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
+    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(![tin,th,tu,tp].includes(document.activeElement)){try{const t=v.turn?JSON.parse(v.turn):null,x=t&&Array.isArray(t.s)&&t.s.length===1&&t.s[0].username?t.s[0]:null;if(x){th.value=String((x.urls||[])[0]||'').replace(/^turns?:/,'').replace(/\?.*$/,'');tu.value=x.username;tp.value=x.credential||'';tin.value=''}else{th.value='';tu.value='';tp.value='';tin.value=t?(t.u||JSON.stringify(t.s)):''}}catch(e){tin.value=''}}if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
   ];
   draw();
   show(el('h1',null,'📊 لوحة التحكم'),top,nav,body);
