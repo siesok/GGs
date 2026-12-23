@@ -189,7 +189,14 @@ function dashboard(u){
   const fillFlags=f=>{FLG.forEach(([k])=>{fin[k].checked=f[k]!==false});if(document.activeElement!==cm)cm.value=typeof f.coinMul==='number'?f.coinMul:1};
   fbox.append(btn('حفظ المفاتيح',async()=>{fst.textContent='';const o={};FLG.forEach(([k])=>o[k]=fin[k].checked);const mv=cm.value===''?1:Number(cm.value);o.coinMul=Math.max(0,Math.min(10,isNaN(mv)?1:mv));
     try{await set(ref(db,'config/flags'),o);L_('حفظ مفاتيح التطبيق: '+JSON.stringify(o));fst.style.color='var(--ok)';fst.textContent='تم الحفظ ✓'}catch(e){fst.style.color='var(--bad)';fst.textContent='تعذّر: '+(e.code||e.message)}}),fst);
-  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,fbox,cbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
+  const tbox=el('div','card'),tin=el('input'),tst=el('div','status');tin.dir='ltr';tin.placeholder='https://اسمك.metered.live/api/v1/turn/credentials?apiKey=…';
+  tbox.append(el('h2',null,'🛰️ سيرفر وسيط للصوت (TURN)'),el('p','mu','لما الصوت ما بيوصل بين جوالين (خصوصاً على نت الموبايل)، بيمر من خلال هالسيرفر. الصق رابط المفاتيح من حسابك المجاني، أو قائمة iceServers بصيغة JSON. فاضي = بدون سيرفر وسيط.'),tin,
+    btn('حفظ السيرفر الوسيط',async()=>{const v=tin.value.trim();let val=null;try{if(v){if(/^https:\/\//.test(v))val=JSON.stringify({u:v});else{const j=JSON.parse(v);val=JSON.stringify({s:Array.isArray(j)?j:(j.iceServers||[j])})}if(val.length>4000)throw new Error('طويل كثير')}
+      await set(ref(db,'config/turn'),val);L_(v?'حفظ السيرفر الوسيط للصوت':'مسح السيرفر الوسيط للصوت');tst.style.color='var(--ok)';tst.textContent=v?'تم الحفظ ✓ (اللاعبين بياخدوه لما يفتحوا الصفحة من جديد)':'انمسح ✓'}catch(e){tst.style.color='var(--bad)';tst.textContent='ما زبط: '+(e.code||e.message)}},'btn ghost'),
+    btn('🧪 افحص السيرفر',async()=>{tst.style.color='';tst.textContent='⏳ عم نفحص…';try{const v=tin.value.trim();let L=[];if(/^https:\/\//.test(v)){const r=await fetch(v);const j=await r.json();L=Array.isArray(j)?j:(j.iceServers||[])}else{const j=JSON.parse(v);L=Array.isArray(j)?j:(j.iceServers||[j])}
+      const pc=new RTCPeerConnection({iceServers:L,iceTransportPolicy:'relay'});pc.createDataChannel('t');let ok=false;pc.onicecandidate=e=>{if(e.candidate&&/ relay /.test(e.candidate.candidate))ok=true};await pc.setLocalDescription(await pc.createOffer());await new Promise(r=>setTimeout(r,5000));pc.close();
+      tst.style.color=ok?'var(--ok)':'var(--bad)';tst.textContent=ok?'✅ السيرفر شغّال وبيمرّر الصوت':'❌ السيرفر ما رد. تأكد من الرابط أو المفتاح.'}catch(e){tst.style.color='var(--bad)';tst.textContent='❌ ما زبط: '+(e.message||e)}},'btn ghost'),tst);
+  ctl.append(el('h2',null,'⚙️ التحكم بالتطبيق'),sw,ta,save,st,fbox,cbox,tbox,el('h2',null,'🧹 تنظيف'),el('p','mu','حذف الغرف الأقدم من 3 أيام لتوفير مساحة التخزين.'),btn('حذف الغرف القديمة',()=>cleanup(co),'btn ghost'),co);
   const cls=x=>x.state==='finished'?'fin':(x.online>0?(x.state==='playing'?'live':'lob'):'dead');
   const CL={live:'🟢 جارية',lob:'🟡 في اللوبي',fin:'🏁 منتهية',dead:'⚪ متروكة'},ORDER={live:0,lob:1,fin:2,dead:3};
   const MR={m:'🔪 مافيا',d:'🩺 طبيب',k:'🕵️ محقق',c:'👤 مواطن',b:'👦 الولد',s:'🎓 العالم',n:'🎯 القناص'},MPH={roles:'🎭 توزيع الأدوار',night:'🌙 ليلة',morning:'🌅 صباح',day:'☀️ نهار',vote:'🗳️ تصويت',result:'📋 نتيجة التصويت',boy:'👦 الولد بيختار',end:'🏁 انتهت'};
@@ -807,7 +814,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>S.rooms=v),
     on(ref(db,'bank'),v=>S.bk=v),on(query(ref(db,'adminlog'),limitToLast(80)),v=>S.log=v),
     on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
-    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
+    onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(document.activeElement!==tin){try{const t=v.turn?JSON.parse(v.turn):null;tin.value=t?(t.u||JSON.stringify(t.s)):''}catch(e){tin.value=''}}if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
   ];
   draw();
   show(el('h1',null,'📊 لوحة التحكم'),top,nav,body);

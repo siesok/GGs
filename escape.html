@@ -200,6 +200,7 @@ body.immode .sheet.full .in{position:absolute;inset:0;width:100%;height:100%;max
 .sheet.full .sctl .lkrow{display:flex;gap:6px;align-items:stretch}.sheet.full .sctl .lkrow input{flex:1;min-width:0;font-size:1.05rem!important;letter-spacing:3px!important;padding:8px}.sheet.full .sctl .lkrow .btn{width:auto;flex:0 0 auto;padding:8px 14px;margin:0}
 .sheet.full .sctl{pointer-events:none}.sheet.full .sctl button,.sheet.full .sctl input,.sheet.full .sctl select,.sheet.full .sctl .row,.sheet.full .sctl .memw{pointer-events:auto}.sheet.full .sctl.lz{background:#0b1220a8;padding:4px 10px}.sheet.full .sctl.lz .mu{font-size:.72rem}
 .sheet.full .sctl.b{left:50%;transform:translateX(-50%);bottom:4px;width:auto;padding:5px}.sheet.full .sctl.b .row{flex-wrap:nowrap;gap:6px}.sheet.full .sctl.b .btn{width:auto;padding:7px 14px;margin:0;white-space:nowrap}
+.sheet.full .sctl .ctmin{display:block;margin:0 0 6px auto;background:#0b2a33;color:#a5f3fc;border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;pointer-events:auto}.sheet.full .sctl.min{width:auto!important;padding:4px!important;overflow:visible}.sheet.full .sctl.min>*:not(.ctmin){display:none!important}.sheet.full .sctl.min .ctmin{margin:0}.sh .fsb{margin-inline-start:auto}
 .sheet.full .sctl.r{left:auto;right:8px;width:min(220px,30vw)}.sheet.full .sctl .stg{display:none}.sheet.full .sctl input{font-size:1rem}
 .scrt{container-type:size;overflow:hidden;white-space:nowrap}.scrt span{font-size:min(42cqh,calc(100cqw / (var(--n,7) * 1.12)));letter-spacing:.18em;padding-inline-start:.18em}
 .dhot{position:absolute;aspect-ratio:1;transform:translate(50%,-50%);border-radius:50%;border:2px solid #5eead4aa;background:radial-gradient(circle,#5eead422,#0000 70%);box-shadow:0 0 18px #2dd4bf88,inset 0 0 18px #2dd4bf55;cursor:pointer;animation:dpulse 1.8s infinite;display:grid;place-items:end center;padding:0}
@@ -251,6 +252,7 @@ body.immode .sheet.full .in{position:absolute;inset:0;width:100%;height:100%;max
 .mcamo .ml.cm b{display:none}.mcamo .ml.cm .mv{display:block;white-space:nowrap;font:900 calc(clamp(12px,2.3vw,23px) * var(--fs,1)) Impact,'Arial Black',sans-serif;color:var(--pc,#d6d3d1);letter-spacing:.14em;text-shadow:0 0 1px #0008,0 0 3px #0004;filter:blur(.25px) contrast(1.1);opacity:.95}
 .mcamo .ml.cm,.mcamo .ml.cm.on{box-shadow:none!important;background:none!important;border:0!important;outline:0!important;animation:none!important}.mcamo .ml.cm.on{opacity:1}.mcamo .ml.cm:not(.dec).on .mv{animation:mflick 2.4s infinite}@keyframes mflick{50%{opacity:.75}}
 .sheet.full .sctl .memw{display:grid;grid-template-columns:1fr 1fr;gap:4px}.sheet.full .sctl .memw .btn{font-size:.74rem;padding:6px 4px;margin:0;line-height:1.25}.sheet.full .sctl .memw .mu{grid-column:1/-1;font-size:.72rem}
+.msign.plq{position:absolute;z-index:2;display:grid;place-items:center;background:linear-gradient(#3f3f46,#27272a);border:2px solid #71717a;border-radius:5px;box-shadow:0 4px 10px #000c,inset 0 1px 0 #a1a1aa55}.msign.plq span{font:900 clamp(11px,2.2vw,22px) monospace;color:#fde68a;letter-spacing:.3em;direction:ltr;text-shadow:0 1px 0 #000}.msign.plq .rv{position:absolute;width:5px;height:5px;border-radius:50%;background:#a1a1aa;box-shadow:inset -1px -1px 0 #3f3f46}.msign.plq .rv:nth-child(1){top:3px;left:3px}.msign.plq .rv:nth-child(2){top:3px;right:3px}.msign.plq .rv:nth-child(3){bottom:3px;left:3px}.msign.plq .rv:nth-child(4){bottom:3px;right:3px}.plqw{margin:8px 0}
 .mcamo .msign{position:absolute;white-space:nowrap;display:grid;place-items:center;background:#1c1917cc;border:2px solid #57534e;border-radius:4px;box-shadow:0 3px 8px #000a}.mcamo .msign span{font:900 clamp(10px,2vw,20px) monospace;color:#fbbf24;letter-spacing:.25em;direction:ltr}
 /* 🗂️ لوح الطاقم */
 .crw .crp{position:absolute;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
@@ -260,7 +262,7 @@ body.immode .sheet.full .in{position:absolute;inset:0;width:100%;height:100%;max
 .crw .cno{position:absolute;top:-6%;right:22%;width:clamp(18px,3vw,30px);height:clamp(18px,3vw,30px);border-radius:50%;display:none;place-items:center;background:#dc2626;color:#fff;font:900 clamp(10px,1.8vw,16px) sans-serif;box-shadow:0 2px 6px #000}
 .crw .crp.pk .cno{display:grid}
 /* 🗺️ مخطط بقطع */
-.tlb .tframe{position:absolute;display:grid;gap:1px;background:#0b1e33}.tlb .tslot{position:relative;border:1px dashed #7dd3fc55;background:#06192b88;padding:0;cursor:pointer;overflow:hidden}.tlb .tslot.my{box-shadow:inset 0 0 0 2px #fbbf24aa}
+.tlb .tframe{position:absolute;display:grid;gap:1px;background:#0b1e33}.tlb .tslot{position:relative;border:1px dashed #7dd3fc55;background:#06192b88;padding:0;cursor:pointer;overflow:hidden}.tlb .tslot.my{box-shadow:inset 0 0 0 2px #fbbf24aa}.tlb .tret{position:absolute;top:3px;left:3px;z-index:3;width:26px;height:26px;border-radius:50%;background:#021317e6;color:#fde68a;border:1px solid #fbbf24aa;font-weight:900;font-size:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #000a}
 .tart{position:absolute;inset:0;overflow:hidden;transition:transform .25s}.tin{position:absolute}.tin .tbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tin svg{position:absolute;inset:0;width:100%;height:100%}
 .tlb .tframe.done{display:block}.tin.full{inset:0;width:100%;height:100%}
 .ttray{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.tpc{position:relative;width:54px;height:54px;border-radius:6px;border:1px solid #7dd3fc55;background:#06192b;padding:0;overflow:hidden;cursor:pointer;opacity:.55}.tpc.my{opacity:1;box-shadow:0 0 0 2px #fbbf24aa}.tpc.sel{box-shadow:0 0 0 3px #fde047,0 0 14px #fde047}.tpc.miss{display:grid;place-items:center;font-size:1.2rem}
@@ -325,6 +327,7 @@ body[data-th=zero] .btn{background:linear-gradient(180deg,#0891b2,#1e3a8a);borde
 body[data-th=zero] .btn.ghost{background:rgba(0,0,0,.3);box-shadow:none}
 body[data-th=zero] .card{border-radius:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 body[data-th=zero] .tag{background:rgba(34,211,238,.12)}
+.mtc .mtbar{height:12px;border-radius:99px;background:#0006;overflow:hidden;margin:8px 0;border:1px solid #fff3}.mtc .mtbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#facc15,#ef4444);transition:width .08s}.mtc .mtok{color:#86efac;font-weight:700;margin:6px 0}.mtc .mtw{color:#fca5a5;font-weight:700;margin:6px 0}.mtc .mtl{border:1px solid #fff3;border-radius:12px;padding:8px;margin:8px 0;display:grid;gap:6px}
 </style>
 </head>
 <body>
@@ -469,6 +472,7 @@ async function enter(id){
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
   sub('meta',v=>{const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
   sub('players',v=>{R.players=v||{};if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
+  sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('xs',v=>{R.xs=v||{};loadClues();draw()});sub('xso',v=>{R.xso=v||{}});
   sub('xv',v=>{R.xvRaw=v||{};applyXv()});
   sub('xi',v=>{const old=R.xi||{};R.xi=v||{};Object.keys(R.xi).filter(k=>!old[k]&&R.loaded).forEach(k=>{const it=(DEF().items||{})[k]||{};toast('🎒 '+pname(R.xi[k].u)+' لقى '+(it.e||'')+' '+(it.n||k));SFX.find()});draw()});
@@ -549,7 +553,7 @@ function inviteCard(){const c=el('div','card');c.append(el('h2',null,'📨 اد�
       const b=btn(R.invSent[x.id]?'✓ انبعتت':'📨 ادعيه',async()=>{b.disabled=true;try{await set(ref(db,'invites/'+x.id+'/'+UID),{r:R.id,n:'🔓 يلا نهرب',f:String(PROFILE.name||'صديق').slice(0,14),t:serverTimestamp()});b.textContent='✓ انبعتت';R.invSent[x.id]=1;SFX.tick()}catch(e){console.error(e);b.disabled=false;b.textContent='تعذّر'}},'btn');b.style.flex='0 0 110px';b.style.marginTop='0';b.style.padding='10px';r.append(nm,b);r.style.marginBottom='8px';list.append(r)})}
   return c}
 function vLobby(){const m=R.meta,d=DEF(),P=R.players,host=isHost();
-  const k='L'+JSON.stringify(P)+m.host;if(R.vk===k)return;R.vk=k;
+  const k='L'+JSON.stringify(P)+m.host+mtKey();if(R.vk===k)return;R.vk=k;
   const ids=Object.keys(P).sort((a,b)=>(P[a].j||0)-(P[b].j||0)),on=ids.filter(u=>P[u].on!==false);
   const top=el('div','card c');top.append(el('div','re',d.e||''),el('h2',null,d.n),el('div','mu',d.d||''));const tg=el('div','tags');tg.style.justifyContent='center';tg.append(el('span','tag','👥 '+d.minP+'–'+d.maxP),el('span','tag','⏱️ '+d.mins+' دقيقة'),el('span','tag dif d'+(d.diff||1),DIFF[(d.diff||1)-1]||DIFF[0]),el('span','tag','💡 '+(d.hm||0)+' تلميحات'));top.append(tg);if(d.img)top.prepend(pic(d.img,'cover'));
   const code=el('div','card c');code.append(el('div','mu','رمز الغرفة'),el('div','code',R.id),btn('📤 شارك الرابط',async()=>{const u=location.origin+location.pathname+'#room-'+R.id;try{if(navigator.share)await navigator.share({title:'يلا نهرب',text:'تعال نهرب سوا! 🔓',url:u});else{await navigator.clipboard.writeText(u);toast('انسخ الرابط ✓')}}catch(e){}},'btn ghost'));
@@ -558,7 +562,7 @@ function vLobby(){const m=R.meta,d=DEF(),P=R.players,host=isHost();
   const parts0=[];if(d.chars){const cc=el('div','card');cc.append(el('h2',null,'🧑 اختار شخصيتك'));const taken={};ids.forEach(u=>{if(P[u].ch&&u!==UID)taken[P[u].ch]=u});const g=el('div','chars');
     ent(d.chars).forEach(([k,v])=>{const b=el('button','chr'+((P[UID]||{}).ch===k?' on':'')+(taken[k]?' tk':''));b.type='button';b.append(pic(v.img,'seatav'),el('span',null,v.n),el('small',null,taken[k]?pname(taken[k]):''));b.onclick=async()=>{if(taken[k]){toast('هاي الشخصية مع '+pname(taken[k]));return}SFX.tap();try{await set(rr('players/'+UID+'/ch'),k)}catch(e){console.error(e);toast('تعذّر')}};g.append(b)});
     cc.append(g,el('div','mu c',(P[UID]||{}).ch?'✅ اخترت '+d.chars[P[UID].ch].n:'👆 اختار شخصية، واللي ما بيختار بتنختارله وحدة'));parts0.push(cc)}
-  const parts=[el('h1',null,'🔓 يلا نهرب'),top,code,...parts0,pl];if(ISREG)parts.push(inviteCard());
+  const parts=[el('h1',null,'🔓 يلا نهرب'),top,code,...parts0,pl,mtCard()];if(ISREG)parts.push(inviteCard());
   if(host){const ok=on.length>=d.minP&&on.length<=d.maxP;parts.push(btn(ok?'🚀 ابدأ اللعبة':on.length<d.minP?'⏳ لازم '+d.minP+' لاعبين على الأقل':'⚠️ الحد الأقصى '+d.maxP+' لاعبين',()=>startGame(),'btn amb'));parts[parts.length-1].disabled=!ok;
     if(ADM&&on.length<=d.maxP)parts.push(btn('🧪 جرّب لوحدك (للأدمن): كل المكاتب بتتوزّع على الموجودين',()=>startGame(true),'btn ghost'))}
   else parts.push(el('div','card c mu','⏳ استنى المضيف يبدأ اللعبة…'));
@@ -594,7 +598,7 @@ function vPlay(){const d=DEF();storyOverlay();
   const inv=invCard(),team=teamCard();
   // 🖥️ الشكل الجديد: الصورة على الشاشة كلها + شريط جانبي، كل قسم بيفتح محتواه
   const bar=el('nav','ibar');bar.append(tm,el('div','iprog','🧩 '+done+'/'+pzs.length));
-  [['bag','🎒','الشنطة'],['chat','💬','الشات'],['team','👥','الفريق'],['desk','🗂️','مكتبي'],['info','🧭','المهمة']].forEach(([k,e,n])=>{const b=el('button','ib'+(R.panel===k?' on':''));b.type='button';b.dataset.p=k;b.append(el('span',null,e),el('small',null,n));if(k==='chat'){const bd=el('b','bd');bd.id='chbd';b.append(bd)}b.onclick=()=>{SFX.tap();panel(k)};bar.append(b);if(k==='chat'){mic.className='ib micb';bar.append(mic)}});
+  [['bag','🎒','الشنطة'],['chat','💬','الشات'],['team','👥','الفريق'],['desk','🗂️','مكتبي'],['info','🧭','المهمة']].forEach(([k,e,n])=>{const b=el('button','ib'+(R.panel===k?' on':''));b.type='button';b.dataset.p=k;b.append(el('span',null,e),el('small',null,n));if(k==='chat'){const bd=el('b','bd');bd.id='chbd';b.append(bd)}b.onclick=()=>{SFX.tap();panel(k)};bar.append(b);if(k==='chat'){mic.className='ib micb';bar.append(mic)}});if(FSOK){const fb=el('button','ib fsb');fb.type='button';fb.append(el('span',null,isFs()?'🗗':'⛶'),el('small',null,isFs()?'صغّر':'شاشة كاملة'));fb.onclick=toggleFs;bar.append(fb)}
   const sec=(k,...n)=>{const x=el('section',R.panel===k?'on':'');x.dataset.p=k;x.append(...n.filter(Boolean));return x};
   const pan=el('aside','ipan');pan.append(btn('✕',()=>panel(null),'x ipx'),sec('bag',inv),sec('chat',chatBox()),sec('team',team,voiceCard()),sec('desk',roleCard(),myc),sec('info',(()=>{const c=el('div','card');c.append(el('h2',null,'🧭 '+(d.n||'المهمة')),el('div','mu',d.story||''),el('div','mu','👆 اضغط على الأشياء اللي بتلمع بالصورة. وفي أشياء مخبّاية… دوّر بالضغط على أي مكان.'),el('div','mu','🧩 '+done+' / '+pzs.length+' · 💡 '+Math.max(0,(d.hm||0)-(R.xhu||0))));return c})(),btn('🚪 اطلع من اللعبة',()=>{if(confirm('متأكد بدك تطلع من اللعبة؟ فريقك رح يكمّل بدونك.')){R.bkOn=0;location.hash=''}},'btn ghost')));
   const st=el('div','ist'),simg=d.scenes[R.scene].img;if(simg)st.append(pic(simg,'ibg'));st.append(sc);const top=el('div','itop');top.append(...[tabs,stageBar(),voteBar()].filter(Boolean));st.append(top);
@@ -652,7 +656,7 @@ function renderSheet(){const p=R.open,d=DEF();if(!p||!d)return;const pz=d.pz[p];
   const sk=JSON.stringify([p,(pz.sub?vals(pz.sub).map(q=>solved(q)):0),solved(p),R.xh&&R.xh[p],R.hints&&R.hints[p],mySeats(),(R.xn||{})[p],(R.xk||{})[p],(R.xpp||{})[p],(R.xsh||{})[p],R.hl,proxySeats(),Object.keys(R.clues||{}),R.xvd&&R.xvd[p],R.vres&&R.vres[p],R.xs,(R.xtc||{})[p],(R.xsp||{})[p],(R.xgo||{})[p],(R.xmv||{})[p],(R.xmt||{})[p],(R.xrp||{})[p],R.td&&R.td[p]!=null,(R.xmr||{})[p],(R.xro||{})[p],R.xhd,(R.xlr||{})[p],(R.xlb||{})[p],(R.xlm||{})[p],R.glp,R.uv&&R.uv[p]!=null,R.uvm&&Object.keys(R.uvm).filter(k=>R.uvm[k]!=null).length,(R.xfz||{})[p],R.fsel,(R.xjp||{})[p],R.tsel]);
   let s=document.getElementById('sheet');if(s&&R.sv===sk)return;R.sv=sk;const keep=s&&s.querySelector('.in')?s.querySelector('.in').scrollTop:0;if(s)s.remove();
   s=el('div','sheet'+(pz.zimg?' zm':''));s.id='sheet';if(pz.zimg&&R.zo&&R.zo.p===p&&!keep){s.style.setProperty('--ox',R.zo.x+'%');s.style.setProperty('--oy',R.zo.y+'%');s.classList.add('zin');R.zo=null}s.onclick=e=>{if(e.target===s)closeSheet()};const inn=el('div','in');s.append(inn);
-  const h=el('div','sh');h.append(el('span','pe',pz.e||'🧩'),el('h2',null,pz.n),btn('✕',closeSheet,'x'));inn.append(h);if(pz.img)inn.append(pic(pz.img,'pzimg'));inn.append(el('div',null,pz.d||''));
+  const h=el('div','sh');h.append(el('span','pe',pz.e||'🧩'),el('h2',null,pz.n));if(FSOK)h.append(btn(isFs()?'🗗':'⛶',toggleFs,'x fsb'));h.append(btn('✕',closeSheet,'x'));inn.append(h);if(pz.img)inn.append(pic(pz.img,'pzimg'));inn.append(el('div',null,pz.d||''));
   if(pz.sc)inn.append(el('div','shared','📋 '+pz.sc));
   if(pz.nd&&!(R.xi||{})[pz.nd]){const it=(d.items||{})[pz.nd]||{};inn.append(el('div','clue','🔒 هاد بدو '+(it.e||'')+' '+(it.n||pz.nd)+' ليشتغل. دوّروا عليه.'))}
   for(const st of mySeats()){const c=R.clues&&R.clues[st]&&R.clues[st][p];if(!c)continue;const b=el('div','clue');const w=el('b','who','🔒 من '+seatName(st)+' (إنت بس بتشوفه): ');b.append(w,document.createTextNode(c.t||''));if(c.big)b.append(el('span','big',c.big));if(c.radio)b.append(radioEl(c.radio,itemOk(pz)));if(d.share&&c.t&&!((R.xsh||{})[p]||{})[st])b.append(btn('📤 شارك مع الفريق',async()=>{try{await set(rr('xsh/'+p+'/'+st),{t:c.t,u:UID,at:serverTimestamp()});SFX.tap();toast('📌 انضاف للوحة الأدلة')}catch(e){console.error(e);toast('تعذّر')}},'btn ghost sm'));inn.append(b)}
@@ -668,7 +672,9 @@ function renderSheet(){const p=R.open,d=DEF();if(!p||!d)return;const pz=d.pz[p];
       s.classList.add('full');if(R.drw===p)s.classList.add('dopen');if(pz.zimg){const bg=pic(pz.zimg,'sbg');inn.append(bg)}a.append(g);
       ch.slice(1).forEach(c=>{if(c===mn){if(c!==g&&c.childNodes.length)ct.append(c)}else if(c.id==='att'||c.classList.contains('att')||c.classList.contains('toctl'))ct.append(c);else dr.append(c)});
       const nc=dr.querySelectorAll('.clue,.shared,.hint,.hl').length,db=btn('📜 الأدلة والتلميحات'+(nc?' ('+nc+')':''),()=>{const o=s.classList.toggle('dopen');R.drw=o?p:null;db.textContent=o?'✕ سكّر الأدلة':'📜 الأدلة والتلميحات'+(nc?' ('+nc+')':'');SFX.tap()},'sdbtn');if(R.drw===p)db.textContent='✕ سكّر الأدلة';
+      if(ct.childNodes.length){const mn2=(R.ctmin||{})[p],mb=btn(mn2?'🎛️ افتح':'▾ صغّر',()=>{R.ctmin=R.ctmin||{};const o=ct.classList.toggle('min');R.ctmin[p]=o;mb.textContent=o?'🎛️ افتح':'▾ صغّر';SFX.tap()},'ctmin');ct.prepend(mb);if(mn2)ct.classList.add('min')}
       inn.append(a,dr,db);if(ct.childNodes.length)inn.append(ct);inn.append(hd)}}
+  {const pq=plaques(p);if(pq.length){const g=inn.querySelector('.smain .stg')||inn.querySelector('.stg');if(g&&!solved(p))g.append(...pq);else if(pz.zimg){const w=el('div','stg plqw');w.append(pic(pz.zimg,'stgimg'),...pq);const h0=inn.querySelector('.sh'),d0=h0&&h0.nextElementSibling;d0?d0.after(w):inn.append(w)}}}
   s.querySelectorAll('.dview').forEach(x=>s.append(x));
   {const o=document.getElementById('sheet');if(o)o.remove()}document.body.append(s);inn.scrollTop=keep;fitStage(s)}
 // الصورة بتصغر لحالها لحد ما اللغز كله (الصورة والأزرار) يوسع بالشاشة بدون سكرول
@@ -686,6 +692,11 @@ function hintLad(p){const w=el('div','shared'),P=DEF().pen,hx=(R.xh||{})[p]||{},
   if(nx){const left=thrOf(nx,P)-k;if(left>0)w.append(el('div','mu','بيفتح تلميح '+nx+' لحاله بعد '+left+' غلط'+(left>1?'ات':'ة')+' (مع خصم وقت).'));
     w.append(btn('💡 بدنا تلميح '+nx+' هلأ (−'+VHC[nx-1]+' نقطة، بدون خصم وقت)',async()=>{if(!confirm('أكيد؟ التلميح '+nx+' بيخصم '+VHC[nx-1]+' نقطة من نقاط «بدون تلميحات».'))return;try{await set(rr('xh/'+p+'/'+nx),{u:UID,t:serverTimestamp(),v:true});SFX.tap()}catch(e){console.error(e);toast('تعذّر')}},'btn ghost sm'))}
   return w}
+const FSOK=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+async function toggleFs(){SFX.tap();try{if(isFs()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const d=document.documentElement;await (d.requestFullscreen||d.webkitRequestFullscreen).call(d);try{await screen.orientation.lock('landscape')}catch(e){}}}catch(e){toast('الجوال ما سمح بالشاشة الكاملة')}}
+function paintFs(){document.querySelectorAll('.fsb').forEach(b=>{const f=isFs(),sp=b.querySelector('span'),sm=b.querySelector('small');if(sp){sp.textContent=f?'🗗':'⛶';if(sm)sm.textContent=f?'صغّر':'شاشة كاملة'}else b.textContent=f?'🗗':'⛶'})}
+document.addEventListener('fullscreenchange',paintFs);document.addEventListener('webkitfullscreenchange',paintFs);
 function hintEl(p){const d=DEF(),w=el('div','shared');if(d.pen)return hintLad(p);
   if(R.xh&&R.xh[p]){w.append(el('b',null,'💡 التلميح: '));const t=el('span',null,R.hints&&R.hints[p]!=null?R.hints[p]:'…');w.append(t);if(!R.hints||R.hints[p]==null)hintText(p).then(()=>{R.sv=null;renderSheet()});return w}
   const left=(d.hm||0)-(R.xhu||0);if(left<=0){w.append(el('div','mu','💡 خلصت التلميحات'));return w}
@@ -837,7 +848,7 @@ function tilesEl(p,pz){const c=pz.cfg,td=R.td&&R.td[p];if(td===undefined)tdata(p
   const bySlot={};Object.entries(bd).forEach(([k,v])=>{if(v&&v.s)bySlot[v.s]=[k,v.r||0]});
   const put=async(k,v)=>{try{await set(rr('xjp/'+p+'/'+k),v);tone(1300,.04,'square',.06);vib(15)}catch(e){console.error(e);toast('تعذّر')}};
   for(let i=1;i<=cols*rows;i++){const b=el('button','tslot');b.type='button';b.dataset.i=i;const at=bySlot[i];
-    if(at){const [k,r]=at,t=art(k);t.style.transform='rotate('+(r*90)+'deg)';b.append(t);b.classList.add('on');if(hd[k]===UID)b.classList.add('my')}
+    if(at){const [k,r]=at,t=art(k);t.style.transform='rotate('+(r*90)+'deg)';b.append(t);b.classList.add('on');if(hd[k]===UID){b.classList.add('my');const rt=el('span','tret','↩');rt.title='رجّعها للصندوق';rt.onclick=e=>{e.stopPropagation();R.tsel=null;put(k,null)};b.append(rt)}}
     b.onclick=()=>{if(at){const [k,r]=at;if(hd[k]!==UID){toast('🧩 هاي القطعة مع '+pname(hd[k])+': هو بس بيلفها');return}if(sel===k||!sel){put(k,{s:i,r:(r+1)%4});return}}
       if(!sel){toast('👇 اختار قطعة من قطعك تحت أول');return}if(at&&hd[at[0]]!==UID){toast('🔒 الخانة فيها قطعة لحدا ثاني');return}const r0=((td&&td.r0)||{})[sel]||1;R.tsel=null;put(sel,{s:i,r:bd[sel]&&bd[sel].r!=null?bd[sel].r:r0});if(at&&at[0]!==sel)put(at[0],null)};fr.append(b)}
   const tray=el('div','ttray');its.forEach(k=>{const h=hd[k];if(bd[k]&&bd[k].s)return;const b=el('button','tpc'+(h===UID?' my':'')+(sel===k?' sel':'')+(h?'':' miss'));b.type='button';b.dataset.k=k;
@@ -1054,9 +1065,11 @@ async function simulCheck(){const d=DEF();if(!d||!R.meta||R.meta.state!=='play')
 async function memTick(old){const d=DEF();if(!d)return;for(const [p,t] of Object.entries(R.xmt||{})){if(!t||old[p]===t)continue;const ms=((d.pz[p].cfg||{}).mem||{}).s||15;if(sNow()-t>ms*1000)continue;if(R.open!==p)openSheet(p);memShow(p,Object.keys(d.seats||{}),t+ms*1000)}}
 async function memShow(p,seats,until){R.mm=R.mm||{};for(const s of seats){try{const v=(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val();if(v)R.mm[p+'/'+s]={v,until}}catch(e){}}memPaint(p)}
 function memPaint(p){const box=document.getElementById('memb');if(!box)return;box.querySelectorAll('.ml:not(.dec)').forEach(x=>{const k=p+'/'+x.dataset.s,m=(R.mm||{})[k];const on=m&&sNow()<m.until;x.classList.toggle('on',!!on);x.querySelector('.mv').textContent=on?((m.v.e||'')+' '+(m.v.t||'')):'?'})}
+function plaques(p){const out=[];ent(DEF().pz).forEach(([q,z])=>{const m=z&&z.cfg&&z.cfg.mem;if(!m||!m.camo||m.sat!==p)return;const td=R.td&&R.td[q];if(td===undefined){tdata(q).then(()=>{if(R.open===p){R.sv=null;renderSheet()}});return}
+  if(!td||!td.sign)return;const sg=el('div','msign plq');area(sg,m.sign);sg.append(el('i','rv'),el('i','rv'),el('i','rv'),el('i','rv'),el('span',null,td.sign));out.push(sg)});return out}
 function memEl(p,pz){const c=pz.cfg.mem,w=el('div','memw'),box=el('div','memb'+(c.camo?' stg mcamo':''));box.id='memb';if(c.img)box.append(pic(c.img,c.camo?'stgimg':'memimg'));
   if(c.camo){const td=R.td&&R.td[p];if(td===undefined)tdata(p);const sty=(x,q)=>{if(q.tf)x.style.setProperty('--tf',q.tf);if(q.pc)x.style.setProperty('--pc',q.pc);x.style.setProperty('--fs',q.fs||1);x.style.setProperty('--r',(q.r||0)+'deg')};(td&&td.dec||[]).forEach(q=>{const x=el('div','ml cm dec on');x.style.right=q.x+'%';x.style.top=q.y+'%';sty(x,q);x.append(el('span','mv',(q.e||'')+' '+(q.t||'')));box.append(x)});
-    if(td&&td.sign){const sg=el('div','msign');area(sg,c.sign);sg.append(el('span',null,td.sign));box.append(sg)}}
+    if(td&&td.sign&&!c.sat){const sg=el('div','msign');area(sg,c.sign);sg.append(el('span',null,td.sign));box.append(sg)}}
   Object.entries(c.loc||{}).forEach(([s,l])=>{const x=el('div','ml'+(c.camo?' cm':''));if(c.camo){if(l.tf)x.style.setProperty('--tf',l.tf);if(l.pc)x.style.setProperty('--pc',l.pc);x.style.setProperty('--fs',l.fs||1);x.style.setProperty('--r',(l.r||0)+'deg')}x.dataset.s=s;x.style.right=l.x+'%';x.style.top=l.y+'%';x.append(el('b',null,String(l.n||'')),el('span','mv','?'));box.append(x)});w.append(box);
   mySeats().forEach(s=>{const seen=((R.xmv||{})[p]||{})[s];if(!seen)w.append(btn(c.camo?'👁️ '+seatName(s):'👁️ شوف موقع '+seatName(s)+' ('+(c.s||15)+' ث بس)',async()=>{try{await set(rr('xmv/'+p+'/'+s),serverTimestamp());await sleep(400);memShow(p,[s],sNow()+(c.s||15)*1000)}catch(e){toast('تعذّر')}}));
     else w.append(el('div','mu c','👁️ '+seatName(s)+': شفته'+(sNow()<seen+(c.s||15)*1000?'':' (خلص الوقت، احكوا مع بعض)')))});
@@ -1171,6 +1184,46 @@ function paintChat(){const b=document.getElementById('chat');if(!b)return;b.repl
 // ====== 🎙️ صوت جماعي (كل واحد بيسمع الكل، WebRTC مباشر بين الجوالات) ======
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
 function waitIce(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
+// 🛰️ سيرفر وسيط (TURN) من لوحة التحكم (config/turn): لما الطريق المباشر بين الجوالات يسكّر (شبكات الموبايل)، الصوت بيمر من خلاله
+let TURNP=null;function loadTurn(){if(TURNP)return TURNP;TURNP=(async()=>{try{const v=(await get(ref(db,'config/turn'))).val();if(!v)return;const c=JSON.parse(v);let L=[];
+  if(c.u){const r=await fetch(c.u);const j=await r.json();L=Array.isArray(j)?j:(j.iceServers||[])}if(Array.isArray(c.s))L=L.concat(c.s);
+  L=L.filter(x=>x&&x.urls);if(L.length)ICE.iceServers=ICE.iceServers.filter(x=>String(x.urls).includes('stun:')).concat(L)}catch(e){console.error('turn',e)}})();return TURNP}
+// 🎙️ اختبار المايك باللوبي: واحد بيحكي لحد 12 ث، والكل بيسمعه وبيكبس «👂 سامعك» (mt/{u} = {t,e,o/{l},a/{l},h/{l}})
+const MT={t:0,st:null,pcs:{},subs:[],ac:null,an:null,raf:0,max:0,lp:{},els:{}};
+async function mtStart(){if(MT.t)return;let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){MT.bad=1;toast('🎙️ الجوال ما سمح بالمايك: افتح إعدادات المتصفح واسمح للموقع، وجرّب كمان مرة');mtRender();return}
+  await loadTurn();MT.bad=0;MT.st=st;MT.max=0;MT.t=Math.round(sNow());const t=MT.t;
+  try{await set(rr('mt/'+UID),{t})}catch(e){console.error(e);mtStop();toast('تعذّر');return}
+  try{const AC=window.AudioContext||window.webkitAudioContext;MT.ac=new AC();const src=MT.ac.createMediaStreamSource(st);MT.an=MT.ac.createAnalyser();MT.an.fftSize=512;src.connect(MT.an);const buf=new Uint8Array(MT.an.fftSize);
+    const loop=()=>{if(!MT.an)return;MT.an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));MT.max=Math.max(MT.max,m);const b=document.getElementById('mtlv');if(b)b.style.width=Math.min(100,m*1.8)+'%';MT.raf=requestAnimationFrame(loop)};loop()}catch(e){}
+  Object.keys(R.players||{}).filter(u=>u!==UID&&R.players[u].on!==false).forEach(u=>mtOffer(u,t));MT.T=setTimeout(mtStop,12000);mtRender()}
+async function mtOffer(u,t){const pc=new RTCPeerConnection(ICE);MT.pcs[u]=pc;MT.st.getTracks().forEach(x=>pc.addTrack(x,MT.st));
+  try{await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(MT.t!==t)return;await set(rr('mt/'+UID+'/o/'+u),pc.localDescription.sdp);
+    MT.subs.push(onValue(rr('mt/'+UID+'/a/'+u),async s=>{const a=s.val();if(!a||pc.remoteDescription||MT.t!==t)return;try{await pc.setRemoteDescription({type:'answer',sdp:a})}catch(e){console.error(e)}}))}catch(e){console.error(e)}}
+function mtStop(){clearTimeout(MT.T);cancelAnimationFrame(MT.raf);MT.subs.forEach(f=>{try{f()}catch(e){}});MT.subs=[];Object.values(MT.pcs).forEach(p=>{try{p.close()}catch(e){}});MT.pcs={};
+  if(MT.st)MT.st.getTracks().forEach(x=>x.stop());MT.st=null;try{MT.ac&&MT.ac.close()}catch(e){}MT.ac=null;MT.an=null;
+  if(MT.t){MT.lastMax=MT.max;MT.lastT=MT.t;MT.t=0;if(R.id)set(rr('mt/'+UID+'/e'),true).catch(()=>{})}mtRender()}
+// المستمع: بيرد على عرض اللي عم يجرّب وبيشغّل صوته
+function mtSync(){const M=R.mt||{};Object.entries(M).forEach(([u,x])=>{if(u===UID||!x||!x.t)return;const key=u+'_'+x.t,live=!x.e&&Math.abs(sNow()-x.t)<20000;
+    if(live&&!MT.lp[key]){MT.lp[key]=1;mtListen(u,x.t,key)}else if(!live&&MT.els[key]){const z=MT.els[key];try{z.pc.close()}catch(e){}z.a.remove();delete MT.els[key]}});mtRender()}
+async function mtListen(u,t,key){await loadTurn();const off=onValue(rr('mt/'+u+'/o/'+UID),async s=>{const o=s.val();if(!o||MT.els[key])return;off();const pc=new RTCPeerConnection(ICE),a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.append(a);MT.els[key]={pc,a};
+    pc.ontrack=e=>{a.srcObject=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);a.play().then(()=>{MT.blk=0;mtRender()}).catch(()=>{MT.blk=1;mtRender()})};
+    try{await pc.setRemoteDescription({type:'offer',sdp:o});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);await set(rr('mt/'+u+'/a/'+UID),pc.localDescription.sdp)}catch(e){console.error(e)}});setTimeout(()=>{try{off()}catch(e){}},20000)}
+function mtCard(){const M=R.mt||{},P=R.players||{},c=el('div','card mtc');c.append(el('h2',null,'🎙️ جرّب المايك'));
+  const live=Object.entries(M).filter(([u,x])=>x&&x.t&&!x.e&&Math.abs(sNow()-x.t)<20000&&u!==UID);
+  if(MT.t){const h=Object.keys((M[UID]||{}).h||{}).filter(l=>M[UID].h[l]===true);const bar=el('div','mtbar');const lv=el('i');lv.id='mtlv';bar.append(lv);
+    c.append(el('div','mu','🗣️ احكي هلأ… الكل عم يسمعك. الخط بيتحرّك لما المايك يلقط صوتك.'),bar,el('div','mtok',h.length?'👂 سامعينك: '+h.map(pname).join('، '):'⏳ ننتظر حدا يقول «سامعك»…'),btn('⏹️ خلصت',mtStop,'btn ghost'))}
+  else{const b=btn('🎙️ جرّب صوتي (12 ثانية)',mtStart,'btn');if(live.length)b.disabled=true;c.append(b);
+    if(MT.bad)c.append(el('div','mtw','⚠️ المايك ما اشتغل: اسمح للموقع يستخدم الميكروفون من إعدادات المتصفح.'));
+    else if(MT.lastT){const h=Object.keys(((M[UID]||{}).h)||{}).filter(l=>M[UID].h[l]===true),n=Object.keys(P).filter(u=>u!==UID&&P[u].on!==false).length;
+      c.append(el('div',MT.lastMax<3?'mtw':'mtok',MT.lastMax<3?'⚠️ المايك ما لقط ولا صوت. تأكد إنه مش مسكّر، أو جرّب سمّاعات ثانية.':h.length?'✅ سمعك '+h.length+' من '+n+(h.length<n?' (اللي ما سمعك يجرّب يرفع الصوت، أو نته ضعيف)':''):'⚠️ ما حدا قال إنه سمعك. جرّب كمان مرة.'))}}
+  live.forEach(([u,x])=>{const r=el('div','mtl');const me=((x.h||{})[UID]);r.append(el('b',null,'🔊 '+pname(u)+' عم يجرّب صوته'));
+    if(MT.blk)r.append(btn('🔊 اضغط هون لتسمع',()=>{Object.values(MT.els).forEach(z=>z.a.play().catch(()=>{}));MT.blk=0;mtRender()},'btn amb'));
+    r.append(btn(me===true?'✅ قلتله سامعك':'👂 سامعك',()=>set(rr('mt/'+u+'/h/'+UID),true).catch(()=>toast('تعذّر')),'btn'+(me===true?' ghost':'')),btn(me===false?'❌ قلتله مش سامع':'🔇 مش سامع',()=>set(rr('mt/'+u+'/h/'+UID),false).catch(()=>toast('تعذّر')),'btn ghost'));c.append(r)});
+  const done=Object.entries(M).filter(([u,x])=>x&&x.t&&(x.e||u===UID&&!MT.t));if(done.length){const s=el('div','mu');s.append('🎧 جرّبوا: ');done.forEach(([u,x],i)=>{const h=Object.values(x.h||{}).filter(v=>v===true).length;s.append((i?' · ':'')+pname(u)+(h?' ✅'+h:' ⚠️'))});c.append(s)}
+  return c}
+const mtKey=()=>JSON.stringify([R.mt||{},MT.t,MT.bad,MT.lastT,MT.blk]);
+
+function mtRender(){if(R.meta&&R.meta.state==='lobby')draw()}
 function voiceCard(){const c=el('div','card c');c.id='vcard';c.append(el('h2',null,'🎙️ الصوت'),el('div','mu','احكوا مع بعض مباشرة. اللي بيضغط «انضم» بيسمع الكل وبيحكي.'));const b=btn('',()=>R.voice?voiceStop():voiceStart(),'btn ghost');b.id='vbtn';c.append(b);setTimeout(paintMic,0);return c}
 function paintMic(){const n=Object.keys(R.xmp||{}).length,on=!!R.voice;const b=document.getElementById('vbtn');if(b)b.textContent=on?'🔇 اطلع من الصوت ('+n+')':'🎙️ انضم للصوت'+(n?' ('+n+' جوّا)':'');const m=document.getElementById('micb');if(m){m.textContent=(on?'🎙️ ':'🔇 ')+n;m.classList.toggle('on',on)}}
 async function voiceStart(){if(R.voice)return;let st=null;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){toast('ما قدرنا نفتح المايك: رح تسمع بس')}
