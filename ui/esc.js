@@ -1,4 +1,4 @@
-// لعبة «يلا نهرب» بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح غرف الهروب، ونفس الغرف بتشتغل مع escape.html
+// لعبة «يلا نهرب» بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح غرف الهروب
 // الحلول مش هون ولا بأي ملف: بتنفحص بقواعد Firebase
 import {ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const EV=9;

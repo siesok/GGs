@@ -1,4 +1,4 @@
-// لعبة المافيا بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح المافيا، ونفس الغرف بتشتغل مع mafia.html
+// لعبة المافيا بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح المافيا
 import {ref,set,get,update,remove,push,onValue,onChildAdded,onChildChanged,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const MAFV=14;
 let A,db,UID=null,ISREG=false,T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad;

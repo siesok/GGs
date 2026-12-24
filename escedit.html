@@ -136,7 +136,7 @@ import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup} from 'htt
 import {getDatabase,ref,get,set,push} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
-// محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـescape.html)
+// محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـui/esc.js)
 const EDV=9,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
 const TYPES={crew:'🗂️ لوح صور (بالترتيب)',tiles:'🗺️ مخطط بقطع مربّعة',glow:'🔆 لوحة ضو (ذاكرة بثلاث حالات)',lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين',lights:'💡 أضواء بتنقلب (كود ضوئي)',cipher:'🔐 شاشة مشفّرة + قرص',fuse:'⚡ لوحة فيوزات',uv:'🔦 كتابة مخفية بالكشاف',laser:'🪞 ليزر ومرايا',dial:'🎛️ خزنة بقرص دوّار',jig:'🧩 بزل بقطع',pipes:'🚰 أنابيب بتتلف',scale:'⚖️ ميزان بأوزان',beam:'☀️ مرايا وشعاع شمس',stars:'🌟 نجوم بالترتيب'};
 // ☀️ نفس حساب اللعبة: لكل مراية الوضع (0..n-1) اللي بيعكس الشعاع للنقطة الجاية
