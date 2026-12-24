@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>محرّر غرف يلا نهرب</title>
+<meta name="theme-color" content="#111113">
+<title>محرّر الغرف · GGS</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#06161d;--bg2:#010507;--card:rgba(8,24,31,.78);--tx:#e6f6f8;--mu:#8fb3ba;--ac:#14b8a6;--ac2:#f59e0b;--ok:#4ade80;--bad:#f87171;--bd:rgba(45,212,191,.28);--glow:rgba(45,212,191,.18)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -123,6 +126,7 @@ svg.lprev{width:100%;max-width:420px;display:block;margin:6px auto;background:#0
 .parea{position:absolute;border:2px dashed #fbbf24;background:#fbbf2418;border-radius:6px;cursor:move;touch-action:none;z-index:1}.parea span{position:absolute;top:2px;right:4px;font-size:.62rem;font-weight:800;background:#000a;border-radius:6px;padding:0 5px}
 .pdot{touch-action:none}.pdot i{width:18px;height:18px;border-radius:50%;background:#f43f5e;border:2px solid #fff;box-shadow:0 0 8px #f43f5e;display:block}
 .enf{margin-top:4px;opacity:.9}.enf[hidden]{display:none}</style>
+<link rel="stylesheet" href="ui/escedit.css">
 </head>
 <body>
 <div id="app"></div>
@@ -142,7 +146,10 @@ function beamSolve(c){const M=ent(c.m||{}).filter(([,v])=>v),N=c.n||12,P=q=>[(10
 const root=document.getElementById('app');
 // 🌐 نصوص باللغتين: بتنحفظ «عربي¦¦English»، وبالمحرّر لكل نص خانة عربي وخانة إنجليزي
 const arO=x=>typeof x==='string'?x.split('¦¦')[0]:x;
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=arO(x);return e}
+try{document.documentElement.dataset.pl=localStorage.getItem('ggs_pl')||'coal'}catch(e){}
+// العناوين والأزرار بدون إيموجي: الزر اللي كله رمز بياخد أيقونة، والباقي بيضل نص
+const BIC={'↩':'<path d="m9 5 7 7-7 7"/>','🗑':'<path d="M4.500 7h15M10 11v5.500M14 11v5.500M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.500h6.400a1.500 1.500 0 0 0 1.500-1.500l.8-12M9 7l.6-2.500h4.800L15 7"/>','✖':'<path d="M6 6l12 12M18 6 6 18"/>','➕':'<path d="M12 5v14M5 12h14"/>','✏':'<path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19z M14 6.500l3.500 3.500"/>','📷':'<path d="M12 15.500v-11M7.500 9 12 4.500 16.500 9M5 19.500h14"/>','🔍':'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/>'},noEm=t=>String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3↩✖➕]/gu,'').replace(/ +/g,' ').trim();
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null){const v=arO(x);if(typeof v==='string'&&/^(h1|h2|h3|button|label|summary)$/.test(t)){const n=noEm(v),k=v.replace(/\uFE0F/g,'').trim();if(n){e.textContent=n;if(t==='button'&&k[0]==='➕')e.insertAdjacentHTML('afterbegin','<svg class="bi in" viewBox="0 0 24 24" aria-hidden="true">'+BIC['➕']+'</svg>')}else if(BIC[k]){e.innerHTML='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">'+BIC[k]+'</svg>'}else e.textContent=v}else e.textContent=v}return e}
 const show=(...n)=>root.replaceChildren(...n);
 const btn=(t,f,c)=>{const b=el('button',c||'btn',t);b.type='button';b.onclick=f;return b};
 const mini=(t,f,c)=>btn(t,f,'btn ghost sm'+(c?' '+c:''));
