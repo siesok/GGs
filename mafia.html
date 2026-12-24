@@ -333,7 +333,7 @@ function mtCard(){const M=R.mt||{},P=R.players||{},c=el('div','card mtc');c.appe
   else{const b=btn('🎙️ جرّب صوتي (12 ثانية)',mtStart,'btn');if(live.length)b.disabled=true;c.append(b);
     if(MT.bad)c.append(el('div','mtw','⚠️ المايك ما اشتغل: اسمح للموقع يستخدم الميكروفون من إعدادات المتصفح.'));
     else if(MT.lastT){const h=Object.keys(((M[UID]||{}).h)||{}).filter(l=>M[UID].h[l]===true),n=Object.keys(P).filter(u=>u!==UID&&P[u].on!==false).length;
-      c.append(el('div',MT.lastMax<3?'mtw':'mtok',MT.lastMax<3?'⚠️ المايك ما لقط ولا صوت. تأكد إنه مش مسكّر، أو جرّب سمّاعات ثانية.':h.length?'✅ سمعك '+h.length+' من '+n+(h.length<n?' (اللي ما سمعك يجرّب يرفع الصوت، أو نته ضعيف)':''):'⚠️ ما حدا قال إنه سمعك. جرّب كمان مرة.'))}}
+      c.append(el('div',MT.lastMax<3?'mtw':'mtok',MT.lastMax<3?'⚠️ المايك ما لقط ولا صوت. تأكد إنه مش مغلق، أو جرّب سمّاعات ثانية.':h.length?'✅ سمعك '+h.length+' من '+n+(h.length<n?' (اللي ما سمعك يجرّب يرفع الصوت، أو نته ضعيف)':''):'⚠️ ما حدا قال إنه سمعك. جرّب كمان مرة.'))}}
   live.forEach(([u,x])=>{const r=el('div','mtl');const me=((x.h||{})[UID]);r.append(el('b',null,'🔊 '+pname(u)+' عم يجرّب صوته'));
     if(MT.blk)r.append(btn('🔊 اضغط هون لتسمع',()=>{Object.values(MT.els).forEach(z=>z.a.play().catch(()=>{}));MT.blk=0;mtRender()},'btn amb'));
     r.append(btn(me===true?'✅ قلتله سامعك':'👂 سامعك',()=>set(rr('mt/'+u+'/h/'+UID),true).catch(()=>toast('تعذّر')),'btn'+(me===true?' ghost':'')),btn(me===false?'❌ قلتله مش سامع':'🔇 مش سامع',()=>set(rr('mt/'+u+'/h/'+UID),false).catch(()=>toast('تعذّر')),'btn ghost'));c.append(r)});
@@ -447,7 +447,7 @@ function plMenu(u){const g=G(),p=(R.players&&R.players[u])||{};if(!isHost()||!g.
   sh.append(btn('📣 اسأله: سامع ولا مش سامع؟',async()=>{close();const t=sNow();try{await set(rr('game/ask/'+u),t);toast('📣 بعتنا لـ'+pname(u));const off=onValue(rr('hear/a'+t+'/'+u),s=>{const v=s.val();if(v===null)return;toast(v?'👂 '+pname(u)+': سامع ✓':'🔇 '+pname(u)+': مش سامع');off()},()=>{});R.subs.push(off)}catch(e){toast('تعذّر')}},'btn hearb'));
   const n=(g.wrn||{})[u]||0;sh.append(btn('⚠️ أعطيه إنذار ('+(n+1)+'/3)'+(n+1>=3?' — رح يطلع':''),()=>{close();if(confirm('إنذار لـ'+pname(u)+'؟ ('+(n+1)+'/3)'+(n+1>=3?' — رح يطلع من اللعبة وينكشف دوره':'')))warnP(u)},'btn'));
   if(micOn()){const m=(g.mute||{})[u];sh.append(btn(m?'🎙️ رجّعله المايك':'🔇 وقّف المايك عنه',async()=>{close();try{await set(rr('game/mute/'+u),m?null:true);toast(m?'🎙️ رجع مايك '+pname(u):'🔇 وقّفت مايك '+pname(u))}catch(e){toast('تعذّر')}},'btn ghost'))}
-  sh.append(btn('✕ سكّر',close,'btn ghost'));ov.append(sh);document.body.append(ov)}
+  sh.append(btn('✕ أغلق',close,'btn ghost'));ov.append(sh);document.body.append(ov)}
 function askPop(g){const t=(g.ask||{})[UID];if(!t||R.askT===t)return;const first=R.askT===undefined;R.askT=t;if(first&&sNow()-t>15000)return;if(!amAlive())return;
   document.querySelectorAll('.ov.ask').forEach(x=>x.remove());const ov=el('div','ov ask'),sh=el('div','sheet c');vib([200,100,200]);SFX.tick();
   const ans=v=>async()=>{ov.remove();try{await set(rr('hear/a'+t+'/'+UID),v);const g2=G();if(g2.ph==='day'&&g2.spk&&g2.spk!==UID&&!g2.pb)await set(rr('hear/'+HK(g2)+'/'+UID),v)}catch(e){toast('تعذّر')}};
@@ -583,8 +583,8 @@ function vDay(){
   else c.append(el('div','mu',g.df?'⚖️ هلأ بيبرّر':'🗣️ هلأ دور'),el('div','big',pname(sp)+(g.df?' بيبرّر':' يحكي')),el('p','mu',g.df?'اسمعوا تبريره منيح، بعدين بتصوّتوا من جديد.':'اسمعوه، وبعد ما يخلص الكل بيحكي بدوره.'));
   const mut=!!(g.mute||{})[sp],nm=g.nmk===sp;if(mut&&!g.pb)c.append(el('div','tag',sp===UID?'🔇 المدير وقّف مايكك: دورك كمّل بس صوتك ما بيوصل':'🔇 المدير وقّف مايك '+pname(sp)));
   if(nm&&!g.pb)c.append(el('div','tag',sp===UID?'🎙️ مايكك مش شغّال: اكتب كلامك بالشات هلأ (مفتوح إلك بس)':'🎙️ مايك '+pname(sp)+' مش شغّال: رح يكتب كلامه بالشات'));
-  else if(!mut&&!g.pb&&(R.smu||{})[sp])c.append(el('div','tag',sp===UID?'🔇 مايكك مسكّر: ما حدا سامعك هلأ':'🔇 '+pname(sp)+' سكّر مايكه شوي'));
-  if(sp===UID&&micOn()&&!mut&&!nm&&!g.pb)c.append(btn(AU.self?'🎙️ افتح مايكي':'🔇 سكّر مايكي شوي',async()=>{AU.self=!AU.self;if(AU.stream)AU.stream.getTracks().forEach(t=>t.enabled=!AU.self);try{await set(rr('hear/'+HK(g)+'m/'+UID),AU.self)}catch(e){}R.vk=null;draw()},'btn ghost aumute'));
+  else if(!mut&&!g.pb&&(R.smu||{})[sp])c.append(el('div','tag',sp===UID?'🔇 مايكك مغلق: ما حدا سامعك هلأ':'🔇 '+pname(sp)+' أغلق مايكه شوي'));
+  if(sp===UID&&micOn()&&!mut&&!nm&&!g.pb)c.append(btn(AU.self?'🎙️ افتح مايكي':'🔇 أغلق مايكي شوي',async()=>{AU.self=!AU.self;if(AU.stream)AU.stream.getTracks().forEach(t=>t.enabled=!AU.self);try{await set(rr('hear/'+HK(g)+'m/'+UID),AU.self)}catch(e){}R.vk=null;draw()},'btn ghost aumute'));
   if(sp&&sp!==UID&&amAlive()&&!isNar()&&!g.pb&&!mut&&!nm){const mk=v=>async()=>{try{await set(rr('hear/'+HK(g)+'/'+UID),v);SFX.tick();vib(20)}catch(e){toast('تعذّر')}};
     const hb=btn('👂 سامعك',mk(true),'btn hearb'),db2=btn('🔇 مش سامع',mk(false),'btn deafb');hb.id='hearb';db2.id='deafb';const w=el('div','hbtns');w.append(hb);if(micOn())w.append(db2);R.view.hb=w}
   if(micOn()&&sp&&!g.pb&&!mut&&!nm){const a=el('div','aust');a.id='aust';c.append(a)}
@@ -642,15 +642,15 @@ function vEnd(){
 }
 function vNarrator(){const c=el('div','card');c.append(el('h2',null,'🎙️ لوحة الراوي'),el('div','mu','الأدوار بتمشي لحالها بالوقت، وبتقدر تنتقل للمرحلة الجاية هلأ.'),btn('⏭ المرحلة الجاية',()=>{R.force=true}));return c}
 function vNarNight(){const c=el('div','card');c.append(el('h2',null,'👁️ اختيارات الليل'));const d=el('div','hist');d.id='narn';c.append(d);const n=G().n;if(R.narSub!==n){R.narSub=n;R.narN={};R.subs.push(onValue(rr('nact/'+n),s=>{R.narN=s.val()||{};updView()},()=>{}))}return c}
-function chatLock(){const g=G();if(R.meta&&R.meta.nochat)return '🔒 مدير الغرفة سكّر الشات';if(g.ph==='day'&&!g.pb&&!(g.nmk===UID&&g.spk===UID))return g.nmk&&g.nmk===g.spk?'🔒 بس '+pname(g.spk)+' بيكتب هلأ (مايكه مش شغّال)':'🔒 الشات مسكّر وقت الكلام، اسمعوا المتكلّم';return ''}
+function chatLock(){const g=G();if(R.meta&&R.meta.nochat)return '🔒 مدير الغرفة أغلق الشات';if(g.ph==='day'&&!g.pb&&!(g.nmk===UID&&g.spk===UID))return g.nmk&&g.nmk===g.spk?'🔒 بس '+pname(g.spk)+' بيكتب هلأ (مايكه مش شغّال)':'🔒 الشات مغلق وقت الكلام، اسمعوا المتكلّم';return ''}
 function chatBox(){
-  const c=el('div','card'),hh=el('div','chh');hh.append(el('h2',null,'💬 الشات'));c.append(hh);if(isHost()){const nc=R.meta&&R.meta.nochat,t=btn(nc?'🔒':'🔓',async()=>{try{await set(rr('meta/nochat'),R.meta&&R.meta.nochat?null:true);toast(nc?'💬 فتحت الشات للكل':'🔒 سكّرت الشات للكل')}catch(e){toast('تعذّر')}},'lkb'+(nc?' on':''));t.title=nc?'افتح الشات للكل':'سكّر الشات للكل';hh.append(t)}const box=el('div','chat');box.id='chat';c.append(box);
+  const c=el('div','card'),hh=el('div','chh');hh.append(el('h2',null,'💬 الشات'));c.append(hh);if(isHost()){const nc=R.meta&&R.meta.nochat,t=btn(nc?'🔒':'🔓',async()=>{try{await set(rr('meta/nochat'),R.meta&&R.meta.nochat?null:true);toast(nc?'💬 فتحت الشات للكل':'🔒 أغلقت الشات للكل')}catch(e){toast('تعذّر')}},'lkb'+(nc?' on':''));t.title=nc?'افتح الشات للكل':'أغلق الشات للكل';hh.append(t)}const box=el('div','chat');box.id='chat';c.append(box);
   const lk=chatLock();
   if(silenced(UID)&&amAlive()&&!isNar()&&G().ph!=='night'){c.append(el('div','mu c','🤐 إنت مسكّت اليوم، ما بتقدر تكتب'))}
   else if(lk&&!isHost())c.append(el('div','lockc',lk));
   else if(amAlive()&&!isNar()||isNar()){const i=el('input');i.placeholder='اكتب رسالة…';i.maxLength=120;const send=async()=>{const m=i.value.trim();if(!m)return;i.value='';try{await push(rr('chat'),{u:UID,n:String(PROFILE.name||'').slice(0,14),m:m,t:serverTimestamp()})}catch(e){toast('تعذّر الإرسال')}};i.onkeydown=e=>{if(e.key==='Enter')send()};const r=el('div','row');r.append(i);const b=btn('إرسال',send);b.style.flex='0 0 90px';b.style.marginTop='0';r.append(b);c.append(r)}
   else c.append(el('div','mu','👻 الميتين ما بيحكوا'));
-  if(isHost()&&lk)c.append(el('div','mu c','(إنت المدير، بتقدر تكتب · 🔒/🔓 فوق بتسكّر وبتفتح الشات للكل)'))
+  if(isHost()&&lk)c.append(el('div','mu c','(إنت المدير، بتقدر تكتب · 🔒/🔓 فوق بتغلق وبتفتح الشات للكل)'))
   setTimeout(paintChat,0);return c;
 }
 function paintChat(){const b=document.getElementById('chat');if(!b)return;const g=G(),since=g.cs||0;b.replaceChildren(...(R.chat||[]).filter(x=>(x.t||0)>=since).slice(-30).map(x=>{const d=el('div');d.append(el('b',null,x.n+': '),document.createTextNode(x.m));return d}));b.scrollTop=b.scrollHeight}
@@ -667,7 +667,7 @@ function updView(){
     const hc=document.getElementById('hcnt');if(hc&&g.nmk===g.spk)hc.textContent='';else if(hc){const n=alive().filter(u=>u!==g.spk).length,ls=Object.keys(H).filter(u=>u!==g.spk&&alive().includes(u)),k=ls.filter(u=>H[u]).length,d=ls.filter(u=>!H[u]).length;hc.textContent='👂 '+k+' من '+n+' سامعينك'+(d?' · 🔇 '+d+' مش سامعين (رح يوصلهم التسجيل)':'')}
     const hb=document.getElementById('hearb'),db2=document.getElementById('deafb');if(hb){hb.textContent=H[UID]===true?'✅ سامعك':'👂 سامعك';if(db2)db2.textContent=H[UID]===false?'✅ مش سامع':'🔇 مش سامع'}}
   const as=document.getElementById('aust');if(as){const g2=G();let t='',c='aust';
-    if(g2.spk===UID){t=AU.err?'⚠️ ما قدرنا نفتح الميكروفون، اكتب بالشات':AU.self?'🔇 مايكك مسكّر: افتحه لما تكون جاهز':AU.stream?'🔴 الميكروفون شغّال: الكل عم يسمعك، وعم ينسجّل للي ما بيسمع':'⏳ عم نفتح الميكروفون…';c+=AU.err?' bad':AU.stream?' live':''}
+    if(g2.spk===UID){t=AU.err?'⚠️ ما قدرنا نفتح الميكروفون، اكتب بالشات':AU.self?'🔇 مايكك مغلق: افتحه لما تكون جاهز':AU.stream?'🔴 الميكروفون شغّال: الكل عم يسمعك، وعم ينسجّل للي ما بيسمع':'⏳ عم نفتح الميكروفون…';c+=AU.err?' bad':AU.stream?' live':''}
     else{t=AU.blk?'':AU.live?'🔊 عم تسمع مباشر':AU.rc&&!AU.fb?'🔄 الصوت انقطع، عم نرجّع نوصّله…':AU.fb?'🔇 الصوت المباشر ما وصلك، رح يوصلك تسجيل بعد ما يخلص':'⏳ عم نوصّل الصوت…';c+=AU.live?' live':AU.fb?' bad':''}
     if(as.dataset.t!==t+c){as.dataset.t=t+c;as.className=c;as.replaceChildren(t);if(AU.blk&&g2.spk!==UID)as.append(btn('🔊 اضغط هون لتسمع',()=>{auEl().play().then(()=>{AU.blk=false;AU.live=true;updView()}).catch(()=>{})},'btn hearb'))}}
   const nn=document.getElementById('narn');if(nn){const roles=R.allRoles||{};nn.replaceChildren(...Object.entries(R.narN||{}).map(([u,x])=>el('div',null,(ROLE[roles[u]]?ROLE[roles[u]].e:'')+' '+pname(u)+' ← '+pname(x))))}

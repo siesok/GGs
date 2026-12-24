@@ -278,7 +278,7 @@ function dashboard(u){
     c.append(el('h2',null,'👁️ مراقبة 🕵️ مافيا: '+(m.name||'—')+' · '+S.watch),el('div','mu',CL[x.c]+' · المضيف: '+x.host+' · '+x.online+' متصل · لا يعلم اللاعبون بمراقبتك'));
     const left=typeof g.end==='number'?Math.max(0,Math.ceil((g.end-Date.now())/1000)):0;
     c.append(el('div','q',mPh(g)+(g.ph==='day'&&g.spk?' · عم يحكي: '+nm(g.spk)+(g.rd===2?' (الجولة 2)':''):'')+(g.pb?' · ⏸️ وقفة سماع تسجيل':'')+(left&&g.ph!=='end'?' · متبقي '+left+' ث':'')));
-    c.append(el('div','mu','الراوي: '+(m.nar==='human'?'المضيف':'الجوال')+' · الميكروفون: '+(m.mic===false?'مطفي':'شغّال')+' · الشات: '+(m.nochat?'مسكّر':'مفتوح')+' · كشف دور الميت: '+(m.rv===false?'لا':'نعم')+(g.ph==='end'?' · 🏆 الفائز: '+mWin(g):'')));
+    c.append(el('div','mu','الراوي: '+(m.nar==='human'?'المضيف':'الجوال')+' · الميكروفون: '+(m.mic===false?'مطفي':'شغّال')+' · الشات: '+(m.nochat?'مغلق':'مفتوح')+' · كشف دور الميت: '+(m.rv===false?'لا':'نعم')+(g.ph==='end'?' · 🏆 الفائز: '+mWin(g):'')));
     if(g.ph==='morning')c.append(el('div','mu',g.kill?'🔪 انقتل الليلة: '+nm(g.kill):'🩺 ما حدا مات الليلة'));
     if(g.ph==='result')c.append(el('div','mu',g.out?'🗳️ طلع بالتصويت: '+nm(g.out):'🤷 ما حدا طلع'));
     const vk=g.n+(g.vr?'v'+g.vr:''),vt=(r.vote||{})[vk]||{},sil=g.sil||{},wrn=g.wrn||{};

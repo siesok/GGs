@@ -241,7 +241,7 @@ function showLetters(i){const my=api.mySeats();if(!my.length)return msg('ما م
   <h3>يا ${SEATN[i]||''}،</h3><p>إذا عم تقرا هالرسالة يعني أنا رحت. خبّيت وصيّتي بهالبيت، وما رح تلاقيها إلا إذا اشتغلتوا سوا. كل واحد معه جزء:</p>
   <p>🕰️ ${L('face')}</p><p>📻 ${L('drawer')}</p><p>🧶 ${L('niche')}</p><p>🧵 ${L('sew')} <span class="small">(براغي لوح الماكينة)</span></p>
   <p class="small" style="text-align:center;margin:6px 0 2px">— بغرفتي والقبو —</p><p>📚 ${L('books')}</p><p>🪞 ${L('mirror')}</p><p>🚰 ${L('pipes')}</p>
-  <p style="text-align:left">جدّكم، أبو سامي</p><p class="small">رسالتك إلك إنت بس. احكوا مع بعض، كل واحد معه جزء ثاني.</p><button class="gx-btn g" data-close>سكّر</button>`);
+  <p style="text-align:left">جدّكم، أبو سامي</p><p class="small">رسالتك إلك إنت بس. احكوا مع بعض، كل واحد معه جزء ثاني.</p><button class="gx-btn g" data-close>أغلق</button>`);
   $('modc').querySelectorAll('[data-seat]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();showLetters(b.dataset.seat)})}
 $('bLet').onclick=()=>showLetters();
 
@@ -304,7 +304,7 @@ function act(id){const v=S.v;
   case 'books':return openBooks();
   case 'salt':return msg('🖼️ صورة قديمة للسلط… ورا الصورة مكتوب «بلدي»');
   case 'chair':return msg('🪑 كرسي القش اللي كان يقعد عليه الجد يقرأ');
-  case 'gwin':SFX.creak();return msg('🪟 الشباك عالي ومسكّر بإحكام');
+  case 'gwin':SFX.creak();return msg('🪟 الشباك عالي ومغلق بإحكام');
   case 'type':return openType();
   case 'papers':SFX.paper();return msg('📄 أوراق حسابات قديمة للدكّان… أرقام كثير بس مش إلنا');
   case 'lamp':return msg('🪔 قنديل كاز… فاضي');
@@ -320,7 +320,7 @@ function act(id){const v=S.v;
   case 'safe':return openSafe();
   case 'chest':return msg('🧰 صندوق حديد عليه قفل مصدّي… مفتاحه ضايع من زمان، والجد كتب عليه «عِدّة»');
   case 'jars':return msg('🫙 مونة الجدّة: مخللات وزيت وعدس');
-  case 'fdoor':return msg('🚪 باب الدار مسكّر من برّا. الوصيّة أول!');
+  case 'fdoor':return msg('🚪 باب الدار مغلق من برّا. الوصيّة أول!');
   case 'cal':return openCal();
   case 'niche':if(!S.open.niche){SFX.creak();setOpen('niche')}return openNiche();
   case 'cushion':return openCushion();
@@ -526,7 +526,7 @@ function openLock(useKey){openZoom('gdoor','esc/gd/z_lock_c.webp');
     const T=x=>`translate(-50%,-4%) rotate(180deg) ${x||''}`;
     k.animate([{transform:'translate(-50%,45%) rotate(180deg) scale(1.5)',opacity:0},{transform:T(),opacity:1}],{duration:650,easing:'ease-out',fill:'forwards'});
     setTimeout(()=>{SFX.click();k.animate([{transform:T('scaleX(1)')},{transform:T('scaleX(.22)')}],{duration:380,fill:'forwards'});setTimeout(SFX.unlock,250)},800);
-    setTimeout(()=>{SFX.creak();zswap('esc/gd/z_lock_o.webp',()=>{box.remove();setOpen('gdoor');save();msg('🔓 القفل انفتح والسكّرة انزاحت! 🎉 خلّصتوا الليوان',3000);
+    setTimeout(()=>{SFX.creak();zswap('esc/gd/z_lock_o.webp',()=>{box.remove();setOpen('gdoor');save();msg('🔓 القفل انفتح والمزلاج انزاح! 🎉 خلّصتوا الليوان',3000);
       setTimeout(()=>goRoom('g',2,'🛏️ غرفة الجد… كل شي مرتّب متل ما تركه'),1900)})},1450)},700)})}
 
 /* ================= غرفة الجد والقبو ================= */
