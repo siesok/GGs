@@ -1,12 +1,12 @@
 {
   "rules": {
     "rooms": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').exists() || root.child('editors/'+auth.uid+'/p/ov').exists()",
       ".indexOn": [
         "meta/createdAt"
       ],
       "$r": {
-        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (!(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && (!data.exists() || (data.child('meta/host').val() === auth.uid && !data.child('meta/cz').exists()))))",
+        ".write": "auth != null && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || (!(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && (!data.exists() || (data.child('meta/host').val() === auth.uid && !data.child('meta/cz').exists()))))",
         "meta": {
           "host": {
             ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && newData.val() === auth.uid && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && (root.child('rooms/'+$r+'/meta/owner').val() === auth.uid || root.child('rooms/'+$r+'/players/'+data.val()+'/on').val() === false)"
@@ -22,7 +22,7 @@
             ".validate": "newData.val() === now && root.child('rooms/'+$r+'/meta/state').val() !== 'play'"
           },
           "xt": {
-            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 120 && (root.child('admins').child(auth.uid).val() === true || newData.val() === data.val() || (!data.exists() && newData.val() === 0))"
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 120 && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || newData.val() === data.val() || (!data.exists() && newData.val() === 0))"
           },
           "vr": {
             ".validate": "newData.isString() && newData.val().length <= 3 && root.child('escsec/'+newData.parent().child('rm').val()+'/v/'+newData.val()+'/s').exists() && root.child('rooms/'+$r+'/meta/state').val() !== 'play'"
@@ -33,7 +33,7 @@
           },
           "cz": {
             ".write": "auth != null",
-            ".validate": "!data.exists() && newData.hasChildren(['t','r']) && newData.child('t').val() === now && ((root.child('admins').child(auth.uid).val() === true) || (newData.child('r').val() === 'o' && data.parent().child('owner').val() === auth.uid && data.parent().child('host').val() === auth.uid) || (newData.child('r').val() === 'a' && (data.parent().child('hb').exists() ? data.parent().child('hb').val() < now - 3600000 : data.parent().child('createdAt').val() < now - 3600000)))",
+            ".validate": "!data.exists() && newData.hasChildren(['t','r']) && newData.child('t').val() === now && (((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w')) || (newData.child('r').val() === 'o' && data.parent().child('owner').val() === auth.uid && data.parent().child('host').val() === auth.uid) || (newData.child('r').val() === 'a' && (data.parent().child('hb').exists() ? data.parent().child('hb').val() < now - 3600000 : data.parent().child('createdAt').val() < now - 3600000)))",
             "t": {
               ".validate": "true"
             },
@@ -301,10 +301,10 @@
           ".read": "auth != null",
           "$p": {
             ".write": "auth != null && !data.exists() && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && (root.child('rooms/'+$r+'/xs/s1').val() === auth.uid || root.child('rooms/'+$r+'/xs/s2').val() === auth.uid || root.child('rooms/'+$r+'/xs/s3').val() === auth.uid || root.child('rooms/'+$r+'/xs/s4').val() === auth.uid || root.child('rooms/'+$r+'/xs/s5').val() === auth.uid || root.child('rooms/'+$r+'/xs/s6').val() === auth.uid || root.child('rooms/'+$r+'/xs/s7').val() === auth.uid || root.child('rooms/'+$r+'/xs/s8').val() === auth.uid) && root.child('rooms/'+$r+'/meta/state').val() === 'play'",
-            ".validate": "(root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen').exists() && newData.hasChildren() && root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pz/'+$p).exists()) || (!data.exists() && newData.val() === true && root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pz/'+$p).exists() && (root.child('admins').child(auth.uid).val() === true || newData.parent().parent().child('xhu').val() === root.child('rooms/'+$r+'/xhu').val() + 1))",
+            ".validate": "(root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen').exists() && newData.hasChildren() && root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pz/'+$p).exists()) || (!data.exists() && newData.val() === true && root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pz/'+$p).exists() && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || newData.parent().parent().child('xhu').val() === root.child('rooms/'+$r+'/xhu').val() + 1))",
             "$l": {
-              ".write": "auth != null && !data.exists() && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/meta/state').val() === 'play' && ((root.child('rooms/'+$r+'/xs/s1').val() === auth.uid || root.child('rooms/'+$r+'/xs/s2').val() === auth.uid || root.child('rooms/'+$r+'/xs/s3').val() === auth.uid || root.child('rooms/'+$r+'/xs/s4').val() === auth.uid || root.child('rooms/'+$r+'/xs/s5').val() === auth.uid || root.child('rooms/'+$r+'/xs/s6').val() === auth.uid || root.child('rooms/'+$r+'/xs/s7').val() === auth.uid || root.child('rooms/'+$r+'/xs/s8').val() === auth.uid) || root.child('admins').child(auth.uid).val() === true)",
-              ".validate": "root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen').exists() && !data.exists() && $l.matches(/^[1-3]$/) && ($l === '1' || newData.parent().child($l === '2' ? '1' : '2').exists()) && newData.hasChildren(['u','t']) && newData.child('u').val() === auth.uid && newData.child('t').val() === now && (newData.child('v').val() === true || root.child('admins').child(auth.uid).val() === true || (newData.parent().parent().parent().child('xk/'+$p).exists() && newData.parent().parent().parent().child('xk/'+$p).val() >= ($l === '1' ? root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/f').val() : ($l === '2' ? root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/f').val() + root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/s').val() : root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/f').val() + 2 * root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/s').val()))))"
+              ".write": "auth != null && !data.exists() && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/meta/state').val() === 'play' && ((root.child('rooms/'+$r+'/xs/s1').val() === auth.uid || root.child('rooms/'+$r+'/xs/s2').val() === auth.uid || root.child('rooms/'+$r+'/xs/s3').val() === auth.uid || root.child('rooms/'+$r+'/xs/s4').val() === auth.uid || root.child('rooms/'+$r+'/xs/s5').val() === auth.uid || root.child('rooms/'+$r+'/xs/s6').val() === auth.uid || root.child('rooms/'+$r+'/xs/s7').val() === auth.uid || root.child('rooms/'+$r+'/xs/s8').val() === auth.uid) || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w'))",
+              ".validate": "root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen').exists() && !data.exists() && $l.matches(/^[1-3]$/) && ($l === '1' || newData.parent().child($l === '2' ? '1' : '2').exists()) && newData.hasChildren(['u','t']) && newData.child('u').val() === auth.uid && newData.child('t').val() === now && (newData.child('v').val() === true || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || (newData.parent().parent().parent().child('xk/'+$p).exists() && newData.parent().parent().parent().child('xk/'+$p).val() >= ($l === '1' ? root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/f').val() : ($l === '2' ? root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/f').val() + root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/s').val() : root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/f').val() + 2 * root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen/s').val()))))"
             }
           }
         },
@@ -341,7 +341,7 @@
         },
         "xe": {
           ".read": "auth != null",
-          ".validate": "newData.hasChildren(['w','t']) && newData.child('t').val() === now && newData.child('w').isBoolean() && ((newData.child('w').val() === true && root.child('rooms/'+$r+'/xv/'+root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/fin').val()).exists()) || (newData.child('w').val() === false && (root.child('admins').child(auth.uid).val() === true || !(now < root.child('rooms/'+$r+'/meta/x0').val() + root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/mins').val() * 60000 + (root.child('rooms/'+$r+'/meta/xt').exists() ? root.child('rooms/'+$r+'/meta/xt').val() : 0) * 60000 - root.child('rooms/'+$r+'/xhu').val() * root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/hc').val() * 1000 - (root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen').exists() ? root.child('rooms/'+$r+'/xpt').val() * 1000 : 0)))))"
+          ".validate": "newData.hasChildren(['w','t']) && newData.child('t').val() === now && newData.child('w').isBoolean() && ((newData.child('w').val() === true && root.child('rooms/'+$r+'/xv/'+root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/fin').val()).exists()) || (newData.child('w').val() === false && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || !(now < root.child('rooms/'+$r+'/meta/x0').val() + root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/mins').val() * 60000 + (root.child('rooms/'+$r+'/meta/xt').exists() ? root.child('rooms/'+$r+'/meta/xt').val() : 0) * 60000 - root.child('rooms/'+$r+'/xhu').val() * root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/hc').val() * 1000 - (root.child('escpub/'+root.child('rooms/'+$r+'/meta/rm').val()+'/pen').exists() ? root.child('rooms/'+$r+'/xpt').val() * 1000 : 0)))))"
         },
         "xmp": {
           ".read": "auth != null",
@@ -699,7 +699,7 @@
       }
     },
     "users": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').exists() || root.child('editors/'+auth.uid+'/p/rm').exists() || root.child('editors/'+auth.uid+'/p/ov').exists() || root.child('editors/'+auth.uid+'/p/an').exists()",
       "$u": {
         "public": {
           ".read": "auth != null",
@@ -801,7 +801,7 @@
           },
           "a": {
             ".read": "auth != null && auth.uid === $u",
-            ".write": "root.child('admins').child(auth.uid).val() === true",
+            ".write": "(root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w')",
             ".validate": "newData.isNumber() && newData.val() >= -1000000 && newData.val() <= 1000000"
           },
           ".read": "auth != null && auth.uid === $u"
@@ -816,14 +816,14 @@
         "inv": {
           ".read": "auth != null && auth.uid === $u",
           "$id": {
-            ".write": "auth != null && ((auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous') || root.child('admins').child(auth.uid).val() === true)",
-            ".validate": "($id === 'gift' || $id === 'grab' || $id === 'quake' || $id === 'match' || $id === 'split' || $id === 'zero' || $id === 'phil' || $id === 'blur' || $id === 'carry' || $id === 'swap' || $id === 'trap' || $id === 'flip' || $id === 'more' || $id === 'drain') && newData.isNumber() && newData.val() >= 1 && newData.val() <= 3 && (newData.val() <= (data.exists() ? data.val() : 0) + 1 || root.child('admins').child(auth.uid).val() === true)"
+            ".write": "auth != null && ((auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous') || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))",
+            ".validate": "($id === 'gift' || $id === 'grab' || $id === 'quake' || $id === 'match' || $id === 'split' || $id === 'zero' || $id === 'phil' || $id === 'blur' || $id === 'carry' || $id === 'swap' || $id === 'trap' || $id === 'flip' || $id === 'more' || $id === 'drain') && newData.isNumber() && newData.val() >= 1 && newData.val() <= 3 && (newData.val() <= (data.exists() ? data.val() : 0) + 1 || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))"
           }
         },
         "own": {
           ".read": "auth != null && auth.uid === $u",
           "$id": {
-            ".write": "auth != null && ((auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u && !data.exists()) || root.child('admins').child(auth.uid).val() === true)",
+            ".write": "auth != null && ((auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u && !data.exists()) || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))",
             ".validate": "$id.matches(/^(f_[a-z]+|a_[a-z0-9]+|ae[0-9]{1,2}|p_[a-z]+|n_[a-z]+|t_[a-z]+|w_[a-z]+|b_[a-z]+)$/) && newData.val() === true"
           }
         },
@@ -846,7 +846,7 @@
             ".validate": "newData.isString() && (newData.val() === '' || (newData.val().matches(/^b_[a-z]+$/) && root.child('users/'+$u+'/own/'+newData.val()).exists()))"
           }
         },
-        ".write": "root.child('admins').child(auth.uid).val() === true",
+        ".write": "(root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w')",
         "usd": {
           ".read": "auth != null && auth.uid === $u",
           "$id": {
@@ -868,7 +868,7 @@
         },
         "ct": {
           ".read": "auth != null && auth.uid === $u",
-          ".write": "auth != null && ((auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('users/'+$u+'/own/t_custom').val() === true) || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && ((auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && root.child('users/'+$u+'/own/t_custom').val() === true) || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))",
           ".validate": "newData.isString() && newData.val().length <= 16"
         },
         "xr": {
@@ -891,14 +891,14 @@
       ]
     },
     "bans": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').exists() || root.child('editors/'+auth.uid+'/p/rm').exists()",
       "$u": {
         ".read": "auth != null && auth.uid === $u",
-        ".write": "root.child('admins').child(auth.uid).val() === true"
+        ".write": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w' || root.child('editors/'+auth.uid+'/p/rm').val() === 'w'"
       }
     },
     "stats": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/ov').exists() || root.child('editors/'+auth.uid+'/p/an').exists() || root.child('editors/'+auth.uid+'/p/cat').exists() || root.child('editors/'+auth.uid+'/p/es').exists()",
       "totals": {
         "games": {
           ".write": "auth != null",
@@ -1127,7 +1127,7 @@
       }
     },
     "presence": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/ov').exists() || root.child('editors/'+auth.uid+'/p/us').exists() || root.child('editors/'+auth.uid+'/p/rm').exists()",
       "$u": {
         ".write": "auth != null && auth.uid === $u",
         ".validate": "newData.val() === true",
@@ -1138,10 +1138,12 @@
       ".read": "auth != null",
       ".write": "root.child('admins').child(auth.uid).val() === true",
       "maintenance": {
-        ".validate": "newData.isBoolean()"
+        ".validate": "newData.isBoolean()",
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       },
       "announcement": {
-        ".validate": "newData.isString() && newData.val().length <= 200"
+        ".validate": "newData.isString() && newData.val().length <= 200",
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       },
       "cards": {
         "mode": {
@@ -1149,21 +1151,26 @@
         },
         "list": {
           ".validate": "newData.isString() && newData.val().length <= 60"
-        }
+        },
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       },
       "flags": {
         "$k": {
           ".validate": "newData.isBoolean() || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 10)"
-        }
+        },
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       },
       "store": {
-        ".validate": "newData.isString() && newData.val().length <= 60000"
+        ".validate": "newData.isString() && newData.val().length <= 60000",
+        ".write": "root.child('editors/'+auth.uid+'/p/st').val() === 'w'"
       },
       "catsOff": {
-        ".validate": "newData.isString() && newData.val().length <= 1500"
+        ".validate": "newData.isString() && newData.val().length <= 1500",
+        ".write": "root.child('editors/'+auth.uid+'/p/cat').val() === 'w'"
       },
       "turn": {
-        ".validate": "newData.isString() && newData.val().length <= 4000"
+        ".validate": "newData.isString() && newData.val().length <= 4000",
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       }
     },
     "admins": {
@@ -1196,7 +1203,7 @@
           ".validate": "newData.hasChildren(['t']) && newData.child('t').val() === now"
         }
       },
-      ".read": "root.child('admins').child(auth.uid).val() === true"
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').exists()"
     },
     "blocks": {
       "$a": {
@@ -1217,7 +1224,7 @@
       }
     },
     "results": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/an').exists() || root.child('editors/'+auth.uid+'/p/us').exists()",
       ".indexOn": [
         "t"
       ],
@@ -1280,7 +1287,7 @@
     },
     "bank": {
       ".read": "auth != null",
-      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/qs').val() === 'w')",
       "extra": {
         "$id": {
           ".validate": "newData.hasChildren(['c','q','a']) && newData.child('c').isString() && newData.child('c').val().length <= 40 && newData.child('q').isString() && newData.child('q').val().length <= 200",
@@ -1299,22 +1306,26 @@
             ".validate": "newData.val() === 'e' || newData.val() === 'm' || newData.val() === 'h'"
           }
         }
+      },
+      "cats": {
+        ".write": "root.child('editors/'+auth.uid+'/p/cat').val() === 'w'"
       }
     },
     "adminlog": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/lg').exists()",
       ".write": "root.child('admins').child(auth.uid).val() === true",
       "$k": {
-        ".validate": "newData.hasChildren(['u','a','t']) && newData.child('a').isString() && newData.child('a').val().length <= 200"
+        ".validate": "newData.hasChildren(['u','a','t']) && newData.child('a').isString() && newData.child('a').val().length <= 200",
+        ".write": "root.child('editors/'+auth.uid+'/p').exists() && !data.exists()"
       }
     },
     "escpub": {
       ".read": "auth != null",
-      ".write": "root.child('admins').child(auth.uid).val() === true"
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w'"
     },
     "escsec": {
-      ".read": "root.child('admins').child(auth.uid).val() === true",
-      ".write": "root.child('admins').child(auth.uid).val() === true",
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').exists() || root.child('editors/'+auth.uid+'/p/rm').exists()",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w'",
       "$rm": {
         "c": {
           "$s": {
@@ -1409,9 +1420,45 @@
     },
     "escimg": {
       ".read": "auth != null",
-      ".write": "root.child('admins').child(auth.uid).val() === true",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w'",
       "$i": {
         ".validate": "newData.isString() && newData.val().length <= 600000"
+      }
+    },
+    "editors": {
+      ".read": "root.child('admins').child(auth.uid).val() === true",
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "root.child('admins').child(auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['n','t'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "e": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "p": {
+          "$t": {
+            ".validate": "$t.matches(/^(ov|an|rm|us|cat|qs|st|ct|es|lg)$/) && (newData.val() === 'r' || newData.val() === 'w')"
+          }
+        },
+        "$o": {
+          ".validate": false
+        }
+      }
+    },
+    "adminreq": {
+      ".read": "root.child('admins').child(auth.uid).val() === true",
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && !root.child('editors/'+$u).exists()))",
+        ".validate": "newData.hasChildren(['n','e','t']) && newData.child('n').isString() && newData.child('n').val().length <= 60 && newData.child('e').val() === auth.token.email && newData.child('t').val() === now",
+        "$o": {
+          ".validate": "$o === 'n' || $o === 'e' || $o === 't'"
+        }
       }
     }
   }

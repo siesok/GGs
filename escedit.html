@@ -688,7 +688,8 @@ function exportJ(){const d=build();const a=el('a');a.href=URL.createObjectURL(ne
 onAuthStateChanged(auth,async u=>{
   if(!u||u.isAnonymous){show(el('h1',null,'🛠️ محرّر الغرف'),card(null,el('p','mu c','للأدمن بس.'),btn('🔐 الدخول بحساب Google',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast(e.code||e.message)}})));return}
   let ok=false;try{ok=(await get(ref(db,'admins/'+u.uid))).val()===true}catch(e){}
-  if(!ok){show(el('h1',null,'⛔'),card(null,el('p','mu c','هالحساب مش أدمن.')));return}
+  if(!ok)try{ok=(await get(ref(db,'editors/'+u.uid+'/p/es'))).val()==='w'}catch(e){}
+  if(!ok){show(el('h1',null,'⛔'),card(null,el('p','mu c','هالحساب ما عنده صلاحية تعديل «يلا نهرب». المالك بيعطيها من لوحة التحكم ← 👑 الصلاحيات.')));return}
   USER=u;const m=location.hash.match(/^#edit-([a-z0-9_]{1,12})$/);if(m)openRoom(m[1]);else home()});
 
 </script>
