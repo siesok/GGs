@@ -358,7 +358,7 @@ function openPaper(){const v=S.v;openZoom('paper','esc/gd/seat.webp');$('zimg').
   const col=n=>`<p style="margin:0 0 .5em;filter:blur(.5px);opacity:.7;text-align:justify">${filler.repeat(n)}</p>`;
   const pg=document.createElement('div');
   pg.style.cssText='position:absolute;top:3%;height:94%;aspect-ratio:4/5;left:50%;transform:translateX(-50%) rotate(-1deg);color:#2a1c10;font-family:Amiri,serif;padding:2.5% 3.5%;display:flex;flex-direction:column;gap:1.5%;box-shadow:0 14px 40px rgba(0,0,0,.75);background-color:#e8d6ac;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(120,80,30,.3),transparent 55%);overflow:hidden;line-height:1.25';
-  pg.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.35em double #2a1c10;padding-bottom:.5em;font-size:2.2em"><span>العدد ٣١٢</span><span style="font:400 3.4em/1 Lalezar,serif;white-space:nowrap">أخبار البلقاء</span><span>${v.month} ١٩٥٨</span></div>
+  pg.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.35em double #2a1c10;padding-bottom:.5em;font-size:2.2em"><span>العدد ٣١٢</span><span style="font:400 3.4em/1 Lalezar,serif;white-space:nowrap">أخبار البلقاء</span><span>${v.month} ١٩٨٥</span></div>
    <div style="font:400 3.2em/1.15 Lalezar,serif;text-align:center;border-bottom:.1em solid #2a1c10;padding-bottom:.25em;white-space:nowrap;overflow:hidden">موسم الزيتون يبشّر بالخير · والمطر يعود إلى البلقاء</div>
    <div style="border:.25em solid #2a1c10;padding:1.6% 3%;background:rgba(255,250,230,.35);font-size:4.6em">
      <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:400 1.45em/1.1 Lalezar,serif">برامج الإذاعة</span><span style="font-size:.7em">الموجات بالكيلوهرتز</span></div>
@@ -384,7 +384,7 @@ function openCal(){const v=S.v;openZoom('cal','esc/gd/z_cal.webp');const lit=!!S
   // الحاوية بنسبة صورة 3:4، فنحطها بنفس مكان الصورة
   let cells='';for(let i=0;i<35;i++){const d=i-v.mstart+1,ok=d>=1&&d<=28;const red=ok&&v.redDays.includes(d),blue=ok&&v.blueDays.includes(d);
     cells+=`<div style="display:flex;align-items:center;justify-content:center;position:relative;min-height:0;overflow:hidden">${ok?AR(d):''}${red||blue?`<span style="position:absolute;left:50%;top:50%;width:76%;aspect-ratio:1;max-height:86%;transform:translate(-50%,-50%);border:1px solid ${red?'#b3121b':'#1d4e89'};border-radius:50%;opacity:${lit?.8:.07}"></span>`:''}</div>`}
-  g.innerHTML=cells;const h=document.createElement('div');h.style.cssText='position:absolute;left:28%;width:44%;top:50%;height:3.6%;display:flex;align-items:center;justify-content:center;font:400 2.8vmin Lalezar,serif;color:#5a2d0c';h.textContent=v.month+' ١٩٥٨';
+  g.innerHTML=cells;const h=document.createElement('div');h.style.cssText='position:absolute;left:28%;width:44%;top:50%;height:3.6%;display:flex;align-items:center;justify-content:center;font:400 2.8vmin Lalezar,serif;color:#5a2d0c';h.textContent=v.month+' ١٩٨٥';
   fitPortrait([g,h]);if(!lit)msg('🌑 الضو خفيف هون… بالكاد بتشوف علامات',3500)}
 function fitPortrait(els){ // close-up 3:4 محطوط بنص شاشة 16:9: نحسب مكانه
   const wrap=document.createElement('div');wrap.style.cssText='position:absolute;top:0;height:100%;aspect-ratio:3/4;left:50%;transform:translateX(-50%)';els.forEach(e=>wrap.appendChild(e));$('zui').appendChild(wrap)}
