@@ -486,7 +486,7 @@ async function enter(id){
   sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('xs',v=>{R.xs=v||{};loadClues();draw()});sub('xso',v=>{R.xso=v||{}});
   sub('xv',v=>{R.xvRaw=v||{};applyXv()});
-  sub('xi',v=>{const old=R.xi||{};R.xi=v||{};Object.keys(R.xi).filter(k=>!old[k]&&R.loaded).forEach(k=>{const it=(DEF().items||{})[k]||{};toast('🎒 '+pname(R.xi[k].u)+' لقى '+(it.e||'')+' '+(it.n||k));SFX.find()});draw()});
+  sub('xi',v=>{const old=R.xi||{};R.xi=v||{};Object.keys(R.xi).filter(k=>!old[k]&&R.loaded).forEach(k=>{const it=(DEF().items||{})[k]||{};if(DEF().mod){if(R.xi[k].u!==UID){toast('🎒 '+cname(R.xi[k].u)+' لقى '+(it.n||k));SFX.find()}return}toast('🎒 '+pname(R.xi[k].u)+' لقى '+(it.e||'')+' '+(it.n||k));SFX.find()});draw()});
   sub('xh',v=>{R.xh=v||{};draw()});
   sub('xhu',v=>{R.xhu=v||0;draw()});
   sub('xa',v=>{R.xa=v||{};paintAtt()});
@@ -517,6 +517,9 @@ function hostTick(){if(!isHost()||!R.meta||R.meta.state!=='play'||!DEF()||R.hbus
   if(!d.prx)for(const [s,u] of Object.entries(R.xs||{})){if(!P[u]||P[u].on===false){R.offT[u]=R.offT[u]||(P[u]?Date.now():1);if(Date.now()-R.offT[u]>20000){const cnt=u2=>Object.values(R.xs).filter(x=>x===u2).length,to=on.slice().sort((a,b)=>cnt(a)-cnt(b))[0];R.hbusy=1;set(rr('xs/'+s),to).then(()=>toast('🪑 مقعد '+seatName(s)+' انتقل لـ'+pname(to)+' لأن '+pname(u)+' مش متصل')).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}else if(P[u])R.offT[u]=0}
   const xs=R.xs||{},xso=R.xso||{},cnt=u=>Object.values(xs).filter(x=>x===u).length,done=(pr,msg)=>{R.hbusy=1;pr.then(()=>toast(msg,4000)).catch(e=>console.error(e)).finally(()=>{R.hbusy=0})};
   for(const [s,o] of Object.entries(xso)){if(xs[s]&&xs[s]!==o&&P[o]&&P[o].on!==false){done(set(rr('xs/'+s),o),'🪑 '+pname(o)+' رجع واستلم '+seatName(s));return}}
+  // 🎒 أغراض اللي فصل (25 ث) أو طلع بتنتقل للي معه أقل أغراض، حتى ما يعلق الفريق
+  const HD=R.xhd||{},gone=u=>!P[u]||(P[u].on===false&&P[u].off&&sNow()-P[u].off>25000),lost=Object.keys(HD).filter(k=>gone(HD[k]));
+  if(lost.length&&Date.now()-(R.itT||0)>8000){R.itT=Date.now();const n=u=>Object.values(HD).filter(x=>x===u).length,to=on.slice().sort((a,b)=>n(a)-n(b))[0];done(update(rr(),Object.fromEntries(lost.map(k=>['xhd/'+k,to]))),'🎒 أغراض '+pname(HD[lost[0]])+' انتقلت لـ'+pname(to));return}
   const nw=on.filter(u=>!cnt(u)).sort((a,b)=>(P[a].j||0)-(P[b].j||0))[0];
   if(nw){const rich=on.filter(u=>cnt(u)>1).sort((a,b)=>cnt(b)-cnt(a))[0];if(rich){const ss=Object.keys(xs).filter(q=>xs[q]===rich).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})),s=ss.find(q=>xso[q]!==rich)||ss[ss.length-1],u={['xs/'+s]:nw,['xso/'+s]:nw};
     if(d.chars&&!(P[nw].ch&&d.chars[P[nw].ch])){const used=new Set(Object.values(P).map(x=>x.ch)),c=Object.keys(d.chars).find(k=>!used.has(k));if(c)u['players/'+nw+'/ch']=c}
@@ -601,6 +604,7 @@ function modUp(){const m=modOf(DEF());if(m&&m.update)try{m.update()}catch(e){con
 const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,pname,toast,badFx,vib,sNow,tdata,rr,set,update,remove,serverTimestamp,openSheet,closeSheet,panel,
   find:it=>update(rr(),{['xi/'+it]:{u:UID,t:serverTimestamp()},['xhd/'+it]:UID}),
   give:(it,u)=>set(rr('xhd/'+it),u),drop:it=>remove(rr('xhd/'+it)),
+  swap:(a,it)=>update(rr(),{...Object.fromEntries(a.map(k=>['xhd/'+k,null])),['xi/'+it]:{u:UID,t:serverTimestamp()},['xhd/'+it]:UID}),
   hold:(on,k)=>{const st=mySeats()[0];if(!st)return Promise.resolve();return on?set(rr('xw/'+st),{t:serverTimestamp(),k:String(k)}):remove(rr('xw/'+st))},
   deadline:()=>deadline()};
 function vPlay(){const d=DEF();storyOverlay();
@@ -730,10 +734,10 @@ function applyXv(){const raw=R.xvRaw||{},f={};Object.keys(raw).forEach(p=>{if(!(
 async function putXv(p,val){R.pend=R.pend||{};R.pend[p]=1;try{await set(rr('xv/'+p),val)}catch(e){delete R.pend[p];if(R.xvRaw&&R.xvRaw[p]&&R.xvRaw[p].u===UID&&!(R.xv||{})[p]){R.xvRaw={...R.xvRaw};delete R.xvRaw[p]}applyXv();throw e}delete R.pend[p];applyXv()}
 async function already(p){if(solved(p))return true;try{return !!(await get(rr('xv/'+p))).val()}catch(e){return false}}
 async function submit(p,a,node){if(solved(p))return true;if(DEF()&&DEF().pen)return ladSubmit(p,a,node);if((R.cool||0)>Date.now()){toast('⏳ استنى '+Math.ceil((R.cool-Date.now())/1000)+' ث');return false}
-  try{await set(rr('xa/'+UID),{p,a,t:serverTimestamp()})}catch(e){toast('⏳ استنى شوي بين كل محاولة');return false}
+  try{await set(rr('xa/'+UID),{p,a,t:serverTimestamp()})}catch(e){if(node!=='quiet')toast('⏳ استنى شوي بين كل محاولة');return false}
   R.cool=Date.now()+5000;
   try{await putXv(p,{u:UID,a,t:serverTimestamp()});return true}
-  catch(e){if(await already(p))return true;set(rr('xwr/'+p),increment(1)).catch(()=>{});badFx(node);toast('❌ غلط');return false}}
+  catch(e){if(await already(p))return true;set(rr('xwr/'+p),increment(1)).catch(()=>{});if(node!=='quiet'){badFx(node);toast('❌ غلط')}return false}}
 // ❌ الغلط: وهج أحمر عالشاشة كلها + إنذار + رجّة + هزّة
 function badFx(node){R.badAt=Date.now();SFX.bad();vib([140,70,140,70,200]);const o=el('div','redfx');document.body.append(o);setTimeout(()=>o.remove(),1300);const s=node||document.querySelector('#sheet .in');[s,document.getElementById('app')].forEach(x=>{if(x){x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')}})}
 function wrongFx(p,node){set(rr('xwr/'+p),increment(1)).catch(()=>{});badFx(node);toast('❌ غلط')}
