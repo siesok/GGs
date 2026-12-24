@@ -128,6 +128,8 @@ import {getDatabase,ref,get,set as _set,remove as _remove,update as _update,push
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 const root=document.getElementById('app');
+// نصوص غرف الهروب باللغتين «عربي¦¦English»: اللوحة بتعرض العربي
+const arO=x=>typeof x==='string'?x.split('¦¦')[0]:Array.isArray(x)?x.map(arO):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,arO(v)])):x;
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 // الاسم حروف وأرقام بس، والصورة بتطلع صورة (مش نص I:…)
 const cleanNm=n=>String(n==null?'':n).normalize('NFKC').replace(/[^\p{L}\p{N}\u0300-\u036F\u064B-\u065F\u0670 ]|[\u115F\u1160\u3164\uFFA0]/gu,'').replace(/ +/g,' ').trim().slice(0,14).trim(),cleanU=U=>{Object.values(U||{}).forEach(u=>{if(u&&u.public&&u.public.name)u.public.name=cleanNm(u.public.name)||'لاعب'});return U},cleanR=v=>{Object.values(v||{}).forEach(r=>Object.values((r&&r.players)||{}).forEach(p=>{if(p&&typeof p==='object')p.name=cleanNm(p.name)||'لاعب'}));return v};
@@ -810,14 +812,14 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     const VS=d.sec.v?Object.entries(d.sec.v):[['',d.sec]],bad=[];VS.forEach(([k,x])=>Object.keys(d.pub.pz).forEach(p=>{if(d.pub.pz[p].t!=='vote'&&!(x&&x.s&&x.s[p]!=null))bad.push((k?'نسخة '+k+': ':'')+p)}));
     if(d.sec.v&&(+d.pub.nv||0)!==VS.length){esSay('عدد النسخ بالملف ('+VS.length+') مش نفس nv');return}
     if(bad.length){esSay('ناقص حل للألغاز: '+bad.join(', '));return}
-    if(!confirm('استيراد الغرفة «'+(d.pub.n||d.id)+'»؟ إذا موجودة بنفس المعرّف بتنستبدل.'))return;
-    try{await set(ref(db,'escsec/'+d.id),d.sec);await set(ref(db,'escpub/'+d.id),d.pub);L_('استيراد غرفة هروب: '+d.id);esSay('تم الاستيراد ✓ «'+(d.pub.n||d.id)+'»',true);esTa.value='';esLoad()}
+    if(!confirm('استيراد الغرفة «'+(arO(d.pub.n)||d.id)+'»؟ إذا موجودة بنفس المعرّف بتنستبدل.'))return;
+    try{await set(ref(db,'escsec/'+d.id),d.sec);await set(ref(db,'escpub/'+d.id),d.pub);L_('استيراد غرفة هروب: '+d.id);esSay('تم الاستيراد ✓ «'+(arO(d.pub.n)||d.id)+'»',true);esTa.value='';esLoad()}
     catch(e){esSay('تعذّر: '+(e.code||e.message))}
   };
   esF.onchange=()=>{const f=esF.files[0];if(!f)return;if(f.size>900000){esSay('الملف كبير كثير');return}f.text().then(esImport);esF.value=''};
   const esLoad=async()=>{
     esList.replaceChildren(el('div','mu','جارٍ التحميل…'));
-    try{const v=(await get(ref(db,'escpub'))).val()||{};const ids=Object.keys(v);
+    try{const v=arO((await get(ref(db,'escpub'))).val())||{};const ids=Object.keys(v);
       if(!ids.length){esList.replaceChildren(el('div','mu','ما في غرف لسا. استورد ملف غرفة.'));return}
       esList.replaceChildren(...ids.map(id=>{const r=v[id],c=el('div','card');c.style.margin='6px 0';
         const onB=mini(r.on===false?'▶️ إظهار':'⏸️ إخفاء',async()=>{try{await set(ref(db,'escpub/'+id+'/on'),r.on===false);L_('غرفة هروب '+id+': '+(r.on===false?'ظاهرة':'مخفية'));esLoad()}catch(e){esSay('تعذّر: '+(e.code||e.message))}});
@@ -864,7 +866,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   subs=[...(ME.own?[on(ref(db,'editors'),v=>S.eds=v),on(ref(db,'adminreq'),v=>S.reqs=v)]:[]),
     on(ref(db,'presence'),v=>S.pres=v),on(ref(db,'stats/totals'),v=>S.tot=v),
     on(query(ref(db,'stats/daily'),limitToLast(56)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
-    on(query(ref(db,'stats/games'),limitToLast(500)),v=>S.games=v),on(query(ref(db,'stats/mg'),limitToLast(300)),v=>S.mg=v),on(query(ref(db,'stats/eg'),orderByChild('t'),limitToLast(300)),v=>S.eg=v||{}),on(ref(db,'escpub'),v=>S.esPub=v||{}),
+    on(query(ref(db,'stats/games'),limitToLast(500)),v=>S.games=v),on(query(ref(db,'stats/mg'),limitToLast(300)),v=>S.mg=v),on(query(ref(db,'stats/eg'),orderByChild('t'),limitToLast(300)),v=>S.eg=v||{}),on(ref(db,'escpub'),v=>S.esPub=arO(v)||{}),
     on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>{S.rooms=cleanR(v);czOld(v)}),
     on(ref(db,'bank'),v=>S.bk=v),on(query(ref(db,'adminlog'),limitToLast(80)),v=>S.log=v),
     on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,cleanU(v))),on(ref(db,'bans'),v=>S.bans=v),

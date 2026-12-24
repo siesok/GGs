@@ -942,3 +942,11 @@ html{overflow-x:clip}
 .pg .tkt button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:14px}.pg .tkt .shr{width:68px;min-height:56px;border-inline-end:2px dashed rgb(var(--b)/.25);border-radius:0}.pg .tkt .shr svg{width:26px;height:26px}.pg .tkt .cpb:active b,.pg .tkt .shr:active svg{transform:scale(.94)}
 .pg .shb,#sh .shb{display:flex;align-items:center;justify-content:center;gap:10px}.pg .shb svg,#sh .shb svg{width:22px;height:22px;flex:none}
 .pg .tkt b.cpd{font-size:19px;letter-spacing:0;line-height:35px}
+.whl-ov{overflow-y:auto;place-items:safe center!important;align-items:safe center!important}
+
+/* ثمن غرفة الهروب أو مجانية */
+.pg .prc{position:absolute;top:10px;inset-inline-end:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:8px;font-weight:700;font-size:13px;line-height:1.75;font-style:normal;background:rgb(0 0 0/.72);color:#ffd873}.pg .prc svg,.pg .prc img{width:15px;height:15px;flex:none}.pg .prc.xfree{color:#8ff0bd}
+.pg .epc .prc{position:static;justify-self:start;font-size:15px;padding:4px 14px}
+/* بطاقة الصديق بالنافذة، وصندوق «أضف أصدقاءك» */
+.pg .xfr .xnof{flex:1;margin:0}.pg .xfr .xnof span{position:static;width:auto;height:auto;padding:0;margin:0;background:none;border-radius:0}.pg .xfr .xnof span::after{content:none}
+#sh .fsp{display:flex;align-items:center;gap:14px}#sh .fsp>div:last-child{display:grid;gap:2px;min-width:0}#sh .fsp b{font-size:19px;font-weight:700;overflow:hidden;text-overflow:ellipsis}#sh .fsp span{font-size:14px}
