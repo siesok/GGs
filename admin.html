@@ -42,6 +42,9 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .pav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;border:2px solid var(--c);box-shadow:0 0 10px var(--c)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{background:var(--bd);border-radius:99px;padding:3px 10px;font-size:.82rem}
 .lnk{direction:ltr;word-break:break-all;margin-top:8px;font-size:.8rem}
+.note{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b1b22;color:#fff;padding:10px 16px;border-radius:14px;z-index:99;font-weight:700;font-size:.9rem;box-shadow:0 8px 30px #0008;max-width:90vw;text-align:center}
+.robar{background:#3a2f12;color:#ffd77a;border:1px solid #6b5520;border-radius:12px;padding:8px 12px;margin:10px 0;font-weight:700;font-size:.9rem}
+.pmrow{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd)}.pmrow select{padding:6px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:inherit;font:inherit}
 .status{text-align:center;min-height:1.5em;margin:6px 0;font-weight:700;color:var(--ok);font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .cat{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:1px solid var(--bd);border-radius:16px;background:var(--card);cursor:pointer;transition:.2s}
@@ -120,7 +123,7 @@ textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getDatabase,ref,get,set,remove,update,push,onValue,query,limitToLast,limitToFirst,orderByChild,startAt,endAt,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {getDatabase,ref,get,set as _set,remove as _remove,update as _update,push as _push,onValue,query,limitToLast,limitToFirst,orderByChild,startAt,endAt,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 const root=document.getElementById('app');
@@ -131,16 +134,28 @@ const mini=(t,f)=>{const b=btn(t,f,'btn ghost mini');return b};
 const num=n=>Number(n||0).toLocaleString('en');
 const ago=t=>{if(!t)return '—';const m=Math.floor((Date.now()-t)/6e4);if(m<1)return 'الآن';if(m<60)return m+' د';const h=Math.floor(m/60);return h<24?h+' س':Math.floor(h/24)+' يوم'};
 let subs=[];
+// 👑 الصلاحيات: المالك (admins) كل شي، والمحرر (editors/{uid}/p/{تبويب} = r مشاهدة / w تعديل)
+const ME={own:false,p:{},n:''};let canW=()=>true;
+const TABN={ov:'📊 عام',an:'📈 إحصائيات',rm:'🎮 الغرف',us:'👤 الحسابات',cat:'🏷️ المجالات',qs:'📚 الأسئلة',st:'🛒 المتجر',ct:'⚙️ تحكم',es:'🚪 يلا نهرب',lg:'📜 السجل'};
+function note(t){const d=el('div','note',t);document.body.append(d);setTimeout(()=>d.remove(),2600)}
+const roNo=()=>{note('👁️ عندك مشاهدة بس بهالتبويب، ما بتقدر تعدّل');return Promise.reject(new Error('read-only'))};
+const set=(...a)=>canW()?_set(...a):roNo(),update=(...a)=>canW()?_update(...a):roNo(),remove=(...a)=>canW()?_remove(...a):roNo(),push=(...a)=>canW()?_push(...a):roNo();
 const msg=e=>({'auth/popup-blocked':'المتصفح منع النافذة المنبثقة.','auth/unauthorized-domain':'أضف هذا النطاق في Authentication ← Settings ← Authorized domains.','auth/operation-not-allowed':'فعّل Google في Authentication ← Sign-in method.'}[e&&e.code]||('تعذّر الدخول: '+((e&&(e.code||e.message))||e)));
 function loginView(){
   const out=el('div','status');out.style.color='var(--bad)';
   show(el('h1',null,'📊 لوحة التحكم'),btn('🔐 الدخول بحساب Google',async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){out.textContent=msg(e)}}),out);
 }
 function denied(u){
-  const c=el('div','card'),id=el('div','code',u.uid);id.style.cssText='font-size:.8rem;letter-spacing:0;word-break:break-all';
-  c.append(el('h2',null,'⛔ هذا الحساب ليس مشرفاً'),el('p','mu','أضف في Realtime Database ← Data عقدة admins وتحتها عقدة باسم المعرّف التالي وقيمتها true (boolean)، ثم أعد تحميل الصفحة.'),id);
+  const c=el('div','card'),st=el('div','status'),id=el('div','code',u.uid);id.style.cssText='font-size:.75rem;letter-spacing:0;word-break:break-all;opacity:.7';
+  const nm=el('input');nm.maxLength=60;nm.placeholder='اسمك';nm.value=(u.displayName||'').slice(0,60);
+  const b=btn('📨 اطلب صلاحية من المالك',async()=>{if(!u.email){st.textContent='لازم حساب فيه بريد (Google أو بريد/كلمة سر)';return}
+    try{await _set(ref(db,'adminreq/'+u.uid),{n:(nm.value.trim()||u.email).slice(0,60),e:u.email,t:serverTimestamp()});st.textContent='✅ وصل طلبك. المالك بيحدد صلاحياتك، وبعدها حدّث الصفحة.'}catch(e){st.textContent='تعذّر الإرسال: '+(e.code||e.message)}});
+  c.append(el('h2',null,'⛔ ما عندك صلاحية على لوحة التحكم'),el('p','mu','إضافتك على Firebase Console ما بتكفي. اطلب صلاحية من هون، والمالك بيوافق ويختار التبويبات اللي بتشوفها أو بتعدّلها.'),nm,b,st,id);
+  if(!nm.value)get(ref(db,'users/'+u.uid+'/public/name')).then(x=>{if(x.val()&&!nm.value)nm.value=String(x.val()).slice(0,60)}).catch(()=>{});
+  _get_req(u).then(v=>{if(v)st.textContent='⏳ طلبك موجود عند المالك ('+ago(v.t)+'). بعد ما يوافق حدّث الصفحة.'});
   show(el('h1',null,'📊 لوحة التحكم'),c,btn('تسجيل الخروج',()=>signOut(auth),'btn ghost'));
 }
+const _get_req=u=>get(ref(db,'adminreq/'+u.uid)).then(x=>x.val()).catch(()=>null);
 const last14=()=>{const a=[];for(let i=13;i>=0;i--)a.push(new Date(Date.now()-i*864e5).toISOString().slice(0,10).replace(/-/g,''));return a};
 function chartG(series,labels,names){const mx=Math.max(1,...series.flat()),c=el('div','chart g2');
   labels.forEach((l,i)=>{const col=el('div'),bw=el('div','bw');series.forEach((s,k)=>{const b=el('i',k?'c'+(k+1):null);b.style.height=(s[i]/mx*100)+'%';b.title=(names?names[k]+': ':'')+s[i];bw.append(b)});const tot=series.reduce((a,s)=>a+s[i],0);col.append(el('span',null,tot?String(Math.round(tot*10)/10):''),bw,el('span',null,l));c.append(col)});
@@ -157,7 +172,7 @@ const kpis=a=>{const g=el('div','kg');a.forEach(([l,v,f])=>{const k=el('div','kp
 const ST={lobby:'في اللوبي',playing:'جارية',finished:'منتهية'};
 // 🔒 الغرف المتروكة (ما حدا فيها أكثر من ساعة، meta/hb) بتنقفل لما تفتح اللوحة
 const czDone=new Set();
-function czOld(v){const t=Date.now();Object.entries(v||{}).forEach(([id,r])=>{const m=r&&r.meta;if(!m||m.cz||['finished','done','end'].includes(m.state)||czDone.has(id))return;if(t-(m.hb||m.createdAt||0)>36e5+6e4){czDone.add(id);set(ref(db,'rooms/'+id+'/meta/cz'),{t:serverTimestamp(),r:'a'}).catch(()=>{})}})}
+function czOld(v){const t=Date.now();Object.entries(v||{}).forEach(([id,r])=>{const m=r&&r.meta;if(!m||m.cz||['finished','done','end'].includes(m.state)||czDone.has(id))return;if(t-(m.hb||m.createdAt||0)>36e5+6e4){czDone.add(id);_set(ref(db,'rooms/'+id+'/meta/cz'),{t:serverTimestamp(),r:'a'}).catch(()=>{})}})}
 async function cleanup(out){
   out.textContent='جارٍ الحذف…';
   try{const s=await get(query(ref(db,'rooms'),orderByChild('meta/createdAt'),endAt(Date.now()-3*864e5),limitToFirst(200)));const ids=Object.keys(s.val()||{});await Promise.all(ids.map(id=>remove(ref(db,'rooms/'+id))));out.textContent='تم حذف '+ids.length+' غرفة قديمة ✓'}
@@ -165,9 +180,11 @@ async function cleanup(out){
 }
 function dashboard(u){
   const S={mg:{},ag:'all',rg:'all',rf:'all',uf:'all',dr:null,cfg:{},log:{},cs:'few',cneed:false,lk:{},extra:{},bk:{},tab:'ov',pres:{},tot:{},daily:{},cats:{},games:{},rooms:{},users:{},bans:{},open:null,openU:null,fcnt:{},watch:null,eg:{},esPub:{},esSec:{}};
-  const TABS=[['ov','📊 عام'],['an','📈 إحصائيات'],['rm','🎮 الغرف'],['us','👤 الحسابات'],['cat','🏷️ المجالات'],['qs','📚 الأسئلة'],['st','🛒 المتجر'],['ct','⚙️ تحكم'],['es','🚪 يلا نهرب'],['lg','📜 السجل']];
+  const TABS=Object.entries(TABN).filter(([k])=>ME.own||ME.p[k]);if(ME.own)TABS.push(['pm','👑 الصلاحيات']);
+  S.tab=TABS[0][0];S.eds={};S.reqs={};canW=()=>ME.own||ME.p[S.tab]==='w';
+  const roBar=el('div','robar','👁️ مشاهدة بس: بتقدر تشوف هالتبويب بدون تعديل');
   const nav=el('div','seg nav8'),body=el('div'),top=el('div','row'),qin=el('input');
-  top.style.justifyContent='space-between';top.append(el('span','mu',u.email||''),mini('خروج',()=>signOut(auth)));
+  top.style.justifyContent='space-between';top.append(el('span','mu',(u.email||'')+(ME.own?' · 👑 المالك':' · ✏️ محرر')),mini('خروج',()=>signOut(auth)));
   qin.placeholder='🔎 بحث بالاسم…';qin.oninput=()=>draw();
   // controls (built once)
   const chk=el('input');chk.type='checkbox';const ta=el('textarea');ta.maxLength=200;ta.placeholder='نص إعلان يظهر للاعبين (اختياري)';
@@ -813,15 +830,33 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
   };
   {const c=el('div','card');c.append(el('h2',null,'🚪 غرف «يلا نهرب»'),btn('🛠️ محرّر الغرف (اعمل غرفة جديدة أو عدّل)',()=>{location.href='escedit.html'}),el('p','mu','استورد ملف الغرفة اللي بعثلك إياه Claude. الحلول والأدلة الخاصة بتنحفظ بمكان ما بيقرأه غير الأدمن، واللعبة بتتأكد من الإجابات بقواعد Firebase. لا تحط ملف الغرفة بالمستودع لأنه فيه الحلول.'),esF,esTa,btn('استيراد من النص',()=>esImport(esTa.value)),esMsg);
    const l=el('div','card');l.append(el('h2',null,'الغرف الموجودة'),esList);esv.append(c,l)}
+  function viewPm(){
+    const w=el('div'),rq=el('div','card'),ed=el('div','card'),R_=Object.entries(S.reqs||{}),E_=Object.entries(S.eds||{});
+    rq.append(el('h2',null,'📨 طلبات الصلاحية'));if(!R_.length)rq.append(el('div','mu','ما في طلبات. المحرر بيفتح admin.html بحسابه وبيضغط «اطلب صلاحية».'));
+    R_.sort((a,b)=>(b[1].t||0)-(a[1].t||0)).forEach(([uid,v])=>{const r=el('div','pmrow'),t=el('div');t.append(el('b',null,v.n||'—'),el('div','mu',(v.e||'')+' · '+ago(v.t)));
+      r.append(t,mini('✅ قبول',async()=>{try{await _set(ref(db,'editors/'+uid),{n:String(v.n||v.e||'محرر').slice(0,60),e:String(v.e||'').slice(0,100),t:Date.now(),p:{ov:'r'}});await _remove(ref(db,'adminreq/'+uid));L_('قبول محرر: '+(v.e||uid));note('✅ انضاف. اختار صلاحياته تحت')}catch(e){note('تعذّر: '+(e.code||e.message))}}),
+        mini('✖ رفض',()=>_remove(ref(db,'adminreq/'+uid)).then(()=>L_('رفض طلب: '+(v.e||uid))).catch(e=>note(e.code||e.message))));rq.append(r)});
+    ed.append(el('h2',null,'✏️ المحررين'),el('p','mu','لكل تبويب: ⛔ ممنوع (ما بيبيّن عنده)، 👁️ مشاهدة بس، ✏️ مشاهدة وتعديل. التغيير بيمشي فوراً، والمحرر بيحدّث الصفحة. تبويب الصلاحيات إلك بس.'));
+    if(!E_.length)ed.append(el('div','mu','ما في محررين بعد.'));
+    E_.forEach(([uid,v])=>{const c=el('div','card'),h=el('div','row');h.style.justifyContent='space-between';const t=el('div');t.append(el('b',null,v.n||'—'),el('div','mu',v.e||uid));
+      h.append(t,mini('🗑️ شيله',async()=>{if(!confirm('تشيل '+(v.n||v.e)+' من المحررين؟'))return;try{await _remove(ref(db,'editors/'+uid));L_('شيل محرر: '+(v.e||uid))}catch(e){note(e.code||e.message)}}));c.append(h);
+      Object.entries(TABN).forEach(([k,l])=>{const r=el('div','pmrow'),sel=el('select');[['','⛔ ممنوع'],['r','👁️ مشاهدة'],['w','✏️ تعديل']].forEach(([x,y])=>{const o=el('option',null,y);o.value=x;sel.append(o)});sel.value=(v.p||{})[k]||'';
+        sel.onchange=async()=>{try{await (sel.value?_set(ref(db,'editors/'+uid+'/p/'+k),sel.value):_remove(ref(db,'editors/'+uid+'/p/'+k)));L_('صلاحية '+(v.e||uid)+': '+l+' = '+(sel.value||'ممنوع'));note('✅ انحفظ')}catch(e){note('تعذّر: '+(e.code||e.message))}};
+        r.append(el('span',null,l),sel);c.append(r)});ed.append(c)});
+    const man=el('div','card'),mi=el('input'),mn=el('input');mi.placeholder='معرّف الحساب (uid)';mn.placeholder='الاسم';mn.maxLength=60;
+    man.append(el('h2',null,'➕ إضافة بالمعرّف'),el('p','mu','إذا ما بعت طلب: المعرّف بيطلعله تحت رسالة «ما عندك صلاحية».'),mi,mn,btn('أضف',async()=>{const id=mi.value.trim();if(!/^[A-Za-z0-9]{10,40}$/.test(id)){note('المعرّف مش صحيح');return}try{await _set(ref(db,'editors/'+id),{n:(mn.value.trim()||'محرر').slice(0,60),t:Date.now(),p:{ov:'r'}});L_('إضافة محرر: '+id);mi.value='';mn.value=''}catch(e){note(e.code||e.message)}}));
+    w.append(rq,ed,man);return w}
   const draw=()=>{
     nav.replaceChildren(...TABS.map(([k,l])=>{const b=el('button',S.tab===k?'on':null,l);b.onclick=()=>{unwatch();S.tab=k;S.dr=null;draw()};return b}));
+    roBar.style.display=!ME.own&&ME.p[S.tab]==='r'?'':'none';
+    if(S.tab==='pm'){body.replaceChildren(viewPm());return}
     if(S.tab==='qs'){if(body.firstChild!==qv)body.replaceChildren(qv);refreshQs();return}
     if(S.tab==='st'){if(body.firstChild!==stv)body.replaceChildren(stv);return}
     if(S.tab==='es'){if(body.firstChild!==esv){body.replaceChildren(esv);esLoad()}return}
     body.replaceChildren(S.tab==='an'?viewAn():S.tab==='ov'?(S.dr?viewDrill():viewOv()):S.tab==='rm'?(S.watch?viewWatch():viewRm()):S.tab==='us'?viewUs():S.tab==='cat'?viewCat():S.tab==='lg'?viewLog():ctl);
   };
-  const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()});
-  subs=[
+  const on=(r,f)=>onValue(r,s=>{f(s.val()||{});draw()},()=>{f({});draw()});
+  subs=[...(ME.own?[on(ref(db,'editors'),v=>S.eds=v),on(ref(db,'adminreq'),v=>S.reqs=v)]:[]),
     on(ref(db,'presence'),v=>S.pres=v),on(ref(db,'stats/totals'),v=>S.tot=v),
     on(query(ref(db,'stats/daily'),limitToLast(56)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
     on(query(ref(db,'stats/games'),limitToLast(500)),v=>S.games=v),on(query(ref(db,'stats/mg'),limitToLast(300)),v=>S.mg=v),on(query(ref(db,'stats/eg'),orderByChild('t'),limitToLast(300)),v=>S.eg=v||{}),on(ref(db,'escpub'),v=>S.esPub=v||{}),
@@ -831,13 +866,14 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(![tin,th,tu,tp].includes(document.activeElement)){try{const t=v.turn?JSON.parse(v.turn):null,x=t&&Array.isArray(t.s)&&t.s.length===1&&t.s[0].username?t.s[0]:null;if(x){th.value=String((x.urls||[])[0]||'').replace(/^turns?:/,'').replace(/\?.*$/,'');tu.value=x.username;tp.value=x.credential||'';tin.value=''}else{th.value='';tu.value='';tp.value='';tin.value=t?(t.u||JSON.stringify(t.s)):''}}catch(e){tin.value=''}}if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
   ];
   draw();
-  show(el('h1',null,'📊 لوحة التحكم'),top,nav,body);
+  show(el('h1',null,'📊 لوحة التحكم'),top,nav,roBar,body);
 }
 onAuthStateChanged(auth,async u=>{
   subs.forEach(f=>f());subs=[];
   if(!u||u.isAnonymous){loginView();return}
-  let ok=false;try{ok=(await get(ref(db,'admins/'+u.uid))).val()===true}catch(e){}
-  if(!ok){denied(u);return}
+  ME.own=false;ME.p={};try{ME.own=(await get(ref(db,'admins/'+u.uid))).val()===true}catch(e){}
+  if(!ME.own){try{const v=(await get(ref(db,'editors/'+u.uid))).val();if(v&&v.p&&Object.keys(v.p).length){ME.p=v.p;ME.n=v.n||''}}catch(e){}}
+  if(!ME.own&&!Object.keys(ME.p).length){denied(u);return}
   dashboard(u);
 });
 

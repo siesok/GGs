@@ -431,7 +431,7 @@ function route(){const h=location.hash;const m=/^#room-([a-z0-9]{6})$/.exec(h);i
 async function home(){setTheme('');
   show(el('h1',null,'🔓 يلا نهرب'),el('p','c mu','جاري تحميل الغرف…'));
   let rooms={};try{rooms=(await get(ref(db,'escpub'))).val()||{}}catch(e){console.error(e)}Object.values(rooms).forEach(stale);
-  if(ADM===null){ADM=false;if(ISREG)try{ADM=(await get(ref(db,'admins/'+UID))).val()===true}catch(e){}}
+  if(ADM===null){ADM=false;if(ISREG)try{ADM=(await get(ref(db,'admins/'+UID))).val()===true;if(!ADM)ADM=!!(await get(ref(db,'editors/'+UID+'/p/es'))).val()}catch(e){}}
   if(location.hash)return;
   const how=el('div','card');how.append(el('h2',null,'🧩 كيف بتنلعب؟'),el('div','mu','فريق من 2 لـ4 محبوسين بغرفة. كل واحد بيشوف أدلة مختلفة على جواله، فلازم تحكوا مع بعض (بالمايك أو الشات) لتحلّوا الألغاز وتطلعوا قبل ما يخلص الوقت.'));
   const list=el('div');
