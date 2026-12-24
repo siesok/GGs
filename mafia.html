@@ -796,11 +796,11 @@ async function resolveBoy(g){
   await update(rr(),upd);
 }
 async function finish(g){
-  const roles=await loadRoles(),H=await hs(),st=H.st||{},P=R.players||{},ids=Object.keys(roles),n=ids.length,w=g.win,coins={},p={};let reg=0;
+  const roles=await loadRoles(),H=await hs(),st=H.st||{},P=R.players||{},ids=Object.keys(roles),n=ids.length,w=g.win,coins={},p={},mst={};let reg=0;
   ids.forEach(u=>{const pl=P[u]||{};const win=ROLE[roles[u]]&&ROLE[roles[u]].t===w;let c=0;
     if(n>=5&&pl.rg){reg++;const s=st[u]||{};c=(win?20:4)*n+((s.s||0)*6+(s.f||0)*6+(s.v||0)*4)*n+(roles[u]==='m'?(H.kc||0)*10*n:0)+(s.sm||0)*500;c=Math.min(20000,c)}
-    if(c>0)coins[u]=c;p[u]={k:win?1:2,s:0,c:c}});
-  const upd={'rtc':null,'vm':null,'game/pb':null,'game/ph':'end','game/roles':roles,'game/coins':Object.keys(coins).length?coins:null,'game/end':sNow(),'meta/state':'done'};
+    if(c>0)coins[u]=c;p[u]={k:win?1:2,s:0,c:c};const q=st[u];if(q&&(q.s||q.f||q.v))mst[u]={s:q.s||0,f:q.f||0,v:q.v||0}});
+  const upd={'rtc':null,'vm':null,'game/pb':null,'game/ph':'end','game/roles':roles,'game/coins':Object.keys(coins).length?coins:null,'game/mst':Object.keys(mst).length?mst:null,'game/end':sNow(),'meta/state':'done'};
   if(Object.keys(coins).length){const rid=push(ref(db,'results')).key;upd['game/resId']=rid;
     try{await set(ref(db,'results/'+rid),{t:serverTimestamp(),r:R.id,k:'normal',n:Math.min(40,Math.max(1,g.n||1)),rg:reg,ok:false,p})}catch(e){console.error(e);delete upd['game/resId']}}
   await update(rr(),upd);

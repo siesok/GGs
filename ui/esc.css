@@ -39,7 +39,7 @@
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .xmsg.c1{grid-template-columns:1fr 52px}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .xmsg.c1 input{background:var(--up2)}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .xmsg.c1 button{background:var(--co);color:var(--on);border-radius:15px}
-:where(.pg,#hd,#tb,#sh,#ov,#inv) .dkr i{background:url(img/m_back.webp) 50%/cover!important}
+:where(.pg,#hd,#tb,#sh,#ov,#inv) .dkr i{background:url(maf/back.webp) 50%/cover!important}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .dk.ed{position:absolute;z-index:8;bottom:0;inset-inline:0;grid-template-columns:1fr 1fr 78px 1fr 1fr;margin:0 auto calc(12px + var(--sb));width:calc(100% - 20px);max-width:460px;background:var(--dkb);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #0006,0 12px 30px #000b}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .ed .dkb,:where(.pg,#hd,#tb,#sh,#ov,#inv) .ed .dkr{color:#fff}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .ed .dkb svg.ic{width:25px;height:25px}

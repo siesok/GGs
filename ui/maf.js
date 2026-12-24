@@ -271,11 +271,11 @@ async function resolveBoy(g){
   await update(rr(),upd);
 }
 async function finish(g){
-  const roles=await loadRoles(),H=await hs(),st=H.st||{},P=R.players||{},ids=Object.keys(roles),n=ids.length,w=g.win,coins={},p={};let reg=0;
+  const roles=await loadRoles(),H=await hs(),st=H.st||{},P=R.players||{},ids=Object.keys(roles),n=ids.length,w=g.win,coins={},p={},mst={};let reg=0;
   ids.forEach(u=>{const pl=P[u]||{};const win=ROLE[roles[u]]&&ROLE[roles[u]].t===w;let c=0;
     if(n>=5&&pl.rg){reg++;const s=st[u]||{};c=(win?20:4)*n+((s.s||0)*6+(s.f||0)*6+(s.v||0)*4)*n+(roles[u]==='m'?(H.kc||0)*10*n:0)+(s.sm||0)*500;c=Math.min(20000,c)}
-    if(c>0)coins[u]=c;p[u]={k:win?1:2,s:0,c:c}});
-  const upd={'rtc':null,'vm':null,'game/pb':null,'game/ph':'end','game/roles':roles,'game/bs':H.sk||null,'game/coins':Object.keys(coins).length?coins:null,'game/end':sNow(),'meta/state':'done'};
+    if(c>0)coins[u]=c;p[u]={k:win?1:2,s:0,c:c};const q=st[u];if(q&&(q.s||q.f||q.v))mst[u]={s:q.s||0,f:q.f||0,v:q.v||0}});
+  const upd={'rtc':null,'vm':null,'game/pb':null,'game/ph':'end','game/roles':roles,'game/bs':H.sk||null,'game/coins':Object.keys(coins).length?coins:null,'game/mst':Object.keys(mst).length?mst:null,'game/end':sNow(),'meta/state':'done'};
   if(Object.keys(coins).length){const rid=push(ref(db,'results')).key;upd['game/resId']=rid;
     try{await set(ref(db,'results/'+rid),{t:serverTimestamp(),r:R.id,k:'normal',n:Math.min(40,Math.max(1,g.n||1)),rg:reg,ok:false,p})}catch(e){console.error(e);delete upd['game/resId']}}
   await update(rr(),upd);
@@ -457,7 +457,9 @@ function outH(u,by,x){const g=G(),d=(g.dead||{})[u]||{},k=d.r,n=pname(u),me=u===
 const noteH=(u,a,b,r)=>`${av0(u,150)}<h2>${esc(pname(u))}</h2><p class="rvt ${r?'r':'g'}">${a}</p><small>${b}</small>`;
 function reveal(h,ms,c=''){const z=$('#mz');if(!z)return null;L$('#mz>.rv:not(.fin)').forEach(x=>x.remove());const o=document.createElement('div');o.className='rv '+c;o.innerHTML=h;z.append(o);const k=o.querySelector('.rc');setTimeout(()=>{if(k&&!k.classList.contains('keep'))k.classList.remove('turn')},Math.min(900,ms*.24));setTimeout(()=>{if(!o.isConnected)return;o.classList.add('sh');const r=o.querySelector('.rvt');if(r){const bad=r.classList.contains('r');vib(bad?[60,40,90]:120);if(k)burst(bad?'gold':'fire',innerWidth/2,innerHeight*.45,36)}},k?Math.min(1500,ms*.42):120);return o}
 function flash(f,ms){const z=$('#mz');if(!z||S.nk)return;const o=reveal(f(),ms);setTimeout(()=>o&&o.remove(),ms)}
-function news(g){const ph=g.ph;if(ph==='roles'&&S.deal!==g.gid&&R.myRole){S.deal=g.gid;roleO(1)}if(ph==='end'){if(S.fin!==g.gid){S.fin=g.gid;endO(g)}return}
+// الأوسمة: كل لاعب بيحسب لعبته مرة وحدة
+function msEnd(g){const k=(g.roles||{})[UID],r=k&&ROLE[k];if(!ISREG||!r||sNow()-(g.end||0)>6e5||!A.once('m'+R.id+(g.t0||g.gid)))return;const w=r.t===g.win?1:0,s=(g.mst||{})[UID]||{};A.ms({mg:1,mw:w,mm:w&&r.t==='m'?1:0,ms:(g.al||{})[UID]===true?1:0,md:s.s||0,mi:s.f||0,mv:s.v||0,ho:R.meta.owner===UID?1:0},null,null,4200)}
+function news(g){const ph=g.ph;if(ph==='roles'&&S.deal!==g.gid&&R.myRole){S.deal=g.gid;roleO(1)}if(ph==='end'){if(S.fin!==g.gid){S.fin=g.gid;endO(g);msEnd(g)}return}
   if(ph!=='morning'&&ph!=='result'&&ph!=='boy')return;const key=ph+g.n+'_'+(g.vr||0);if(S.nk===key)return;const L=[];
   if(ph==='morning'){if((g.dead||{})[g.kill])L.push(()=>outH(g.kill,'n'));else L.push(()=>`<p class="rvt g">${g.sv?T2('الجميع بخير!','Everyone survived!'):T2('ليلة هادئة','A quiet night')}</p><small>${g.sv?T2('حاولت المافيا الاغتيال، لكن الطبيب أنقذ الهدف.','The mafia struck, but the doctor saved the target.'):T2('لم يخرج أحد الليلة.','Nobody was lost tonight.')}</small>`);
     if(g.snk&&g.snk.t!==g.kill)L.push(()=>outH(g.snk.t,'sn',g.snk.s?T2('كان بريئاً.','An innocent.'):T2('كان من المافيا.','One of the mafia.')));if(g.snk&&g.snk.s)L.push(()=>outH(g.snk.s,'s2'));
