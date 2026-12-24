@@ -125,6 +125,9 @@ const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathe
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
+// الاسم حروف وأرقام بس: بدون إيموجي ولا رموز
+const cpEl=c=>{const e=el('div','code',c);e.style.cursor='pointer';e.setAttribute('role','button');e.onclick=async()=>{try{await navigator.clipboard.writeText(c);e.textContent='✓';setTimeout(()=>{e.textContent=c},900)}catch(x){}};return e};
+const nmF=n=>String(n==null?'':n).normalize('NFKC').replace(/[^\p{L}\p{N}\u0300-\u036F\u064B-\u065F\u0670 ]|[\u115F\u1160\u3164\uFFA0]/gu,''),cleanNm=n=>nmF(n).replace(/ +/g,' ').trim().slice(0,14).trim(),cleanPl=P=>{Object.values(P||{}).forEach(p=>{if(p&&typeof p==='object'&&p.name!==undefined)p.name=cleanNm(p.name)||'لاعب'});return P};
 const sNow=()=>Date.now()+OFF;
 const app=document.getElementById('app');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -170,20 +173,20 @@ const pname=u=>(R.players&&R.players[u]&&R.players[u].name)||'لاعب';
 const HK=g=>'h'+g.n+'v'+(g.vr||0)+'r'+(g.rd||1)+'s'+(g.si||0),SPD=g=>String(g.si)+'r'+(g.rd||1),VK=g=>g.n+(g.vr?'v'+g.vr:''),DEF_MS=60000,silenced=u=>!!((G().sil||{})[u]);
 const alive=()=>Object.keys(G().al||{}).filter(u=>G().al[u]);
 const amAlive=()=>!!(G().al&&G().al[UID]);
-const me=()=>({name:String(PROFILE.name||'لاعب').slice(0,14),e:String(PROFILE.e||'').slice(0,8),c:hueCol(PROFILE.name),j:serverTimestamp(),score:0,on:true,rg:ISREG});
+const me=()=>({name:cleanNm(PROFILE.name)||'لاعب',e:String(PROFILE.e||'').slice(0,8),c:hueCol(PROFILE.name),j:serverTimestamp(),score:0,on:true,rg:ISREG});
 
 onAuthStateChanged(auth,async u=>{
   if(!u&&location.hash==='#pass'){passMode();return}
   if(!u){show(el('h1',null,'🕵️ المافيا'),el('div','card c','لازم تدخل من الصفحة الرئيسية أول.'),btn('الصفحة الرئيسية',()=>{location.href='index.html'}));return}
   UID=u.uid;ISREG=!u.isAnonymous;tmTrack();
-  if(location.hash==='#pass'){route();try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){}return}
-  try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){console.error(e)}
+  if(location.hash==='#pass'){route();try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val();if(PROFILE&&PROFILE.name)PROFILE.name=cleanNm(PROFILE.name)||'لاعب'}catch(e){}return}
+  try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val();if(PROFILE&&PROFILE.name)PROFILE.name=cleanNm(PROFILE.name)||'لاعب'}catch(e){console.error(e)}
   if(!PROFILE||!PROFILE.name){const sv=sessionStorage.getItem('maf_nm');if(sv){PROFILE=Object.assign({},PROFILE||{},{name:sv,e:(PROFILE&&PROFILE.e)||''})}else{askName();return}}
   route();
 });
 window.addEventListener('hashchange',()=>{if(UID||location.hash==='#pass')route()});
 function askName(){const i=el('input');i.placeholder='اسمك باللعبة';i.maxLength=14;
-  show(el('h1',null,'🕵️ المافيا'),el('div','card c','👋 اكتب اسمك حتى يعرفك باقي اللاعبين'),i,btn('يلا ←',()=>{const v=i.value.trim().slice(0,14);if(!v){toast('اكتب اسمك');return}try{sessionStorage.setItem('maf_nm',v)}catch(e){}PROFILE=Object.assign({},PROFILE||{},{name:v,e:(PROFILE&&PROFILE.e)||''});route()}));setTimeout(()=>i.focus(),100)}
+  show(el('h1',null,'🕵️ المافيا'),el('div','card c','👋 اكتب اسمك حتى يعرفك باقي اللاعبين'),i,btn('يلا ←',()=>{const v=cleanNm(i.value);if(!v){toast('الاسم حروف وأرقام فقط');return}try{sessionStorage.setItem('maf_nm',v)}catch(e){}PROFILE=Object.assign({},PROFILE||{},{name:v,e:(PROFILE&&PROFILE.e)||''});route()}));setTimeout(()=>i.focus(),100)}
 function route(){if(location.hash==='#pass'){leave();passMode();return}if(UID&&(!PROFILE||!PROFILE.name)){const sv=sessionStorage.getItem('maf_nm');if(sv)PROFILE=Object.assign({},PROFILE||{},{name:sv,e:(PROFILE&&PROFILE.e)||''});else{askName();return}}document.body.classList.remove('night');const m=/#room-([a-z0-9]{6})/.exec(location.hash);if(m){if(R.id!==m[1])enter(m[1])}else{leave();homeScreen()}}
 
 // ====== الرئيسية ======
@@ -243,7 +246,7 @@ async function enter(id){
   sub('meta',v=>{if(v&&v.cz){leave();czScreen(v);return}R.meta=v;draw()});
   sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('hm',v=>{R.hm=v;try{hmSync()}catch(e){console.error(e)}hmPaint()});
-  sub('players',v=>{R.players=v||{};watchMafia();draw()});
+  sub('players',v=>{R.players=cleanPl(v||{});watchMafia();draw()});
   sub('game',v=>{const old=R.game;R.game=v;onGame(old,v);draw()});
   sub('roles/'+UID,v=>{R.myRole=v||null;if(v==='m')watchMafia();draw()});
   sub('priv/'+UID,v=>{R.priv=v||{};draw()});
@@ -499,7 +502,7 @@ function drawLobby(){
   const m=R.meta,P=R.players,host=isHost();R.vk=null;
   const ids=Object.keys(P).sort((a,b)=>(P[a].j||0)-(P[b].j||0)),play=ids.filter(u=>!(m.nar==='human'&&u===m.host)&&P[u].on!==false),play_n=()=>play.length;
   const link=location.origin+location.pathname+'#room-'+R.id;
-  const c=el('div','card c');c.append(el('div','mu','رمز الغرفة'),el('div','code',R.id),btn('📤 شارك الرابط',async()=>{try{if(navigator.share)await navigator.share({title:'المافيا',text:'تعال العب مافيا معنا 🕵️',url:link});else{await navigator.clipboard.writeText(link);toast('انسخ الرابط ✓')}}catch(e){}},'btn ghost'));
+  const c=el('div','card c');c.append(el('div','mu','رمز الغرفة'),cpEl(R.id),btn('📤 مشاركة',async()=>{try{if(navigator.share)await navigator.share({title:'المافيا',text:'تعال العب مافيا معنا 🕵️',url:link});else{await navigator.clipboard.writeText(link);toast('تم النسخ ✓')}}catch(e){}},'btn ghost'));
   const s=el('div','card');s.append(el('div','tags'));s.firstChild.append(el('span','tag',m.nar==='human'?'🎙️ راوي: '+pname(m.host):'🤖 راوي تلقائي'),el('span','tag','🗣️ '+m.st+' ث لكل لاعب'),el('span','tag',m.rv?'🔓 الدور ينكشف بالموت':'🔒 الأدوار سر لآخر اللعبة'));
   s.firstChild.append(el('span','tag',m.mic===false?'🙊 بدون ميكروفون':'🎙️ ميكروفون شغّال'));MCK.filter(k=>m.cards&&m.cards[k]).forEach(k=>s.firstChild.append(el('span','tag','🃏 '+ROLE[k].e+' '+ROLE[k].n+(play_n()>=MC[k].min?' ✓':' ('+MC[k].c+')'))));
   const gr=el('div','grid');ids.forEach(u=>{const t=plTile(u,{mark:u===m.host?(m.nar==='human'?'🎙️':'👑'):''});gr.append(t)});

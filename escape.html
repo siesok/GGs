@@ -345,6 +345,9 @@ const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathe
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 let UID=null,PROFILE=null,ISREG=false,OFF=0,ADM=null;
 onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
+// الاسم حروف وأرقام بس: بدون إيموجي ولا رموز
+const cpEl=c=>{const e=el('div','code',c);e.style.cursor='pointer';e.setAttribute('role','button');e.onclick=async()=>{try{await navigator.clipboard.writeText(c);e.textContent='✓';setTimeout(()=>{e.textContent=c},900)}catch(x){}};return e};
+const nmF=n=>String(n==null?'':n).normalize('NFKC').replace(/[^\p{L}\p{N}\u0300-\u036F\u064B-\u065F\u0670 ]|[\u115F\u1160\u3164\uFFA0]/gu,''),cleanNm=n=>nmF(n).replace(/ +/g,' ').trim().slice(0,14).trim(),cleanPl=P=>{Object.values(P||{}).forEach(p=>{if(p&&typeof p==='object'&&p.name!==undefined)p.name=cleanNm(p.name)||'لاعب'});return P};
 const sNow=()=>Date.now()+OFF;
 const app=document.getElementById('app');
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -380,7 +383,7 @@ const R={};const D={};
 const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
 const pname=u=>(R.players&&R.players[u]&&R.players[u].name)||'لاعب';
 const isHost=()=>R.meta&&R.meta.host===UID;
-const me=()=>({name:String(PROFILE.name||'لاعب').slice(0,14),e:String(PROFILE.e||'').slice(0,8),c:hueCol(PROFILE.name),j:serverTimestamp(),score:0,on:true,rg:ISREG});
+const me=()=>({name:cleanNm(PROFILE.name)||'لاعب',e:String(PROFILE.e||'').slice(0,8),c:hueCol(PROFILE.name),j:serverTimestamp(),score:0,on:true,rg:ISREG});
 const DEF=()=>D[R.meta&&R.meta.rm]||null;
 const mySeats=()=>Object.keys(R.xs||{}).filter(s=>R.xs[s]===UID).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 function seatPic(s,big){const v=(DEF()||{}).seats&&DEF().seats[s];if(v&&v.img)return pic(v.img,'seatav'+(big?' big':''));const e=el('div','seatav'+(big?' big':''),(v&&v.e)||'🙂');e.style.display='grid';e.style.placeItems='center';e.style.fontSize=big?'2.4rem':'1.8rem';return e}
@@ -418,13 +421,13 @@ function leave(){clearInterval(R.hbT);try{if(R.id&&R.players&&R.players[UID]&&R.
 onAuthStateChanged(auth,async u=>{
   if(!u){show(el('h1',null,'🔓 يلا نهرب'),el('div','card c','لازم تدخل من الصفحة الرئيسية أول.'),btn('الصفحة الرئيسية',()=>{location.href='index.html'}));return}
   UID=u.uid;ISREG=!u.isAnonymous;
-  try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){console.error(e)}
+  try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val();if(PROFILE&&PROFILE.name)PROFILE.name=cleanNm(PROFILE.name)||'لاعب'}catch(e){console.error(e)}
   if(!PROFILE||!PROFILE.name){const sv=sessionStorage.getItem('maf_nm');if(sv)PROFILE=Object.assign({},PROFILE||{},{name:sv,e:(PROFILE&&PROFILE.e)||''});else{askName();return}}
   route();
 });
 window.addEventListener('hashchange',()=>{if(UID)route()});
 function askName(){const i=el('input');i.placeholder='اسمك باللعبة';i.maxLength=14;
-  show(el('h1',null,'🔓 يلا نهرب'),el('div','card c','👋 اكتب اسمك حتى يعرفك فريقك'),i,btn('يلا ←',()=>{const v=i.value.trim().slice(0,14);if(!v){toast('اكتب اسمك');return}try{sessionStorage.setItem('maf_nm',v)}catch(e){}PROFILE=Object.assign({},PROFILE||{},{name:v,e:(PROFILE&&PROFILE.e)||''});route()}))}
+  show(el('h1',null,'🔓 يلا نهرب'),el('div','card c','👋 اكتب اسمك حتى يعرفك فريقك'),i,btn('يلا ←',()=>{const v=cleanNm(i.value);if(!v){toast('الاسم حروف وأرقام فقط');return}try{sessionStorage.setItem('maf_nm',v)}catch(e){}PROFILE=Object.assign({},PROFILE||{},{name:v,e:(PROFILE&&PROFILE.e)||''});route()}))}
 function route(){const h=location.hash;const m=/^#room-([a-z0-9]{6})$/.exec(h);if(m){if(R.id!==m[1])enter(m[1]);return}leave();home()}
 
 // ====== الرئيسية ======
@@ -482,7 +485,7 @@ async function enter(id){
   R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>f(s.val()),e=>console.error(p,e)));
   sub('meta',v=>{if(v&&v.cz){leave();czScreen(v);return}const old=R.meta;R.meta=v;if(old&&v&&(old.x0!==v.x0||old.vr!==v.vr)){R.clues=null;R.hints=null;R.hl=null;R.frag=null;R.vk=null;R.sv=null;setTimeout(loadClues,300)}if(v&&v.state==='play'&&v.vr&&v.rm&&R.xpK!==v.x0){R.xpK=v.x0;set(ref(db,'users/'+UID+'/xp/'+v.rm+'/'+v.vr),true).catch(()=>{})}if(old&&v&&v.state==='play'&&(v.xt||0)>(old.xt||0)&&R.loaded){toast('⏱️ الإدارة زادت وقتكم '+((v.xt||0)-(old.xt||0))+' دقائق');SFX.ok()}if(v&&(!old||old.rm!==v.rm))loadDef(v.rm).then(()=>draw());draw()});
-  sub('players',v=>{R.players=v||{};if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
+  sub('players',v=>{R.players=cleanPl(v||{});if(R.players[UID])R.joined=id;else if(R.joined===id){R.joined=null;toast('🚪 انطلعت من الغرفة');location.hash='';return}draw()});
   sub('mt',v=>{R.mt=v||{};mtSync()});loadTurn();
   sub('xs',v=>{R.xs=v||{};loadClues();draw()});sub('xso',v=>{R.xso=v||{}});
   sub('xv',v=>{R.xvRaw=v||{};applyXv()});
@@ -570,7 +573,7 @@ function vLobby(){const m=R.meta,d=DEF(),P=R.players,host=isHost();
   const k='L'+JSON.stringify(P)+m.host+mtKey();if(R.vk===k)return;R.vk=k;
   const ids=Object.keys(P).sort((a,b)=>(P[a].j||0)-(P[b].j||0)),on=ids.filter(u=>P[u].on!==false);
   const top=el('div','card c');top.append(el('div','re',d.e||''),el('h2',null,d.n),el('div','mu',d.d||''));const tg=el('div','tags');tg.style.justifyContent='center';tg.append(el('span','tag','👥 '+d.minP+'–'+d.maxP),el('span','tag','⏱️ '+d.mins+' دقيقة'),el('span','tag dif d'+(d.diff||1),DIFF[(d.diff||1)-1]||DIFF[0]),el('span','tag','💡 '+(d.hm||0)+' تلميحات'));top.append(tg);if(d.img)top.prepend(pic(d.img,'cover'));
-  const code=el('div','card c');code.append(el('div','mu','رمز الغرفة'),el('div','code',R.id),btn('📤 شارك الرابط',async()=>{const u=location.origin+location.pathname+'#room-'+R.id;try{if(navigator.share)await navigator.share({title:'يلا نهرب',text:'تعال نهرب سوا! 🔓',url:u});else{await navigator.clipboard.writeText(u);toast('انسخ الرابط ✓')}}catch(e){}},'btn ghost'));
+  const code=el('div','card c');code.append(el('div','mu','رمز الغرفة'),cpEl(R.id),btn('📤 مشاركة',async()=>{const u=location.origin+location.pathname+'#room-'+R.id;try{if(navigator.share)await navigator.share({title:'يلا نهرب',text:'تعال نهرب سوا! 🔓',url:u});else{await navigator.clipboard.writeText(u);toast('تم النسخ ✓')}}catch(e){}},'btn ghost'));
   const pl=el('div','card');pl.append(el('h2',null,'👥 الفريق ('+on.length+')'));const gr=el('div','grid');ids.forEach(u=>{const t=el('div','pl'+(P[u].on===false?' off':''));t.append(d.chars?charPic(u,'av'):avEl(P[u].e,P[u].name),el('div','nm',d.chars&&chOf(u)?chOf(u).n+' · '+P[u].name:P[u].name),el('div','st',u===m.host?'👑 المضيف':P[u].on===false?'📴 مش متصل':'✅ جاهز'));gr.append(t)});pl.append(gr);
   const seats=ent(d.seats);pl.append(el('div','mu','🗂️ المكاتب ('+seats.length+'): '+seats.map(([k,v])=>(v.e||'')+' '+v.n).join('، ')+'. كل مكتب فيه أدلة سرية'+(on.length<seats.length?'، وإذا إنتو أقل من '+seats.length+' في حدا بياخد مكتبين.':'.')));
   const parts0=[];if(d.chars){const cc=el('div','card');cc.append(el('h2',null,'🧑 اختار شخصيتك'));const taken={};ids.forEach(u=>{if(P[u].ch&&u!==UID)taken[P[u].ch]=u});const g=el('div','chars');
