@@ -1,0 +1,50 @@
+{
+ "id": "/GGs/",
+ "name": "GGS | Gathering Games",
+ "short_name": "GGS",
+ "description": "صراع الإجابات والمافيا وغرف الهروب. تُفتح من المتصفح مباشرة، مجاناً وبدون تحميل.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#111113",
+ "theme_color": "#111113",
+ "categories": [
+  "games",
+  "entertainment"
+ ],
+ "icons": [
+  {
+   "src": "ui/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ui/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ui/app/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "ui/app/shot1.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  },
+  {
+   "src": "ui/app/shot2.jpg",
+   "sizes": "780x1688",
+   "type": "image/jpeg",
+   "form_factor": "narrow"
+  }
+ ]
+}
