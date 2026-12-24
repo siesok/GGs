@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>محرّر غرف يلا نهرب</title>
+<meta name="theme-color" content="#111113">
+<title>محرّر الغرف · GGS</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#06161d;--bg2:#010507;--card:rgba(8,24,31,.78);--tx:#e6f6f8;--mu:#8fb3ba;--ac:#14b8a6;--ac2:#f59e0b;--ok:#4ade80;--bad:#f87171;--bd:rgba(45,212,191,.28);--glow:rgba(45,212,191,.18)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
@@ -122,7 +125,8 @@ svg.lprev{width:100%;max-width:420px;display:block;margin:6px auto;background:#0
 .l3tools{display:flex;flex-wrap:wrap;gap:4px}.l3tools .chip.on{outline:2px solid #fbbf24}.l3ok{font-weight:800}.l3ok.bad{color:#f87171}.l3ok.good{color:#4ade80}
 .parea{position:absolute;border:2px dashed #fbbf24;background:#fbbf2418;border-radius:6px;cursor:move;touch-action:none;z-index:1}.parea span{position:absolute;top:2px;right:4px;font-size:.62rem;font-weight:800;background:#000a;border-radius:6px;padding:0 5px}
 .pdot{touch-action:none}.pdot i{width:18px;height:18px;border-radius:50%;background:#f43f5e;border:2px solid #fff;box-shadow:0 0 8px #f43f5e;display:block}
-</style>
+.enf{margin-top:4px;opacity:.9}.enf[hidden]{display:none}</style>
+<link rel="stylesheet" href="ui/escedit.css">
 </head>
 <body>
 <div id="app"></div>
@@ -132,15 +136,20 @@ import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup} from 'htt
 import {getDatabase,ref,get,set,push} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
-// محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـescape.html)
-const EDV=8,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
+// محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـui/esc.js)
+const EDV=9,MAXSEAT=8,THEMES=[['ctl','🎛️ غرفة تحكم'],['pwr','⚡ غرفة طاقة'],['gate','🛡️ بوابة']];
 const TYPES={crew:'🗂️ لوح صور (بالترتيب)',tiles:'🗺️ مخطط بقطع مربّعة',glow:'🔆 لوحة ضو (ذاكرة بثلاث حالات)',lock:'🔢 قفل (أرقام أو كلمة)',order:'↕️ ترتيب',seq:'🔣 رموز بالترتيب',wires:'🔌 أسلاك',vote:'🗳️ تصويت سري',sync:'🎚️ مفاتيح مع بعض',pick:'📦 اختيار وحد (صناديق…)',grid:'🗺️ شبكة (مسار أو خلية)',multi:'🔢 أكثر من خانة',turn:'🔁 بالدور (إضاءة/مفاتيح)',simul:'⏱️ ضغط مع بعض بجولتين',lights:'💡 أضواء بتنقلب (كود ضوئي)',cipher:'🔐 شاشة مشفّرة + قرص',fuse:'⚡ لوحة فيوزات',uv:'🔦 كتابة مخفية بالكشاف',laser:'🪞 ليزر ومرايا',dial:'🎛️ خزنة بقرص دوّار',jig:'🧩 بزل بقطع',pipes:'🚰 أنابيب بتتلف',scale:'⚖️ ميزان بأوزان',beam:'☀️ مرايا وشعاع شمس',stars:'🌟 نجوم بالترتيب'};
 // ☀️ نفس حساب اللعبة: لكل مراية الوضع (0..n-1) اللي بيعكس الشعاع للنقطة الجاية
 function beamSolve(c){const M=ent(c.m||{}).filter(([,v])=>v),N=c.n||12,P=q=>[(100-(q.x??50))*1.6,(q.y??50)*.9],pts=[P(c.src||{}),...M.map(([,v])=>P(v)),P(c.dst||{})],out=[];
   const u=(a,b)=>{const v=[b[0]-a[0],b[1]-a[1]],l=Math.hypot(...v)||1;return[v[0]/l,v[1]/l]};for(let i=1;i<pts.length-1;i++){const d=u(pts[i-1],pts[i]),t=u(pts[i],pts[i+1]);let best=-2,bk=0;
   for(let k=0;k<N;k++){const th=k*Math.PI/N,uu=[Math.cos(th),Math.sin(th)],dt=d[0]*uu[0]+d[1]*uu[1],r=[2*dt*uu[0]-d[0],2*dt*uu[1]-d[1]],cs=r[0]*t[0]+r[1]*t[1];if(cs>best){best=cs;bk=k}}if(best<Math.cos(13*Math.PI/180))return null;out.push(bk)}return out}
 const root=document.getElementById('app');
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+// 🌐 نصوص باللغتين: بتنحفظ «عربي¦¦English»، وبالمحرّر لكل نص خانة عربي وخانة إنجليزي
+const arO=x=>typeof x==='string'?x.split('¦¦')[0]:x;
+try{document.documentElement.dataset.pl=localStorage.getItem('ggs_pl')||'coal'}catch(e){}
+// العناوين والأزرار بدون إيموجي: الزر اللي كله رمز بياخد أيقونة، والباقي بيضل نص
+const BIC={'↩':'<path d="m9 5 7 7-7 7"/>','🗑':'<path d="M4.500 7h15M10 11v5.500M14 11v5.500M6.500 7l.8 12a1.500 1.500 0 0 0 1.500 1.500h6.400a1.500 1.500 0 0 0 1.500-1.500l.8-12M9 7l.6-2.500h4.800L15 7"/>','✖':'<path d="M6 6l12 12M18 6 6 18"/>','➕':'<path d="M12 5v14M5 12h14"/>','✏':'<path d="M4 20l1-4.500L16 4.500a2 2 0 0 1 3 0l.5.500a2 2 0 0 1 0 3L8.500 19z M14 6.500l3.500 3.500"/>','📷':'<path d="M12 15.500v-11M7.500 9 12 4.500 16.500 9M5 19.500h14"/>','🔍':'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/>'},noEm=t=>String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3↩✖➕]/gu,'').replace(/ +/g,' ').trim();
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null){const v=arO(x);if(typeof v==='string'&&/^(h1|h2|h3|button|label|summary)$/.test(t)){const n=noEm(v),k=v.replace(/\uFE0F/g,'').trim();if(n){e.textContent=n;if(t==='button'&&k[0]==='➕')e.insertAdjacentHTML('afterbegin','<svg class="bi in" viewBox="0 0 24 24" aria-hidden="true">'+BIC['➕']+'</svg>')}else if(BIC[k]){e.innerHTML='<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">'+BIC[k]+'</svg>'}else e.textContent=v}else e.textContent=v}return e}
 const show=(...n)=>root.replaceChildren(...n);
 const btn=(t,f,c)=>{const b=el('button',c||'btn',t);b.type='button';b.onclick=f;return b};
 const mini=(t,f,c)=>btn(t,f,'btn ghost sm'+(c?' '+c:''));
@@ -215,12 +224,14 @@ function norm(d){d=clone(d);const p=d.pub=d.pub||{};if(p.stages&&typeof p.stages
 // ====== أدوات الحقول ======
 function F(label,obj,key,o={}){const w=el('label','fld');w.append(el('span','fl',label));let i;
   if(o.rows){i=el('textarea');i.rows=o.rows}else{i=el('input');i.type=o.num?'number':'text'}if(o.ph)i.placeholder=o.ph;if(o.dir)i.dir=o.dir;if(o.max!=null&&o.num)i.max=o.max;if(o.min!=null&&o.num)i.min=o.min;if(o.ml)i.maxLength=o.ml;
-  i.value=obj[key]==null?'':obj[key];
-  i.oninput=()=>{let v=i.value;if(o.num)v=v===''?null:+v;if(v===''||v==null)delete obj[key];else obj[key]=v;dirty();o.on&&o.on(v)};
+  const raw=obj[key]==null?'':String(obj[key]),two=!o.num&&o.dir!=='ltr';let en=null;
+  if(two){en=el(o.rows?'textarea':'input','enf');if(o.rows)en.rows=o.rows;en.dir='ltr';en.placeholder='English';en.value=raw.split('¦¦')[1]||'';en.hidden=!/[\u0600-\u06ff]/.test(raw);en.oninput=()=>i.oninput()}
+  i.value=two?raw.split('¦¦')[0]:raw;
+  i.oninput=()=>{let v=i.value;if(o.num)v=v===''?null:+v;if(en){en.hidden=!/[\u0600-\u06ff]/.test(v);if(v&&!en.hidden&&en.value.trim())v+='¦¦'+en.value.trim()}if(v===''||v==null)delete obj[key];else obj[key]=v;dirty();o.on&&o.on(v)};
   if(o.num)i.onblur=()=>{if(obj[key]==null)return;let v=Math.round(+obj[key]);if(o.min!=null)v=Math.max(o.min,v);if(o.max!=null)v=Math.min(o.max,v);obj[key]=v;i.value=v;dirty()};
-  w.append(i);if(o.hint)w.append(el('span','fh',o.hint));return w}
+  w.append(i);if(en)w.append(en);if(o.hint)w.append(el('span','fh',o.hint));return w}
 function S(label,obj,key,opts,o={}){const w=el('label','fld');w.append(el('span','fl',label));const s=el('select');
-  if(o.none!==false)s.append(new Option(o.none||'— لا شي —',''));opts.forEach(([v,t])=>s.append(new Option(t,v)));s.value=obj[key]==null?'':String(obj[key]);
+  if(o.none!==false)s.append(new Option(o.none||'— لا شي —',''));opts.forEach(([v,t])=>s.append(new Option(arO(t),v)));s.value=obj[key]==null?'':String(obj[key]);
   s.onchange=()=>{const v=s.value;if(v==='')delete obj[key];else obj[key]=o.num?+v:v;dirty();o.on?o.on(v):o.re!==false&&render()};w.append(s);if(o.hint)w.append(el('span','fh',o.hint));return w}
 const card=(t,...k)=>{const c=el('div','card');if(t)c.append(el('h2',null,t));c.append(...k);return c};
 const grid=(...k)=>{const g=el('div','g2');g.append(...k);return g};
@@ -261,7 +272,7 @@ async function openRoom(id){try{const [p,s]=await Promise.all([get(ref(db,'escpu
 async function start(){CV='1';SCN=null;SPOT=null;PZ=null;ADD=false;TAB='basic';location.hash='edit-'+(D.id||'new');await loadModEd();render()}
 // 🧩 غرفة إلها وحدة لعب خاصة (pub.mod، مثل «بيت جدي»): مشاهدها بالكود، وألغازها بتتعدّل من esc/{mod}/edit.js إذا موجود
 let MODED=null;const MODTABS=()=>MODED?['basic','ppl','pz','end','chk']:['basic','ppl','end','chk'];
-const MODAPI={el,btn,mini,F,S,card,grid,toast:(...a)=>toast(...a),P,VS,V,cv:()=>CV,setCv:k=>{CV=k},seat:k=>((P().seats[k]||{}).n||k),touch:()=>{KEEP=false;dirty()},render:()=>render()};
+const MODAPI={el,btn,mini,F,S,card,grid,toast:(...a)=>toast(...a),P,VS,V,cv:()=>CV,setCv:k=>{CV=k},seat:k=>arO((P().seats[k]||{}).n||k),touch:()=>{KEEP=false;dirty()},render:()=>render()};
 async function loadModEd(){MODED=null;const n=P().mod;if(!n||!/^[a-z0-9]{1,12}$/.test(n))return;try{MODED=(await import('./esc/'+n+'/edit.js?v='+EDV)).init(MODAPI)}catch(e){console.error('modedit',e)}}
 const TABS=[['basic','📋 الأساسي'],['ppl','🧑 الشخصيات والمكاتب'],['scn','🖼️ المشاهد'],['pz','🧩 الألغاز'],['ver','🔀 النسخ والحلول'],['end','🏁 النهايات'],['chk','✅ فحص وحفظ']];
 function render(){const y=window.scrollY;const h=el('div','top');h.append(el('div','tt',(P().e||'🔓')+' '+(P().n||'غرفة جديدة')+(D.id?' · '+D.id:'')),mini('↩',()=>{if(UNSAVED&&!confirm('في تغييرات ما انحفظت (المسودة محفوظة على الجوال). ترجع؟'))return;location.hash='';home()}));
@@ -390,7 +401,7 @@ function pzForm(k){const p=P(),z=p.pz[k];z.cfg=z.cfg||{};const ch=kids(k);
     const gi={v:z.give&&z.give.it||''};c.append(S('🎁 لما ينحل بيعطي عنصر للي حله (مثلاً كشاف)',gi,'v',ent(p.items).map(([q,it])=>[q,(it.e||'')+' '+(it.n||q)]),{on:v=>{z.give=z.give||{};if(v)z.give.it=v;else delete z.give.it;if(!Object.keys(z.give).length)delete z.give;render()}}))}
   const fn=el('label','chk');const fi=el('input');fi.type='checkbox';fi.checked=p.fin===k;fi.onchange=()=>{if(fi.checked)p.fin=k;else if(p.fin===k)p.fin='';dirty();render()};fn.append(fi,document.createTextNode(' 🏁 هاد القفل الأخير (لما ينحل الفريق بيهرب)'));if(!z.par&&z.t!=='vote')c.append(fn);
   c.append(cfgForm(k,z));
-  c.append(mini('🗑️ احذف اللغز',()=>{if(!confirm('حذف «'+(z.n||k)+'» مع حلوله وأدلته بكل النسخ؟'))return;delPz(k);dirty();render()},'bad'));return c}
+  c.append(mini('🗑️ احذف اللغز',()=>{if(!confirm('حذف «'+(arO(z.n)||k)+'» مع حلوله وأدلته بكل النسخ؟'))return;delPz(k);dirty();render()},'bad'));return c}
 function delPz(k){const p=P();delete p.pz[k];if(p.fin===k)p.fin='';if(p.vote===k)delete p.vote;Object.values(p.pz).forEach(z=>{['rq','rq2','rq3'].forEach(r=>{if(z[r]===k)delete z[r]});if(z.par===k)delete z.par});
   Object.values(p.scenes).forEach(s=>Object.entries(s.spots||{}).forEach(([q,sp])=>{if(sp.pz===k)delete s.spots[q];if(sp.need){sp.need=vals(sp.need).filter(x=>x!==k);if(!sp.need.length)delete sp.need}}));
   Object.values(VS()).forEach(v=>{delete v.s[k];delete v.h[k];delete v.f[k];Object.values(v.c).forEach(cs=>{if(cs)delete cs[k]})});PZ=null}
