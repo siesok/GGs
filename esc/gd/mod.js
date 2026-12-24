@@ -22,7 +22,7 @@ const HTML=`<div id="g_app"><div id="g_stage">
   <div class="modal" id="g_mod"><div class="paper" id="g_modc"></div></div>
   <div id="g_start">
     <h1>بيت جدي</h1>
-    <p>بيت حجر قديم بالسلط، سنة 1975. كل واحد منكم معه رسالة من جدّكم (✉️). ابدأوا من الليوان.</p><p class="small">اسحب يمين أو شمال لتلف بالغرفة، واكبس على الأشياء.</p>
+    <p>بيت حجر بناه جدّكم بالسلط سنة 1975. كل واحد منكم معه رسالة من جدّكم (✉️). ابدأوا من الليوان.</p><p class="small">اسحب يمين أو شمال لتلف بالغرفة، واكبس على الأشياء.</p>
     <button class="btn" id="g_bGo">🚪 ادخل البيت</button>
   </div>
 </div></div>
@@ -346,7 +346,7 @@ function openInvite(first){const v=S.v;SFX.paper();
    <div style="font-size:15px;opacity:.75">﴿ ومن آياته أن خلق لكم من أنفسكم أزواجاً ﴾</div>
    <p style="margin:10px 0">يتشرّف <b>الحاج محمود</b> وعائلته بدعوتكم<br>لحضور حفل زفاف ابنهم <b>سليم</b></p>
    <p style="font:400 26px Lalezar,serif;color:#7a1a12;margin:6px 0">الساعة ${HOURS[v.h]}</p>
-   <p style="margin:0">من مساء يوم الجمعة · السلط ١٩٣٥</p>
+   <p style="margin:0">من مساء يوم الجمعة · السلط ${AR(v.wy)}</p>
    <div style="margin-top:8px;font-size:14px;opacity:.75">وبحضوركم تتمّ الأفراح</div></div>
    <div style="text-align:center;margin-top:12px"><button class="btn g" data-close>${first?'🎒 خذها':'تمام'}</button></div>`);
   if(first)give('invite')}
