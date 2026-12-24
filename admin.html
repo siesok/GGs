@@ -812,8 +812,9 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     const VS=d.sec.v?Object.entries(d.sec.v):[['',d.sec]],bad=[];VS.forEach(([k,x])=>Object.keys(d.pub.pz).forEach(p=>{if(d.pub.pz[p].t!=='vote'&&!(x&&x.s&&x.s[p]!=null))bad.push((k?'نسخة '+k+': ':'')+p)}));
     if(d.sec.v&&(+d.pub.nv||0)!==VS.length){esSay('عدد النسخ بالملف ('+VS.length+') مش نفس nv');return}
     if(bad.length){esSay('ناقص حل للألغاز: '+bad.join(', '));return}
-    if(!confirm('استيراد الغرفة «'+(arO(d.pub.n)||d.id)+'»؟ إذا موجودة بنفس المعرّف بتنستبدل.'))return;
-    try{await set(ref(db,'escsec/'+d.id),d.sec);await set(ref(db,'escpub/'+d.id),d.pub);L_('استيراد غرفة هروب: '+d.id);esSay('تم الاستيراد ✓ «'+(arO(d.pub.n)||d.id)+'»',true);esTa.value='';esLoad()}
+    if(!confirm('استيراد الغرفة «'+(arO(d.pub.n)||d.id)+'»؟ إذا موجودة بنفس المعرّف بتنستبدل نصوصها وألغازها، والسعر والإظهار والصعوبة والثيم بيضلوا زي ما حطيتهم.'))return;
+    try{const o=(await get(ref(db,'escpub/'+d.id))).val();if(o)['price','on','diff','theme'].forEach(k=>{if(o[k]!=null)d.pub[k]=o[k]}); // الموجودة بتحتفظ بسعرها وإظهارها وصعوبتها وثيمها
+      await set(ref(db,'escsec/'+d.id),d.sec);await set(ref(db,'escpub/'+d.id),d.pub);L_('استيراد غرفة هروب: '+d.id);esSay('تم الاستيراد ✓ «'+(arO(d.pub.n)||d.id)+'»',true);esTa.value='';esLoad()}
     catch(e){esSay('تعذّر: '+(e.code||e.message))}
   };
   esF.onchange=()=>{const f=esF.files[0];if(!f)return;if(f.size>900000){esSay('الملف كبير كثير');return}f.text().then(esImport);esF.value=''};
