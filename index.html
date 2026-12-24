@@ -441,7 +441,7 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
  ثانية لكل سؤال| seconds per question
 ابدأ النهائي ▶️|Start the final ▶️
 ماذا تريد الآن؟|What now?
-مشاركة الرابط 📤|Share link 📤
+مشاركة 📤|Share 📤
 تعذّر الاختيار|Couldn't choose
 اسمك في اللعبة|Your in-game name
 ابدأ اللعبة ▶️|Start game ▶️
@@ -992,7 +992,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=36;
+const APPV=37;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1002,8 +1002,11 @@ const FR={subs:[],vsubs:[],reqs:{},fr:{},inv:{},fc:null};
 const sNow=()=>Date.now()+OFF;
 const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
-const getName=()=>{if(PROFILE&&PROFILE.name)return PROFILE.name;try{return localStorage.getItem('gg_name')||''}catch(e){return ''}};
-const setName=n=>{try{localStorage.setItem('gg_name',n)}catch(e){}};
+// الاسم حروف وأرقام بس: بدون إيموجي ولا رموز
+const cpEl=c=>{const e=el('div','code',c);e.style.cursor='pointer';e.setAttribute('role','button');e.onclick=async()=>{try{await navigator.clipboard.writeText(c);e.textContent='✓';setTimeout(()=>{e.textContent=c},900)}catch(x){}};return e};
+const nmF=n=>String(n==null?'':n).normalize('NFKC').replace(/[^\p{L}\p{N}\u0300-\u036F\u064B-\u065F\u0670 ]|[\u115F\u1160\u3164\uFFA0]/gu,''),cleanNm=n=>nmF(n).replace(/ +/g,' ').trim().slice(0,14).trim(),cleanPl=P=>{Object.values(P||{}).forEach(p=>{if(p&&typeof p==='object'&&p.name!==undefined)p.name=cleanNm(p.name)||'لاعب'});return P},nmIn=i=>{i.addEventListener('input',()=>{const v=nmF(i.value);if(v!==i.value)i.value=v});return i};
+const getName=()=>{if(PROFILE&&PROFILE.name)return cleanNm(PROFILE.name);try{return cleanNm(localStorage.getItem('gg_name'))}catch(e){return ''}};
+const setName=n=>{try{localStorage.setItem('gg_name',cleanNm(n))}catch(e){}};
 function btn(t,f,c){const b=el('button',c||'btn',t);b.onclick=f;return b}
 function fail(e){show(el('h1',null,'⚠️'),el('p','mu c','حدث خطأ: '+((e&&(e.code||e.message))||e)),btn('القائمة الرئيسية',()=>home()))}
 function qrImg(t){if(typeof qrcode==='undefined')return null;try{const q=qrcode(0,'M');q.addData(t);q.make();const i=document.createElement('img');i.className='qr';i.alt='QR';i.src=q.createDataURL(5,2);return i}catch(e){return null}}
@@ -1320,7 +1323,7 @@ function loginScreen(){
   if(!gb)more.append(el('summary',null,'خيارات دخول أخرى'),btn('المتابعة كضيف',async()=>{out.textContent='';try{await signInAnonymously(auth)}catch(e){out.textContent=authMsg(e)}},'btn ghost'),el('div','mu','الضيف ما بيحفظ إنجازاته ولا بيقدر يضيف أصدقاء.'));
   show(el('div','brand','GG'),el('h2','c','أهلاً بك في GG'),...(gb?[el('div','card c regc',tr('الدخول كضيف متوقف حالياً. سجّل بحساب Google أو بريدك، ببلاش وبثواني 👇'))]:[]),c,el('div','or',LANG==='en'?'or':'أو'),g,...(gb?[]:[more]),out);
 }
-async function loadProfile(){try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val()}catch(e){PROFILE=null;console.error(e)}}
+async function loadProfile(){try{PROFILE=(await get(ref(db,'users/'+UID+'/public'))).val();if(PROFILE&&PROFILE.name)PROFILE.name=cleanNm(PROFILE.name)||'لاعب'}catch(e){PROFILE=null;console.error(e)}}
 function route(){
   const m=location.hash.match(/^#room-([a-z0-9]{6})$/);
   if(banActive()){bannedScreen();return}
@@ -1333,10 +1336,10 @@ function profileScreen(first){
   clearSubs();R.view=null;
   const name=el('input'),out=el('div','status'),emo=el('div','emo');
   name.maxLength=14;name.placeholder=tr('اسمك في اللعبة');
-  name.value=(PROFILE&&PROFILE.name)||getName()||(((auth.currentUser&&auth.currentUser.displayName)||'').slice(0,14));
+  nmIn(name).value=getName()||cleanNm((auth.currentUser&&auth.currentUser.displayName)||'');
   let pick=(PROFILE&&ALLAV.find(x=>x.e===PROFILE.e&&OWN[x.id]))?PROFILE.e:'ini';
   const sv=btn('حفظ ✓',async()=>{
-    const n=name.value.trim();if(!n)return;sv.disabled=true;
+    const n=cleanNm(name.value);if(!n)return;sv.disabled=true;
     const isNew=!PROFILE;
     try{const ev=pick==='ini'?inits(n):pick;await set(ref(db,'users/'+UID+'/public'),{name:n,e:ev});if(isNew)update(ref(db),{'stats/totals/users':increment(1),['stats/daily/'+dayKey()+'/nu']:increment(1)}).catch(()=>{});PROFILE={name:n,e:ev};setName(n);first?route():home()}
     catch(e){sv.disabled=false;out.style.color='var(--bad)';out.textContent=tr('تعذّر الحفظ، تأكد من تحديث قواعد Firebase. (')+(e.code||e.message)+')'}
@@ -1521,7 +1524,7 @@ function settingsCard(){
 function createRoom(){
   if(banActive()){bannedScreen();return}
   PICK=null;PICK2=null;const name=el('input'),me=el('input');name.maxLength=30;me.maxLength=14;name.placeholder=tr('مثلاً: سهرة الشباب');me.placeholder=tr('اسمك في اللعبة');me.value=getName();
-  const go=btn('التالي: اختيار الفئات ←',()=>{ROOM={name:name.value.trim(),card:PICK,card2:PICK2};PNAME=me.value.trim();setName(PNAME);setup()});
+  const go=btn('التالي: اختيار الفئات ←',()=>{ROOM={name:name.value.trim(),card:PICK,card2:PICK2};PNAME=cleanNm(me.value)||'لاعب';setName(PNAME);setup()});
   const chk=()=>{go.disabled=!name.value.trim()||!me.value.trim()||!PICK};name.oninput=me.oninput=chk;chk();
   const c=el('div','card');c.append(el('label',null,'اسم الغرفة'),name,el('label',null,'اسمك'),me);
   const pc=el('div','card');pc.append(el('h2',null,'🃏 اختر بطاقتك (واحدة فقط)'),cardPicker(chk));
@@ -1682,7 +1685,7 @@ async function joinFlow(id){
     if(m.state!=='lobby'){show(el('h1',null,'🚫'),el('p','mu c','اللعبة بدأت بالفعل في هذه الغرفة.'),btn('القائمة الرئيسية',()=>home()));return}
     PICK=null;PICK2=null;const inp=el('input');inp.maxLength=14;inp.placeholder=tr('اسمك في اللعبة');inp.value=getName();
     const go=btn('انضمام ✨',async()=>{
-      go.disabled=true;PNAME=inp.value.trim();setName(PNAME);
+      go.disabled=true;PNAME=cleanNm(inp.value)||'لاعب';setName(PNAME);
       const used=new Set(Object.values(pl).map(p=>p.e)),e=myEmo(used);
       try{{const nr=Object.values(pl).filter(p=>p.tm==='r').length,nb=Object.values(pl).filter(p=>p.tm==='b').length;await set(rr('players/'+UID),Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:VB,...eqP()},m.mode==='war'?{tm:nr>nb?'b':'r'}:{}))}await set(rr('cards/'+UID),{c:PICK,u:false});if(PICK2&&INV[PICK2])await set(rr('cards2/'+UID),{c:PICK2,u:false,l:INV[PICK2]});attach()}catch(err){fail(err)}
     });
@@ -1712,7 +1715,7 @@ function attach(){
   R.subs=[
     onValue(ref(db,'.info/connected'),s=>{if(s.val()){const o=rr('players/'+UID+'/on');onDisconnect(o).set(false);set(o,true).catch(()=>{})}}),
     onValue(rr('meta'),s=>{R.meta=s.val();R.rd.m=1;render()}),
-    onValue(rr('players'),s=>{R.players=dedupe(s.val()||{});R.rd.p=1;render()}),
+    onValue(rr('players'),s=>{R.players=dedupe(cleanPl(s.val()||{}));R.rd.p=1;render()}),
     onValue(rr('game'),s=>{R.game=s.val();R.rd.g=1;render()}),
     onValue(rr('cards/'+UID),s=>{R.myCard=s.val()}),
     onValue(rr('cards2/'+UID),s=>{R.myCard2=s.val()},()=>{}),
@@ -1766,8 +1769,8 @@ function chatCard(){
 function drawLobby(){
   clearView();
   const m=R.meta,host=m.host===UID,link=location.origin+location.pathname+'#room-'+R.id;
-  const card=el('div','card c');card.append(el('h2',null,'🚪 '+m.name),el('div','mu','رمز الغرفة'),el('div','code',R.id),qrImg(link)||el('div','mu','تعذّر تحميل QR'),el('div','mu lnk',link));
-  const st=el('div','status'),sh=btn('مشاركة الرابط 📤',()=>shareRoom(m.name,R.id,link,st));
+  const card=el('div','card c');card.append(el('h2',null,'🚪 '+m.name),el('div','mu','رمز الغرفة'),cpEl(R.id),qrImg(link)||el('div','mu','تعذّر تحميل QR'),el('div','mu lnk',link));
+  const st=el('div','status'),sh=btn('مشاركة 📤',()=>shareRoom(m.name,R.id,link,st));
   R.list=el('div');R.cnt=el('div','cnt');
   const tags=el('div','tags');(m.cats||[]).forEach(k=>tags.append(el('span',null,(ICON[k]||'')+' '+catName(k))));
   const pc=el('div','card');pc.append(el('h2',null,'👥 اللاعبون'),R.list,R.cnt,tags,el('div','mu',(()=>{const k=QTS(),en=LANG==='en',sc=+m.secs||15,P=[];if(k.includes('w'))P.push((en?'✍️ Writing ':'✍️ كتابة ')+sc+(en?' s':' ث'));if(k.includes('tf'))P.push((en?'✅ T/F ':'✅ صح وخطأ ')+Math.min(sc,8)+(en?' s':' ث'));if(k.includes('mc'))P.push((en?'🔢 MC ':'🔢 متعدد ')+Math.min(sc,12)+(en?' s':' ث'));return m.n+(en?' Q · ':' سؤال · ')+P.join(' · ')})()));

@@ -113,6 +113,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .tr{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;font-size:.82rem;padding:6px 0;border-bottom:1px solid var(--bd)}
 textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font:inherit;color:inherit;min-height:70px}
 .sw{display:flex;align-items:center;gap:10px;margin:8px 0}.sw input{width:auto}
+.who{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}.wav{flex:none;width:32px;height:32px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#334155;color:#fff;font-size:13px;font-weight:800}.wav img{width:100%;height:100%;object-fit:cover;display:block}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#6b7280;margin-inline-end:6px}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}.mini{width:auto;padding:6px 12px;margin:0;font-size:.82rem}.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ur{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.ur .i{flex:1;min-width:0}
 .sti.dead{opacity:.45}.sti.dead b{text-decoration:line-through}details.card>summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:4px 0}.sti input{min-width:0}
 .fld{display:grid;gap:4px;margin:6px 0}.fld input{width:100%;box-sizing:border-box}
@@ -128,6 +129,10 @@ const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathe
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 const root=document.getElementById('app');
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+// الاسم حروف وأرقام بس، والصورة بتطلع صورة (مش نص I:…)
+const cleanNm=n=>String(n==null?'':n).normalize('NFKC').replace(/[^\p{L}\p{N}\u0300-\u036F\u064B-\u065F\u0670 ]|[\u115F\u1160\u3164\uFFA0]/gu,'').replace(/ +/g,' ').trim().slice(0,14).trim(),cleanU=U=>{Object.values(U||{}).forEach(u=>{if(u&&u.public&&u.public.name)u.public.name=cleanNm(u.public.name)||'لاعب'});return U},cleanR=v=>{Object.values(v||{}).forEach(r=>Object.values((r&&r.players)||{}).forEach(p=>{if(p&&typeof p==='object')p.name=cleanNm(p.name)||'لاعب'}));return v};
+function whoEl(e,n){const b=el('b','who'),d=el('span','wav'),m=/^I:([a-z0-9]+)$/.exec(e||''),w=String(n||'').split(' ').filter(Boolean),ini=(w.length>1?[...w[0]][0]+[...w[1]][0]:[...(w[0]||'؟')].slice(0,2).join('')).toUpperCase();
+  if(m){const i=new Image();i.alt='';i.loading='lazy';i.onerror=()=>{if(!i.dataset.f){i.dataset.f=1;i.src='av/'+m[1]+'.svg'}else{i.remove();d.textContent=ini}};i.src='av/'+m[1]+'.webp';d.append(i)}else d.textContent=ini;b.append(d,document.createTextNode(n||'بدون اسم'));return b}
 const show=(...n)=>root.replaceChildren(...n);
 const btn=(t,f,c)=>{const b=el('button',c||'btn',t);b.onclick=f;return b};
 const mini=(t,f)=>{const b=btn(t,f,'btn ghost mini');return b};
@@ -242,7 +247,7 @@ function dashboard(u){
   };
   const lookup=async raw=>{
     try{let uid=raw;if(raw.length<=8){const c=await get(ref(db,'friendCodes/'+raw.toUpperCase()));uid=c.val()}
-      if(uid){const u=await get(ref(db,'users/'+uid));if(u.val()){S.extra[uid]=u.val();S.users=Object.assign({},S.extra,S.users);draw()}}}catch(e){}
+      if(uid){const u=await get(ref(db,'users/'+uid));if(u.val()){S.extra[uid]=cleanU({x:u.val()}).x;S.users=Object.assign({},S.extra,S.users);draw()}}}catch(e){}
     S.looking=null};
   const ban=(uid,yes)=>{const r=ref(db,'bans/'+uid);if(!yes){L_('رفع حظر '+uid);return remove(r)}
     const h=prompt('مدة التجميد بالساعات (اكتب 0 لحظر دائم):','24');if(h===null)return;const n=parseFloat(h);if(isNaN(n)||n<0)return alert('رقم غير صحيح');
@@ -269,8 +274,8 @@ function dashboard(u){
   };
   const unwatch=()=>{if(S.wsub){S.wsub();S.wsub=null}clearInterval(S.wt);S.watch=null;S.wdata=null};
   const watch=id=>{unwatch();S.watch=id;
-    if(isMaf(S.rooms[id])){S.wdata={};const subs=['meta','players','game','roles','vote','nact','hs','chat'].map(k=>onValue(k==='chat'?query(ref(db,'rooms/'+id+'/chat'),limitToLast(15)):ref(db,'rooms/'+id+'/'+k),s=>{S.wdata={...S.wdata,[k]:s.val()};draw()}));S.wsub=()=>subs.forEach(f=>f())}
-    else S.wsub=onValue(ref(db,'rooms/'+id),s=>{S.wdata=s.val();draw()});
+    if(isMaf(S.rooms[id])){S.wdata={};const subs=['meta','players','game','roles','vote','nact','hs','chat'].map(k=>onValue(k==='chat'?query(ref(db,'rooms/'+id+'/chat'),limitToLast(15)):ref(db,'rooms/'+id+'/'+k),s=>{S.wdata={...S.wdata,[k]:s.val()};cleanR({x:S.wdata});draw()}));S.wsub=()=>subs.forEach(f=>f())}
+    else S.wsub=onValue(ref(db,'rooms/'+id),s=>{S.wdata=cleanR({x:s.val()}).x;draw()});
     S.wt=setInterval(draw,1000)};
   const viewMafia=(v,r)=>{
     const x=info(S.watch,r),g=r.game||{},m=r.meta||{},pl=r.players||{},ro=r.roles||{},H=r.hs||{},nm=u=>(pl[u]||{}).name||'؟';
@@ -288,7 +293,7 @@ function dashboard(u){
       const tags=[MR[ro[uid]]||'❔ لسا ما انوزّع',mStat(g,uid)];
       if(H.sk===uid)tags.push('👑 زعيم المافيا');if(sil[uid])tags.push('🤐 مسكّت');if(wrn[uid])tags.push('⚠️ '+wrn[uid]+'/3');
       if(uid===m.host)tags.push('المضيف');if(g.ph==='vote'&&vt[uid])tags.push('صوّت: '+(vt[uid]==='-'?'ما بدي أصوّت':nm(vt[uid])));
-      i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',tags.filter(Boolean).join(' · ')));row.append(d,i);tb.append(row)});
+      i.append(whoEl(p.e,p.name||'؟'),el('div','mu',tags.filter(Boolean).join(' · ')));row.append(d,i);tb.append(row)});
     v.append(c,tb);
     const na=(r.nact||{})[g.n]||{},ns=(r.nact||{})[g.n+'s']||{};
     if(g.ph==='night'){const nc=el('div','card');nc.append(el('h2',null,'🌙 اختيارات الليلة '+g.n));
@@ -315,7 +320,7 @@ function dashboard(u){
       const sv=Object.entries((r.solved||{})[key]||{}).sort((p,t)=>p[1]-t[1]).map(y=>y[0]);
       const pl=r.players||{},vd=(r.verdict||{})[key]||{};
       const tb=el('div','card');tb.append(el('h2',null,'👥 اللاعبون'));
-      x.ps.sort((p,t)=>(t[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{const row=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',(p.score||0)+' نقطة'+(sv.includes(uid)?' · ✓ أجاب ('+(sv.indexOf(uid)+1)+')':'')));row.append(d,i);tb.append(row)});
+      x.ps.sort((p,t)=>(t[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{const row=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');i.append(whoEl(p.e,p.name||'؟'),el('div','mu',(p.score||0)+' نقطة'+(sv.includes(uid)?' · ✓ أجاب ('+(sv.indexOf(uid)+1)+')':'')));row.append(d,i);tb.append(row)});
       const fd=el('div','card');fd.append(el('h2',null,'💬 آخر المحاولات'));
       const gs=Object.entries((r.guess||{})[key]||{}).sort((p,t)=>(t[1].t||0)-(p[1].t||0)).slice(0,12);
       if(!gs.length)fd.append(el('div','mu','لا محاولات بعد'));
@@ -437,7 +442,7 @@ function dashboard(u){
       if(S.open===x.id&&gOf(x.r)==='es')c.append(esPanel(x));
       else if(S.open===x.id)x.ps.sort((p,q)=>(q[1].score||0)-(p[1].score||0)).forEach(([uid,p])=>{
         const r=el('div','ur'),d=el('span','dot'+(p.on===true?' on':'')),i=el('div','i');
-        i.append(el('b',null,(p.e||'')+' '+(p.name||'؟')),el('div','mu',(isMaf(x.r)?[MR[(x.r.roles||{})[uid]]||'❔',mStat(x.g,uid)].filter(Boolean).join(' · '):(p.score||0)+' نقطة')+(uid===x.m.host?' · المضيف':'')));
+        i.append(whoEl(p.e,p.name||'؟'),el('div','mu',(isMaf(x.r)?[MR[(x.r.roles||{})[uid]]||'❔',mStat(x.g,uid)].filter(Boolean).join(' · '):(p.score||0)+' نقطة')+(uid===x.m.host?' · المضيف':'')));
         r.append(d,i,mini('طرد',()=>remove(ref(db,'rooms/'+x.id+'/players/'+uid))),mini(banned(S.bans[uid])?'رفع الحظر':'حظر/تجميد',()=>ban(uid,!banned(S.bans[uid]))));
         c.append(r);
       });
@@ -458,7 +463,7 @@ function dashboard(u){
     if(!fl.length)c.append(el('div','mu','لا نتائج'));
     fl.forEach(x=>{
       const r=el('div','ur'),d=el('span','dot'+(S.pres[x.uid]?' on':'')),i=el('div','i');
-      i.append(el('b',null,(x.e||'👤')+' '+(x.name||'بدون اسم')),el('div','mu',(x.m.g===false?'Google':x.m.g===true?'ضيف':'—')+' · آخر ظهور: '+ago(x.m.l)+' · انضم منذ '+ago(x.m.c)),el('div','mu',sts(x.st)),...(S.bans[x.uid]!==undefined?[el('div','mu','⛔ '+bst(S.bans[x.uid]))]:[]));
+      i.append(whoEl(x.e,x.name),el('div','mu',(x.m.g===false?'Google':x.m.g===true?'ضيف':'—')+' · آخر ظهور: '+ago(x.m.l)+' · انضم منذ '+ago(x.m.c)),el('div','mu',sts(x.st)),...(S.bans[x.uid]!==undefined?[el('div','mu','⛔ '+bst(S.bans[x.uid]))]:[]));
       i.onclick=()=>openUser(x.uid);i.style.cursor='pointer';
       r.append(d,i,mini(banned(S.bans[x.uid])?'رفع الحظر':'حظر/تجميد',()=>ban(x.uid,!banned(S.bans[x.uid]))));
       c.append(r);
@@ -659,7 +664,7 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     if(!sh.length)c.append(el('div','mu','لا أحد'));
     sh.forEach(x=>{
       const rm=roomOf(x.uid),r=el('div','ur'),dt=el('span','dot'+(S.pres[x.uid]?' on':'')),i=el('div','i');
-      i.append(el('b',null,(x.e||'👤')+' '+(x.known?(x.name||'بدون اسم'):'…جارٍ التحميل')),el('div','mu',(x.g===false?'Google':x.g===true?'ضيف':'—')+' · '+(rm?'🎮 في غرفة «'+((rm[1].meta||{}).name||rm[0])+'» ('+(ST[(rm[1].meta||{}).state]||'')+')':'في القائمة الرئيسية')));
+      i.append(whoEl(x.e,x.known?x.name:'…جارٍ التحميل'),el('div','mu',(x.g===false?'Google':x.g===true?'ضيف':'—')+' · '+(rm?'🎮 في غرفة «'+((rm[1].meta||{}).name||rm[0])+'» ('+(ST[(rm[1].meta||{}).state]||'')+')':'في القائمة الرئيسية')));
       r.append(dt,i,mini('👤 فتح',()=>goUser(x.uid)));
       if(rm&&rm[1].meta.state==='playing')r.append(mini('👁️',()=>{S.tab='rm';S.dr=null;watch(rm[0])}));
       c.append(r);
@@ -860,9 +865,9 @@ const PFX={'ثقافة عامة':'GEN','جغرافيا':'GEO','علوم':'SCI','
     on(ref(db,'presence'),v=>S.pres=v),on(ref(db,'stats/totals'),v=>S.tot=v),
     on(query(ref(db,'stats/daily'),limitToLast(56)),v=>S.daily=v),on(ref(db,'stats/cats'),v=>S.cats=v),
     on(query(ref(db,'stats/games'),limitToLast(500)),v=>S.games=v),on(query(ref(db,'stats/mg'),limitToLast(300)),v=>S.mg=v),on(query(ref(db,'stats/eg'),orderByChild('t'),limitToLast(300)),v=>S.eg=v||{}),on(ref(db,'escpub'),v=>S.esPub=v||{}),
-    on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>{S.rooms=v;czOld(v)}),
+    on(query(ref(db,'rooms'),orderByChild('meta/createdAt'),startAt(Date.now()-3*864e5),limitToLast(60)),v=>{S.rooms=cleanR(v);czOld(v)}),
     on(ref(db,'bank'),v=>S.bk=v),on(query(ref(db,'adminlog'),limitToLast(80)),v=>S.log=v),
-    on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,v)),on(ref(db,'bans'),v=>S.bans=v),
+    on(query(ref(db,'users'),orderByChild('meta/l'),limitToLast(200)),v=>S.users=Object.assign({},S.extra,cleanU(v))),on(ref(db,'bans'),v=>S.bans=v),
     onValue(ref(db,'config'),s=>{const v=s.val()||{};chk.checked=!!v.maintenance;if(![tin,th,tu,tp].includes(document.activeElement)){try{const t=v.turn?JSON.parse(v.turn):null,x=t&&Array.isArray(t.s)&&t.s.length===1&&t.s[0].username?t.s[0]:null;if(x){th.value=String((x.urls||[])[0]||'').replace(/^turns?:/,'').replace(/\?.*$/,'');tu.value=x.username;tp.value=x.credential||'';tin.value=''}else{th.value='';tu.value='';tp.value='';tin.value=t?(t.u||JSON.stringify(t.s)):''}}catch(e){tin.value=''}}if(document.activeElement!==ta)ta.value=v.announcement||'';S.cfg=v;fillFlags(v.flags||{});fillStore(v.store,false);draw()})
   ];
   draw();
