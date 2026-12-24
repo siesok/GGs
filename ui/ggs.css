@@ -280,7 +280,8 @@ body.nx>.snd,body.nx>#coinb{display:none!important}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .dock{gap:7px;padding-bottom:10px}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .st.xe small{display:none}
 }
-@media(max-height:700px) and (max-width:899px){:where(.pg,#hd,#tb,#sh,#ov,#inv) .qk{display:none}
+@media(max-height:700px) and (max-width:899px){:where(.pg,#hd,#tb,#sh,#ov,#inv) .qk button{min-height:38px;padding:0 13px;font-size:14px}
+:where(.pg,#hd,#tb,#sh,#ov,#inv) .xmsg input{height:46px}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .stg{padding-top:36px}
 }
 @media(max-width:380px){:where(.pg,#hd,#tb,#sh,#ov,#inv) .two .cta,:where(.pg,#hd,#tb,#sh,#ov,#inv) .go2 .cta{padding:0 14px;font-size:17px;gap:7px}
@@ -969,3 +970,14 @@ html{overflow-x:clip}
 .pg .mst .ln{z-index:0}.pg .mst .mb{z-index:1}
 
 @media(max-width:899px){.pg .post .prc,.pg .post .xlv{padding:1px 8px;font-size:12.5px;top:8px}.pg .post .xlv{inset-inline-start:8px}.pg .post .prc{inset-inline-end:8px;gap:4px}}
+
+/* تثبيت التطبيق */
+#sh .insh{display:flex;gap:15px;align-items:center}#sh .insh img{border-radius:15px;flex:none}#sh .insh h2{margin:0}#sh .insh p{margin:3px 0 0}#sh .ins{list-style:none;margin:16px 0;padding:0;display:grid;gap:9px}#sh .ins li{display:flex;gap:13px;align-items:center;padding:13px;border-radius:16px;background:rgb(var(--i)/.07);font-size:15px;line-height:1.6}#sh .ins i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--co);color:var(--on)}#sh .ins svg{width:21px;height:21px}.pg button.li span{display:block;color:var(--mu);font-size:13.5px;font-weight:400;line-height:1.5}
+
+/* ألقاب طويلة، وتلميح إن تبويبات المتجر بتنسحب */
+.pg .st .xttl.lng{font-size:10.5px;padding-inline:9px;max-width:calc(100% + 28px);margin-inline:-14px}@media(max-width:899px){.pg .tabs{-webkit-mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000);mask-image:linear-gradient(90deg,#0000,#000 16px,#000 calc(100% - 16px),#0000)}}
+
+/* شاشات قصيرة: اللاعبين بينسحبوا، وزر البدء دايماً ظاهر */
+.pg .lob{min-height:0}.pg .lob .stg{min-height:0;flex:1 1 0}.pg .lob>*{flex-shrink:0}
+@media(max-height:600px) and (max-width:899px){.pg .lob .lcd{padding-block:6px}.pg .lob .dock{gap:6px;padding-bottom:8px}.pg .lob .dock .cta{min-height:50px}.pg .lob .stg{padding-top:26px}}
+@media(max-height:480px) and (min-width:600px){.pg .lob:not(.ezt){display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(300px,46%);height:100dvh}.pg .lob:not(.ezt) .xlt{grid-column:1}.pg .lob:not(.ezt) .tkt{grid-area:1/2;margin:8px auto 0;align-self:center}.pg .lob:not(.ezt) .stg{grid-area:2/1;height:100%}.pg .lob:not(.ezt) .dock{grid-area:2/2;align-self:end;max-width:none}}
