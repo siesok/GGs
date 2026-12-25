@@ -1,0 +1,78 @@
+{
+ "id": "/GGs/admin.html",
+ "name": "لوحة تحكم GGS",
+ "short_name": "لوحة GGS",
+ "description": "لوحة تحكم GGS للمالك والمحررين.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "admin.html",
+ "scope": "admin",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#111113",
+ "theme_color": "#111113",
+ "icons": [
+  {
+   "src": "ui/app/admin-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ui/app/admin-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "ui/app/admin-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "الغرف",
+   "url": "admin.html#rm",
+   "icons": [
+    {
+     "src": "ui/app/admin-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "الشكاوى",
+   "url": "admin.html#rp",
+   "icons": [
+    {
+     "src": "ui/app/admin-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "الحسابات",
+   "url": "admin.html#us",
+   "icons": [
+    {
+     "src": "ui/app/admin-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "الإحصائيات",
+   "url": "admin.html#an",
+   "icons": [
+    {
+     "src": "ui/app/admin-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}
