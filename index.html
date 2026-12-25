@@ -1123,14 +1123,14 @@ async function buySpec(id){
   if(!isReg()){toast('الشراء للمسجّلين فقط');return}
   const L=invL(id)+1;if(L>3)return;const p=spPrice(id,L);
   if(coinBal()<p){toast('رصيدك لا يكفي');return}
-  try{const u0={['users/'+UID+'/inv/'+id]:L,['users/'+UID+'/w/s']:increment(p)};if(L===1)u0['users/'+UID+'/usd/'+id]=null;await update(ref(db),u0);INV[id]=L;if(L===1)delete USD[id];updCoins();buyLog(id,cdN(id),p);toast(cdN(id)+T2('، مستوى '+N2(L),', level '+L));sfx('win');confetti(30);storeScreen()}
+  try{const u0={['users/'+UID+'/inv/'+id]:L,['users/'+UID+'/w/s']:increment(p)};if(L===1)u0['users/'+UID+'/usd/'+id]=null;await update(ref(db),u0);INV[id]=L;if(L===1)delete USD[id];updCoins();buyLog(id,cdN(id),p);toast(cdN(id)+T2('، مستوى '+N2(L),', level '+L));sfx('win');confetti(30);storeKeep()}
   catch(e){console.error(e);toast('تعذّر الشراء ['+((e&&e.code)||'خطأ')+']')}
 }
 async function buyItem(id,p,name){
   if(!isReg()){toast('الشراء للمسجّلين فقط');return}
   if(OWN[id])return;
   if(coinBal()<p){toast('رصيدك لا يكفي');return}
-  try{await update(ref(db),{['users/'+UID+'/own/'+id]:true,['users/'+UID+'/w/s']:increment(p)});OWN[id]=true;updCoins();buyLog(id,name,p);toast('✓ '+name);sfx('win');confetti(30);const fi=FRAMES.find(x=>x.id===id),ai=!fi&&ALLAV.find(x=>x.id===id),xk=Object.keys(XK).find(k=>XK[k].some(x=>x.id===id));if(fi)await equipItem('f',fi);else if(ai)await equipItem('a',ai);else if(xk)await equipItem(xk,XK[xk].find(x=>x.id===id));else storeScreen(STAB)}
+  try{await update(ref(db),{['users/'+UID+'/own/'+id]:true,['users/'+UID+'/w/s']:increment(p)});OWN[id]=true;updCoins();buyLog(id,name,p);toast('✓ '+name);sfx('win');confetti(30);const fi=FRAMES.find(x=>x.id===id),ai=!fi&&ALLAV.find(x=>x.id===id),xk=Object.keys(XK).find(k=>XK[k].some(x=>x.id===id));if(fi)await equipItem('f',fi);else if(ai)await equipItem('a',ai);else if(xk)await equipItem(xk,XK[xk].find(x=>x.id===id));else storeKeep()}
   catch(e){console.error(e);toast('تعذّر الشراء ['+((e&&e.code)||'خطأ')+']')}
 }
 const CT_BAD=['كلب','حمار','حيوان','زبال','خرا','شرموط','منيك','نيك','عرص','قحب','كس','طيز','زب','حقير','وسخ','غبي','حرام','fuck','shit','bitch','dick','sex','porn','ass','nigg','http','www','.com'];
@@ -1140,14 +1140,14 @@ async function saveCt(v,out){
   if(t===MYCT){out.textContent=tr('هذا نفس لقبك الحالي');return}
   const cost=MYCT?500:0;if(coinBal()<cost){out.textContent=tr('رصيدك لا يكفي');return}
   try{const u0={['users/'+UID+'/ct']:t};if(cost)u0['users/'+UID+'/w/s']=increment(cost);await update(ref(db),u0);MYCT=t;if(cost){updCoins()}
-    if(EQ.t!=='t_custom'){await set(ref(db,'users/'+UID+'/eq/t'),'t_custom');EQ.t='t_custom'}syncFr();toast(T2('أصبح لقبك ','Your title is now ')+t);sfx('win');storeScreen('titles')}
+    if(EQ.t!=='t_custom'){await set(ref(db,'users/'+UID+'/eq/t'),'t_custom');EQ.t='t_custom'}syncFr();toast(T2('أصبح لقبك ','Your title is now ')+t);sfx('win');storeKeep()}
   catch(e){console.error(e);out.textContent=tr('تعذّر الحفظ')+' ['+((e&&e.code)||'خطأ')+']'}
 }
 async function equipItem(kind,it){
   try{
     if(kind==='f'||XK[kind]){const v=EQ[kind]===it.id?'':it.id;await set(ref(db,'users/'+UID+'/eq/'+kind),v);EQ[kind]=v;syncFr();toast(v?'✓ تم التفعيل':'تم الإلغاء')}
     else{await set(ref(db,'users/'+UID+'/public/e'),it.e);PROFILE=Object.assign({},PROFILE,{e:it.e});toast('✓ تم تغيير صورتك')}
-    storeScreen(STAB);
+    storeKeep();
   }catch(e){console.error(e);toast('تعذّر التطبيق ['+((e&&e.code)||'خطأ')+']')}
 }
 let STAB='cards';
@@ -1920,12 +1920,11 @@ function home(){
   clearSubs();tension(false);ROOM=null;R.view=null;R.players={};R.regame=false;R.edcats=false;
   hRoot();GRET='';
   const g=isG();
-  pg('home',`<section class="hero"><div class="rail" id="rl">${Object.entries(GM).map(([k,x])=>`<article class="slide">${picH(x)}<div class="tx"><h1>${t2(x.n)}</h1><p>${t2(x.s)}</p><div class="two"><button class="cta" data-new="${k}">${ic('play','fl')}${T2('العب الآن','Play now')}</button><button class="cta alt" data-nav="g-${k}">${T2('طريقة اللعب','How to play')}</button></div></div></article>`).join('')}</div><div class="xdots" id="dt">${Object.values(GM).map((x,i)=>`<button class="${i?'':'xon'}" data-i="${i}" aria-label="${t2(x.n)}"><i></i></button>`).join('')}</div></section>
+  pg('home',`<section class="hero"><div class="rail" id="rl">${Object.entries(GM).map(([k,x])=>`<article class="slide">${picH(x)}<div class="tx"><h1>${t2(x.n)}</h1><p>${t2(x.s)}</p><div class="two"><button class="cta" data-new="${k}">${ic('play','fl')}${T2('العب الآن','Play now')}</button><button class="cta alt" data-nav="g-${k}">${T2('طريقة اللعب','How to play')}</button></div></div></article>`).join('')}</div><div class="xdots" id="dt">${Object.values(GM).map((x,i)=>`<button class="${i?'':'xon'}" data-i="${i}" aria-label="${t2(x.n)}"><i></i></button>`).join('')}</div>${harH()}</section>
 ${CONFIG.announcement?`<div class="ann">${esc(CONFIG.announcement)}</div>`:''}<div class="cols"><form class="join" id="jf" data-t="${T2('هل لديك كود غرفة؟','Got a room code?')}"><input id="code" dir="ltr" autocapitalize="off" placeholder="${T2('كود الغرفة','Room code')}" aria-label="${T2('كود الغرفة','Room code')}" autocomplete="off" maxlength="6"><button class="cta pu">${T2('دخول','Join')}</button></form><div class="day" id="whc">${whlH()}</div></div>
 ${g?`<div class="gst"><h2>${T2('أنت تلعب كضيف','You are playing as a guest')}</h2><p>${T2('سجّل مجاناً خلال ثوانٍ: عملات مع كل لعبة، ومتجر، وعجلة يومية، وأصدقاء وترتيب.','Sign up free in seconds: coins from every game, the store, a daily wheel, friends and ranks.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button></div>`:''}
 <div id="mds">${modesH()}</div><section class="sec" id="rms">${roomsH()}</section>${g?'':`<section class="sec"><h2>${T2('أصدقاؤك','Your friends')}</h2><div class="xfr" id="hfr"></div></section>`}${footH()}`,{re:home});
-  const r=$('#rl');r.onscroll=()=>{const i=Math.round(Math.abs(r.scrollLeft)/r.clientWidth);$('#dt').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('xon',i===j))};
-  $('#dt').onclick=e=>{const b=e.target.closest('[data-i]');if(b)r.children[b.dataset.i].scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest',inline:'start'})};
+  heroGo();
   $('#jf').onsubmit=e=>{e.preventDefault();goCode($('#code').value)};if($('#spin'))$('#spin').onclick=wheelScreen;
   loadRooms();if(!g)hFriends();showInvites();
   if(!g&&spinDue()&&!WHL_AUTO){WHL_AUTO=true;setTimeout(()=>{if(SCR==='home'&&spinDue())wheelScreen()},900)}
@@ -2565,7 +2564,9 @@ function shopDraw(full){
   if($('#bty'))$('#bty').onclick=()=>SKX==='wf'?winFx(x.id):x.em.forEach((f,i)=>setTimeout(()=>{const d=ovA('emf',ejI(f,'a','style="width:110px"')),X=innerWidth*(.28+i*.22)-55;d.animate([{transform:`translate(${X}px,${innerHeight}px) scale(.4)`},{transform:`translate(${X}px,${innerHeight*.3}px) scale(1.2)`,offset:.35},{transform:`translate(${X}px,${innerHeight*.3}px) scale(1.1)`,offset:.8,opacity:1},{transform:`translate(${X}px,${innerHeight*.2}px) scale(.8)`,opacity:0}],{duration:2200,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()},i*260));
   if($('#bct'))$('#bct').onclick=ctSheet;$('#bby').onclick=e=>shopBuy(x,e.currentTarget);
 }
-async function shopBuy(x,b){
+// بعد الشراء: نفس القسم، نفس الغرض مختار، ونفس مكان الصفحة
+function storeKeep(){const g=$('#gdx');if(SCR!=='store'||!g)return storeScreen();const y=scrollY,gy=g.scrollTop,p=$('.gps'),px=p?p.scrollLeft:0,tx=$('#tbx').scrollLeft;shut();shopDraw(1);if($('.gps'))$('.gps').scrollLeft=px;$('#tbx').scrollLeft=tx;g.scrollTop=gy;scrollTo(0,y)}
+async function shopBuy(x,b){SLX[SKX]=x.id;
   if(isG())return sheet(`<h2>${T2('سجّل لتشتري','Sign up to buy')}</h2><p class="xmu">${T2('تُحفظ المشتريات والعملات في حسابك. التسجيل مجاني ويأخذ ثواني.','Purchases and coins are saved to your account. It’s free and takes seconds.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button><button class="cta alt" data-shut>${T2('لاحقاً','Later')}</button>`);
   const own=x.cd?false:!!OWN[x.id],p=x.cd?spPrice(x.k,invL(x.k)+1):x.p||0;
   if(!own&&coinBal()<p)return sheet(`<h2>${T2('عملاتك لا تكفي','Not enough coins')}</h2><p class="xmu">${T2(`ينقصك ${N2(p-coinBal())} عملة. اربح في الألعاب أو أدر العجلة.`,`You need ${N2(p-coinBal())} more coins. Win games or spin the wheel.`)}</p><button class="cta" data-nav="coins">${T2('عرض العملات','See coins')}</button><button class="cta alt" data-shut>${T2('أغلق','Close')}</button>`);
@@ -2872,6 +2873,41 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(d.rwn){const k=b.closest('.rwx').dataset.rwx;RWN[k]=Math.max(k==='maf'?5:3,Math.min(20,RWN[k]+ +d.rwn));rwPaint();const f=[...document.querySelectorAll('.rwx [data-rwn="'+d.rwn+'"]')].find(x=>!x.disabled);return f&&f.focus({preventScroll:true})}
   RWD=+d.rwd;rwPaint()});
 document.addEventListener('input',e=>{if(e.target.id!=='rws')return;RWS=+e.target.value;const o=e.target.parentElement.querySelector('output');if(o)o.innerHTML=rwSO()});
+// ===== بوستر الرئيسية: بيقلب لحاله على اللعبة اللي بعدها، وأول مرة إصبع بيعلّم السحب =====
+const HSEC=6,HK='gg_swipe',hFine=()=>matchMedia('(hover:hover) and (pointer:fine)').matches,hSeen=n=>{try{if(n!=null)localStorage.setItem(HK,n);return +localStorage.getItem(HK)||0}catch(e){return 9}};
+let HIV=0,HHS=false;
+const HAND='<svg class="swf" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 38V11a5 5 0 0 1 10 0v16a4.500 4.500 0 0 1 9 0v2a4.500 4.500 0 0 1 9 0v2a4.500 4.500 0 0 1 9 0v11c0 10-7 17-17 17h-6c-7 0-11-3-15-8L11 40a4.600 4.600 0 0 1 7-6z" fill="#fff" stroke="#17171a" stroke-width="2.600" stroke-linejoin="round"/><path d="M32 27v8M41 29v7M50 31v6" stroke="#17171a" stroke-opacity=".38" stroke-width="2.200" stroke-linecap="round"/></svg>',
+ harH=()=>['p','n'].map(k=>`<button class="har ${k}" data-h="${k}" aria-label="${k==='n'?T2('اللعبة التالية','Next game'):T2('اللعبة السابقة','Previous game')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`).join('');
+function heroGo(){
+  clearInterval(HIV);const r=$('#rl'),dt=$('#dt');if(!r||!dt)return;const N=r.children.length,rtl=getComputedStyle(r).direction==='rtl'?-1:1,W=()=>r.clientWidth,X=i=>rtl*i*W();
+  // نسخة من أول بوستر بالآخر: القلب بيضل لقدّام وما بيرجع لورا
+  const c=r.children[0].cloneNode(true);c.inert=true;c.setAttribute('aria-hidden','true');c.dataset.cl=1;r.append(c);
+  const pos=()=>Math.abs(r.scrollLeft)/Math.max(1,W()),at=()=>Math.round(pos())%N,dots=()=>{const a=at();dt.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('xon',a===j))},
+   wrap=()=>{if(pos()>N-.02){r.style.scrollBehavior='auto';r.scrollLeft=0;r.style.scrollBehavior=''}},go=i=>{if(i<0){r.scrollLeft=X(N);i=N-1}r.scrollTo({left:X(i),behavior:calm()?'auto':'smooth'})};
+  let t=0,hint=null,st=0;const P=v=>dt.style.setProperty('--pg',v),hold=s=>{t=-s;P(0)},next=()=>{wrap();go(Math.round(pos())+1)};
+  r.onscroll=()=>{dots();clearTimeout(st);st=setTimeout(wrap,140)};
+  // أي لمسة أو سحب من اللاعب: بنوقف شوي ونسيبه يتفرّج
+  const user=()=>{if(hint)hint();hold(12)};r.addEventListener('pointerdown',user);r.addEventListener('touchstart',user,{passive:true});r.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>4)user()},{passive:true});
+  let sx=0;r.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});r.addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientX-sx)>45)hSeen(9)},{passive:true});
+  dt.onclick=e=>{const b=e.target.closest('[data-i]');if(b){user();go(+b.dataset.i)}};
+  r.parentElement.querySelectorAll('.har').forEach(b=>b.onclick=()=>{user();hSeen(9);wrap();const i=Math.round(pos());b.dataset.h==='n'?go(i+1):go(i-1)});
+  const free=()=>!document.hidden&&!$('.whl-ov')&&!$('#sh.xon')&&!$('.bpop')&&!$('#ov .ovl')&&r.getBoundingClientRect().bottom>innerHeight*.45,busy=()=>!!r.querySelector('.two:hover')&&hFine()||!!r.parentElement.querySelector(':focus-visible');
+  const t0=Date.now();
+  HIV=setInterval(()=>{if(!r.isConnected||SCR!=='home'){clearInterval(HIV);return}if(hint||!free())return;
+    if(!HHS&&Date.now()-t0>1500&&scrollY<80){HHS=true;const n=hSeen();if(n<3){hSeen(n+1);hint=heroHint(r,{next,pos,W,rtl,fine:hFine()},()=>{hint=null;hold(0)});return}}
+    if(calm()||busy())return;t+=.25;if(t>=HSEC){hold(0);next()}else P(Math.max(0,t/HSEC))},250);
+}
+// الإصبع: على الجوال بيسحب البوستر معه، وعلى الكمبيوتر بيكبس السهم
+function heroHint(r,h,done){
+  const box=document.createElement('div');box.className='swh'+(h.fine?' fine':'');box.innerHTML=`<div class="swg"><i></i>${HAND}</div><p>${h.fine?T2('اضغط السهم لترى باقي الألعاب','Use the arrow to see more games'):T2('اسحب لترى باقي الألعاب','Swipe to see more games')}</p>`;r.parentElement.append(box);
+  const g=box.firstChild;let dead=false,raf=0;const T=[],W=ms=>new Promise(z=>T.push(setTimeout(z,ms))),end=()=>{if(dead)return;dead=true;cancelAnimationFrame(raf);T.forEach(clearTimeout);r.style.scrollSnapType='';box.classList.remove('xon');setTimeout(()=>box.remove(),350);done()};
+  const drag=()=>new Promise(z=>{const x0=r.scrollLeft,i=Math.round(h.pos()),x1=h.rtl*(i+1)*h.W(),D=-h.rtl*Math.min(210,h.W()*.52),s=performance.now(),ms=950;r.style.scrollSnapType='none';const f=n=>{if(dead)return;const k=Math.min(1,(n-s)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;g.style.transform=`translateX(${D*(e-.5)}px)`;r.scrollLeft=x0+(x1-x0)*e;if(k<1)raf=requestAnimationFrame(f);else{r.style.scrollSnapType='';z()}};raf=requestAnimationFrame(f)});
+  (async()=>{const d0=h.rtl*Math.min(210,h.W()*.52)*.5;if(!h.fine)g.style.transform=`translateX(${d0}px)`;await W(30);box.classList.add('xon');
+    if(calm()){await W(5000);return end()}
+    for(let i=0;i<2&&!dead;i++){await W(i?500:750);g.classList.add('dn');await W(260);if(h.fine){h.next();await W(180);g.classList.remove('dn');await W(1100)}else{await drag();g.classList.remove('dn');await W(420);if(i<1){g.classList.add('hd');await W(260);g.style.transform=`translateX(${d0}px)`;await W(420);g.classList.remove('hd')}}}
+    await W(500);end()})();
+  return end;
+}
 (function boot(){
   loadLocalPrefs();applyTheme();applyLang();
   const t0=Date.now(),BP=loadBank().catch(e=>{console.error(e)}),wait=()=>Promise.all([new Promise(r=>setTimeout(r,Math.max(0,1300-(Date.now()-t0)))),BP]);
