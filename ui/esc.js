@@ -593,7 +593,7 @@ async function voiceStart(){if(R.voice)return;let st=null;try{st=await A.mic()}c
   try{actx()}catch(e){}R.voice={sid:Math.random().toString(36).slice(2,10),st,pcs:{},els:{},subs:[]};
   try{await set(rr('xmp/'+UID),R.voice.sid);onDisconnect(rr('xmp/'+UID)).remove()}catch(e){console.error(e);toast(T2('تعذّر ذلك','That didn’t work'));voiceStop(true);return}paintMic();voiceSync()}
 function voiceStop(local){const v=R.voice;if(!v)return;v.subs.forEach(f=>{try{f()}catch(e){}});Object.values(v.pcs).forEach(p=>{try{p.pc.close()}catch(e){}});Object.values(v.els).forEach(a=>a.remove());if(v.st)v.st.getTracks().forEach(t=>t.stop());R.voice=null;if(!local&&R.id)set(rr('xmp/'+UID),null).catch(()=>{});paintMic()}
-function voiceSync(){const v=R.voice;if(!v)return;const mp=R.xmp||{};
+function voiceSync(){const v=R.voice;if(!v)return;const mp=Object.fromEntries(Object.entries(R.xmp||{}).filter(([u])=>R.players&&R.players[u]));
   Object.keys(v.pcs).forEach(u=>{if(!mp[u]||kBase(v.pcs[u].k)!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
   Object.keys(mp).filter(u=>u!==UID).forEach(u=>{const k=pairKey(u);if(v.pcs[u]&&kBase(v.pcs[u].k)===k)return;if(UID<u)voiceOffer(u,k);else voiceWait(u,k)})}
 

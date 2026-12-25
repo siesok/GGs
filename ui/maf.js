@@ -1,6 +1,6 @@
 // لعبة المافيا بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح المافيا
 import {ref,set,get,update,remove,push,onValue,onChildAdded,onChildChanged,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-const MAFV=14;
+const MAFV=15;
 let A,db,UID=null,ISREG=false,T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad;
 export function init(a){A=a;db=a.db;({T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad}=a)}
 const sNow=()=>A.now(),who=()=>{UID=A.uid();ISREG=A.reg()},LG=()=>A.lang();
@@ -93,7 +93,7 @@ function mtSync(){const M=R.mt||{};Object.entries(M).forEach(([u,x])=>{if(u===UI
 async function mtListen(u,t,key){await loadTurn();const off=onValue(rr('mt/'+u+'/o/'+UID),async s=>{const o=s.val();if(!o||MT.els[key])return;off();const pc=new RTCPeerConnection(ICE),a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');document.body.append(a);MT.els[key]={pc,a};
     pc.ontrack=e=>{a.srcObject=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);a.play().then(()=>{MT.blk=0;mtRender()}).catch(()=>{MT.blk=1;mtRender()})};
     try{await pc.setRemoteDescription({type:'offer',sdp:o});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);await set(rr('mt/'+u+'/a/'+UID),pc.localDescription.sdp)}catch(e){console.error(e)}});setTimeout(()=>{try{off()}catch(e){}},20000)}
-function auSync(){const g=G();let want=micOn()&&g.ph==='day'&&g.spk&&!g.pb&&!(g.mute||{})[g.spk]&&R.players&&R.players[UID]?HK(g):null;if(want&&AU.doneK===want)want=null;
+function auSync(){vmTidy();const g=G();let want=micOn()&&g.ph==='day'&&g.spk&&!g.pb&&!(g.mute||{})[g.spk]&&R.players&&R.players[UID]?HK(g):null;if(want&&AU.doneK===want)want=null;
   if(want===AU.k)return;auStop();if(!want)return;if(g.spk===UID)auSpeak(want);else auListen(want,g.spk)}
 async function auSpeak(k){AU.k=k;
   let st;try{st=await A.mic()}catch(e){if(AU.k===k){AU.err=true;toast(T2('تعذّر فتح المايك، اكتب كلامك في الدردشة.','Your mic didn’t open. Type in the chat instead.'));set(rr('hear/'+k+'x/'+UID),true).catch(()=>{})}return}
@@ -107,7 +107,7 @@ async function auSpeak(k){AU.k=k;
     rec.start(1000);AU.rec=rec}}catch(e){console.error(e)}
   AU.an={};AU.subs.push(onChildAdded(rr('rtc/'+k),s=>answerTo(k,s.key,s.val())));AU.subs.push(onChildChanged(rr('rtc/'+k),s=>answerTo(k,s.key,s.val())));updView()}
 const splitO=x=>{const m=/^(\d+)\|/.exec(x||'');return m?[+m[1],x.slice(m[0].length)]:[0,x||'']};
-async function answerTo(k,l,v){if(!v||!v.o||AU.k!==k||!AU.stream)return;const [n,sdp]=splitO(v.o);AU.an=AU.an||{};if((AU.an[l]||-1)>=n&&AU.pcs[l])return;AU.an[l]=n;
+async function answerTo(k,l,v){if(!R.players||!R.players[l]||!v||!v.o||AU.k!==k||!AU.stream)return;const [n,sdp]=splitO(v.o);AU.an=AU.an||{};if((AU.an[l]||-1)>=n&&AU.pcs[l])return;AU.an[l]=n;
   if(AU.pcs[l]){try{AU.pcs[l].close()}catch(e){}}const pc=new RTCPeerConnection(ICE);AU.pcs[l]=pc;AU.stream.getTracks().forEach(t=>pc.addTrack(t,AU.stream));
   try{await pc.setRemoteDescription({type:'offer',sdp});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);if(AU.k!==k||AU.an[l]!==n)return;await set(rr('rtc/'+k+'/'+l+'/a'),n+'|'+pc.localDescription.sdp)}catch(e){console.error(e)}}
 async function auListen(k,sp){AU.k=k;AU.try=0;AU.rc=0;AU.fbT=setTimeout(()=>{if(AU.k===k&&!AU.live)auFallback(k)},12000);
@@ -127,13 +127,16 @@ function auDrop(k,sp){if(AU.k!==k)return;const was=AU.live;AU.live=false;AU.rc=(
   if(was&&!AU.rcT)AU.rcT=setTimeout(()=>{AU.rcT=null;if(AU.k===k&&!AU.live)auFallback(k)},12000);
   setTimeout(()=>auConnect(k,sp),AU.rc===1?300:2000)}
 function auFallback(k){if(AU.k!==k||AU.live)return;AU.fb=true;const g=G();if(g.ph==='day'&&HK(g)===k&&amAlive()&&!isNar()&&(R.hear||{})[UID]===undefined)set(rr('hear/'+k+'/'+UID),false).catch(()=>{});updView()}
+const VMM=new Map(),vmR=k=>ref(db,'vm/'+R.id+(k?'/'+k:'')),vmNow=k=>{const g=G();return g.ph==='day'&&HK(g)===k};
+function vmTidy(all){VMM.forEach((p,k)=>{if(all||!vmNow(k)){VMM.delete(k);remove(p).catch(()=>{});onDisconnect(p).cancel().catch(()=>{})}})}
+const vmClr=()=>{if(R.id)remove(vmR()).catch(()=>{})};
 async function uploadVM(k,ch,mt,ms){if(!ch.length||!R.id)return;const b=new Blob(ch,{type:mt||'audio/webm'});if(b.size>1000000){console.error('vm too big');return}
-  const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=()=>r('');f.readAsDataURL(b)});if(!d||!R.id)return;
-  try{await set(rr('vm/'+k),{u:UID,m:String(mt||'audio/webm').slice(0,40),d,ms:Math.round(ms)})}catch(e){console.error('vm',e)}}
+  const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]||'');f.onerror=()=>r('');f.readAsDataURL(b)});if(!d||!R.id||!vmNow(k))return;const vp=vmR(k);VMM.set(k,vp);
+  try{await onDisconnect(vp).remove();await set(vp,{t:serverTimestamp(),u:UID,m:String(mt||'audio/webm').slice(0,40),d,ms:Math.round(ms)})}catch(e){console.error('vm',e)}vmTidy()}
 const HM={id:null,stream:null,pcs:{},subs:[],T:null},HL={id:null,pc:null,subs:[],el:null};
 async function hmStart(){let st;try{st=await A.mic()}catch(e){toast(T2('تعذّر فتح المايك','Your mic didn’t open'));return}
   const id=Math.random().toString(36).slice(2,9);HM.id=id;HM.stream=st;
-  HM.subs.push(onChildAdded(rr('rtc/m'+id),async s=>{const v=s.val(),l=s.key;if(!v||!v.o||HM.id!==id||HM.pcs[l])return;const pc=new RTCPeerConnection(ICE);HM.pcs[l]=pc;st.getTracks().forEach(t=>pc.addTrack(t,st));
+  HM.subs.push(onChildAdded(rr('rtc/m'+id),async s=>{const v=s.val(),l=s.key;if(!v||!v.o||!R.players||!R.players[l]||HM.id!==id||HM.pcs[l])return;const pc=new RTCPeerConnection(ICE);HM.pcs[l]=pc;st.getTracks().forEach(t=>pc.addTrack(t,st));
     try{await pc.setRemoteDescription({type:'offer',sdp:v.o});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);if(HM.id!==id)return;await set(rr('rtc/m'+id+'/'+l+'/a'),pc.localDescription.sdp)}catch(e){console.error(e)}}));
   try{await set(rr('hm'),id)}catch(e){toast(T2('تعذّر ذلك','That didn’t work'));hmStop(true);return}
   HM.T=setTimeout(()=>{if(HM.id===id){hmStop();toast(T2('توقّف المايك بعد دقيقة','Your mic stopped after a minute'))}},60000);hmPaint();vib(30)}
@@ -168,7 +171,7 @@ async function startGame(){
     'game':{gid,t0:sNow(),ph:'roles',n:1,end:sNow()+ROLES_MS,al,np:ids.length,cs:sNow(),ca:ca.length?ca:null}};
   try{await update(rr(),upd);R.allRoles=roles;R.rolesFor=gid}catch(e){console.error(e);toast(T2('تعذّر بدء اللعبة','The game didn’t start')+' ['+((e&&e.code)||'')+']')}
 }
-async function newRound(){try{await update(rr(),{'game':null,'pd':null,'roles':null,'hs':null,'nact':null,'vote':null,'hear':null,'rtc':null,'vm':null,'priv':null,'meta/state':'lobby'});R.mates={};R.mchk={};R.nights={};R.allRoles=null;R.lastKey=null}catch(e){toast(T2('تعذّر ذلك','That didn’t work'))}}
+async function newRound(){vmClr();try{await update(rr(),{'game':null,'pd':null,'roles':null,'hs':null,'nact':null,'vote':null,'hear':null,'rtc':null,'vm':null,'priv':null,'meta/state':'lobby'});R.mates={};R.mchk={};R.nights={};R.allRoles=null;R.lastKey=null}catch(e){toast(T2('تعذّر ذلك','That didn’t work'))}}
 function winOf(al,roles){const a=Object.keys(al).filter(u=>al[u]),m=a.filter(u=>roles[u]==='m').length;if(m===0)return 'c';if(m>=a.length-m)return 'm';return null}
 async function hostTick(){
   if(!isHost()||!R.game||R.busy)return;if(!R.allRoles&&R.game.ph!=='end'&&!R.rl){R.rl=1;loadRoles().then(()=>{R.rl=0;draw()})}const g=R.game,now=sNow();let due=now>=(g.end||0)||R.force;R.force=false;
@@ -194,7 +197,7 @@ async function hostTick(){
   }catch(e){console.error(e)}
   R.busy=false;
 }
-async function goNight(g,n){try{await update(rr(),{rtc:null,vm:null,hear:null})}catch(e){}await update(rr('game'),{pb:null,ph:'night',n,end:sNow()+NIGHT_MS,kill:null,sv:null,snk:null,bt:null,out:null,vt:null,spk:null,ord:null,si:null,vr:null,tie:null,drw:null,df:null,lk:null,jd:null,sil:null,rd:null})}
+async function goNight(g,n){vmClr();try{await update(rr(),{rtc:null,vm:null,hear:null})}catch(e){}await update(rr('game'),{pb:null,ph:'night',n,end:sNow()+NIGHT_MS,kill:null,sv:null,snk:null,bt:null,out:null,vt:null,spk:null,ord:null,si:null,vr:null,tie:null,drw:null,df:null,lk:null,jd:null,sil:null,rd:null})}
 async function nightDone(g){
   const roles=await loadRoles(),al=alive(),acts=(await get(rr('nact/'+g.n))).val()||{};
   const H=await hs();
@@ -270,7 +273,7 @@ async function resolveBoy(g){
   upd['game/al']=al2;upd['game/ph']='result';upd['game/end']=sNow()+ANN_MS;upd['game/win']=winOf(al2,roles)||null;
   await update(rr(),upd);
 }
-async function finish(g){
+async function finish(g){vmClr();
   const roles=await loadRoles(),H=await hs(),st=H.st||{},P=R.players||{},ids=Object.keys(roles),n=ids.length,w=g.win,coins={},p={},mst={};let reg=0;
   ids.forEach(u=>{const pl=P[u]||{};const win=ROLE[roles[u]]&&ROLE[roles[u]].t===w;let c=0;
     if(n>=5&&pl.rg){reg++;const s=st[u]||{};c=(win?20:4)*n+((s.s||0)*6+(s.f||0)*6+(s.v||0)*4)*n+(roles[u]==='m'?(H.kc||0)*10*n:0)+(s.sm||0)*500;c=Math.min(20000,c)}
@@ -305,7 +308,7 @@ const xb=(m,i,l,x='')=>`<button class="back" data-m="${m}" aria-label="${l}" ${x
 // ====== الدخول والخروج ======
 export const on=()=>R.id?(R.meta&&R.meta.state==='playing'&&R.game&&R.game.ph!=='end'&&R.players&&R.players[UID]?'play':'room'):PS&&PS.ph&&PS.ph!=='end'&&$('.mz.pm')?'pass':'';
 export const id=()=>R.id;
-export function leave(){try{if(R.vmA)R.vmA.pause()}catch(e){}clearInterval(R.hbT);clearInterval(PT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}try{auStop();hmStop(true);hmListenStop();if(MT.t)mtStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});clearInterval(R.tick);clearTimeout(S.nt);cancelAnimationFrame(S.raf);Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];L$('#ov .mov,#ov .fly,#ov .hmbar').forEach(x=>x.remove());try{speechSynthesis.cancel()}catch(e){}document.body.classList.remove('mzp')}
+export function leave(){vmTidy(true);try{if(R.vmA)R.vmA.pause()}catch(e){}clearInterval(R.hbT);clearInterval(PT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}try{auStop();hmStop(true);hmListenStop();if(MT.t)mtStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});clearInterval(R.tick);clearTimeout(S.nt);cancelAnimationFrame(S.raf);Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];L$('#ov .mov,#ov .fly,#ov .hmbar').forEach(x=>x.remove());try{speechSynthesis.cancel()}catch(e){}document.body.classList.remove('mzp')}
 const meP=()=>{const a=A.av();return Object.assign({name:String(A.name()).slice(0,14),e:String(a[0]||'').slice(0,8),c:a[1]||hueCol(A.name()),j:serverTimestamp(),score:0,on:true,rg:ISREG},A.eqP())};
 const czMsg=m=>{const r=m&&m.cz&&m.cz.r;return r==='o'?T2('أغلقها صاحب الغرفة.','The owner locked it.'):r==='m'?T2('أغلقتها الإدارة.','It was locked by the site team.'):T2('أُغلقت لأنها بقيت فارغة أكثر من ساعة.','It was locked after being empty for over an hour.')},czScr=m=>msgPg(T2('الغرفة مغلقة','This room is locked'),czMsg(m),'','maf');
 export async function enter(id,m){who();leave();R.id=id;if(m.mv!==MAFV){leave();A.verPg();return}if(m.cz||await czTry(m)){leave();czScr(m);return}
@@ -443,7 +446,7 @@ function trayH(rev){const K=A.fl('msgs')===false?[]:ejK();return `${K.length?`<d
 function trayO(o){S.eo=o;const e=$('#ejp'),b=$('[data-m="tray"]');if(!e)return;e.hidden=!o;b.setAttribute('aria-expanded',!!o)}
 // تسجيل اللي ما وصل صوته مباشرة
 function pbH(g){const k=HK(g),H=R.hear||{},sp=g.spk,deaf=alive().filter(u=>H[u]===false&&u!==sp),me=deaf.includes(UID);
-  if((me||R.vmWant===k)&&R.vmk!==k){R.vmk=k;R.vm=null;R.subs.push(onValue(rr('vm/'+k),s=>{if(R.vmk!==k)return;R.vm=s.val();if(R.vm&&!R.vmA){const a=R.vmA=new Audio('data:'+String(R.vm.m||'audio/webm').split(';')[0]+';base64,'+R.vm.d);a.setAttribute('playsinline','');a.onended=()=>{R.vmA=null;R.vmE=k;if(me)heard();paint()};a.onplay=a.onpause=()=>paint();a.play().catch(()=>{})}paint()},()=>{}))}
+  if((me||R.vmWant===k)&&R.vmk!==k){R.vmk=k;R.vm=null;R.subs.push(onValue(vmR(k),s=>{if(R.vmk!==k||!s.exists()&&R.vm)return;R.vm=s.val();if(R.vm&&!R.vmA){const a=R.vmA=new Audio('data:'+String(R.vm.m||'audio/webm').split(';')[0]+';base64,'+R.vm.d);a.setAttribute('playsinline','');a.onended=()=>{R.vmA=null;R.vmE=k;if(me)heard();paint()};a.onplay=a.onpause=()=>paint();a.play().catch(()=>{})}paint()},()=>{}))}
   const w=T2(`${names(deaf)} يستمعون إلى التسجيل`,`${names(deaf)}: listening to the recording`);
   if(!me&&R.vmWant!==k)return `<div class="nbr"><p class="xmu ct">${w}</p>${btnH('vm',T2('أريد سماعه أيضاً','Let me hear it too'),'alt')}</div>`;
   const pl=R.vmA&&!R.vmA.paused;return `<div class="nbr two">${R.vmk===k&&R.vm?btnH('vmp',pl?T2('إيقاف','Pause'):T2('تشغيل التسجيل','Play the recording'),'alt'):`<p class="xmu ct">${T2('يصل التسجيل الآن…','The recording is on its way…')}</p>`}${me?btnH('vmd',T2('سمعته','I heard it')):`<span></span>`}</div>`}
