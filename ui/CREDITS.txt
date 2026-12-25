@@ -1,1 +1,2 @@
 ui/cat, ui/fx, ui/emo: Fluent Emoji by Microsoft, MIT License (https://github.com/microsoft/fluentui-emoji), via @lobehub/fluent-emoji-3d and fluent-emoji-anim.
+js/qr.js: qrcode-generator 1.4.4, Kazuhiko Arase, MIT license (https://github.com/kazuhikoarase/qrcode-generator)
