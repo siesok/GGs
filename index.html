@@ -321,9 +321,9 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="ui/ggs.css?v=49" rel="stylesheet">
-<link id="css-maf" href="ui/maf.css?v=49" rel="stylesheet" media="print" onload="this.media='all'">
-<link id="css-esc" href="ui/esc.css?v=49" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="ui/ggs.css?v=50" rel="stylesheet">
+<link id="css-maf" href="ui/maf.css?v=50" rel="stylesheet" media="print" onload="this.media='all'">
+<link id="css-esc" href="ui/esc.css?v=50" rel="stylesheet" media="print" onload="this.media='all'">
 </head>
 <body>
 <script>try{var k=localStorage.getItem("ggs_pl");document.documentElement.dataset.pl=/^(coal|navy|emer|wine|orig)$/.test(k)?k:"coal"}catch(e){document.documentElement.dataset.pl="coal"}</script>
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=49;
+const APPV=50;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2971,7 +2971,7 @@ function uiSet(v){const j=typeof v==='string'?v:'';if(j===UIJ)return false;UIJ=j
 function uiWatch(){FR.vsubs.push(onValue(ref(db,'config/ui'),s=>{if(!uiSet(s.val()||'')||SCR!=='home')return;const c=$('#code');if($('#sh.xon')||$('.whl-ov')||(c&&(c.value||document.activeElement===c)))return;const y=scrollY;home();scrollTo(0,y)},()=>{}))}
 try{uiSet(localStorage.getItem('ggs_ui')||'')}catch(e){console.error(e)}
 // ===== زر لوحة التحكم بصفحة «حسابي»: لحساب المالك بس (admins/{uid}، والقاعدة بتخلّي كل واحد يقرا حاله بس) =====
-async function adBtn(){const e=$('#mad'),u=UID;if(!e||!isReg())return;const K='gg_adm',on=()=>{if(e.firstChild)return;e.innerHTML=`<div class="sup3"><button id="madb">${ic('shd')}<span><b>${T2('لوحة التحكم','Control panel')}</b><small>${T2('تظهر لحسابك فقط','Only you can see this')}</small></span><i class="fwd" style="display:grid">${ic('bk')}</i></button></div>`;$('#madb').onclick=()=>{try{sessionStorage.setItem('gg_ad','1')}catch(x){}location.href='admin.html'}};
+async function adBtn(){const e=$('#mad'),u=UID;if(!e||!isReg())return;const K='gg_adm',on=()=>{if(e.firstChild)return;e.innerHTML=`<div class="sup3"><button id="madb">${ic('shd')}<span><b>${T2('لوحة التحكم','Control panel')}</b><small>${T2('تظهر لحسابك فقط','Only you can see this')}</small></span><i class="fwd" style="display:grid">${ic('bk')}</i></button></div>`;$('#madb').onclick=()=>{location.href='admin.html'}};
   try{if(localStorage.getItem(K)===u)on()}catch(x){}
   try{const v=(await get(ref(db,'admins/'+u))).val()===true;if(UID!==u)return;if(v)on();else e.innerHTML='';if(v)localStorage.setItem(K,u);else if(localStorage.getItem(K)===u)localStorage.removeItem(K)}catch(x){}}
 // ===== حالة أغراض اللاعب: اللي انسحب بينشال عنه لحاله، والمتجر بيتحدّث فوراً =====
