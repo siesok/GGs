@@ -1153,7 +1153,8 @@ async function equipItem(kind,it){
 let STAB='cards';
 const XTAB={names:['n','✨ تأثيرات الاسم','اسمك بيطلع بهالشكل لكل اللاعبين باللعبة والترتيب.'],titles:['t','🏷️ الألقاب','لقب بيطلع تحت اسمك باللعبة وجنب اسمك بالترتيب.'],wins:['w','🎆 تأثيرات الفوز','لما تفوز، كل اللي بالغرفة بيشوفوا احتفالك. اضغط معاينة لتشوفه.'],bubbles:['b','💭 فقاعات الإجابة','شكل الفقاعة اللي بتطلع فوق صورتك لما تكتب إجابة غلط.']};
 let AC=null,MUTED=false,TEN=null;
-function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended'&&!document.hidden)AC.resume();return AC}
+document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
 function tone(f,t,d,type,v,f2){const c=ac();if(!c||MUTED)return;const o=c.createOscillator(),g=c.createGain(),n=c.currentTime+t;o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v||.2,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d+.05)}
 function sfx(k){
   if(k==='ok')[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.4,'sine',.22));
@@ -1893,7 +1894,7 @@ function chrome(tab,o={}){
   hd.innerHTML=`<button data-nav="${UID?'home':'login'}" aria-label="GGS">${logoH('xlg')}</button><nav>${L.map(x=>`<button class="${x[0]===tab?'xon':''}" data-nav="${x[0]}">${t2(x[1])}</button>`).join('')}${xt.map(x=>`<button class="${x[0]===tab?'xon':''}" data-nav="${x[0]}">${t2(x[1])}</button>`).join('')}</nav><span class="xsp"></span>`+(!UID?`<button class="cta" data-nav="login">${T2('دخول','Sign in')}</button>`:isReg()?`<button class="coin" data-nav="coins" aria-label="${T2('عملاتك','Your coins')}">${cnI}<span id="hcn">${N2(coinBal())}</span></button>`:`<button class="cta" data-nav="reg">${T2('تسجيل','Sign up')}</button>`)+(UID?`<button class="hv" data-nav="me" aria-label="${T2('حسابي','Account')}">${meAv()}</button>`:'');
   tb.innerHTML=L.map(x=>`<button class="tab ${x[0]===tab?'xon':''}" data-nav="${x[0]}"${x[0]===tab?' aria-current="page"':''}>${ic(x[2])}${t2(x[1])}${x[0]==='friends'&&nq?`<i class="bdgn">${N2(nq)}</i>`:''}</button>`).join('');msTick();
 }
-function pg(k,h,o={}){if(MAFX&&!/^(mz|new-maf|pass)$/.test(k))MAFX.leave();if(ESCX&&!/^(ez|new-esc)$/.test(k))ESCX.leave();SCR=k;CUR=PAGES[k]||o.re||null;FR.vsubs.forEach(f=>f());FR.vsubs=[];shut();app.className='pg'+(o.bare?' bare':'');app.innerHTML=h;chrome(o.tab===undefined?k:o.tab,o);if(!o.keep)scrollTo(0,0);if(k==='home'||k==='store'||k==='me')setTimeout(()=>{refundOld();refundMsg()},1100)}
+function pg(k,h,o={}){if(MAFX&&!/^(mz|new-maf|pass)$/.test(k))MAFX.leave();if(ESCX&&!/^(ez|new-esc)$/.test(k))ESCX.leave();SCR=k;if(k!=='play')tension(false);CUR=PAGES[k]||o.re||null;FR.vsubs.forEach(f=>f());FR.vsubs=[];shut();app.className='pg'+(o.bare?' bare':'');app.innerHTML=h;chrome(o.tab===undefined?k:o.tab,o);if(!o.keep)scrollTo(0,0);if(k==='home'||k==='store'||k==='me')setTimeout(()=>{refundOld();refundMsg()},1100)}
 const picH=g=>`<picture><img class="bg" src="ui/img/${g.p}.webp" alt=""></picture>`,backB=(k='home')=>`<button class="back" data-nav="${k}" aria-label="${T2('رجوع','Back')}">${ic('bk','fl')}</button>`,lgbH=()=>`<button class="lgb" data-lang>${T2('English','عربي')}</button>`;
 // مفتوح كتطبيق مثبّت؟
 const stdA=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;

@@ -635,7 +635,7 @@ addEventListener('pointerdown',()=>{if(R.voice)Object.values(R.voice.els).forEac
 // ====== الدخول والخروج ======
 export const on=()=>R.id?(R.meta&&R.meta.state==='play'&&!R.xe&&$('#ez')?'play':'room'):'';
 export const id=()=>R.id;
-export function leave(){clearInterval(R.hbT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{});set(rr('players/'+UID+'/off'),serverTimestamp()).catch(()=>{})}}catch(e){}
+export function leave(){if(R.id&&AC){try{AC.close()}catch(e){}AC=null}clearInterval(R.hbT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{});set(rr('players/'+UID+'/off'),serverTimestamp()).catch(()=>{})}}catch(e){}
   try{voiceStop();if(MT.t)mtStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});clearInterval(R.tick);clearTimeout(R.glT);Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];D.body.classList.remove('ezp')}
 const meP=()=>{const a=A.av();return Object.assign({name:String(A.name()).slice(0,14),e:String(a[0]||'').slice(0,8),c:a[1]||A.hue(A.name()),j:serverTimestamp(),score:0,on:true,rg:ISREG},A.eqP())};
 const link=()=>location.origin+location.pathname+'#room-'+R.id,invO=()=>({link:link(),id:R.id,g:GM.esc,has:u=>!!(R.players||{})[u],n:T2('يلا نهرب','Break Out')});

@@ -77,7 +77,7 @@ async function chk(p,a){const z=zoomN,ui=$('zui');if((RR().cool||0)>Date.now()+4
 
 /* ================= الصوت (مولّد بالكود) ================= */
 let AC=null,master=null,ambG=null,tickG=null,muted=false;
-function audio(){if(AC)return;AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);ambient()}
+const live=()=>root.isConnected&&!document.hidden&&!RR().xe;function audio(){if(AC){if(AC.state!=='running'&&live())AC.resume().catch(()=>{});return}AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);ambient()}
 function noiseBuf(sec=2){const b=AC.createBuffer(1,AC.sampleRate*sec,AC.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=l*3.5}return b}
 function wnoise(sec=1){const b=AC.createBuffer(1,AC.sampleRate*sec,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
 function ambient(){ambG=AC.createGain();ambG.gain.value=.22;ambG.connect(master);
@@ -400,7 +400,7 @@ const BM={star:['....#....','.#..#..#.','..#.#.#..','...###...','#########','...
  leaf:['.....###.','...#####.','..######.','.######..','.#####...','..###....','..#......','.#.......','#........']};
 function stitch(m,col,sz){const c=document.createElement('canvas');c.width=c.height=9*8;c.className='gx-st';if(sz==='h'){c.style.height='78%';c.style.width='auto';c.style.aspectRatio='1'}else c.style.width=c.style.height=sz;const x=c.getContext('2d');x.strokeStyle=col;x.lineWidth=2.2;
   BM[m].forEach((r,i)=>[...r].forEach((ch,j)=>{if(ch!=='#')return;const a=j*8+1,b=i*8+1;x.beginPath();x.moveTo(a,b);x.lineTo(a+6,b+6);x.moveTo(a+6,b);x.lineTo(a,b+6);x.stroke()}));return c}
-function openEmbr(){const v=S.v;openZoom('embr','esc/gd/z_embr.webp');const r=document.createElement('div');r.style.cssText='position:absolute;left:33%;width:34%;top:44%;height:12%;background:#efe3c8;display:flex;align-items:center;justify-content:space-around;box-shadow:0 0 0 2px #e4d4b0;border-radius:2px';
+function openEmbr(){const v=S.v;openZoom('embr','esc/gd/z_embr.webp');const r=document.createElement('div');r.style.cssText='position:absolute;left:33%;width:34%;top:44%;height:12%;background:#efe3c8;display:flex;direction:ltr;align-items:center;justify-content:space-around;box-shadow:0 0 0 2px #e4d4b0;border-radius:2px';
   v.row.forEach(m=>r.appendChild(stitch(m==='X'?v.decoy:m,m==='X'?v.decoyCol[1]:'#8e1b1b','h')));$('zui').appendChild(r)}
 
 /* ---- الطاقة ---- */
@@ -430,7 +430,7 @@ function openRadio(){const v=S.v;openZoom('radio','esc/gd/z_radio.webp');const R
     if(!R.on){radioSet(0);cap('');return}
     const hit=R.band===v.band&&Math.abs(R.f-v.freq)<=6, near=v.table.some(t=>Math.abs(R.f-t.am)<=6||Math.abs(R.f-t.pm)<=6);
     if(hit){radioSet(2);clearTimeout(sayT);
-      const say=()=>{if(!(R.on&&R.band===v.band&&Math.abs(R.f-v.freq)<=6)||zoomId!=='radio')return;
+      const say=()=>{if(!(R.on&&R.band===v.band&&Math.abs(R.f-v.freq)<=6)||zoomId!=='radio')return;if(!live()){sayT=setTimeout(say,1500);return}
         const words=v.dig.map(d=>DW[d]).join('… ');
         if(arVoice()){cap('');svg.classList.add('onair');speakAr(`هنا ${v.st}. نشرة خاصة للعائلة… ${words}. أعيد… ${words}.`,()=>{svg.classList.remove('onair');sayT=setTimeout(say,5000)})}
         else{cap(`«هنا ${v.st}… نشرة خاصة للعائلة: <b style="font-size:1.4em">${v.dig.map(AR).join(' – ')}</b>»`)}};
@@ -713,4 +713,6 @@ function update(){const m=RR().meta||{};if(NW&&!!api.muted!==muted)$('bSnd').onc
   // لغز انحل عند حدا ثاني وأنا فاتحه: افتحه من جديد
   sv.filter(p=>!lastSolved[p]).forEach(p=>{const x=RR().xv[p];if(zoomId&&zp[zoomId]===p&&x&&x.u!==api.UID){const z=zoomId;closeZoom();setTimeout(()=>act(z==='rug'?'rug':z==='gdoor'?'gdoor':z),80)}});lastSolved=Object.fromEntries(sv.map(p=>[p,1]))}
 const mdOn=()=>$('mod').classList.contains('on');
+let quiet=0;function hush(){const on=live();if(on){if(quiet){quiet=0;if(AC)AC.resume().catch(()=>{})}return}if(quiet&&!(AC&&AC.state==='running'))return;quiet=1;try{speechSynthesis.cancel()}catch(e){}if(!root.isConnected&&zoomId)closeZoom();if(AC)AC.suspend().catch(()=>{})}
+setInterval(hush,300);document.addEventListener('visibilitychange',hush);
 return {root,update,ui:{start:()=>$('bGo').onclick(),bag:()=>$('bBag').onclick(),letters:()=>showLetters(),mark:()=>$('bHint').onclick(),hint:()=>$('zhint').onclick(),zoomed:()=>!!zoomId,open:()=>!!zoomId||mdOn()||$('bag').classList.contains('open'),drop:()=>{selItem=null;renderBag()},back:()=>{if(mdOn())$('mod').classList.remove('on');else{$('bag').classList.remove('open');closeZoom()}}}}}
