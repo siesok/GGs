@@ -1161,6 +1161,10 @@
         ".validate": "newData.isString() && newData.val().length <= 1500",
         ".write": "root.child('editors/'+auth.uid+'/p/cat').val() === 'w'"
       },
+      "ui": {
+        ".validate": "newData.isString() && newData.val().length <= 30000",
+        ".write": "root.child('editors/'+auth.uid+'/p/ui').val() === 'w'"
+      },
       "turn": {
         ".validate": "newData.isString() && newData.val().length <= 4000",
         ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
@@ -1413,7 +1417,7 @@
     },
     "escimg": {
       ".read": "auth != null",
-      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w'",
+      ".write": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w' || root.child('editors/'+auth.uid+'/p/ui').val() === 'w'",
       "$i": {
         ".validate": "newData.isString() && newData.val().length <= 600000"
       }
@@ -1435,7 +1439,7 @@
         },
         "p": {
           "$t": {
-            ".validate": "$t.matches(/^(ov|an|rm|us|cat|qs|st|ct|es|lg|rp)$/) && (newData.val() === 'r' || newData.val() === 'w')"
+            ".validate": "$t.matches(/^(ov|an|rm|us|cat|qs|st|ct|es|lg|rp|ui)$/) && (newData.val() === 'r' || newData.val() === 'w')"
           }
         },
         "$o": {

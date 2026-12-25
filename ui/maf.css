@@ -156,7 +156,7 @@
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .k3 .bk0.rb svg{position:relative;width:calc(var(--w)*.24);height:calc(var(--w)*.24)}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .k3.rc.turn .xin{transform:rotateY(180deg);transition:transform .75s cubic-bezier(.3,.9,.3,1)}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .k3.rc .xin{transition:transform .8s cubic-bezier(.3,.9,.3,1)}
-:where(.pg,#hd,#tb,#sh,#ov,#inv) .dkr i{background:url(maf/back.webp) 50%/cover!important}
+:where(.pg,#hd,#tb,#sh,#ov,#inv) .dkr i{background:var(--im-back,url(maf/back.webp)) 50%/cover!important}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .rlo h2{font-size:27px;font-weight:800}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .rlo .cta{min-width:230px}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .rlo p{min-height:4.6em}

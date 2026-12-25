@@ -1,7 +1,7 @@
 /* GGS: التصميم الجديد. الصفحات الجديدة جوّا .pg، والشاشات اللي لسا بالشكل القديم بتاخد نفس الألوان والخط */
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root[data-theme="light"]{--bg1:rgb(var(--b));--bg2:rgb(var(--b));--card:var(--up);--tx:var(--ink);--mu:#aaa7a6;--ac:var(--co);--ac2:var(--co);--acx:var(--on);--bad:#ff7f7f;--bd:var(--line);--glow:#0000;padding:0}
 html{background:rgb(var(--b))}
-body{background:rgb(var(--b));color:var(--ink);font:400 16px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif;min-height:100dvh;overflow-x:clip}
+body{background:rgb(var(--b));color:var(--ink);font:400 16px/1.6 var(--ft,Alexandria),"Segoe UI",Tahoma,sans-serif;min-height:100dvh;overflow-x:clip}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) :where(*,::before,::after),#hd,#tb,#sh,.pg{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #app{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
@@ -906,7 +906,7 @@ html{overflow-x:clip}
 .msgs{position:fixed;z-index:46;inset-inline:14px;bottom:calc(16px + var(--sb));display:grid;justify-items:start;gap:7px;pointer-events:none;max-width:520px;margin-inline:auto}.msl{display:flex;align-items:center;gap:10px;padding:6px 15px 6px 8px;border-radius:18px;background:rgb(var(--i));color:rgb(var(--b));font-size:15px;line-height:1.45;box-shadow:0 8px 22px #0008;animation:ovi .2s}[dir=rtl] .msl{padding:6px 8px 6px 15px}.msl.tome{box-shadow:0 0 0 3px var(--co),0 8px 22px #0008}.msl .ej{width:38px;height:38px}.msl p{margin:0}.msl .pav{color:#fff}
 #sh .mto{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding:2px 20px}#sh .mto button{flex:none;width:74px;display:grid;justify-items:center;align-content:end;gap:5px;padding:9px 4px;border-radius:16px;font-size:13px;line-height:1.3}#sh .mto button>.ic{width:44px;height:44px;padding:9px;border-radius:14px;background:var(--up2)}#sh .mto span:not(.pav){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sh .mto .xon{background:rgb(var(--i)/.1);box-shadow:inset 0 0 0 2.5px var(--co);font-weight:700}
 #sh .mpl{display:flex;flex-wrap:wrap;gap:8px;max-height:48dvh;overflow-y:auto}#sh .mpl>button{min-height:46px;padding:6px 15px;border-radius:14px;background:var(--up2);font-size:15px;text-align:start}#sh .ems{display:flex;gap:6px;background:var(--up2);border-radius:18px;padding:5px 8px}#sh .ems button{width:56px;height:56px;display:grid;place-items:center}#sh .ems .ej{width:46px}
-.fpop{border:0!important;background:none!important;box-shadow:none!important;font-family:Alexandria,sans-serif;font-weight:800!important;text-shadow:0 2px 0 #000,0 0 14px #000!important}.fpop.up{color:#7ff0b4!important}.fpop.dn{color:#ff9a9a!important}
+.fpop{border:0!important;background:none!important;box-shadow:none!important;font-family:var(--ft,Alexandria),sans-serif;font-weight:800!important;text-shadow:0 2px 0 #000,0 0 14px #000!important}.fpop.up{color:#7ff0b4!important}.fpop.dn{color:#ff9a9a!important}
 /* المتجر */
 .pg .xshop{padding-top:calc(78px + var(--st))}.pg .stage .pav{margin-bottom:6px}.pg .tabs{top:0}.pg .tabs .xon{background:var(--ink);color:var(--bg);font-weight:700}.pg .it{min-width:0}.pg .it>span:not(.pav){max-width:100%;overflow:hidden;text-overflow:ellipsis}.pg .it.xsel{box-shadow:0 0 0 2.5px var(--co)}.pg .it .bx .xnm{overflow:hidden;text-overflow:ellipsis;max-width:100%}.pg .it .xttl{white-space:nowrap;padding:3px 13px;font-size:13px;max-width:100%;overflow:hidden}.wim{display:flex;justify-content:center}.wim img{width:44px;height:44px;margin-inline:-7px;filter:drop-shadow(0 5px 6px #0007)}.wim img:only-child{width:64px;height:64px}.pg .gps .xon{color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 2px var(--co)}.pg .xgrid .nob{grid-column:1/-1}.pg .buy[hidden]{display:none}.pg .buy .cta{flex:none}.pg .stage>.xnm{font-size:27px;font-weight:800}
 @media(max-width:899px){#app.pg:has(.xshop){padding-bottom:calc(170px + var(--sb))}}
@@ -1044,3 +1044,10 @@ html{overflow-x:clip}
 .swh p{margin:0;padding:9px 18px;border-radius:99px;background:#000c;color:#fff;font-size:17px;font-weight:700;line-height:1.35;max-width:calc(100vw - 40px);text-align:center}
 .swh.fine{top:calc(44% + 14px);inset-inline:auto max(2vw,14px);justify-items:end}.swh.fine .swg{width:72px;height:72px;margin-inline-end:-22px}
 @media(max-height:640px){.swh:not(.fine){top:98px;gap:8px}.swh:not(.fine) .swg{width:74px;height:74px}.swh:not(.fine) p{font-size:15px;padding:7px 15px}}
+
+/* الواجهة من لوحة التحكم: خط العناوين وحجمها، وبطاقات «قريباً» */
+:where(#app,#sh,#ov) :is(h1,h2,h3),.pg .post b{font-family:var(--fh,inherit)}
+html[data-fh] :where(#app,#sh,#ov) :is(h1,h2,h3),html[data-fh] .pg .post b{font-synthesis:none}html[data-fh] .pg .slide h1{line-height:1.28}
+html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html[data-fz] .pg .sec>h2{font-size:calc(21px*var(--fz))}html[data-fz] .pg .post b{font-size:calc(17px*var(--fz))}
+@media(min-width:900px){html[data-fz] .pg .sec>h2{font-size:calc(26px*var(--fz))}}
+.pg .post .sn0{background:var(--ink);font-style:normal}.pg .post[data-soon]{cursor:default}
