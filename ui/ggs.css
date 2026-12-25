@@ -1051,3 +1051,6 @@ html[data-fh] :where(#app,#sh,#ov) :is(h1,h2,h3),html[data-fh] .pg .post b{font-
 html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html[data-fz] .pg .sec>h2{font-size:calc(21px*var(--fz))}html[data-fz] .pg .post b{font-size:calc(17px*var(--fz))}
 @media(min-width:900px){html[data-fz] .pg .sec>h2{font-size:calc(26px*var(--fz))}}
 .pg .post .sn0{background:var(--ink);font-style:normal}.pg .post[data-soon]{cursor:default}
+/* إرجاع المنتجات */
+.pg .buy .rtb{display:block;margin-top:2px;padding:4px 0;font-size:13.5px;font-weight:500;color:var(--i2);text-decoration:underline;text-underline-offset:4px}.pg .buy .rtw{display:block;font-style:normal;font-size:13px;color:var(--mu)}
+.rpsel{width:100%;min-height:52px;border:0;border-radius:15px;background:var(--up2);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}.rpdf{font-size:15px;font-weight:500;padding:11px 15px;border-radius:15px;background:rgb(var(--i)/.06)}.rpdf.no{color:var(--bad,#ff8a80)}.rpb button:disabled{opacity:.55}
