@@ -318,9 +318,9 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 .fxb.cin{animation:cin .5s ease-out}@keyframes cin{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link href="ui/ggs.css?v=47" rel="stylesheet">
-<link href="ui/maf.css?v=47" rel="stylesheet">
-<link href="ui/esc.css?v=47" rel="stylesheet">
+<link href="ui/ggs.css?v=48" rel="stylesheet">
+<link href="ui/maf.css?v=48" rel="stylesheet">
+<link href="ui/esc.css?v=48" rel="stylesheet">
 </head>
 <body>
 <script>try{var k=localStorage.getItem("ggs_pl");document.documentElement.dataset.pl=/^(coal|navy|emer|wine|orig)$/.test(k)?k:"coal"}catch(e){document.documentElement.dataset.pl="coal"}</script>
@@ -922,7 +922,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=47;
+const APPV=48;
 setTimeout(function chkUpd(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const APPV=(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2012,12 +2012,12 @@ function achScreen(){nav('ach')}
 const stH=t=>[[t.g,['لعبة','games']],[t.pts,['نقطة','points']],[t.w1,['مركز أول','first places']],[t.w2,['مركز ثاني','second places']],[t.w3,['مركز ثالث','third places']],[t.sk,['أيام متتالية','day streak']]].map(x=>`<div><b>${N2(x[0])}</b><small>${t2(x[1])}</small></div>`).join('');
 async function meScreen(){
   clearSubs();R.view=null;const g=isG(),u=auth.currentUser,opt=(k,l,L,cur)=>`<div><b>${l}</b><div class="xseg">${L.map(x=>`<button class="${x[0]===cur?'xon':''}" data-set="${k}:${x[0]}">${x[1]}</button>`).join('')}</div></div>`;
-  pg('me',`<section class="pf">${meAv()}<div><h1>${nmH(myN(),EQ.n)}</h1>${ttlH({tt:EQ.t,ct:MYCT})}<p>${g?T2('ضيف','Guest'):`${N2(coinBal())} ${T2('عملة','coins')}`}</p></div><button class="cta alt" data-nav="edit">${T2('تغيير الاسم والصورة','Change name and picture')}</button></section>${g?`<div class="gst"><h2>${T2('حفظ حسابك','Save your account')}</h2><p>${T2('نقاطك وألعابك لا تُحفظ الآن. سجّل مجاناً وأكمل بنفس اللاعب.','Your points and games aren’t saved yet. Sign up free and keep this player.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button></div>`:`<div class="fx xsx" id="mst">${stH({})}</div><div id="mvp">${vipMe(VW)}</div><section class="sec mbs" id="mbd">${STT&&STU===UID?meBdg(STT):''}</section>`}
+  pg('me',`<section class="pf">${meAv()}<div><h1>${nmH(myN(),EQ.n)}</h1>${ttlH({tt:EQ.t,ct:MYCT})}<p>${g?T2('ضيف','Guest'):`${N2(coinBal())} ${T2('عملة','coins')}`}</p></div><button class="cta alt" data-nav="edit">${T2('تغيير الاسم والصورة','Change name and picture')}</button></section><div id="mad"></div>${g?`<div class="gst"><h2>${T2('حفظ حسابك','Save your account')}</h2><p>${T2('نقاطك وألعابك لا تُحفظ الآن. سجّل مجاناً وأكمل بنفس اللاعب.','Your points and games aren’t saved yet. Sign up free and keep this player.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button></div>`:`<div class="fx xsx" id="mst">${stH({})}</div><div id="mvp">${vipMe(VW)}</div><section class="sec mbs" id="mbd">${STT&&STU===UID?meBdg(STT):''}</section>`}
 <section class="sec"><h2>${T2('الإعدادات','Settings')}</h2><div class="stx">${opt('lg',T2('اللغة','Language'),[['ar','العربية'],['en','English']],LANG)}${opt('snd',T2('الصوت','Sound'),[['on',T2('مفعّل','On')],['off',T2('متوقف','Off')]],MUTED?'off':'on')}${opt('inv',T2('حالتي عند الأصدقاء','My status'),[['on',T2('متصل','Online')],['off',T2('مخفي','Hidden')]],PREFS.inv?'off':'on')}${opt('hid',T2('اسمي بالترتيب','My name on the board'),[['on',T2('ظاهر','Shown')],['off',T2('مخفي','Hidden')]],PREFS.hid?'off':'on')}${opt('fun',T2('تعليقات مرحة وقت اللعب','Funny comments in games'),[['on',T2('مفعّلة','On')],['off',T2('متوقفة','Off')]],PREFS.fun===false?'off':'on')}</div>${vxH()}<h3>${T2('لون الموقع','Site colour')}</h3><p>${T2('اختر اللون الذي يعجبك، ويتغيّر عندك أنت فقط.','Pick what you like. It only changes for you.')}</p><div class="tls">${Object.entries(PAL).map(([k,v],i)=>`<button class="tl ${k===PL?'xon':''}" data-pl="${k}" aria-pressed="${k===PL}"><img src="ui/img/${['g_ans','g_esc','g_maf'][i%3]}.webp" alt="" loading="lazy"><span class="mk"><i></i><i></i></span><b>${t2(v[0])}</b></button>`).join('')}</div></section>
 <div style="padding-top:14px">${stdA()?'':`<button class="li" style="width:calc(100% - 40px);text-align:start;min-height:60px" data-inst><div><b>${T2('تثبيت التطبيق','Install the app')}</b><span>${T2('أيقونة على شاشتك، ويفتح مباشرة بدون متصفح','An icon on your screen that opens straight in')}</span></div><i class="fwd" style="display:grid">${ic('dl')}</i></button>`}${[['support',['الشكاوى والدعم','Support']],['rewards',['النقاط والمكافآت','Points and rewards']],['how',['كيف نلعب','How to play']],['about',['من نحن','About us']],['privacy',['سياسة الخصوصية','Privacy policy']]].map(x=>`<button class="li" style="width:calc(100% - 40px);text-align:start;min-height:60px" data-nav="${x[0]}"><div><b>${t2(x[1])}</b></div>${x[0]==='support'?'<em class="rpb1" id="rpml" hidden></em>':''}<i class="fwd" style="display:grid">${ic('bk')}</i></button>`).join('')}</div>
 <div class="acts">${u&&u.email?`<p class="xmu" dir="auto">${esc(u.email)}</p>`:''}<button class="cta alt" id="mso">${T2('تسجيل الخروج','Sign out')}</button><button class="cta dng" id="mdl">${T2('حذف حسابي','Delete my account')}</button><div class="err" id="mer" role="alert"></div></div>`);
   vxBind();document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.set.split(':');if(k==='lg')return setLang(v);b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('xon',x===b));if(k==='snd')setMute(v==='off');else if(k==='inv'){PREFS.inv=v==='off';savePrefs();track()}else if(k==='hid'){PREFS.hid=v==='off';savePrefs()}else{PREFS.fun=v==='on';savePrefs()}});
-  $('#mso').onclick=()=>signOff();$('#mdl').onclick=()=>delAccount($('#mer'));
+  adBtn();$('#mso').onclick=()=>signOff();$('#mdl').onclick=()=>delAccount($('#mer'));
   if(!g)try{const t=(await get(ref(db,'users/'+UID+'/st'))).val()||{};if($('#mst')){$('#mst').innerHTML=stH(t);STT=t;STU=UID;$('#mbd').innerHTML=meBdg(t);msDot()}}catch(e){}
 }
 async function signOff(){if(isG()&&!confirm(T2('أنت ضيف: إذا خرجت ستفقد هذا اللاعب. هل أنت متأكد؟','You are a guest: signing out loses this player. Are you sure?')))return;tension(false);try{await remove(ref(db,'presence/'+UID))}catch(e){}await signOut(auth)}
@@ -2963,6 +2963,10 @@ function uiSet(v){const j=typeof v==='string'?v:'';if(j===UIJ)return false;UIJ=j
 // أي تعديل من اللوحة بيوصل فوراً للي فاتح الرئيسية
 function uiWatch(){FR.vsubs.push(onValue(ref(db,'config/ui'),s=>{if(!uiSet(s.val()||'')||SCR!=='home')return;const c=$('#code');if($('#sh.xon')||$('.whl-ov')||(c&&(c.value||document.activeElement===c)))return;const y=scrollY;home();scrollTo(0,y)},()=>{}))}
 try{uiSet(localStorage.getItem('ggs_ui')||'')}catch(e){console.error(e)}
+// ===== زر لوحة التحكم بصفحة «حسابي»: لحساب المالك بس (admins/{uid}، والقاعدة بتخلّي كل واحد يقرا حاله بس) =====
+async function adBtn(){const e=$('#mad'),u=UID;if(!e||!isReg())return;const K='gg_adm',on=()=>{if(e.firstChild)return;e.innerHTML=`<div class="sup3"><button id="madb">${ic('shd')}<span><b>${T2('لوحة التحكم','Control panel')}</b><small>${T2('تظهر لحسابك فقط','Only you can see this')}</small></span><i class="fwd" style="display:grid">${ic('bk')}</i></button></div>`;$('#madb').onclick=()=>{try{sessionStorage.setItem('gg_ad','1')}catch(x){}location.href='admin.html'}};
+  try{if(localStorage.getItem(K)===u)on()}catch(x){}
+  try{const v=(await get(ref(db,'admins/'+u))).val()===true;if(UID!==u)return;if(v)on();else e.innerHTML='';if(v)localStorage.setItem(K,u);else if(localStorage.getItem(K)===u)localStorage.removeItem(K)}catch(x){}}
 // ===== حالة أغراض اللاعب: اللي انسحب بينشال عنه لحاله، والمتجر بيتحدّث فوراً =====
 let OWNOK='',srT=0,SBUY=0,ocT=0;
 // اللي لابسه وما عاد يملكه (رجّعه أو انسحب من لوحة التحكم)
