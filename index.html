@@ -1088,7 +1088,7 @@ function stopFriends(){FR.subs.forEach(f=>f());FR.subs=[];FR.reqs={};FR.fr={};FR
 function startFriends(){
   stopFriends();if(!isReg())return;
   FR.subs=[
-    onValue(ref(db,'friendReq/'+UID),s=>{FR.reqs=s.val()||{};frChanged()}),
+    onValue(ref(db,'friendReq/'+UID),s=>{FR.reqs=s.val()||{};rqNew();frChanged()}),
     onValue(ref(db,'friends/'+UID),s=>{FR.fr=s.val()||{};frChanged()}),
     onValue(ref(db,'invites/'+UID),s=>{FR.inv=s.val()||{};showInvites()})
   ];
@@ -1983,7 +1983,7 @@ async function findFriend(v){
     $('#fsd').onclick=guard(async()=>{const b=$('#fsd');b.disabled=true;try{await set(ref(db,'friendReq/'+uid+'/'+UID),{n:PROFILE.name,e:selfAv()[0],t:serverTimestamp()});b.textContent=T2('تم إرسال الطلب','Request sent')}catch(e){b.disabled=false;throw e}});
   }catch(e){say(T2('تعذّر البحث، حاول مرة أخرى.','Search failed, try again.'))}
 }
-function frChanged(){if(SCR==='home'){if($('#hfr'))hFriends();chrome('home')}else if(SCR==='friends')friendsScreen();else if($('#tb')&&!$('#tb').hidden&&SCR)chrome(SCR==='store'?'store':SCR,{old:app.classList.contains('oldp')})}
+function frChanged(){plPaint();if(SCR==='home'){if($('#hfr'))hFriends();chrome('home')}else if(SCR==='friends')friendsScreen();else if($('#tb')&&!$('#tb').hidden&&SCR)chrome(SCR==='store'?'store':SCR,{old:app.classList.contains('oldp')})}
 // ===== الترتيب =====
 let RKP=0,RKM='pts';
 const RKL=[['pts',['النقاط','Points']],['g',['المشاركة','Games played']],['fa',['أسرع إجابة','Fastest answer']],['w1',['المركز الأول','First places']],['c',['العملات','Coins']]];
@@ -2060,7 +2060,7 @@ function howScreen(){pg('how',`<div class="pg0"><h1>${T2('كيف نلعب','How 
 // ===== التنقّل (وزر الرجوع بالجوال) =====
 const PAGES={'new-classic':nwAns('classic'),'new-war':nwAns('war'),'new-elim':nwAns('elim'),login:()=>UID?home():loginScreen(),home,friends:friendsScreen,store:()=>storeScreen(),rank:rankScreen,me:meScreen,edit:()=>profileScreen(false),reg:regScreen,join:joinScreen,about:aboutScreen,how:howScreen,coins:()=>coinsScreen(),support:()=>supScreen(),'sup-pl':()=>rpPage('pl')(),'sup-buy':()=>rpPage('buy')(),'sup-bug':()=>rpPage('bug')(),'new-esc':()=>{if(banActive()){bannedScreen();return}clearSubs();R.view=null;escGo(m=>m.setup())},'new-maf':()=>{if(banActive()){bannedScreen();return}clearSubs();R.view=null;mafGo(m=>m.setup())},pass:()=>{clearSubs();R.view=null;mafGo(m=>m.pass())},'g-ans':()=>gameScreen('ans'),'g-maf':()=>gameScreen('maf'),'g-esc':()=>gameScreen('esc')},OPEN=['about','how','login','pass'];
 // ===== المافيا: ملف لحاله، بيتحمّل أول ما تلزم =====
-const gmApi=()=>({mic:gMic,seen:rcSeen,heard:rcMsg,rpt:rpLnk,vx:vxT,say:qSay,gate:gGate,lob:gLob,lobEnd:gEnd,rgFix,ms:msAdd,once:msOnce,prH,want:()=>{const r=ESCW;ESCW='';return r},db,now:sNow,uid:()=>UID,reg:isReg,lang:()=>LANG,muted:()=>MUTED,T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,clean:cleanNm,cleanP:cleanPl,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad,hue:hueCol,name:myN,own:()=>PROFILE&&PROFILE.name?myN():'',guest:getName,av:selfAv,eqP,setName:n=>{PNAME=n;setName(n)},verPg,PACKS,packs:()=>Object.keys(PACKS).filter(k=>PACKS[k].em&&!PACKS[k].del&&(!PACKS[k].off||OWN['p_'+k])),owned:k=>isReg()&&!!OWN[k],gain:k=>{OWN[k]=true;updCoins()},coins:coinBal,fl:k=>FL[k],sfx,win:()=>EQ.w?winFx(EQ.w):confetti(90),invite:inviteSheet,share:shareO,copy:copyC,invites:showInvites,v:APPV,wave});
+const gmApi=()=>({mic:gMic,seen:rcSeen,heard:rcMsg,rpt:rpLnk,pl:plSheet,canF:frOk,vx:vxT,say:qSay,gate:gGate,lob:gLob,lobEnd:gEnd,rgFix,ms:msAdd,once:msOnce,prH,want:()=>{const r=ESCW;ESCW='';return r},db,now:sNow,uid:()=>UID,reg:isReg,lang:()=>LANG,muted:()=>MUTED,T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,clean:cleanNm,cleanP:cleanPl,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad,hue:hueCol,name:myN,own:()=>PROFILE&&PROFILE.name?myN():'',guest:getName,av:selfAv,eqP,setName:n=>{PNAME=n;setName(n)},verPg,PACKS,packs:()=>Object.keys(PACKS).filter(k=>PACKS[k].em&&!PACKS[k].del&&(!PACKS[k].off||OWN['p_'+k])),owned:k=>isReg()&&!!OWN[k],gain:k=>{OWN[k]=true;updCoins()},coins:coinBal,fl:k=>FL[k],sfx,win:()=>EQ.w?winFx(EQ.w):confetti(90),invite:inviteSheet,share:shareO,copy:copyC,invites:showInvites,v:APPV,wave});
 let MAFX=null,MAFP=null,ESCX=null,ESCP=null;const mafGo=f=>(MAFP=MAFP||import('./ui/maf.js?v='+APPV).then(m=>{m.init(gmApi());return MAFX=m}).catch(e=>{MAFP=null;throw e})).then(f).catch(fail);
 const escGo=f=>(ESCP=ESCP||import('./ui/esc.js?v='+APPV).then(m=>{m.init(gmApi());return ESCX=m}).catch(e=>{ESCP=null;throw e})).then(f).catch(fail);
 // زر الرجوع: كل صفحة بتعرف كم خطوة فوق الرئيسية (d)، والرئيسية دايماً أول خطوة، فالرجوع منها بيطلع من الموقع مش على صفحة قديمة
@@ -2226,7 +2226,7 @@ function drawLobby(){
 }
 function sayOn(u,x){R.say=R.say||{};R.say[u]=x;stg();clearTimeout((R.sayT=R.sayT||{})[u]);R.sayT[u]=setTimeout(()=>{delete R.say[u];stg()},3800)}
 function stg(nw){const s=$('#sg');if(!s)return;const m=R.meta,war=m.mode==='war',ps=playersSorted(),n=ps.length,wd=innerWidth>=900,per=n<=6?wd?6:3:n<=12?wd?6:4:wd?8:5,
-  one=([u,p])=>`<div class="st ${nw&&nw.has(u)?'xnew':''} ${p.on===false?'off':''} ${war&&p.tm?'t'+p.tm:''}" data-u="${esc(u)}">${R.say&&R.say[u]?`<div class="say${bbc(p.bs)}">${esc(R.say[u])}</div>`:''}${avP(p)}<em class="xnm${nxc(p.nx)}">${esc(p.name)}</em>${ttlH(p)||`<small>${u===m.host?T2('صاحب الغرفة','Host'):p.on===false?T2('غير متصل','Offline'):u===UID?T2('أنت','You'):T2('جاهز','Ready')}</small>`}</div>`,L=ps.map(one);
+  one=([u,p])=>`<div class="st ${nw&&nw.has(u)?'xnew':''} ${p.on===false?'off':''} ${war&&p.tm?'t'+p.tm:''}" data-u="${esc(u)}"${plA(u)}>${R.say&&R.say[u]?`<div class="say${bbc(p.bs)}">${esc(R.say[u])}</div>`:''}${avP(p)}<em class="xnm${nxc(p.nx)}">${esc(p.name)}</em>${ttlH(p)||`<small>${u===m.host?T2('صاحب الغرفة','Host'):p.on===false?T2('غير متصل','Offline'):u===UID?T2('أنت','You'):T2('جاهز','Ready')}</small>`}</div>`,L=ps.map(one);
   for(let i=n;i<6&&i<n+2;i++)L.push(`<button class="st xe" data-inv0><span class="ava">${ic('plus')}</span><em>${T2('ادعُ','Invite')}</em></button>`);
   const rows=[];for(let i=0;i<L.length;i+=per)rows.push(`<div class="arc">${L.slice(i,i+per).join('')}</div>`);s.className='stg n'+(n<=6?1:n<=12?2:3);s.innerHTML=rows.join('');s.querySelectorAll('[data-inv0]').forEach(b=>b.onclick=inviteSheet)}
 function updLobby(){
@@ -2466,7 +2466,7 @@ function drawResult(){
 function drawFinal(){
   logMyStats();clearView();tension(false);{let n=0;const iv=setInterval(async()=>{n++;const ok=await tryClaim(R.game);if(ok||n>25)clearInterval(iv)},900);R.timers.push(iv)}
   const g=R.game,host=R.meta.host===UID,P=part(),ps=ordU(g,Object.keys(R.players).filter(u=>P.includes(u))).map(u=>[u,R.players[u]]);let ttl='',sub='',opt='',sc='',top=[],q2=[];
-  const cell=(x,r)=>x?`<div style="--d:${[.24,.12,0][r-1]}s">${avP(x[1])}${nmH(x[1].name,x[1].nx)}${ttlH(x[1])}<b>${N2(x[1].score||0)}</b><u style="height:${[118,84,62][r-1]}px">${N2(r)}</u></div>`:'<div></div>';
+  const cell=(x,r)=>x?`<div data-u="${esc(x[0])}"${plA(x[0])} style="--d:${[.24,.12,0][r-1]}s">${avP(x[1])}${nmH(x[1].name,x[1].nx)}${ttlH(x[1])}<b>${N2(x[1].score||0)}</b><u style="height:${[118,84,62][r-1]}px">${N2(r)}</u></div>`:'<div></div>';
   if(g.kind==='playoff'&&g.stage===4){q2=ps.slice(0,2);const t3=ps[2];if(t3&&g.cin&&g.cin[t3[0]]>=3)q2.push(t3);ttl=T2('وصلوا للنهائي','Through to the final');sub=q2.map(x=>esc(x[1].name)).join(T2(' و ',' and '));opt=host?`<button class="cta" id="fn1">${T2('ابدأ النهائي','Start the final')}</button>`:''}
   else{
     if(g.war){const W=g.war;let sr=0,sb=0,nr=0,nb=0;ps.forEach(([u,p])=>{const t=teamOf(g,u);if(t==='r'){sr+=p.score||0;nr++}else if(t==='b'){sb+=p.score||0;nb++}});sr=nr?Math.round(sr/nr):0;sb=nb?Math.round(sb/nb):0;const a=(W.ts&&W.ts.r)||0,b=(W.ts&&W.ts.b)||0,wt=(W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':a&&b&&a<b?'r':a&&b&&b<a?'b':'';
@@ -2476,7 +2476,7 @@ function drawFinal(){
       const wf=(top.find(x=>x[1].wf)||[])[1];setTimeout(()=>{sfx(me?'win':'lose');wf?winFx(wf.wf):me&&confetti(90)},500)}
     opt=host?`<button class="cta" id="fn2">${T2('إعادة اللعب','Play again')}</button><button class="cta alt" id="fn3">${T2('تغيير المجالات والإعدادات','Change topics and settings')}</button>${!g.war&&g.kind!=='playoff'&&!g.elim&&Object.values(R.players).filter(p=>p.on!==false).length>=3?`<button class="cta alt" id="fn4">${T2('تصفيات بين أفضل اللاعبين','Playoffs between the best')}</button>`:''}`:''}
   const my=ps.findIndex(x=>x[0]===UID);gEnd();
-  pg('final',`<section class="res"><div><h1>${ttl}</h1>${sub?`<p class="fsb">${sub}</p>`:my>=0&&!g.war?`<p class="fsb">${T2('مركزك: '+N2(my+1),'You came '+(my+1)+(['st','nd','rd'][my]||'th'))}</p>`:''}${sc}</div><div class="fmd"><div class="pod">${cell(ps[1],2)}${cell(ps[0],1)}${cell(ps[2],3)}</div>${ps.length>3?`<ol class="rkl">${ps.slice(3).map(([u,p],i)=>`<li class="${u===UID?'mine':''}"><i>${N2(i+4)}</i>${avP(p,44)}${nmH(p.name,p.nx)}<b>${N2(p.score||0)}</b></li>`).join('')}</ol>`:''}${isReg()?'':`<div class="gst"><h2>${T2('نقاطك لم تُحفظ','Your points weren’t saved')}</h2><p>${T2('سيتوقف اللعب كضيف قريباً. سجّل مجاناً لتُحفظ نقاطك وعملاتك من اللعبة القادمة.','Guest play is ending soon. Sign up free and keep your points and coins from the next game.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button></div>`}</div><div class="fop">${opt||`<p class="wtx">${T2('بانتظار صاحب الغرفة','Waiting for the host')}</p>`}<button class="cta alt" id="fnx">${T2('العودة للرئيسية','Leave to home')}</button>${rpLnk(R.id)}</div></section>`,{bare:1,re:()=>{R.view=null;render()}});
+  pg('final',`<section class="res"><div><h1>${ttl}</h1>${sub?`<p class="fsb">${sub}</p>`:my>=0&&!g.war?`<p class="fsb">${T2('مركزك: '+N2(my+1),'You came '+(my+1)+(['st','nd','rd'][my]||'th'))}</p>`:''}${sc}</div><div class="fmd"><div class="pod">${cell(ps[1],2)}${cell(ps[0],1)}${cell(ps[2],3)}</div>${ps.length>3?`<ol class="rkl">${ps.slice(3).map(([u,p],i)=>`<li data-u="${esc(u)}"${plA(u)} class="${u===UID?'mine':''}"><i>${N2(i+4)}</i>${avP(p,44)}${nmH(p.name,p.nx)}<b>${N2(p.score||0)}</b></li>`).join('')}</ol>`:''}${isReg()?'':`<div class="gst"><h2>${T2('نقاطك لم تُحفظ','Your points weren’t saved')}</h2><p>${T2('سيتوقف اللعب كضيف قريباً. سجّل مجاناً لتُحفظ نقاطك وعملاتك من اللعبة القادمة.','Guest play is ending soon. Sign up free and keep your points and coins from the next game.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button></div>`}</div><div class="fop">${opt||`<p class="wtx">${T2('بانتظار صاحب الغرفة','Waiting for the host')}</p>`}<button class="cta alt" id="fnx">${T2('العودة للرئيسية','Leave to home')}</button>${rpLnk(R.id)}</div></section>`,{bare:1,re:()=>{R.view=null;render()}});
   const on=(i,f)=>{if($(i))$(i).onclick=f};on('#fn1',()=>launch({part:q2.map(x=>x[0]),kind:'playoff',stage:2,n:5}));on('#fn2',()=>gGate(()=>launch({}),'#room-'+R.id));on('#fn3',()=>{R.regame=true;ROOM={name:R.meta.name};setup()});on('#fn4',playoffs);on('#fnx',()=>home());showInvites()}
 // ===== رسائل اللاعبين وقت اللعب =====
 const ejI=(f,a='e',x='')=>`<img class="ej" src="ui/emo/${a}_${f}.webp" alt="" ${x}>`;let MTO='';
@@ -2673,14 +2673,14 @@ function qgQ(g,rs){if(g.tb||!isReg()||!part().includes(UID))return;const q=qgL()
 function warWin(g,P){const W=g.war;let sr=0,sb=0,nr=0,nb=0;P.forEach(u=>{const t=teamOf(g,u),s=scP(u);if(t==='r'){sr+=s;nr++}else if(t==='b'){sb+=s;nb++}});sr=nr?Math.round(sr/nr):0;sb=nb?Math.round(sb/nb):0;const a=(W.ts&&W.ts.r)||0,b=(W.ts&&W.ts.b)||0;return (W.r||0)>(W.b||0)?'r':(W.b||0)>(W.r||0)?'b':sr>sb?'r':sb>sr?'b':a&&b&&a<b?'r':a&&b&&b<a?'b':''}
 function msGame(u,g,rank){if(!msOnce('q'+g.gid))return;const q=qgL(),P=part().filter(x=>R.players[x]);msAdd({qc:q.c,qf:q.f,cu:q.u,we:g.elim&&rank===1?1:0,ww:g.war&&warWin(g,P)===teamOf(g,UID)?1:0,ho:R.meta.owner===UID?1:0},{qs:q.m},u,3200)}
 // ===== تغيير الصوت (الإعدادات): بيتطبّق داخل الجوال على المايك قبل ما ينبعت أو يتسجّل، بكل الألعاب =====
-const VXL={deep:['أعمق','Deeper'],soft:['أنعم','Softer'],man:['شاب','Male']},VXM={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}},VXH=new Set();
+const VXL={deep:['أعمق','Deeper'],rough:['خشن جداً','Very deep'],man:['شاب','Male'],soft:['أنعم','Softer']},VXM={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}},VXH=new Set();
 let VXC=null,VXB=null,VXN=null;
 const vxK=()=>{try{const k=localStorage.getItem('gg_vfx');return VXL[k]?k:''}catch(e){return ''}},vxT=()=>{const k=vxK();return k?t2(VXL[k]):''};
 async function vxCtx(){if(!VXC)VXC=new (window.AudioContext||window.webkitAudioContext)();if(VXC.state!=='running')await Promise.race([VXC.resume().catch(()=>{}),new Promise(r=>setTimeout(r,700))]);return VXC}
 addEventListener('pointerdown',()=>{if(VXC&&VXH.size&&VXC.state!=='running')VXC.resume().catch(()=>{})},true);
 // تغيير الصوت الطبيعي (TD-PSOLA): بيقصّ كل دورة من الصوت وبيرجّع يركّبها بطبقة ثانية، وبيغيّر نبرة الحلق شوي
 function VxCore(sr,k){
-  const N=32768,M=N-1,x=new Float32Array(N),y=new Float32Array(N),PMIN=Math.floor(sr/420),PMAX=Math.ceil(sr/72),HOP=Math.round(sr*.008),DS=Math.max(1,Math.round(sr/12000)),LAT=Math.round(PMAX*2.6),WN=Math.round(sr*.032);
+  const N=32768,M=N-1,x=new Float32Array(N),y=new Float32Array(N),PMIN=Math.floor(sr/420),PMAX=Math.ceil(sr/72),HOP=Math.round(sr*.008),DS=Math.max(1,Math.round(sr/12000)),LAT=Math.round(PMAX*2.6),WN=Math.round(sr*.032),GN={rough:1.6,man:1.35}[k]||1.05;
   let pv=0,w=0,next=0,voiced=0,per=Math.round(sr*.006),mk=0,syn=0,med=0,cnt=0,last=0,env=0;const hist=[];
   const at=(i)=>x[i&M];
   // الطبقة: ارتباط ذاتي بعيّنات مخفّفة وبعدين تدقيق
@@ -2688,7 +2688,8 @@ function VxCore(sr,k){
     for(let l=a;l<=b;l++){let s=0,e=0;for(let i=0;i<L;i++){const p=at(c-WN+i*DS),q=at(c-WN+(i-l)*DS);s+=p*q;e+=q*q}const r=s/Math.sqrt(e0*e+1e-12);R.push(r);if(r>best){best=r;bl=l}}
     if(best<.55)return 0;for(let i=1;i<R.length-1;i++)if(R[i]>best*.88&&R[i]>=R[i-1]&&R[i]>=R[i+1]){bl=i+a;break}
     let B=-1,B2=bl*DS;for(let l=bl*DS-DS;l<=bl*DS+DS;l++){let s=0,p2=0,q2=0;for(let i=0;i<WN;i+=2){const p=at(c-WN+i),q=at(c-WN+i-l);s+=p*q;p2+=p*p;q2+=q*q}const r=s/Math.sqrt(p2*q2+1e-12);if(r>B){B=r;B2=l}}return B2}
-  function ratio(){const f=med||190;if(k==='man'){return [Math.max(.52,Math.min(1.05,122/f)),f>155?.85:.95]}if(k==='soft')return[1.17,1.08];return[Math.max(.8,Math.min(1,98/f)),.91]}
+  // [نسبة الطبقة، نسبة نبرة الحلق]. الشاب والخشن: طبقة ونبرة رجل، وطلوع ونزول أقل بالكلام (مقاسة على تسجيلات حقيقية)
+  function ratio(p){const f=med||190,g=f>155,l=Math.max(.6,Math.min(1.6,sr/p/f));if(k==='rough')return[Math.max(.34,Math.min(.92,88/f))*Math.pow(l,-.3),g?.74:.86];if(k==='man')return[Math.max(.48,Math.min(1.05,115/f))*Math.pow(l,-.15),g?.8:.94];if(k==='soft')return[1.17,1.08];return[Math.max(.8,Math.min(1,98/f)),.91]}
   // مركز الدورة: أعلى طاقة قريب من المكان المتوقع
   function align(c,m0,p,r){let b=c,v=-2;const L=Math.round(p*.9),st=3;let e0=1e-9;for(let i=-L;i<=L;i+=st){const a=at(m0+i);e0+=a*a}for(let d=-r;d<=r;d++){let q=0,e=1e-9;for(let i=-L;i<=L;i+=st){const z=at(c+d+i);q+=at(m0+i)*z;e+=z*z}const f=q/Math.sqrt(e0*e)-Math.abs(d)/r*.01;if(f>v){v=f;b=c+d}}return b}
   function peak(c,r){let b=c,v=-1e9;for(let i=-r;i<=r;i++){const q=at(c+i)*.6+at(c+i-1)*.2+at(c+i+1)*.2-Math.abs(i)/r*.02;if(q>v){v=q;b=c+i}}return b}
@@ -2699,8 +2700,8 @@ function VxCore(sr,k){
       // علامات الدورات بالداخل
       const lim=w-PMAX*1.05;while(mk+per<lim){const g=mk+per;const m=!voiced?g:pv?align(g,mk,per,Math.max(2,Math.round(per*.18))):peak(g,Math.max(2,Math.round(per*.4)));pv=voiced;marks.push([m,per,voiced]);mk=Math.max(mk+Math.floor(per*.5),m);if(marks.length>64)marks.shift()}
       // التركيب
-      const T=w-PMAX*1.05-per;while(syn<T&&marks.length){let A=marks[marks.length-1],bd=1e9;for(const q of marks){const d=Math.abs(q[0]-syn);if(d<bd){bd=d;A=q}}const [rp,fr]=ratio(),v=A[2],p=A[1],ps=v?p/rp:p;grain(A[0],syn,p,fr,v?Math.min(1.25,Math.max(.6,ps/p))*(fr<1?fr:1):(fr<1?fr:1));syn+=ps}
-      const o=w-LAT-PMAX;let s=0;if(o>=0){s=y[o&M];y[o&M]=0}out[n]=Math.max(-1,Math.min(1,s*1.05))}}
+      const T=w-PMAX*1.05-per;while(syn<T&&marks.length){let A=marks[marks.length-1],bd=1e9;for(const q of marks){const d=Math.abs(q[0]-syn);if(d<bd){bd=d;A=q}}const v=A[2],p=A[1],[rp,fr]=ratio(p),ps=v?p/rp:p;grain(A[0],syn,p,fr,v?Math.min(1.25,Math.max(.6,ps/p))*(fr<1?fr:1):(fr<1?fr:1));syn+=ps}
+      const o=w-LAT-PMAX;let s=0;if(o>=0){s=y[o&M];y[o&M]=0}s*=GN;const u=Math.abs(s);out[n]=u<.7?s:Math.sign(s)*(.7+.29*Math.tanh((u-.7)/.29))}}
 }
 // بيشتغل بخيط الصوت لحاله (AudioWorklet)، والمتصفحات القديمة بالطريقة البديلة
 const vxMod=c=>c._vx||(c._vx=(async()=>{if(!c.audioWorklet||!window.AudioWorkletNode)return 0;const u=URL.createObjectURL(new Blob([VxCore.toString()+`;registerProcessor('vx',class extends AudioWorkletProcessor{constructor(o){super();this.v=new VxCore(sampleRate,o.processorOptions.k);this.z=new Float32Array(128);this.on=true;this.port.onmessage=()=>{this.on=false}}process(i,o){const b=o[0][0];if(b)this.v.run(i[0][0]||this.z,b);return this.on}})`],{type:'text/javascript'}));try{await c.audioWorklet.addModule(u);return 1}catch(e){console.warn(e);return 0}finally{URL.revokeObjectURL(u)}})());
@@ -2772,6 +2773,27 @@ function rpWatch(){if(RPU===UID)return;if(RPW)RPW();RPW=null;RPL={};RPU=UID;if(!
 function rpDot(){const n=rpNew(),t=$('#tb [data-nav="me"]'),l=$('#rpml');if(t){let b=t.querySelector('.bdgn');if(!n){if(b)b.remove()}else{if(!b){b=document.createElement('i');b.className='bdgn';t.append(b)}b.textContent=N2(n)}}if(l){l.hidden=!n;l.textContent=N2(n)}}
 function rpList(){const e=$('#rpls');if(!e)return;const L=Object.values(RPL).filter(x=>x&&x.y&&RPT[x.y]).sort((a,b)=>(b.t||0)-(a.t||0));e.innerHTML=L.length?`<h2>${T2('طلباتي','My requests')}</h2>${L.map(x=>{const D=RPT[x.y];return `<article class="rpi"><p><b>${x.y==='pl'?T2('شكوى على ','Report on ')+esc(cleanNm(x.un)||T2('لاعب','a player')):t2(D.t)}</b><em class="s-${esc(x.s||'n')}">${t2(RPS[x.s]||RPS.n)}</em></p><small>${t2(D.R[x.k]||D.R.oth)} · ${rpT(x.t||Date.now())}</small>${x.a?`<q>${esc(x.a)}</q>`:''}</article>`}).join('')}`:'';try{localStorage.setItem('gg_rps',Date.now())}catch(z){}rpDot()}
 function supScreen(){clearSubs();R.view=null;RP={};pg('support',`<div class="pg0"><h1>${T2('الشكاوى والدعم','Support')}</h1><p>${T2('نراجع كل طلب، ويصلك الرد في هذه الصفحة.','We review every request and answer you on this page.')}</p></div><div class="sup3">${Object.entries(RPT).map(([k,D])=>`<button data-nav="sup-${k}">${ic(D.i)}<span><b>${t2(D.t)}</b><small>${t2(D.d)}</small></span><i class="fwd">${ic('bk')}</i></button>`).join('')}</div><section class="rps" id="rpls"></section>`,{tab:'me'});rpList()}
+// ===== بطاقة اللاعب: بتفتح بالضغط على صورته جوّا أي غرفة (إضافة صديق، قبول طلبه، شكوى) =====
+let PLC=null,RQU='',RQS=null,RQP=[],rqT=0;
+const frOk=(u,p)=>isReg()&&!!PROFILE&&!!p&&!!p.rg&&u!==UID&&!FR.fr[u];
+function plSheet(u,p,rm){if(!u||u===UID||!p)return;try{document.activeElement.blur()}catch(e){}const nm=cleanNm(p.name)||T2('لاعب','Player');PLC={u,p,rm:rm||'',sent:null};
+  sheet(`<div class="fsp plc">${avP(p,72)}<div><b dir="auto">${esc(nm)}</b>${ttlH(p)||`<span class="xmu">${p.rg?T2('لاعب مسجّل','Registered player'):T2('ضيف','Guest')}</span>`}</div></div><div id="plf"></div><button class="cta alt" data-shut>${T2('أغلق','Close')}</button><button class="rpl" id="plr">${ic('flag')}${T2('إرسال شكوى','Send a report')}</button>`);
+  $('#plr').onclick=()=>rpSheet('pl',{rm,u,un:nm,ue:p.e,one:1});plPaint();
+  if(frOk(u,p)&&!FR.reqs[u]){const c=PLC;get(ref(db,'friendReq/'+u+'/'+UID)).then(s=>{if(PLC===c){c.sent=s.exists();plPaint()}}).catch(()=>{if(PLC===c){c.sent=false;plPaint()}})}}
+function plPaint(){const f=$('#plf'),c=PLC;if(!f||!c)return;const {u,p}=c,note=(t,x='')=>`<p class="xmu pln">${t}</p>${x}`,lob=!!$('#sg,#mzl,#ezl');
+  f.innerHTML=!isReg()?note(T2('إضافة الأصدقاء للحسابات المسجّلة.','You need an account to add friends.'),lob?`<button class="cta" id="pl0">${T2('تسجيل حسابي مجاناً','Create my free account')}</button>`:''):!PROFILE?note(T2('أنشئ ملفك الشخصي أولاً من «حسابي».','Create your profile first, under Account.')):!p.rg?note(T2('يلعب كضيف. يمكنك إضافته بعد أن يسجّل حسابه.','Playing as a guest. You can add them once they sign up.')):FR.fr[u]?`<p class="plk">${ic('ok')}${T2('أنتما صديقان','You are friends')}</p>`:FR.reqs[u]?note(T2('أرسل لك طلب صداقة.','Sent you a friend request.'),`<button class="cta" id="pl2">${T2('قبول الطلب','Accept')}</button><button class="cta alt" id="pl3">${T2('رفض الطلب','Decline')}</button>`):c.sent?`<p class="plk">${ic('ok')}${T2('تم إرسال الطلب','Request sent')}</p><button class="cta alt" id="pl4">${T2('إلغاء الطلب','Cancel the request')}</button>`:`<button class="cta" id="pl1" ${c.sent===null?'disabled':''}>${ic('plus')} ${T2('إضافة صديق','Add friend')}</button>`;
+  const on=(s,g)=>{const b=$(s);if(b)b.onclick=guard(async()=>{b.disabled=true;try{await g()}finally{if(b.isConnected)b.disabled=false}if(PLC===c)plPaint()})},R_=ref(db,'friendReq/'+u+'/'+UID);
+  on('#pl0',async()=>{GRET='#room-'+c.rm;shut();LGM='';nav('reg')});on('#pl1',async()=>{await set(R_,{n:PROFILE.name,e:selfAv()[0],t:serverTimestamp()});c.sent=true;sfx('ping')});on('#pl2',()=>acceptReq(u));on('#pl3',()=>declineReq(u));on('#pl4',async()=>{await remove(R_);c.sent=false})}
+// صراع الإجابات: صور غرفة الانتظار والسؤال والنتيجة والنهاية
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#app :is(#sg .st,#qz .pp,#qz .brw,.res .pod>div,.res .rkl li)[data-u]');if(!t||!['lobby','play','final'].includes(SCR)||!R.players||!R.players[t.dataset.u])return;plSheet(t.dataset.u,R.players[t.dataset.u],R.id)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-u][role="button"]')){e.preventDefault();e.target.click()}});
+const plA=u=>u===UID?'':' role="button" tabindex="0"';
+// طلب صداقة وصل وأنت جوّا غرفة: شريط فوق مع «قبول»، وبيستنى لحد ما يخلص السؤال
+function rqNew(){const K=Object.keys(FR.reqs);if(!RQS||RQU!==UID){RQU=UID;RQP=[];RQS=new Set(K);return}[...RQS].forEach(u=>{if(!FR.reqs[u])RQS.delete(u)});K.forEach(u=>{if(RQS.has(u))return;RQS.add(u);if(/^#room-/.test(location.hash)){RQP.push({u,t:0});sfx('ping')}});rqShow()}
+function rqShow(){clearTimeout(rqT);RQP=RQP.filter(x=>FR.reqs[x.u]&&/^#room-/.test(location.hash)&&!(x.t&&Date.now()-x.t>15000));let b=$('#rqb');if(!RQP.length){if(b)b.remove();return}
+  rqT=setTimeout(rqShow,1000);const h=SCR==='play'&&R.view&&R.view[0]==='q'||!!$('#sh.xon');if(h){if(b)b.remove();return}const x=RQP[0],v=FR.reqs[x.u];if(!x.t)x.t=Date.now();if(b&&b.dataset.u===x.u)return;if(b)b.remove();
+  b=document.createElement('div');b.id='rqb';b.dataset.u=x.u;b.className='ivt';b.setAttribute('role','status');b.innerHTML=`${avH(v.e,v.n,null,42)}<p><b dir="auto">${esc(cleanNm(v.n)||T2('لاعب','A player'))}</b> ${T2('يريد إضافتك صديقاً','wants to be friends')}</p><button class="cta" id="rqy">${T2('قبول','Accept')}</button><button class="mre" id="rqn" aria-label="${T2('لاحقاً','Later')}">${ic('no')}</button>`;$('#ov').append(b);
+  const go=()=>{RQP=RQP.filter(y=>y.u!==x.u);rqShow()};$('#rqn').onclick=go;$('#rqy').onclick=guard(async()=>{await acceptReq(x.u);go();toast(T2('أصبحتما صديقين','You are now friends'))})}
 (function boot(){
   loadLocalPrefs();applyTheme();applyLang();
   const t0=Date.now(),BP=loadBank().catch(e=>{console.error(e)}),wait=()=>Promise.all([new Promise(r=>setTimeout(r,Math.max(0,1300-(Date.now()-t0)))),BP]);
