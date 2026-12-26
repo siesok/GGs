@@ -1,0 +1,57 @@
+// «آخر إشارة» (الشكل الجديد): مولّد نسخ الألغاز. ما فيه ولا حل محفوظ: كل نسخة عشوائية وبتنفحص.
+export const MODS=[['الراديو','the radio'],['المضخات','the pumps'],['الصحن','the dish'],['البوابة','the gate']];
+export const PEAKS=[['القمة المكسورة','the broken peak'],['البرج','the tower'],['القمة العالية','the tall peak'],['الصخرة المدوّرة','the round rock']];
+export const SCOL=[['زرقا','blue'],['صفرا','yellow'],['حمرا','red']];
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1)),sh=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(r,0,i);[a[i],a[j]]=[a[j],a[i]]}return a},rg=n=>[...Array(n).keys()];
+export const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const P4=perms([0,1,2,3]);
+// أرقام من نقط 5×8 (كل شريط بيحمل سطرين منها)
+const F=['01110 10001 10011 10101 10101 11001 10001 01110','00100 01100 10100 00100 00100 00100 00100 11111','01110 10001 00001 00010 00100 01000 10000 11111','11110 00001 00001 01110 00001 00001 00001 11110','00010 00110 01010 10010 10010 11111 00010 00010','11111 10000 10000 11110 00001 00001 10001 01110','01110 10000 10000 11110 10001 10001 10001 01110','11111 00001 00001 00010 00100 00100 01000 01000','01110 10001 10001 01110 10001 10001 10001 01110','01110 10001 10001 10001 01111 00001 00001 01110'].map(d=>d.split(' ').map(l=>[...l].map(Number)));
+export const COLS=23,SHM=6,TLEN=COLS+SHM;            // عرض الشباك المضوي، أكبر إزاحة، طول الشريط
+const rowOf=(code,y)=>code.flatMap((d,i)=>[...F[d][y],...(i<3?[0]:[])]);
+export const lit=(tape,k)=>tape.map(r=>r.slice(k,k+COLS)); // اللي بيبيّن من الشريط لما ينزاح k خانات
+// 4: كم قراءة صحيحة (4 أرقام) ممكن تطلع من كل الترتيبات والإزاحات
+export function tapeReads(tapes){const M=tapes.map(t=>[0,1,2,3].map(r=>rg(SHM+1).map(k=>{const L=lit(t,k);
+    if(L.some(l=>l[5]||l[11]||l[17]))return null;const m=[0,1,2,3].map(p=>{let b=0;F.forEach((f,d)=>{if([0,1].every(y=>f[r*2+y].every((v,x)=>v===L[y][p*6+x])))b|=1<<d});return b});return m.every(Boolean)?m:null})));
+  const out=[];P4.forEach(o=>{const go=(r,m,ks)=>{if(r===4){out.push({o,ks,n:m});return}M[o[r]][r].forEach((q,k)=>{if(!q)return;const z=m.map((v,p)=>v&q[p]);if(z.every(Boolean))go(r+1,z,[...ks,k])})};go(0,[1023,1023,1023,1023],[])});return out}
+function tape4(r,code,rail,shift){return[0,1,2,3].map(s=>{const R=rail[s],k=shift[R];return[0,1].map(y=>{const core=rowOf(code,R*2+y);return rg(TLEN).map(x=>x>=k&&x<k+COLS?core[x-k]:+(r()<.5))})})}
+// 6: شروط ترتيب الوحدات (الخانات من اليمين لليسار 0..3)
+export const CT={nx:([a,b],p)=>p[b]===p[a]+1,adj:([a,b],p)=>Math.abs(p[a]-p[b])===1,far:([a,b],p)=>Math.abs(p[a]-p[b])>1,bef:([a,b],p)=>p[a]<p[b],end:([a],p)=>p[a]===0||p[a]===3,mid:([a],p)=>p[a]===1||p[a]===2};
+export const ctT={nx:['«A» على يسار «B» مباشرة.','“A” sits just left of “B”.'],adj:['«A» جنب «B».','“A” is next to “B”.'],far:['«A» مش جنب «B».','“A” is not next to “B”.'],bef:['«A» أقرب لليمين من «B».','“A” is further right than “B”.'],end:['«A» على طرف اللوحة.','“A” is at one end of the panel.'],mid:['«A» مش على الطرف.','“A” is not at an end.']};
+export const baySol=c=>P4.filter(p=>c.every(([k,a])=>CT[k](a,p)));
+function bays(r){const all=[];rg(4).forEach(a=>{all.push(['end',[a]],['mid',[a]]);rg(4).forEach(b=>{if(a!==b){all.push(['nx',[a,b]],['bef',[a,b]]);if(a<b)all.push(['adj',[a,b]],['far',[a,b]])}})});
+  for(;;){const p=sh(r,[0,1,2,3]),c=sh(r,all.filter(([k,a])=>CT[k](a,p))).slice(0,4);if(new Set(c.map(x=>x[0])).size<3)continue;if(baySol(c).length!==1)continue;if(c.some((_,i)=>baySol(c.filter((_,j)=>j!==i)).length===1))continue;return{p,c}}}
+// 8: ضغط كل ماسورة من صمامها وجيرانه
+export const KV=.3,press=v=>v.map((x,i)=>x+KV*((v[i-1]||0)+(v[i+1]||0)));
+// 9: نجوم إلها لون ولمعان وارتفاع وموقع، ولكل صفة نجمة تمويه بتختلف فيها بس
+export const starFit=(S,c)=>S.filter(s=>c.every(([k,v])=>s[k]===v));
+function sky(r){const N=[3,2,2,4],t=N.map(n=>ri(r,0,n-1)),S=[t],has=x=>S.some(s=>s.join()===x.join());rg(4).forEach(k=>{const d=[...t];d[k]=(d[k]+ri(r,1,N[k]-1))%N[k];S.push(d)});
+  while(S.length<12){const x=N.map(n=>ri(r,0,n-1));if(!has(x)&&S.filter(s=>s[2]===x[2]&&s[3]===x[3]).length<3)S.push(x)}
+  const st=sh(r,S);return{st,t:st.findIndex(s=>s===t),c:t.map((v,k)=>[k,v])}}
+export function gen(r=Math.random){
+  const M={};
+  // 2: قناة كل شاشة، ومين بيبيّن فيها، ومين معه رقمها
+  M.ch=sh(r,rg(11).map(x=>x+2)).slice(0,4);M.who=sh(r,[0,1,2,3]);do M.chp=sh(r,[0,1,2,3]);while(M.chp.some((s,i)=>s===M.who[i]));
+  M.rail=sh(r,[0,1,2,3]);                            // شريط العالم s على السكة rail[s] (0 فوق)
+  // 3
+  M.f=ri(r,3,7);M.a=ri(r,2,5);do M.sh=rg(4).map(()=>ri(r,1,SHM));while(new Set(M.sh).size<3);M.rp=sh(r,[0,1,2,3]);
+  // 4
+  for(;;){M.code=sh(r,rg(10)).slice(0,4);if(!M.code[0])continue;M.tp=tape4(r,M.code,M.rail,M.sh);const q=tapeReads(M.tp);if(q.length===1&&q[0].n.every((b,i)=>b===1<<M.code[i]))break}
+  // 5: 12 صندوق (3 رفوف × 4)، الكاميرا من ورا فاليمين بيصير يسار
+  const mir=i=>(i>>2)*4+3-(i&3);do M.box=sh(r,rg(12)).slice(0,4);while(M.box.filter(b=>M.box.includes(mir(b))).length||new Set(M.box.map(b=>b>>2)).size<2);M.cam=M.box.map(mir);
+  // 6
+  const b=bays(r);M.bay=b.p;M.ct=b.c;M.amp=sh(r,[5,10,15,20]);
+  // 7: سلك الخانة i بيوصل للمقبس wire[i]
+  do M.wire=sh(r,[0,1,2,3]);while(M.wire.filter((x,i)=>x===i).length>1);
+  // 8
+  do M.v=rg(4).map(()=>ri(r,2,8));while(new Set(M.v).size<3);M.pr=press(M.v).map(x=>Math.round(x*10)/10);M.vp=sh(r,[0,1,2,3]);
+  // 9
+  const s=sky(r);M.st=s.st;M.star=s.t;M.sc=s.c;M.sp=sh(r,[0,1,2,3]);
+  // 10: نغمة كل قفل، واللحن
+  M.tone=sh(r,[0,1,2,3]);do{M.tune=[ri(r,0,3)];while(M.tune.length<6){const x=ri(r,0,3);if(x!==M.tune[M.tune.length-1])M.tune.push(x)}}while(new Set(M.tune).size<4);
+  return M}
+export const sol=M=>({screens:M.ch.join(),radio:M.f+','+M.a,tape:M.code.join(''),shelves:[...M.box].sort((a,b)=>a-b).join(),panel:[0,1,2,3].map(i=>M.bay.indexOf(i)).join(),wires:[0,1,2,3].map(k=>M.amp[M.bay.indexOf(M.wire.indexOf(k))]).join(),steam:M.v.join(),dish:String(M.star),bolts:M.tune.map(t=>M.tone.indexOf(t)).join()});
+export function check(M){const E=[],q=tapeReads(M.tp);if(q.length!==1||q[0].n.some((b,i)=>b!==1<<M.code[i]))E.push('tape');else{const[{o,ks}]=q;if(o.some((s,R)=>M.rail[s]!==R)||ks.join()!==M.sh.join())E.push('tape-pos')}
+  const P=baySol(M.ct);if(P.length!==1||P[0].join()!==M.bay.join())E.push('panel');M.ct.forEach((_,i)=>{if(baySol(M.ct.filter((_,j)=>j!==i)).length<2)E.push('panel-extra')});
+  const c=M.sc,f=starFit(M.st,c);if(f.length!==1||M.st.indexOf(f[0])!==M.star)E.push('dish');c.forEach((_,i)=>{if(starFit(M.st,c.filter((_,j)=>j!==i)).length<2)E.push('dish-extra')});
+  if(M.box.some(b=>M.cam.includes(b)))E.push('shelves');if(new Set(M.ch).size<4)E.push('screens');if(new Set(M.tune).size<4)E.push('bolts');return E}
