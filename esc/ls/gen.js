@@ -1,7 +1,7 @@
 // «آخر إشارة» (الشكل الجديد): مولّد نسخ الألغاز. ما فيه ولا حل محفوظ: كل نسخة عشوائية وبتنفحص.
 export const MODS=[['الراديو','RADIO'],['المضخات','PUMPS'],['الصحن','DISH'],['البوابة','GATE']];
 export const PEAKS=[['القمة المكسورة','the broken peak'],['البرج','the tower'],['القمة العالية','the tall peak'],['الصخرة المدوّرة','the round rock']];
-export const SCOL=[['زرقا','blue'],['صفرا','yellow'],['حمرا','red']];
+export const SCOL=[['أزرق','blue'],['أصفر','yellow'],['أحمر','red']];
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1)),sh=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=ri(r,0,i);[a[i],a[j]]=[a[j],a[i]]}return a},rg=n=>[...Array(n).keys()];
 export const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
 const P4=perms([0,1,2,3]);
@@ -48,8 +48,10 @@ export function gen(r=Math.random){
   // 9
   const s=sky(r);M.st=s.st;M.star=s.t;M.sc=s.c;M.sp=sh(r,[0,1,2,3]);
   // 10: نغمة كل قفل، واللحن
-  M.tone=sh(r,[0,1,2,3]);do{M.tune=[ri(r,0,3)];while(M.tune.length<6){const x=ri(r,0,3);if(x!==M.tune[M.tune.length-1])M.tune.push(x)}}while(new Set(M.tune).size<4);
+  M.tone=sh(r,[0,1,2,3]);do{M.tune=[ri(r,0,3)];while(M.tune.length<6){const x=ri(r,0,3);if(x!==M.tune[M.tune.length-1])M.tune.push(x)}}while(new Set(M.tune).size<4);M.lk=sh(r,[0,1,2,3]);// القفل i بيرد على صاحب المقعد lk[i]
   return M}
+// كل لفّة صمام: عدّاده +10 وجيرانه +3
+export const gaugeOf=v=>v.map((x,i)=>10*x+3*((v[i-1]||0)+(v[i+1]||0)));
 // أسماء العلماء (بترتيب المقاعد s1…s4)، ونصوص الدفاتر: كل دفتر إله سطره من كل لغز
 export const WHO=[['د. نعمان','Dr. Numan'],['د. سلمى','Dr. Salma'],['المهندس رائد','Engineer Raed'],['د. هيام','Dr. Hiyam']];
 const ORD=[['الأولى','first'],['الثانية','second'],['الثالثة','third'],['الرابعة','fourth']];
@@ -61,9 +63,14 @@ export function texts(M){const C=[{},{},{},{}],L=(a,e)=>a+'¦¦'+e,put=(s,k,a,e)
   [['خبّينا وحدات الطاقة الأربع بصناديق الرفوف. باقي الصناديق فاضية وعليها إنذار.','We hid the four power units in the boxes on the shelves. The other boxes are empty, and alarmed.'],['ركّبت كاميرا ورا الرفوف، وصورتها بتطلع على شاشات غرفة التحكم.','I put a camera behind the shelves. Its picture shows on the control room screens.'],['الوحدة الشغّالة ضوّها بيطلع من فتحة التهوية، بس من ظهر الصندوق.','A live unit glows through the air vent, but only at the back of the box.'],['لما تحط إيدك على صندوق بيهتز، والكاميرا بتشوفه من الجهة الثانية.','A box shakes when you touch it, and the camera sees it from the other side.']].forEach((t,s)=>put(s,'shelves',...t));
   M.ct.forEach(([k,a],s)=>{const f=(q,l)=>ctT[k][l].replace(/([«“])A/,'$1'+MODS[a[0]][l]).replace(/([«“])B/,'$1'+(a[1]==null?'':MODS[a[1]][l]));put(s,'panel',f(k,0),f(k,1))});
   [['كل خانة باللوحة إلها سلك، بس الأسلاك ملخبطة وما بنعرف وين بيوصل كل واحد.','Every bay on the panel has a cable, but they are tangled and nobody knows where each one ends.'],['إذا شدّيت سلك من تحت اللوحة، بيهتز طرفه الثاني جوّا صندوق الفيوزات.','Pull a cable under the panel, and its other end shakes inside the fuse box.'],['الفيوز لازم يكون بنفس رقم الوحدة اللي على سلكه.','The fuse must have the same number as the unit on its cable.'],['بعد ما تركبوا الفيوزات الأربعة ارفعوا الذراع. إذا في غلط بينفجروا كلهم.','When all four fuses are in, lift the lever. One mistake and they all blow.']].forEach((t,s)=>put(s,'wires',...t));
+  const GA=[['الأول','first'],['الثاني','second'],['الثالث','third'],['الرابع','fourth']],pr=gaugeOf(M.v);M.vp.forEach((g,s)=>put(s,'steam',`العدّاد ${GA[g][0]} من اليسار لازم يوقف على ${pr[g]}.`,`The ${GA[g][1]} gauge from the left has to stop at ${pr[g]}.`));
+  const DT=[v=>[`النجمة اللي بعتت الإشارة لونها ${SCOL[v][0]}.`,`The star that sent the signal is ${SCOL[v][1]}.`],v=>v?['النجمة اللي بعتت الإشارة بترمش.','The star that sent the signal is blinking.']:['النجمة اللي بعتت الإشارة ضوّها ثابت، ما بترمش.','The star that sent the signal has a steady light. It does not blink.'],v=>v?['النجمة اللي بعتت الإشارة عالية بالسما، من الصف اللي فوق.','The star that sent the signal is high in the sky, in the upper row.']:['النجمة اللي بعتت الإشارة واطية بالسما، من الصف اللي تحت.','The star that sent the signal is low in the sky, in the lower row.'],v=>[`النجمة اللي بعتت الإشارة فوق ${PEAKS[v][0]}.`,`The star that sent the signal is above ${PEAKS[v][1]}.`]];
+  M.sc.forEach(([k,v])=>put(M.sp[k],'dish',...DT[k](v)));
+  [['بالإشارة لحن من ست نغمات. ما بينسمع إلا من السماعات اللي عند الشباك.','The signal carries a tune of six notes. You can only hear it in the headphones by the window.'],['كل قرص نحاس على البوابة بيرنّ بنغمة. دقّوا نفس اللحن وبنفس الترتيب.','Each brass disc on the gate rings with one note. Knock the same tune, in the same order.'],['إبرة العدّاد بتوقف على علامة من 1 لـ4 مع كل نغمة، والقرص لما يندق بيبيّن حلقات بنفس العدد.','With every note the needle stops at a mark from 1 to 4, and a disc shows the same number of rings when it is knocked.'],['كل قرص بيرد على واحد فيكم بس، والاسم مكتوب تحته بالطباشير. وإذا وقفتوا كثير، الألسنة بترجع.','Each disc answers only one of you: the name is chalked under it. If you wait too long, the bolts slide back.']].forEach((t,s)=>put(s,'bolts',...t));
+  [['قضّيت عمري أستنى هالإشارة. إذا ما ردّينا، ما في حدا رح يعرف شو صار فينا.','I waited for this signal all my life. If nobody answers it, no one will ever know what happened to us.'],['الإشارة صارت أقوى كل ليلة. اللي بيبعتها عم يقرّب، والرد رح يدلّه على مكانكم.','The signal grew stronger every night. Whoever sends it is coming closer, and a reply will show them where you are.'],['الجهاز بيبعت لكل الجهات. ما حدا بيقدر يختار مين بيسمع الرد.','The transmitter sends in every direction. Nobody can choose who hears the reply.'],['ما حدا خطفنا. سمعنا الصوت، وفتحنا الباب، ومشينا باتجاهه.','Nobody took us. We heard the sound, opened the door, and walked towards it.']].forEach((t,s)=>put(s,'end',...t));
   return C}
 export const sol=M=>({screens:M.ch.join(),radio:M.f+','+M.a,tape:M.code.join(''),shelves:[...M.box].sort((a,b)=>a-b).join(),panel:[0,1,2,3].map(i=>M.bay.indexOf(i)).join(),wires:[0,1,2,3].map(k=>M.amp[M.bay.indexOf(M.wire.indexOf(k))]).join(),steam:M.v.join(),dish:String(M.star),bolts:M.tune.map(t=>M.tone.indexOf(t)).join()});
 export function check(M){const E=[],q=tapeReads(M.tp);if(q.length!==1||q[0].n.some((b,i)=>b!==1<<M.code[i]))E.push('tape');else{const[{o,ks}]=q;if(o.some((s,R)=>M.rail[s]!==R)||ks.join()!==M.sh.join())E.push('tape-pos')}
   const P=baySol(M.ct);if(P.length!==1||P[0].join()!==M.bay.join())E.push('panel');M.ct.forEach((_,i)=>{if(baySol(M.ct.filter((_,j)=>j!==i)).length<2)E.push('panel-extra')});
   const c=M.sc,f=starFit(M.st,c);if(f.length!==1||M.st.indexOf(f[0])!==M.star)E.push('dish');c.forEach((_,i)=>{if(starFit(M.st,c.filter((_,j)=>j!==i)).length<2)E.push('dish-extra')});
-  if(M.box.some(b=>M.cam.includes(b)))E.push('shelves');if(new Set(M.ch).size<4)E.push('screens');if(new Set(M.tune).size<4)E.push('bolts');return E}
+  if(M.box.some(b=>M.cam.includes(b)))E.push('shelves');if(new Set(M.ch).size<4)E.push('screens');if(new Set(M.tune).size<4||new Set(M.tone).size<4||new Set(M.lk).size<4)E.push('bolts');{const P=gaugeOf(M.v).join();let n=0;for(let i=0;i<1e4;i++)if(gaugeOf([i/1000|0,(i/100|0)%10,(i/10|0)%10,i%10]).join()===P)n++;if(n!==1)E.push('steam')}return E}
