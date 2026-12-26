@@ -15,17 +15,19 @@ export function tapeReads(tapes){const M=tapes.map(t=>[0,1,2,3].map(r=>rg(SHM+1)
     if(L.some(l=>l[5]||l[11]||l[17]))return null;const m=[0,1,2,3].map(p=>{let b=0;F.forEach((f,d)=>{if([0,1].every(y=>f[r*2+y].every((v,x)=>v===L[y][p*6+x])))b|=1<<d});return b});return m.every(Boolean)?m:null})));
   const out=[];P4.forEach(o=>{const go=(r,m,ks)=>{if(r===4){out.push({o,ks,n:m});return}M[o[r]][r].forEach((q,k)=>{if(!q)return;const z=m.map((v,p)=>v&q[p]);if(z.every(Boolean))go(r+1,z,[...ks,k])})};go(0,[1023,1023,1023,1023],[])});return out}
 function tape4(r,code,rail,shift){return[0,1,2,3].map(s=>{const R=rail[s],k=shift[R];return[0,1].map(y=>{const core=rowOf(code,R*2+y);return rg(TLEN).map(x=>x>=k&&x<k+COLS?core[x-k]:+(r()<.5))})})}
+// أشرطة لرقم معيّن: بتنعاد القرعة لحد ما يصير في رقم واحد بس ممكن ينقرا
+export function tapes(r,code,rail,sh,max=1e9){for(let t=0;t<max;t++){const T=tape4(r,code,rail,sh),q=tapeReads(T);if(q.length===1&&q[0].n.every((b,i)=>b===1<<code[i]))return T}return null}
 // 6: شروط ترتيب الوحدات (الخانات من اليسار لليمين 0..3)
 export const CT={nx:([a,b],p)=>p[b]===p[a]+1,adj:([a,b],p)=>Math.abs(p[a]-p[b])===1,far:([a,b],p)=>Math.abs(p[a]-p[b])>1,bef:([a,b],p)=>p[a]<p[b],end:([a],p)=>p[a]===0||p[a]===3,mid:([a],p)=>p[a]===1||p[a]===2};
 export const ctT={nx:['وحدة «A» لازقة بوحدة «B» من جهة اليسار.','“A” is right beside “B”, on its left.'],adj:['وحدة «A» ووحدة «B» جنب بعض.','“A” and “B” are side by side.'],far:['وحدة «A» ووحدة «B» مش جنب بعض.','“A” and “B” are not side by side.'],bef:['وحدة «A» أبعد لليسار من وحدة «B»، ومش شرط تكون جنبها.','“A” is further left than “B”, but not always right beside it.'],end:['وحدة «A» على طرف من أطراف اللوحة.','“A” is at one end of the panel.'],mid:['وحدة «A» مش على أي طرف.','“A” is not at either end.']};
 export const baySol=c=>P4.filter(p=>c.every(([k,a])=>CT[k](a,p)));
-function bays(r){const all=[];rg(4).forEach(a=>{all.push(['end',[a]],['mid',[a]]);rg(4).forEach(b=>{if(a!==b){all.push(['nx',[a,b]],['bef',[a,b]]);if(a<b)all.push(['adj',[a,b]],['far',[a,b]])}})});
-  for(;;){const p=sh(r,[0,1,2,3]),c=sh(r,all.filter(([k,a])=>CT[k](a,p))).slice(0,4);if(new Set(c.map(x=>x[0])).size<3)continue;if(baySol(c).length!==1)continue;if(c.some((_,i)=>baySol(c.filter((_,j)=>j!==i)).length===1))continue;return{p,c}}}
+export function bays(r,p0){const all=[];rg(4).forEach(a=>{all.push(['end',[a]],['mid',[a]]);rg(4).forEach(b=>{if(a!==b){all.push(['nx',[a,b]],['bef',[a,b]]);if(a<b)all.push(['adj',[a,b]],['far',[a,b]])}})});
+  for(;;){const p=p0||sh(r,[0,1,2,3]),c=sh(r,all.filter(([k,a])=>CT[k](a,p))).slice(0,4);if(new Set(c.map(x=>x[0])).size<3)continue;if(baySol(c).length!==1)continue;if(c.some((_,i)=>baySol(c.filter((_,j)=>j!==i)).length===1))continue;return{p,c}}}
 // 8: ضغط كل ماسورة من صمامها وجيرانه
 export const KV=.3,press=v=>v.map((x,i)=>x+KV*((v[i-1]||0)+(v[i+1]||0)));
 // 9: نجوم إلها لون ولمعان وارتفاع وموقع، ولكل صفة نجمة تمويه بتختلف فيها بس
 export const starFit=(S,c)=>S.filter(s=>c.every(([k,v])=>s[k]===v));
-function sky(r){const N=[3,2,2,4],t=N.map(n=>ri(r,0,n-1)),S=[t],has=x=>S.some(s=>s.join()===x.join());rg(4).forEach(k=>{const d=[...t];d[k]=(d[k]+ri(r,1,N[k]-1))%N[k];S.push(d)});
+export function sky(r,t0){const N=[3,2,2,4],t=t0||N.map(n=>ri(r,0,n-1)),S=[t],has=x=>S.some(s=>s.join()===x.join());rg(4).forEach(k=>{const d=[...t];d[k]=(d[k]+ri(r,1,N[k]-1))%N[k];S.push(d)});
   while(S.length<12){const x=N.map(n=>ri(r,0,n-1));if(!has(x)&&S.filter(s=>s[2]===x[2]&&s[3]===x[3]).length<3)S.push(x)}
   const st=sh(r,S);return{st,t:st.findIndex(s=>s===t),c:t.map((v,k)=>[k,v])}}
 export function gen(r=Math.random){

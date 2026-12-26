@@ -69,7 +69,9 @@ async function unzoom(){if(!zoomed()||busy)return;busy=1;MSG.classList.remove('o
   await c.animate([{transform:`scale(${1/sx},${1/sy}) translate(${-x}px,${-y}px)`},{transform:'none'}],{duration:520,easing:EASE,fill:'forwards'}).finished.catch(()=>{});c.getAnimations().forEach(a=>a.cancel());v.def.close&&v.def.close(v);v.l.remove();busy=0;refresh()}
 async function goRoom(r,w=0,o={}){if(busy)return;busy=1;const d=E('lx-blk');FX.append(d);if(o.steps)SFX.steps();await d.animate([{opacity:0},{opacity:1}],{duration:o.ms||650,fill:'forwards',easing:'ease-in'}).finished.catch(()=>{});U.room=r;U.wall=w;save();const f=wallsOf()[w];await ready([typeof f.img==='function'?f.img():f.img],2500);busy=0;showWall();refresh();await d.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards',easing:'ease-out'}).finished.catch(()=>{});d.remove()}
 /* ===== رسائل وشنطة ودفتر ===== */
-let mT=0;function msg(t,ms=2800,up){MSG.textContent=t;MSG.classList.toggle('up',!!up);MSG.classList.add('on');clearTimeout(mT);mT=setTimeout(()=>MSG.classList.remove('on'),ms)}
+let mT=0;function msg(t,ms=2800,up){MSG.textContent=t;MSG.classList.toggle('up',!!up);MSG.classList.add('on');clearTimeout(mT);mT=setTimeout(()=>MSG.classList.remove('on'),ms);msgAt()}
+// رسالتنا اللي فوق بتنزل تحت رسالة الموقع («فلان حلّ…») إذا طلعوا سوا
+let mI=0;function msgAt(){clearInterval(mI);const at=()=>{if(!MSG.classList.contains('on')){clearInterval(mI);return}let y='';const q=document.getElementById('est2');if(MSG.classList.contains('up')&&q&&q.classList.contains('xon')){let t=0,e=MSG.offsetParent;while(e&&e.id!=='ez'){t+=e.offsetTop;e=e.offsetParent}y=Math.max(0,q.offsetTop+q.offsetHeight+6-t)+'px'}if(MSG.style.top!==y)MSG.style.top=y};at();mI=setInterval(at,120)}
 function bad(t){if(t)msg(t,3600);api.badFx(ST);api.vib&&api.vib([90,50,160]);SFX.wrong()}
 let bT=0;const peek=(ms=2800)=>{BAG.classList.add('on');clearTimeout(bT);bT=setTimeout(()=>{bT=0;BAG.classList.remove('on')},ms)};
 function paper(h,c=''){PP.innerHTML=`<div class="lx-pc ${c}">${h}</div>`;PP.className='lx-pp on '+c;SFX.paper()}
