@@ -1,5 +1,5 @@
 // لعبة المافيا بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح المافيا
-import {ref,set,get,update,remove,push,onValue,onChildAdded,onChildChanged,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {ref,set,get,update,remove,push,onValue,onChildAdded,onChildChanged,onDisconnect,serverTimestamp,increment,query,limitToLast} from './js/fb-10.12.2.js';
 const MAFV=15;
 let A,db,UID=null,ISREG=false,T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad;
 export function init(a){A=a;db=a.db;({T2,t2,N2,esc,$,ic,cnI,sheet,shut,toast,ovA,avP,avH,nmH,iso,burst,winFx,msgPg,pg,nav,calm,picH,GM,ejI,itN,vib,maskBad}=a)}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فحص الاتصال | GGS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="ui/app/favicon.png" type="image/png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#111113;color:#f5f4ef;font:500 17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(28px + env(safe-area-inset-bottom,0px))}
+main{max-width:520px;margin:auto}
+h1{font-size:27px;line-height:1.35;font-weight:800}h2{font-size:20px;line-height:1.5;font-weight:800}
+.mu{color:#a9a8a3;font-size:15.5px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:8px}header img{width:46px;height:46px;border-radius:13px}
+ul{list-style:none;padding:0;margin:20px 0;border-radius:20px;background:#1c1c1f;overflow:hidden}
+li{display:flex;align-items:center;gap:12px;padding:15px 17px}li+li{border-top:1px solid #2a2a2e}
+li b{flex:1;font-weight:600;line-height:1.45}li b small{display:block;color:#a9a8a3;font-size:14px;font-weight:500}
+li i{font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}
+.dt{width:12px;height:12px;border-radius:50%;background:#55555c;flex:none}.w .dt{animation:p 1s infinite alternate}@keyframes p{to{opacity:.25}}
+.ok .dt{background:#46d18a}.ok i{color:#7fe3b0}.no .dt{background:#ff5f4e}.no i{color:#ff8f82}.sl .dt{background:#ffc24b}.sl i{color:#ffd27a}
+#r{border-radius:20px;padding:19px 18px;background:#1c1c1f;display:none}#r.bad{background:#36191a}#r.good{background:#15302a}#r p{margin-top:6px}
+ol{margin-top:14px;padding-inline-start:22px}ol li{display:list-item;padding:0 0 12px;border:0!important}ol li::marker{font-weight:800;color:#ffc24b}
+code{display:inline-block;direction:ltr;background:#0005;border-radius:8px;padding:1px 10px;font:700 16px/1.7 ui-monospace,Menlo,monospace}
+.bt{display:grid;gap:10px;margin-top:20px}button,.a{display:block;width:100%;min-height:54px;border:0;border-radius:17px;font:inherit;font-weight:700;text-align:center;text-decoration:none;line-height:54px;padding:0 16px;color:#f5f4ef;background:#2a2a2e;cursor:pointer}
+.pr{background:#ff5f4e;color:#1a0705}button:focus-visible,.a:focus-visible{outline:3px solid #ffc24b;outline-offset:2px}
+#d{margin-top:18px;direction:ltr;text-align:left;font:500 12.5px/1.6 ui-monospace,Menlo,monospace;color:#8d8c88;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header><img src="ui/app/icon-192.png" alt="" width="46" height="46"><h1 id="h"></h1></header>
+<p class="mu" id="s"></p>
+<ul id="l" aria-live="polite"></ul>
+<section id="r" role="status"></section>
+<div class="bt"><button class="pr" id="b1"></button><button id="b2"></button><a class="a" id="b3" href="./"></a></div>
+<div id="d"></div>
+</main>
+<script>
+/* فحص الاتصال: صفحة لحالها وبكود بسيط (بتشتغل حتى على متصفح قديم). ما بتبعت أي بيانات عن اللاعب. */
+(function(){
+var DB='gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app',WS='wss://'+DB,HT='https://'+DB,NS='gg-gathering-games-default-rtdb',KEY='AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0',ID='https://identitytoolkit.googleapis.com',GA='https://gg-gathering-games.firebaseapp.com',GJ='https://apis.google.com/js/api.js';
+var en=false;try{en=/"lg":"en"/.test(localStorage.getItem('gg_prefs')||'')}catch(e){}
+function T(a,b){return en?b:a}function g(i){return document.getElementById(i)}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),and=/Android/.test(ua),R={},run=0;
+document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+g('h').textContent=T('فحص الاتصال','Connection check');
+g('s').textContent=T('إذا كنت تستعمل VPN أوقفه أولاً، ثم اضغط «افحص من جديد»، حتى نعرف ما الذي تمنعه شبكتك.','If you use a VPN, turn it off first, then tap “Check again”, so we can see what your network blocks.');
+g('b1').textContent=T('افحص من جديد','Check again');g('b2').textContent=T('إرسال النتيجة','Send the result');g('b3').textContent=T('العودة إلى اللعبة','Back to the game');
+if(/^#[\w-]{1,40}$/.test(location.hash))g('b3').href='./'+location.hash;
+var L=[['br',T('المتصفح','Browser'),''],['net',T('الإنترنت وموقع اللعبة','Internet and the game site'),''],['id',T('خادم الدخول','Login server'),''],['db',T('خادم اللعبة','Game server'),T('الغرف والأصدقاء والعملات','Rooms, friends and coins')],['ga',T('الدخول بحساب Google','Google sign-in'),T('لا يمنع اللعب بالبريد','Email login still works without it')]];
+function mark(k,c,t){var e=g('t_'+k);if(!e)return;e.className=c;e.getElementsByTagName('i')[0].textContent=t}
+// طلب بمهلة: '' = وصل، وإلا سبب الفشل
+function req(u,o,ms,cb){var fin=0,t0=Date.now(),end=function(x){if(fin)return;fin=1;clearTimeout(t);cb(x,Date.now()-t0)},t=setTimeout(function(){end('timeout')},ms);try{fetch(u,o).then(function(r){end(o.mode==='no-cors'||r.status<500?'':'http'+r.status)},function(){end('refused')})}catch(e){end('nofetch')}}
+function sock(u,ms,cb){var fin=0,w,end=function(x,h){if(fin)return;fin=1;clearTimeout(t);try{w.close()}catch(e){}cb(x,h)},t=setTimeout(function(){end('timeout')},ms);try{w=new WebSocket(u);w.onmessage=function(m){var h='';try{h=JSON.parse(m.data).d.d.h||''}catch(e){}end('',h)};w.onerror=function(){end('refused')};w.onclose=function(){end('closed')}}catch(e){end('nows')}}
+function okBr(){try{new Function('var a={b:1};a?.b??0;return Object.fromEntries([["a",1]])')();return 'noModule' in document.createElement('script')&&!!window.WebSocket&&!!window.fetch}catch(e){return false}}
+function idb(cb){try{var q=indexedDB.open('gg_chk');q.onsuccess=function(){try{q.result.close();indexedDB.deleteDatabase('gg_chk')}catch(e){}cb(true)};q.onerror=function(){cb(false)}}catch(e){cb(false)}}
+function go(){
+  var me=++run,left=5;R={};g('r').style.display='none';g('b1').disabled=true;g('l').innerHTML='';
+  for(var i=0;i<L.length;i++){var li=document.createElement('li');li.id='t_'+L[i][0];li.className='w';var d=document.createElement('span');d.className='dt';var b=document.createElement('b');b.textContent=L[i][1];if(L[i][2]){var s=document.createElement('small');s.textContent=L[i][2];b.appendChild(s)}var x=document.createElement('i');x.textContent=T('جارٍ الفحص','Checking');li.appendChild(d);li.appendChild(b);li.appendChild(x);g('l').appendChild(li)}
+  var good=T('يعمل','Works'),bad=T('ممنوع','Blocked');
+  function done(){if(me===run&&!--left){g('b1').disabled=false;res()}}
+  var rnd='?t='+Date.now();
+  if(!okBr()){R.br='old';mark('br','no',T('قديم','Too old'));done()}else idb(function(v){if(me!==run)return;R.br=v?'':'nostore';mark('br',v?'ok':'sl',v?good:T('وضع خاص','Private mode'));done()});
+  req('ui/v.txt'+rnd,{cache:'no-store'},9000,function(e,ms){if(me!==run)return;R.net=e;R.ms=ms;mark('net',e?'no':ms>4000?'sl':'ok',e?T('لا يصل','No answer'):ms>4000?T('بطيء','Slow'):good);done()});
+  req(ID+'/v1/projects?key='+KEY,{cache:'no-store'},12000,function(e){if(me!==run)return;R.id=e;mark('id',e?'no':'ok',e?bad:good);done()});
+  // خادم اللعبة: الاتصال المباشر (ws) أو العادي (https)، وبعدها الخادم الثاني اللي بيحوّلنا عليه
+  var n=2,part=function(){if(--n||me!==run)return;var dead=R.ws&&R.http;mark('db',dead?'no':R.ws||R.ws2?'sl':'ok',dead?bad:R.ws||R.ws2?T('بطيء','Slow'):good);done()};
+  sock(WS+'/.ws?v=5&ns='+NS,12000,function(e,h){if(me!==run)return;R.ws=e;if(e||!h||h===DB||!/^[\w.-]+\.firebasedatabase\.app$/.test(h))return part();sock('wss://'+h+'/.ws?v=5&ns='+NS,9000,function(e2){if(me!==run)return;R.ws2=e2;part()})});
+  req(HT+'/config/flags.json?shallow=true',{cache:'no-store'},12000,function(e){if(me!==run)return;R.http=e;part()});
+  req(GA+'/__/auth/handler',{mode:'no-cors',cache:'no-store'},12000,function(e){req(GJ,{mode:'no-cors',cache:'no-store'},9000,function(e2){if(me!==run)return;R.ga=e||(e2?'gapi-'+e2:'');mark('ga',R.ga?'no':'ok',R.ga?bad:good);done()})});
+}
+function res(){
+  var r=g('r'),t,p,st=[],c='bad',dbx=R.ws&&R.http,D=T('خادم اللعبة','the game server'),I=T('خادم الدخول','the login server');
+  if(R.br==='old'){t=T('المتصفح قديم','This browser is too old');p=T('اللعبة تحتاج متصفحاً أحدث.','The game needs a newer browser.');st=[ios?T('حدّث الآيفون من الإعدادات ← عام ← تحديث البرنامج.','Update iOS: Settings → General → Software Update.'):T('افتح متجر Google Play، وابحث عن Chrome، واضغط تحديث.','Open Google Play, search for Chrome and tap Update.')]}
+  else if(R.net&&R.id&&dbx){t=T('لا يوجد إنترنت','No internet');p=T('الجهاز غير متصل، أو الشبكة ضعيفة جداً.','This device is offline, or the network is too weak.')}
+  else if(dbx||R.id){var w=dbx&&R.id?T('خادم اللعبة وخادم الدخول','the game and login servers'):dbx?D:I;t=T('شبكتك تمنع '+w,'Your network blocks '+w);p=T('الجهاز سليم والإنترنت يعمل، لكن على الأغلب شركة الإنترنت لا تسمح بالوصول إليه. لهذا تفتح اللعبة مع VPN فقط.','Your device and internet are fine, but most likely the internet provider does not allow it. That is why the game only opens with a VPN.');
+    st=[T('جرّب شبكة ثانية: من الواي فاي إلى بيانات الجوال، أو العكس.','Try another network: switch between Wi‑Fi and mobile data.')];
+    st.push(ios?T('على الواي فاي: الإعدادات ← Wi‑Fi ← رمز (i) بجانب شبكتك ← إعداد DNS ← يدوي ← أضف [8.8.8.8] واحذف القديم.','On Wi‑Fi: Settings → Wi‑Fi → (i) next to your network → Configure DNS → Manual → add [8.8.8.8] and delete the old one.'):T('افتح إعدادات الجوال، وابحث عن «DNS الخاص»، واختر «اسم المضيف»، واكتب [dns.google] ثم حفظ. مجاني وليس VPN.','Open your phone settings, search for “Private DNS”, choose “Hostname”, type [dns.google] and save. It is free and not a VPN.'));
+    st.push(T('اضغط «افحص من جديد». إذا بقي ممنوعاً، اضغط «إرسال النتيجة» وأرسلها لمن دعاك.','Tap “Check again”. If it is still blocked, tap “Send the result” and send it to whoever invited you.'))}
+  else if(R.br==='nostore'){t=T('التصفح الخاص يمنع الدخول','Private browsing blocks login');p=T('افتح الرابط في نافذة عادية.','Open the link in a normal window.');c=''}
+  else if(R.ga){t=T('اللعبة تعمل، والدخول بحساب Google ممنوع','The game works, but Google sign-in is blocked');p=T('سجّل الدخول بالبريد الإلكتروني بدلاً منه.','Sign in with email instead.');c=''}
+  else{t=T('كل شيء يعمل','Everything works');p=R.ws||R.ws2||R.ms>4000?T('الاتصال بطيء قليلاً، لكن اللعبة يجب أن تفتح.','The connection is a bit slow, but the game should open.'):T('شبكتك لا تمنع اللعبة. إذا لم تفتح، أغلق المتصفح كاملاً ثم افتحها من جديد.','Your network does not block the game. If it does not open, fully close the browser and open it again.');c='good'}
+  r.className=c;r.innerHTML='';var h=document.createElement('h2');h.textContent=t;r.appendChild(h);p&&(function(){var e=document.createElement('p');e.textContent=p;r.appendChild(e)})();
+  if(st.length){var o=document.createElement('ol');for(var i=0;i<st.length;i++){var li=document.createElement('li'),m=st[i].split(/\[(.*?)\]/);for(var j=0;j<m.length;j++){if(j%2){var k=document.createElement('code');k.textContent=m[j];li.appendChild(k)}else li.appendChild(document.createTextNode(m[j]))}o.appendChild(li)}r.appendChild(o)}
+  r.style.display='block';var v=/(CriOS|SamsungBrowser|FxiOS|Firefox|Chrome|Version)\/(\d+)/.exec(ua),os=/(Android [\d.]+|OS [\d_]+ like Mac|Windows NT [\d.]+|Mac OS X)/.exec(ua),z=function(x){return x===undefined?'-':x||'ok'},cn=navigator.connection;
+  R.t=t;R.c=['site:'+z(R.net),'login:'+z(R.id),'ws:'+z(R.ws),'ws2:'+z(R.ws2),'http:'+z(R.http),'google:'+z(R.ga),'browser:'+z(R.br),v?v[1]+' '+v[2]:'',os?os[1]:'',cn&&(cn.type||cn.effectiveType)||'',R.ms+'ms',new Date().toISOString().slice(0,16)+'Z'].join(' | ');g('d').textContent=R.c}
+function send(){if(!R.c)return;var x='GGS: '+R.t+'\n'+R.c,b=g('b2'),o=b.textContent,cp=function(){try{navigator.clipboard.writeText(x).then(function(){b.textContent=T('تم النسخ، الصقها في واتساب','Copied, paste it in WhatsApp');setTimeout(function(){b.textContent=o},2600)},function(){prompt('GGS',x)})}catch(e){prompt('GGS',x)}};if(navigator.share)navigator.share({text:x}).catch(function(e){if(e.name!=='AbortError')cp()});else cp()}
+g('b1').onclick=go;g('b2').onclick=send;go()})();
+</script>
+</body>
+</html>

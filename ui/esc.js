@@ -1,6 +1,6 @@
 // لعبة «يلا نهرب» بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح غرف الهروب
 // الحلول مش هون ولا بأي ملف: بتنفحص بقواعد Firebase
-import {ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from './js/fb-10.12.2.js';
 const EV=9;
 let A,db,UID=null,ISREG=false,ADM=null,T2,t2,N2,esc,$,ic,sheet,shut,avP,iso,msgPg,pg,nav,calm,GM,vib;
 export function init(a){A=a;db=a.db;({T2,t2,N2,esc,$,ic,sheet,shut,avP,iso,msgPg,pg,nav,calm,GM,vib}=a);if(!document.getElementById('ezfn')){const l=document.createElement('link');l.id='ezfn';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Orbitron:wght@700;800&family=Reem+Kufi:wght@600;700&display=swap';document.head.append(l)}}
