@@ -150,3 +150,4 @@ input[type=file]{width:100%;font-size:14px}input[type=file]::file-selector-butto
 .rf{text-align:start}.rf select,.rf input,.rf textarea{width:100%}.rf textarea{min-height:84px}.rfs{font-size:14px;color:var(--mu)}.rfs.badc{color:var(--bad)}.dlg:has(.rf)>div{max-height:calc(100dvh - 24px);overflow-y:auto}
 /* الرجوع إلى اللعبة */
 .top .gob{flex:none;min-height:40px;padding:0 12px;gap:7px}.top .gob .i{width:18px;height:18px;color:var(--co)}.side .gos{flex:none;justify-content:flex-start;padding:0 12px;min-height:44px}.side .gos .i{color:var(--co)}
+.ntp{display:flex;flex-wrap:wrap;gap:7px}.ntb{display:grid;gap:12px}.ntb .fx input{flex:1;min-width:0;width:100%}.ntl{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
