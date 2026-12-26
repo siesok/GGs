@@ -1079,3 +1079,6 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .rts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;font-style:normal}.rns{position:absolute;z-index:1;top:12px;inset-inline:12px 104px;display:flex;flex-wrap:wrap;gap:6px;font-style:normal}.pg .esc0 .prc{top:12px;inset-inline-end:12px;font-size:15px;padding:3px 12px;border-radius:9px}.pg .esc0 .prc svg,.pg .esc0 .prc img{position:static;width:17px;height:17px}
 .pg .post .frt{top:36px;display:inline-flex;align-items:center;gap:4px;font-style:normal;background:rgb(12 12 14/.78);color:#fff}.frt svg{width:14px;height:14px}.pg .post .frt.f2,.pg .post .frt.f3{background:#7c1416}
 @media(max-width:899px){.pg .post .frt{top:33px}}
+
+/* زر فحص الاتصال: شاشة البداية ورسالة «الاتصال ضعيف» */
+#spm a{color:rgb(var(--i));font-weight:600;font-size:15px;padding:8px 12px;text-underline-offset:4px}.waitov .wck{display:inline-block;margin-top:20px;min-height:48px;padding:0 24px;line-height:48px;border-radius:15px;background:var(--co);color:var(--on);text-decoration:none;font-weight:700}.wcl{display:inline-block;padding:6px 4px;color:rgb(var(--i));font-weight:700;text-underline-offset:4px}

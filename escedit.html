@@ -132,9 +132,9 @@ svg.lprev{width:100%;max-width:420px;display:block;margin:6px auto;background:#0
 <body>
 <div id="app"></div>
 <script type="module">
-import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import {getDatabase,ref,get,set,push} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import {initializeApp} from './ui/js/fb-10.12.2.js';
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup} from './ui/js/fb-10.12.2.js';
+import {getDatabase,ref,get,set,push} from './ui/js/fb-10.12.2.js';
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app"};
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
 // محرّر غرف «يلا نهرب»: الغرفة كلها بيانات (pub عام + sec سري بالنسخ). EDV = نسخة شكل البيانات (لازم تساوي EV بـui/esc.js)
