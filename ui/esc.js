@@ -120,7 +120,7 @@ async function startGame(solo){solo=solo===true&&ADM;const d=DEF(),P=R.players;c
 const MODS={};
 function modOf(d){const n=d&&d.mod;if(!n||!/^[a-z0-9]{1,12}$/.test(n))return null;const q=n+'_'+LG();if(!MODS[q]){MODS[q]={wait:1};import(new URL('esc/'+n+'/mod'+(LG()==='en'?'.en':'')+'.js?v='+EV+'.'+A.v,document.baseURI).href).then(m=>{MODS[q]=m.init(MODAPI)||{};draw()}).catch(e=>{console.error(e);MODS[q]={err:1};draw()})}return MODS[q]}
 function modUp(){const m=modOf(DEF());if(m&&m.update)try{m.update()}catch(e){console.error(e)}}
-const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,pname,get lang(){return LG()},get muted(){return !!A.muted()},bag:it=>{S.hm=it&&it.n?it:null;hldR()},loc,xy,rc,nw:1,toast,badFx,vib,sNow,tdata,rr,set,update,remove,serverTimestamp,openSheet,closeSheet,panel,
+const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,pname,get lang(){return LG()},get muted(){return !!A.muted()},bag:it=>{S.hm=it&&it.n?it:null;hldR()},loc,xy,rc,nw:1,toast,badFx,vib:p=>vib(p),sNow,tdata,rr,set,update,remove,serverTimestamp,openSheet,closeSheet,panel,
   find:it=>update(rr(),{['xi/'+it]:{u:UID,t:serverTimestamp()},['xhd/'+it]:UID}),
   give:(it,u)=>set(rr('xhd/'+it),u),drop:it=>remove(rr('xhd/'+it)),
   swap:(a,it)=>update(rr(),{...Object.fromEntries(a.map(k=>['xhd/'+k,null])),['xi/'+it]:{u:UID,t:serverTimestamp()},['xhd/'+it]:UID}),
@@ -615,8 +615,8 @@ function voiceWait(u,k){const v=R.voice;if(v.waitK&&v.waitK[u]===k)return;v.wait
 // ====== أدوات الشاشة ======
 const S={};
 const err=(e,x)=>{console.error(e);toast((x||T2('تعذّر ذلك','That didn’t work'))+(e&&e.code?' ['+e.code+']':''))};
-const TH=d=>(A.rmFont(d),d)?d.mod==='gd'?'gd':({petra:'pt',war:'ls',zero:'rp'})[d.theme]||'def':'def';
-const NMS={gd:['بيت جدي','Grandpa’s House'],pt:['سرّ البتراء','Secret of Petra'],ls:['آخر إشارة','The Last Signal'],rp:['محطة رم للطاقة','Rum Power Station'],zp:['بروتوكول الصفر','Zero Protocol']};
+const TH=d=>(A.rmFont(d),d)?['gd','hr'].includes(d.mod)?d.mod:({petra:'pt',war:'ls',zero:'rp'})[d.theme]||'def':'def';
+const NMS={gd:['بيت جدي','Grandpa’s House'],hr:['الهرم المنسي','The Forgotten Pyramid'],pt:['سرّ البتراء','Secret of Petra'],ls:['آخر إشارة','The Last Signal'],rp:['محطة رم للطاقة','Rum Power Station'],zp:['بروتوكول الصفر','Zero Protocol']};
 const rmN=(k,d)=>{const n=(d||{}).n||'';return LG()==='en'&&NMS[k]&&n===NMS[k][0]?NMS[k][1]:n||k};
 const DIF=[['سهلة','Easy'],['متوسطة','Medium'],['صعبة','Hard'],['خبراء','Expert']],DFC=['#46d18a','#ffc24b','#ff9b54','#ff8a7d'];
 const mnT=n=>T2(`${N2(n)} دقيقة`,`${N2(n)} minutes`),plT=d=>{const a=d.minP||2,b=d.maxP||a;return a===b?T2(`${N2(a)} لاعبين`,`${N2(a)} players`):T2(`${N2(a)}–${N2(b)} لاعبين`,`${N2(a)}–${N2(b)} players`)};
@@ -733,7 +733,7 @@ function play(){const d=DEF(),m=R.meta;if(!Zq())shell();
   if(S.hu!=null&&(R.xhu||0)>S.hu)cost(((R.xhu||0)-S.hu)*(d.hc||120));S.hu=R.xhu||0;
   if(d.mod)modV();else sceneV();segs();dockR();vbR();if(R.open)renderSheet();pnR();tick();if(!S.seen)story();else put($('.sty .yu'),yuH())}
 function modV(){const MD=modOf(DEF()),c=$('#cam'),e=$('#est');let b=$('#emod');if(!b){b=D.createElement('div');b.id='emod';e.append(b);Zq().dataset.ph='mod';dims();if(Zq().dataset.o==='p'&&!noRot())setRot(true)}
-  if(MD.root){if(MD.root.parentNode!==b){b.replaceChildren(MD.root)}}else if(!b.firstChild||S.me!==MD.err){S.me=MD.err;b.innerHTML=`<p class="wtx">${MD.err?T2('تعذّر تحميل الغرفة. حدّث الصفحة.','The room didn’t load. Refresh the page.'):T2('جارٍ تحميل البيت…','Loading the house…')}</p>`}modUp()}
+  if(MD.root){if(MD.root.parentNode!==b){b.replaceChildren(MD.root)}}else if(!b.firstChild||S.me!==MD.err){S.me=MD.err;b.innerHTML=`<p class="wtx">${MD.err?T2('تعذّر تحميل الغرفة. حدّث الصفحة.','The room didn’t load. Refresh the page.'):T2('جارٍ تحميل الغرفة…','Loading the room…')}</p>`}modUp()}
 // أماكن الأشياء: x بالبيانات من اليمين
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sL=s=>cl(100-s.x,6,94),sT=s=>cl(s.y,9,90);
 function spots(){const d=DEF();return ent(d.scenes[R.scene].spots).filter(([,s])=>!s.hid)}
@@ -784,7 +784,7 @@ function vbR(){const e=$('#evb');if(!e)return;const k=JSON.stringify([R.xhv,Obje
 // الشريط
 const deskT=u=>Object.keys(R.xs||{}).filter(s=>R.xs[s]===u).map(seatName).join(' · '),mineI=()=>Object.keys(R.xi||{}).filter(k=>(R.xhd||{})[k]===UID),clueN=p=>mySeats().filter(s=>R.clues&&R.clues[s]&&R.clues[s][p]).length;
 function dockR(){const e=$('#edk');if(!e)return;const md=!!DEF().mod,v=!!R.voice,hot=R.open&&clueN(R.open)&&!solved(R.open)&&!S.rk[R.open],b=(k,i,x,n,c='')=>`<button class="dkb ${c}" data-e="${k}">${n?`<i class="bdn">${N2(n)}</i>`:''}${i}<span>${x}</span></button>`;
-  put(e,b('chat',ic('chat'),T2('الشات','Chat'),S.un)+b('bag',ei('bag'),T2('الشنطة','Bag'),mineI().length)+(`<button class="dkr ${hot?'hot':''}" data-e="file"><i class="pap"><u></u><u></u><u></u></i><span>${md?T2('رسالتي','My letter'):T2('ورقتي','My notes')}</span></button>`)+b('team',ic('fr'),T2('الفريق','Team'))+b('mic',ic(v?'mic':'micx'),v?T2('مايكك مفتوح','Mic on'):T2('المايك','Mic'),0,v?'live':'xoff'))}
+  put(e,b('chat',ic('chat'),T2('الشات','Chat'),S.un)+b('bag',ei('bag'),T2('الشنطة','Bag'),mineI().length)+(`<button class="dkr ${hot?'hot':''}" data-e="file"><i class="pap"><u></u><u></u><u></u></i><span>${loc(DEF().pgn)||(md?T2('رسالتي','My letter'):T2('ورقتي','My notes'))}</span></button>`)+b('team',ic('fr'),T2('الفريق','Team'))+b('mic',ic(v?'mic':'micx'),v?T2('مايكك مفتوح','Mic on'):T2('المايك','Mic'),0,v?'live':'xoff'))}
 // بيت جدي: أزرار الوحدة بتشتغل من الشريط، والغرض اللي بالإيد بيبيّن تحت
 const mui=()=>{const d=DEF();if(!d||!d.mod)return null;const m=modOf(d);return m&&m.ui||null};
 function hldR(){const z=Zq();if(!z)return;let h=z.querySelector('.hld');if(!S.hm){if(h)h.remove();return}if(!h){h=D.createElement('button');h.className='hld';h.dataset.e='drop';z.append(h)}put(h,(S.hm.img?`<img src="${esc(S.hm.img)}" alt="">`:'')+`<span>${T2('في يدك','In hand')}</span>`)}
@@ -882,7 +882,7 @@ function mdX(){const m=$('#emd');if(m)m.innerHTML='';if(S.md){const f=S.md;S.md=
 const ask=(t,x,yes,no)=>new Promise(r=>{if(S.md)S.md(false);S.md=r;modal(`<h2>${esc(t||'')}</h2><p>${esc(x)}</p><button class="cta" data-e="my">${esc(yes)}</button><button class="cta alt" data-e="mx">${esc(no||T2('رجوع','Go back'))}</button>`)});
 // القصة قبل أول مشهد
 const yuH=()=>{const my=deskT(UID);return `${avU(UID,58)}<p><b>${esc(cname(UID))}</b>${my?`<span>${T2('معك أوراق: ','You hold the notes of: ')}${esc(my)}</span>`:''}</p>`};
-function story(){S.seen=1;const d=DEF(),k='xs_'+R.id+'_'+R.meta.x0;let was=0;try{was=sessionStorage.getItem(k)}catch(e){}if(was){if(!d.mod)enterFx();return}const z=Zq();z.dataset.ph0='story';const o=D.createElement('div');o.className='epk sty';o.innerHTML=`<div class="epb">${imH(d.img)}</div><div class="epc"><h1>${esc(rmN(R.meta.rm,d))}</h1><p class="sty0">${esc(d.d||d.story||'')}</p><div class="yu">${yuH()}</div><button class="cta" data-e="st0">${T2('ابدؤوا البحث','Start searching')}</button></div>`;z.append(o);S.sty=()=>{try{sessionStorage.setItem(k,1)}catch(e){}SFX.door();{const u=mui();if(u)u.start()}delete z.dataset.ph0;o.classList.add('by');setTimeout(()=>o.remove(),450);if(!d.mod)enterFx()}}
+function story(){S.seen=1;const d=DEF(),k='xs_'+R.id+'_'+R.meta.x0;let was=0;try{was=sessionStorage.getItem(k)}catch(e){}if(was){if(!d.mod)enterFx();return}const z=Zq();z.dataset.ph0='story';const o=D.createElement('div');o.className='epk sty';o.innerHTML=`<div class="epb">${imH(d.img)}</div><div class="epc"><h1>${esc(rmN(R.meta.rm,d))}</h1><p class="sty0">${esc(d.intro||d.d||d.story||'')}</p><div class="yu">${yuH()}</div><button class="cta" data-e="st0">${T2('ابدؤوا البحث','Start searching')}</button></div>`;z.append(o);S.sty=()=>{try{sessionStorage.setItem(k,1)}catch(e){}SFX.door();{const u=mui();if(u)u.start()}delete z.dataset.ph0;o.classList.add('by');setTimeout(()=>o.remove(),450);if(!d.mod)enterFx()}}
 // ====== النهاية ======
 // الأوسمة: كل لاعب بيحسب لعبته مرة وحدة، وتجربة الأدمن لحاله ما بتنحسب
 function msEnd(win,used,hn){const m=R.meta,xe=R.xe||{};if(!ISREG||!m||m.solo||!m.x0||xe.a||!(R.players||{})[UID]||(xe.t&&sNow()-xe.t>6e5)||!A.once('e'+R.id+m.x0))return;
