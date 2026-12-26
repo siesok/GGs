@@ -321,9 +321,9 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="ui/ggs.css?v=52" rel="stylesheet">
-<link id="css-maf" href="ui/maf.css?v=52" rel="stylesheet" media="print" onload="this.media='all'">
-<link id="css-esc" href="ui/esc.css?v=52" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="ui/ggs.css?v=53" rel="stylesheet">
+<link id="css-maf" href="ui/maf.css?v=53" rel="stylesheet" media="print" onload="this.media='all'">
+<link id="css-esc" href="ui/esc.css?v=53" rel="stylesheet" media="print" onload="this.media='all'">
 </head>
 <body>
 <script>try{var k=localStorage.getItem("ggs_pl");document.documentElement.dataset.pl=/^(coal|navy|emer|wine|orig)$/.test(k)?k:"coal"}catch(e){document.documentElement.dataset.pl="coal"}</script>
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=52;
+const APPV=53;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);

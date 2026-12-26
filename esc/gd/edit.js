@@ -85,6 +85,8 @@ export function init(A){const {el,btn,mini,F,card,grid}=A,OPEN=new Set();let LIV
   const RES={face:M=>'الساعة '+M.h+':'+String(fMin(M)).padStart(2,'0')+' ('+M.redDays.length+' علامات حمرا × 5 − '+M.off+')',drawer:M=>'القفل '+fCode(M).join('')+' · التردد '+((M.table.find(t=>t.s===M.st)||{})[M.night?'pm':'am']),niche:M=>fTiles(M).map((x,i)=>(i+1)+' '+MOTN[x]).join('، '),sew:M=>M.scr.join(' ← '),
     books:M=>'من الشمال لليمين: '+fBooks(M).map(k=>k==='gpa'?'الجد':k==='gma'?'الجدّة':M.kids[+k[1]].n).join('، '),type:M=>M.word||'—',mirror:M=>M.word||'—',pipes:M=>'العدّاد '+M.pv.reduce((t,x,i)=>t+(M.open[i]?x:0),0)+' · مفتوح: '+(M.open.map((x,i)=>x?i+1:0).filter(Boolean).join('، ')||'ولا واحد'),safe:M=>fSafe(M).join('')+' (من فوق لتحت)'};
   const HOW={gdoor:'بيفتح بالمفتاح اللي بيلاقوه.',gdrawer:'بيفتح بالمفتاح الصغير.',hatch:'لاعبين اثنين بيمسكوا الحلقتين سوا من جوالين.'};
+  // الحل بكلام مفهوم للوحة التحكم (مراقبة الغرفة)
+  const sol=(k,v)=>{try{return RES[k]?RES[k](dec(v)):HOW[k]||null}catch(e){return null}};
 
   const FORM={
     face(c,M){c.append(grid(sel('🕰️ ساعة العرس (مكتوبة بالدعوة)',M.h,Array.from({length:12},(_,i)=>[i+1,i+1]),(m,x)=>m.h=+x),sel('الساعة مقدّمة كم دقيقة',M.off,[5,10,15].map(x=>[x,x]),(m,x)=>m.off=+x),inp('سنة العرس',M.wy,(m,x)=>m.wy=x,{num:1})),
@@ -139,4 +141,4 @@ export function init(A){const {el,btn,mini,F,card,grid}=A,OPEN=new Set();let LIV
     const a=letters(M);WITH.forEach(k=>SEATS.forEach(s=>{const t=txt(v,s,k);if(!plain(t).trim())e(k,'ناقص نص «'+A.seat(s)+'»');else if(k!=='sew'&&t!==a[s][k])w(k,'نص «'+A.seat(s)+'» كاتبه بإيدك، تأكد إنه بيطابق القيم')}));return{E,W}}
   function checks(){const E=[],W=[],seen={},p=A.P();Object.entries(A.VS()).forEach(([vk,v])=>{const r=one(v,vk);E.push(...r.E);W.push(...r.W);['face','drawer','niche','sew','type','pipes','safe'].forEach(k=>{const q=k+'|'+(v.s||{})[k];if(seen[q])W.push('«'+((p.pz[k]||{}).n||k)+'»: نسخة '+seen[q]+' ونسخة '+vk+' نفس الحل');else seen[q]=vk})});
     Object.entries(p.pz).forEach(([k,z])=>{if(!String(z.n||'').trim())E.push('اللغز '+k+' بدون اسم');if(z.t==='vote'&&(!String(z.d||'').trim()||Object.values(z.cfg.o).some(o=>!String(o.t||'').trim())))E.push('التصويت: اكتب السؤال والخيارين')});return{E,W}}
-  return{tab,checks,_t:{dec,enc,letters,sha,fresh,clSols,one}}}
+  return{tab,checks,sol,_t:{dec,enc,letters,sha,fresh,clSols,one}}}
