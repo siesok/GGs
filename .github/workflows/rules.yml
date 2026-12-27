@@ -1,0 +1,24 @@
+# بينشر قواعد Firebase لحاله لما يتغيّر database.rules.json على main، أو يدوياً من زر Run workflow
+name: نشر قواعد Firebase
+on:
+  push:
+    branches: [main]
+    paths: [database.rules.json, .github/publish-rules.mjs, .github/workflows/rules.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: firebase-rules
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: نشر القواعد
+        env:
+          FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+        run: node .github/publish-rules.mjs
