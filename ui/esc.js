@@ -128,7 +128,7 @@ const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,p
   deadline:()=>deadline(),
   pattern:async(p,i)=>String((await get(ref(db,SECP()+'/gp/'+p+'/'+i))).val()||''),
   uv:async(p,k)=>String((await get(ref(db,SECP()+'/uv/'+p+'/'+k))).val()||''),
-  // إشارة كل مقعد: مرة وحدة لصاحبها، أو للكل بإعادة عليها عقوبة
+  
   mem:{see:async(p,s)=>{await set(rr('xmv/'+p+'/'+s),serverTimestamp());return(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val()},read:async(p,s)=>(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val(),
     again:async p=>{const n=(R.xmr||{})[p]||0,old=(R.xpp||{})[p]||0,np=penOf(p,(R.xk||{})[p]||0,n+1);await update(rr(),{['xmr/'+p]:n+1,['xpp/'+p]:np,xlp:p,xpt:(R.xpt||0)+np-old,['xmt/'+p]:serverTimestamp()})},
     left:p=>Math.max(0,((((DEF().pz[p]||{}).cfg||{}).mem||{}).rv||1)-((R.xmr||{})[p]||0)),cost:()=>(DEF().pen||{}).mr||0}};
@@ -697,7 +697,7 @@ export function setup(){who();leave();const re=()=>setup();
 // أعلى مكافأة ممكنة للغرفة (هروب سريع وبدون تلميحات)
 const epMax=d=>`<button class="epm" data-rw="esc" data-df="${d.diff||2}">${T2('المكافأة حتى','Earn up to')} ${A.cnI}${N2(A.ePay({df:d.diff||2,win:1,left:1,tot:1}).c)}${ic('plus')}</button>`;
 function roomPg(k){const r=DEFS[k];if(!r)return setup();const d=loc(r.d),lock=d.price&&!ADM;SFX.tap();try{history.pushState({k:'new-esc'},'','#new-esc')}catch(e){}
-  pg('new-esc',`<section class="ez pk0" data-rm="${TH(d)}"><div class="epk"><div class="epb">${imH(A.rmIm(k,d))}</div><button class="back" data-hb aria-label="${T2('رجوع','Back')}">${ic('bk','fl')}</button><div class="epc"><h1>${esc(rmN(k,d))}</h1><p>${esc(d.d||'')}</p><small>${plT(d)} · ${mnT(d.mins)}</small><div class="epw">${A.rmTg(k,d)}${A.rmNts(d)}</div><div class="epw">${A.prH(d.price||0)}${epMax(d)}</div><button class="cta" data-e="mk" data-r="${esc(k)}" ${lock?'disabled':''}>${lock?T2('غرفة مدفوعة، قريباً','Paid room, coming soon'):T2('إنشاء الغرفة','Create the room')}</button></div></div></section>`,{bare:1,re:()=>roomPg(k)});szO()}
+  pg('new-esc',`<section class="ez pk0" data-rm="${TH(d)}"><div class="epk"><div class="epb">${k==='pt'&&A.rmSq(k,d)!==A.rmIm(k,d)?imH(A.rmSq(k,d),'class="sqt"')+imH(A.rmIm(k,d),'class="sqo"'):imH(A.rmIm(k,d))}</div><button class="back" data-hb aria-label="${T2('رجوع','Back')}">${ic('bk','fl')}</button><div class="epc"><h1>${esc(rmN(k,d))}</h1><p>${esc(d.d||'')}</p><small>${plT(d)} · ${mnT(d.mins)}</small><div class="epw">${A.rmTg(k,d)}${A.rmNts(d)}</div><div class="epw">${A.prH(d.price||0)}${epMax(d)}</div><button class="cta" data-e="mk" data-r="${esc(k)}" ${lock?'disabled':''}>${lock?T2('غرفة مدفوعة، قريباً','Paid room, coming soon'):T2('إنشاء الغرفة','Create the room')}</button></div></div></section>`,{bare:1,re:()=>roomPg(k)});szO()}
 async function create(rm,b){const r=DEFS[rm];if(!r||r.d.price&&!ADM)return;if(b)b.disabled=true;leave();
   const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');
   try{await set(ref(db,'rooms/'+id),{meta:{game:'escape',ev:EV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),rm,name:String(A.name()).slice(0,14)},players:{[UID]:meP()},slot:{1:UID}});go(id)}
