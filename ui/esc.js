@@ -128,7 +128,7 @@ const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,p
   deadline:()=>deadline(),
   pattern:async(p,i)=>String((await get(ref(db,SECP()+'/gp/'+p+'/'+i))).val()||''),
   uv:async(p,k)=>String((await get(ref(db,SECP()+'/uv/'+p+'/'+k))).val()||''),
-  // إشارة كل مقعد: مرة وحدة لصاحبها، أو للكل بإعادة عليها عقوبة
+  
   mem:{see:async(p,s)=>{await set(rr('xmv/'+p+'/'+s),serverTimestamp());return(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val()},read:async(p,s)=>(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val(),
     again:async p=>{const n=(R.xmr||{})[p]||0,old=(R.xpp||{})[p]||0,np=penOf(p,(R.xk||{})[p]||0,n+1);await update(rr(),{['xmr/'+p]:n+1,['xpp/'+p]:np,xlp:p,xpt:(R.xpt||0)+np-old,['xmt/'+p]:serverTimestamp()})},
     left:p=>Math.max(0,((((DEF().pz[p]||{}).cfg||{}).mem||{}).rv||1)-((R.xmr||{})[p]||0)),cost:()=>(DEF().pen||{}).mr||0}};
