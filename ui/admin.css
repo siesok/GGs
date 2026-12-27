@@ -5,7 +5,7 @@
 [data-pl=wine]{--b:28 10 18;--i:252 241 236;--side:#250e18;--up:#391524;--up2:#4c1e32;--line:#57263a;--i2:#f0dcd8;--mu:#cba3ad;--co:#f3b39d;--on:#2a0c12;--l1:#c23d62}
 [data-pl=orig]{--b:18 12 31;--i:255 246 239;--side:#170f28;--up:#1f1535;--up2:#2b1d49;--line:#362656;--i2:#e6daf6;--mu:#bcaed6;--co:#ff574a;--on:#1d0704;--l1:#7a35e0}
 /* ألوان الألعاب بالرسوم (مفحوصة لعمى الألوان على كل الخلفيات): الأسئلة، المافيا، الهروب */
-:root{color-scheme:dark;--ink:rgb(var(--i));--bg:rgb(var(--b));--s1:#e8553f;--s2:#3d8fe0;--s3:#b98a1c;--s4:#9a6ee0;--s5:#2fd0c0;--ok:#5fd19b;--bad:#ff8080;--warn:#f0c04e;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--r:20px}
+:root{color-scheme:dark;--ink:rgb(var(--i));--bg:rgb(var(--b));--s1:#e8553f;--s2:#3d8fe0;--s3:#b98a1c;--s4:#9a6ee0;--s5:#2fd0c0;--s6:#8fbf3a;--ok:#5fd19b;--bad:#ff8080;--warn:#f0c04e;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--r:20px}
 *,::before,::after{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scrollbar-color:var(--up2) transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Alexandria,"Segoe UI",Tahoma,sans-serif;min-height:100dvh;overflow-x:clip}
