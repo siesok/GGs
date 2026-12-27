@@ -38,7 +38,7 @@ function drag(e,o){let on=null;e.style.touchAction='none';e.addEventListener('po
   e.addEventListener('pointermove',v=>{if(!on||v.pointerId!==on.id)return;const p=wp(v);on.mv=Math.max(on.mv,Math.hypot(p[0]-on.p0[0],p[1]-on.p0[1]));const d=[p[0]-on.p[0],p[1]-on.p[1]];on.p=p;o.move&&o.move(p,on,d)});
   const up=v=>{if(!on||v.pointerId!==on.id)return;const g=on;on=null;if(g.mv<14&&o.tap&&v.type!=='pointercancel')o.tap(g.p,g);o.end&&o.end(g.p,g)};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);return e}
 /* ===== المشاهد: حيط ← تقريب (رزمة طبقات) ===== */
-const PREV={b:'a',c:'b'},WALLS={},ZOOMS={},ACT={},DONE={},LIVE=[],TICK=[];let stack=[],busy=0;const cur=()=>stack[stack.length-1],zoomed=()=>stack.length>1;
+const PREV={b:'a',c:'b'},WALLS={},ZOOMS={},ACT={},DONE={},LIVE=[],TICK=[];let stack=[],busy=0,stl=0;const cur=()=>stack[stack.length-1],zoomed=()=>stack.length>1;
 function mkView(def){const l=E('wm-l'),v={def,l,id:def.id};v.src=typeof def.img==='function'?def.img():def.img;const m=document.createElement('img');m.className='wm-bg';m.src=I(v.src);m.alt='';m.draggable=false;l.append(m);v.bg=m;v.ui=E('wm-ui');l.append(v.ui);(def.hs||[]).forEach(h=>{const d=E('wm-hs');put2(d,h.r[0],h.r[1],h.r[2]-h.r[0],h.r[3]-h.r[1]);d.dataset.h=h.id;v.ui.append(d)});if(def.open)def.open(v);return v}
 function swapImg(v,n,ms=1500){if(!v||v.src===n)return;v.src=n;const old=v.bg,m=document.createElement('img');m.className='wm-bg';m.alt='';m.draggable=false;m.src=I(n);m.style.cssText=old.style.cssText;m.style.opacity=0;old.after(m);v.bg=m;pre(n).then(()=>{const a=m.animate([{opacity:0},{opacity:1}],{duration:ms,easing:'ease-in-out'});m.style.opacity=1;a.onfinish=()=>old.remove()})}
 function mkWorld(v){const t=E('wm-t'),w=E('wm-w'),c=E('wm-c');c.append(v.l);w.append(c);t.append(w);t._c=c;return t}
@@ -47,7 +47,7 @@ function showWall(){const v=mkView(wallsOf()[U.wall]);stack.forEach(x=>x.def.clo
 const arrows=()=>root.classList.toggle('zm',zoomed()||!!PREV[U.room]);
 function warm(){const w=wallsOf(),n=w.length;[1,n-1].forEach(d=>{const x=w[(U.wall+d)%n];pre(typeof x.img==='function'?x.img():x.img)});setTimeout(()=>{const l=w[U.wall];l&&(l.pre||[]).forEach(pre)},500)}
 let swp=0;ST.addEventListener('pointerdown',()=>snd());q('.wm-bk').onclick=()=>back();
-addEventListener('keydown',e=>{if(!root.isConnected||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='Escape')back()});
+addEventListener('keydown',e=>{if(stl||!root.isConnected||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='Escape')back()});
 ST.addEventListener('click',e=>{if(Date.now()-swp<350||busy)return;const h=e.target.closest('[data-h]');if(h&&cur().l.contains(h)){const f=ACT[h.dataset.h];if(f){SFX.tap();f(h)}}});
 // التقريب: الكاميرا بتمشي لعند الغرض وبتواجهه. q = زوايا الغرض بالمشهد الحالي، f = زواياه بصورته من قدّام، والاثنين بيضلوا فوق بعض طول الحركة
 function HM(S,D){const A=[],b=[];S.forEach(([x,y],i)=>{const[u,v]=D[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)});for(let i=0;i<8;i++){let m=i;for(let j=i;j<8;j++)if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let j=0;j<8;j++)if(j!==i){const f=A[j][i]/A[i][i];for(let k=i;k<8;k++)A[j][k]-=f*A[i][k];b[j]-=f*b[i]}}return[...b.map((x,i)=>x/A[i][i]),1]}

@@ -86,3 +86,4 @@
 .wm-lab text{font-family:'Reem Kufi','Cairo',sans-serif;font-weight:700}.wm-lab,.wm-rg{pointer-events:none}.wm-rg{filter:drop-shadow(0 0 7px var(--c))}
 .wm-cgl{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(1500px 900px at -8% 45%,rgba(40,200,240,.62),rgba(20,120,160,.28) 55%,transparent 82%),radial-gradient(900px 260px at 50% 100%,rgba(40,190,230,.22),transparent)}
 .wm-crg{position:absolute;left:690px;top:620px;width:1500px;height:1000px;margin:-500px 0 0 -750px;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(170,250,255,.75),rgba(60,210,245,.34) 24%,rgba(30,150,200,.12) 55%,transparent)}
+.wm.still{pointer-events:none;background:none}.wm.still .wm-bk,.wm.still .wm-li,.wm.still .wm-msg,.wm.still .wm-bag,.wm.still .wm-pp{display:none}

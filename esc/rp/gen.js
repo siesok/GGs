@@ -12,7 +12,7 @@ const pk=(a,r)=>a[Math.floor(r()*a.length)],shuf=(a,r)=>{a=[...a];for(let i=a.le
 export function place(a,m,r=Math.random){const o=Array(6).fill(-1),go=(i,Q)=>{if(i===6)return true;const k=Q[i];for(const l of shuf([0,1,2,3,4,5],r))if(o[l]<0&&TEXT[l].includes(m[k])&&TEXT[l].includes(a[k])){o[l]=k;if(go(i+1,Q))return true;o[l]=-1}return false};const n=k=>TEXT.filter(t=>t.includes(m[k])&&t.includes(a[k])).length;return go(0,[0,1,2,3,4,5].sort((x,y)=>n(x)-n(y)))?o:null}
 const mark=(l,ch,b,r)=>{const i=pk([...l].map((x,i)=>x===ch?i:-1).filter(i=>i>=0),r);return l.slice(0,i)+b[0]+ch+b[1]+l.slice(i+1)};
 // بيرجّع {a الجواب, m المكتوب على الشاشة, c:{s1..s6} نص كل ملف}. skip = كلمات مستعملة بمكان ثاني
-export function cipherGen(r=Math.random,skip=[]){const L=WD.filter(w=>!skip.includes(w));for(let t=0;t<4000;t++){const a=pk(L,r),m=pk(L,r);if(a===m||[...a].some((x,i)=>x===m[i]))continue;const o=place(a,m,r);if(!o)continue;
+export function cipherGen(r=Math.random,skip=[],a0,m0){const L=WD.filter(w=>!skip.includes(w));for(let t=0;t<4000;t++){const a=a0||pk(L,r),m=m0||pk(L,r);if(a===m||[...a].some((x,i)=>x===m[i]))continue;const o=place(a,m,r);if(!o)continue;
     // كل ملف سطرين، وتقسيم الأحمر غير تقسيم الأزرق: كل واحد بدّه شخصين
     let R,B;do{R=shuf([0,1,2,3,4,5],r);B=shuf([0,1,2,3,4,5],r)}while([0,2,4].some(i=>[0,2,4].some(j=>[R[i],R[i+1]].every(x=>x===B[j]||x===B[j+1]))));const c={};[0,1,2].forEach(i=>{const T=(P,w,b)=>TEXT.map((l,k)=>k===P[2*i]||k===P[2*i+1]?mark(l,w[o[k]],b,r):l).map((l,k)=>l+' // '+TEXTA[k]).join('\n');c['s'+(2*i+1)]=T(R,m,'[]');c['s'+(2*i+2)]=T(B,a,'()')});if(!cipherOk(m,a,c))return{a,m,c}}return null}
 // فحص من نصوص الملفات نفسها. بيرجّع '' إذا تمام
@@ -68,3 +68,48 @@ export function mapGen(r=Math.random){const R=n=>Math.floor(r()*n),nb=n=>{const 
 export const mapAns=M=>[0,1,2,3,4,5].map(t=>'p'+(M.ix.indexOf(t)+1)+':0').join(',');
 /* الرافعات: كل رافعة عليها رمز صمام، والترتيب = ترتيب الصمامات على الأنبوب من المضخة للقلب */
 export function leverGen(M,r=Math.random){const S=shuf(['s1','s2','s3','s4','s5','s6'],r),lab={};M.v.forEach((v,i)=>lab[S[i]]=v.i);return{lab,sq:S,a:S.join(',')}}
+
+/* ===== لوح الطاقم والفيوزات: شرط بكل ملف، وترتيب واحد بس بيحققهم كلهم، وولا شرط زيادة ===== */
+export const SEATS=['s1','s2','s3','s4','s5','s6'],CREW=[['كريم','Karim','dk'],['سعاد','Suad','ds'],['داود','Dawood','dd'],['رنا','Rana','dr'],['يزن','Yazan','dy'],['هاني','Hani','dh']],
+ FUS={r:['الأحمر','red','#c9302a'],b:['الأزرق','blue','#2f6fd6'],g:['الأخضر','green','#2c9a55'],y:['الأصفر','yellow','#f0b91f'],w:['الأبيض','white','#f3f1ea'],p:['البنفسجي','purple','#8447c2']};
+const L2=(a,e)=>a+'¦¦'+e,PERM=(K=>{const o=[],f=(p,q)=>{if(!q.length)return o.push(p);q.forEach((x,i)=>f([...p,x],[...q.slice(0,i),...q.slice(i+1)]))};f([],K);return o})([0,1,2,3,4,5]);
+// الشرط: at رقم، nx مباشرة قبل، gp بينهم كم واحد، bf قبل بأي مكان، pr فردي (1) أو زوجي (0)، eg على الطرف (1) أو لا (0). الأرقام فهرس العنصر
+const TST={at:(P,a,n)=>P[a]===n,nx:(P,a,b)=>P[b]===P[a]+1,gp:(P,a,b,n)=>Math.abs(P[a]-P[b])-1===n,bf:(P,a,b)=>P[a]<P[b],pr:(P,a,o)=>(P[a]+1)%2===o,eg:(P,a,o)=>(P[a]===0||P[a]===5)===!!o};
+const inv=S=>{const P=[];S.forEach((x,i)=>P[x]=i);return P},hold=(C,S)=>{const P=inv(S);return C.every(([k,...q])=>TST[k](P,...q))};
+export const ordCount=C=>PERM.filter(S=>hold(C,S)).length;
+export const ordOk=(S,C)=>!hold(C,S)?'شرط غلط':ordCount(C)!==1?'أكثر من ترتيب':C.some((_,i)=>ordCount(C.filter((_,j)=>j!==i))===1)?'شرط زيادة':'';
+export function ordGen(r=Math.random,S0){for(let t=0;t<5000;t++){const S=S0||shuf([0,1,2,3,4,5],r),P=inv(S),[a,b,c,d,e,f]=shuf([0,1,2,3,4,5],r),i=Math.floor(r()*6),j=Math.floor(r()*5),q=P[c]<P[d];
+  const C=shuf([['at',S[i],i],['nx',S[j],S[j+1]],['gp',a,b,Math.abs(P[a]-P[b])-1],['bf',q?c:d,q?d:c],['pr',e,(P[e]+1)%2],['eg',f,P[f]===0||P[f]===5?1:0]],r);if(!ordOk(S,C))return{S:[...S],C}}return null}
+const cw=i=>CREW[i],fu=i=>Object.values(FUS)[i],up=s=>s[0].toUpperCase()+s.slice(1);
+const TC={at:(a,n)=>L2(`${cw(a)[0]}: الرقم ${n+1}.`,`${cw(a)[1]}: number ${n+1}.`),nx:(a,b)=>L2(`${cw(a)[0]} قبل ${cw(b)[0]} مباشرة.`,`${cw(a)[1]} comes right before ${cw(b)[1]}.`),gp:(a,b,n)=>n?L2(`بين ${cw(a)[0]} و${cw(b)[0]} ${n===1?'شخص واحد':n===2?'شخصان':n+' أشخاص'}.`,`There ${n===1?'is one person':'are '+n+' people'} between ${cw(a)[1]} and ${cw(b)[1]}.`):L2(`${cw(a)[0]} و${cw(b)[0]} متتاليان.`,`${cw(a)[1]} and ${cw(b)[1]} are next to each other.`),
+  bf:(a,b)=>L2(`${cw(a)[0]} قبل ${cw(b)[0]}، وليس شرطاً مباشرة.`,`${cw(a)[1]} comes before ${cw(b)[1]}, but not always right before.`),pr:(a,o)=>L2(`رقم ${cw(a)[0]} ${o?'فردي':'زوجي'}.`,`${cw(a)[1]}’s number is ${o?'odd':'even'}.`),eg:(a,o)=>o?L2(`${cw(a)[0]} في أحد الطرفين: الأول أو الأخير.`,`${cw(a)[1]} is at one end: first or last.`):L2(`${cw(a)[0]} ليس في الطرفين: لا الأول ولا الأخير.`,`${cw(a)[1]} is not at either end: not first, not last.`)};
+const TF={at:(a,n)=>L2(`${fu(a)[0]} في الخانة ${n+1}.`,`${up(fu(a)[1])} is in slot ${n+1}.`),nx:(a,b)=>L2(`${fu(a)[0]} مباشرة على يسار ${fu(b)[0]}.`,`${up(fu(a)[1])} is directly to the left of ${fu(b)[1]}.`),gp:(a,b,n)=>n?L2(`بين ${fu(a)[0]} و${fu(b)[0]} ${n===1?'فيوز واحد':n===2?'فيوزان':n+' فيوزات'}.`,`There ${n===1?'is one fuse':'are '+n+' fuses'} between ${fu(a)[1]} and ${fu(b)[1]}.`):L2(`${fu(a)[0]} و${fu(b)[0]} متجاوران.`,`${up(fu(a)[1])} and ${fu(b)[1]} are side by side.`),
+  bf:(a,b)=>L2(`${fu(a)[0]} في مكان ما على يسار ${fu(b)[0]}.`,`${up(fu(a)[1])} is somewhere to the left of ${fu(b)[1]}.`),pr:(a,o)=>L2(`${fu(a)[0]} في خانة رقمها ${o?'فردي':'زوجي'}.`,`${up(fu(a)[1])} is in an ${o?'odd':'even'} slot.`),eg:(a,o)=>o?L2(`${fu(a)[0]} على أحد الطرفين.`,`${up(fu(a)[1])} is at one end.`):L2(`${fu(a)[0]} ليس على الطرفين.`,`${up(fu(a)[1])} is not at either end.`)};
+export const crewT=([k,...q])=>TC[k](...q),fuseT=([k,...q])=>TF[k](...q);
+
+/* ===== لوحة الضوء، لمبة الإشارة، السبورة ===== */
+// 9 لمبات بثلاث درجات: كل نمط فيه الدرجات الثلاث، وعدد ضغطاته بين lo وhi
+export const glowGen=(r=Math.random,n=20,lo=8,hi=11)=>{const o=new Set();while(o.size<n){const a=[...Array(9)].map(()=>Math.floor(r()*3)),k=a.reduce((x,y)=>x+y,0);if(new Set(a).size===3&&k>=lo&&k<=hi)o.add(a.join(''))}return[...o]};
+export const MWD=['POWER','WATER','LIGHT','SOLAR','ORBIT','ROBOT','LASER','METAL','STORM','DELTA','RADIO','CABLE','VALVE','STONE'],
+ MOR={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+export const morseLn=k=>k+'  '+[...MOR[k]].map(c=>c==='.'?'●':'━').join(' ');
+// أحرف الكلمة موزّعة على 4 ملفات على الأقل
+export function morseGen(r=Math.random,w0,skip=[]){const L=MWD.filter(w=>!skip.includes(w)),w=w0||pk(L,r);for(;;){const z=shuf(Object.keys(MOR),r),d=SEATS.map((_,i)=>z.filter((_,j)=>j%6===i).sort().join(''));const n=d.filter(t=>[...t].some(c=>w.includes(c))).length;if(n>=Math.min(4,new Set(w).size))return{w,d}}}
+// السبورة: A رقم واضح، والباقي زيادة ونقص. x: B=A+x، y: C=B+y، q: D=C+q
+export const uvAns=u=>[u.a,u.a+u.x,u.a+u.x+u.y,u.a+u.x+u.y+u.q],uvTxt=u=>{const s=n=>(n<0?' - ':' + ')+Math.abs(n);return{t1:`A = ${u.a}\nC = B${s(u.y)}`,t2:`B = A${s(u.x)}\nD = C${s(u.q)}`}};
+export const uvOk=u=>{const v=uvAns(u);return v.every(n=>n>=0&&n<=9)&&new Set(v).size===4&&u.x&&u.y&&u.q?'':'الأرقام لازم من 0 لـ9 ومختلفة'};
+export function uvGen(r=Math.random){for(;;){const d=()=>(1+Math.floor(r()*6))*(r()<.5?-1:1),u={a:1+Math.floor(r()*9),x:d(),y:d(),q:d()};if(!uvOk(u))return u}}
+
+/* ===== النسخة كاملة =====
+   M = كل شي (بينحفظ بـ pr.m، وما بيقراه أي لاعب). parts(M) بيقسّمه لأماكنه بـ escsec حسب القواعد. */
+export const gen=(r=Math.random)=>{const mp=mapGen(r);return{gp:glowGen(r),ci:cipherGen(r),cw:ordGen(r),fz:ordGen(r),mo:morseGen(r),uv:uvGen(r),lz:laserGen(r),tn:tunnelGen(r),mp,lv:leverGen(mp,r)}};
+const FK=Object.keys(FUS);
+export const sols=M=>({lamp:'@',cipher:M.ci.a,crew:M.cw.S.map(i=>SEATS[i]).join(','),fuse:M.fz.S.map(i=>FK[i]).join(','),badge:'-',morse:M.mo.w,uv:uvAns(M.uv).join(''),laser:'ok',tunnel:M.tn.a,map:mapAns(M.mp),levers:M.lv.a});
+export const clues=M=>Object.fromEntries(SEATS.map((s,i)=>[s,{cipher:{t:M.ci.c[s]},crew:{t:crewT(M.cw.C[i])},fuse:{t:fuseT(M.fz.C[i])},morse:{t:[...M.mo.d[i]].map(morseLn).join('\n')}}]));
+export const parts=M=>({s:sols(M),c:clues(M),gp:{lamp:Object.fromEntries(M.gp.map((g,i)=>[i,g]))},td:{cipher:{msg:M.ci.m},morse:{mo:M.mo.w},laser:{lz:M.lz.lz},tunnel:M.tn.td,map:M.mp,levers:{lab:M.lv.lab}},sq:{laser:M.lz.sq,levers:M.lv.sq},uv:{uv:uvTxt(M.uv)},m:Object.fromEntries(SEATS.map(s=>[s,{tunnel:M.tn.m[s]}]))});
+// بيرجّع أسماء الألغاز اللي فيها مشكلة مع السبب
+export function check(M){const E=[],a=(k,t)=>{if(t)E.push([k,t])};
+  a('lamp',M.gp.length<5||M.gp.some(g=>!/^[012]{9}$/.test(g)||new Set(g).size<3)?'في نمط ناقص الدرجات الثلاث':'');a('cipher',cipherOk(M.ci.m,M.ci.a,M.ci.c));a('crew',ordOk(M.cw.S,M.cw.C));a('fuse',ordOk(M.fz.S,M.fz.C));
+  a('morse',!/^[A-Z]{5}$/.test(M.mo.w)?'الكلمة لازم 5 أحرف إنجليزي':[...M.mo.d].map(x=>[...x]).flat().sort().join('')!==Object.keys(MOR).join('')?'جدول الرموز ناقص حرف':'');a('uv',uvOk(M.uv));a('laser',laserOk(M.lz.lz,M.lz.sq));
+  const o=M.tn.td.sign.split(' ');a('tunnel',o.length!==6||new Set(o).size!==6||SEATS.some(s=>!o.includes(M.tn.m[s].e))?'رموز اللافتة ما بتطابق إشارات الملفات':o.map(e=>SEATS.map(s=>M.tn.m[s]).find(q=>q.e===e).t).join('')!==M.tn.a?'الرقم ما بيطابق الإشارات':'');
+  a('map',mapCount(M.mp)!==1?'في أكثر من ترتيب بيوصل الأنابيب':'');a('levers',M.mp.v.map(v=>SEATS.find(s=>M.lv.lab[s]===v.i)).join(',')!==M.lv.a||M.lv.sq.join(',')!==M.lv.a?'ترتيب الرافعات ما بيطابق المخطط':'');return E}
