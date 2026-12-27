@@ -1112,3 +1112,8 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .qch.gold{background:#ffd873;color:#2a1700}
 /* خمس ألعاب بصفحة النقاط: على الجوال الشريط بيتسحب بدل ما ينضغط الكلام */
 @media(max-width:600px){.pg .xseg.rwt{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:16px;background:var(--up)}.pg .xseg.rwt button{flex:1 0 auto;padding-inline:12px;white-space:nowrap}.pg .xseg.rwt::-webkit-scrollbar{display:none}}
+/* طاولات جاكارو بالمتجر */
+:where(.pg,#hd,#tb,#sh,#ov,#inv) .tbi{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 6px 8px rgb(0 0 0/.4))}:where(.pg,#hd,#tb,#sh,#ov,#inv) .it span i{display:block;font-style:normal;font-size:13px;color:var(--mu)}
+:where(.pg,#hd,#tb,#sh,#ov,#inv) .stage .tbg{position:relative;width:min(280px,86vw);height:280px;object-fit:contain;filter:drop-shadow(0 14px 18px rgb(0 0 0/.5))}:where(.pg,#hd,#tb,#sh,#ov,#inv) .tbs{display:block;width:210px;height:210px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 10px 14px rgb(0 0 0/.45))}
+@media(min-width:900px){:where(.pg,#hd,#tb,#sh,#ov,#inv) .stage .tbg{width:min(420px,100%);height:420px}}
+#tbb:disabled{background:rgb(var(--i)/.12);color:var(--mu)}

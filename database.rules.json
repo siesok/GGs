@@ -1203,7 +1203,7 @@
             ".validate": "true"
           },
           "p": {
-            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 4"
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6"
           },
           "n": {
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 200"
