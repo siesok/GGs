@@ -76,7 +76,7 @@ function sup(){const m=R.meta,P=R.players;if(!m||!P||!P[UID])return;
   if(m.owner===UID&&P[UID].on!==false&&Date.now()-(R.rcT||0)>3000){R.rcT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}
   const h=P[m.host];if(!h||h.on===false){R.gone=R.gone||Date.now();if(Date.now()-R.gone>5000){const c=Object.entries(P).filter(x=>x[1].on!==false).sort((a,b)=>(a[1].j||0)-(b[1].j||0))[0];if(c&&c[0]===UID&&Date.now()-(R.claimT||0)>6000){R.claimT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}}}else R.gone=0}
 function hostTick(){if(!isHost()||!R.meta||R.meta.state!=='play'||!DEF()||R.hbusy)return;const d=DEF(),P=R.players||{};
-  if(!R.xe){const win=solved(d.fin),dl=deadline();if(win||(dl&&sNow()>dl+1500)){R.hbusy=1;update(rr(),{xe:{w:!!win,t:serverTimestamp()},'meta/state':'end'}).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}
+  if(!R.xe){const win=solved(d.fin),dl=deadline();if(win?sNow()>=(((R.xv||{})[d.fin]||{}).t||0)+(d.fw||0)*1000:dl&&sNow()>dl+1500){R.hbusy=1;update(rr(),{xe:{w:!!win,t:serverTimestamp()},'meta/state':'end'}).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}
   R.offT=R.offT||{};const on=Object.keys(P).filter(u=>P[u].on!==false);if(!on.length)return;
   if(!d.prx)for(const [s,u] of Object.entries(R.xs||{})){if(!P[u]||P[u].on===false){R.offT[u]=R.offT[u]||(P[u]?Date.now():1);if(Date.now()-R.offT[u]>20000){const cnt=u2=>Object.values(R.xs).filter(x=>x===u2).length,to=on.slice().sort((a,b)=>cnt(a)-cnt(b))[0];R.hbusy=1;set(rr('xs/'+s),to).then(()=>toast(T2('انتقل ','')+seatName(s)+T2(' إلى ',' moved to ')+pname(to)+T2('، لأن ',', because ')+pname(u)+T2(' غير متصل',' is offline'))).catch(e=>console.error(e)).finally(()=>{R.hbusy=0});return}}else if(P[u])R.offT[u]=0}
   const xs=R.xs||{},xso=R.xso||{},cnt=u=>Object.values(xs).filter(x=>x===u).length,done=(pr,msg)=>{R.hbusy=1;pr.then(()=>toast(msg,4000)).catch(e=>console.error(e)).finally(()=>{R.hbusy=0})};
@@ -90,7 +90,7 @@ function hostTick(){if(!isHost()||!R.meta||R.meta.state!=='play'||!DEF()||R.hbus
     done(update(rr(),u),''+pname(nw)+T2(' انضم وأخذ ',' joined and took ')+seatName(s)+T2(' من ',' of ')+pname(rich));return}}
   if(d.prx)for(const [s,u] of Object.entries(xs)){if(!P[u]){const to=on.slice().sort((a,b)=>cnt(a)-cnt(b))[0];done(set(rr('xs/'+s),to),''+seatName(s)+T2(' إلى ',' moved to ')+pname(to));return}}}
 
-function escT(win){const xe=R.xe||{},d=DEF();return xe.t||(win&&R.xv&&R.xv[d.fin]&&R.xv[d.fin].t)||(win?sNow():Math.min(sNow(),deadline()))}
+function escT(win){const xe=R.xe||{},d=DEF();return(win&&d.fw&&R.xv&&R.xv[d.fin]&&R.xv[d.fin].t)||xe.t||(win&&R.xv&&R.xv[d.fin]&&R.xv[d.fin].t)||(win?sNow():Math.min(sNow(),deadline()))}
 async function egStats(){const m=R.meta,d=DEF(),xe=R.xe;if(!isHost()||!m||!d||!xe||!m.x0||m.solo)return;const gid=R.id+'_'+m.x0;if(R.egDone===gid)return;R.egDone=gid;
   const P=R.players||{},pt={},wa={},hp={},cl=n=>Math.max(0,Math.min(21600,Math.round(n)));
   mainPz().forEach(([p])=>{const x=R.xv&&R.xv[p];if(x&&x.t)pt[p]=cl((x.t-m.x0)/1000)});
@@ -125,7 +125,13 @@ const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,p
   give:(it,u)=>set(rr('xhd/'+it),u),drop:it=>remove(rr('xhd/'+it)),
   swap:(a,it)=>update(rr(),{...Object.fromEntries(a.map(k=>['xhd/'+k,null])),['xi/'+it]:{u:UID,t:serverTimestamp()},['xhd/'+it]:UID}),
   hold:(on,k)=>{const st=mySeats()[0];if(!st)return Promise.resolve();return on?set(rr('xw/'+st),{t:serverTimestamp(),k:String(k)}):remove(rr('xw/'+st))},
-  deadline:()=>deadline()};
+  deadline:()=>deadline(),
+  pattern:async(p,i)=>String((await get(ref(db,SECP()+'/gp/'+p+'/'+i))).val()||''),
+  uv:async(p,k)=>String((await get(ref(db,SECP()+'/uv/'+p+'/'+k))).val()||''),
+  // إشارة كل مقعد: مرة وحدة لصاحبها، أو للكل بإعادة عليها عقوبة
+  mem:{see:async(p,s)=>{await set(rr('xmv/'+p+'/'+s),serverTimestamp());return(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val()},read:async(p,s)=>(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val(),
+    again:async p=>{const n=(R.xmr||{})[p]||0,old=(R.xpp||{})[p]||0,np=penOf(p,(R.xk||{})[p]||0,n+1);await update(rr(),{['xmr/'+p]:n+1,['xpp/'+p]:np,xlp:p,xpt:(R.xpt||0)+np-old,['xmt/'+p]:serverTimestamp()})},
+    left:p=>Math.max(0,((((DEF().pz[p]||{}).cfg||{}).mem||{}).rv||1)-((R.xmr||{})[p]||0)),cost:()=>(DEF().pen||{}).mr||0}};
 function sceneOpen(sk){const d=DEF();return ent(d.scenes).some(([k,s])=>ent(s.spots).some(([,sp])=>sp.go===sk&&(!sp.need||needOk(sp.need))&&(k===d.start||R.visited&&R.visited[k])))||(R.visited&&R.visited[sk])}
 function subsEl(pz){const d=DEF(),w=el('div','subs');vals(pz.sub).forEach(q=>{const sp=d.pz[q];if(!sp)return;const c=el('div','sub'+(solved(q)?' ok':''));c.append(el('div','st',sp.n+' · '+seatName(sp.own)));
     if(solved(q)){c.append(el('div','sv',String(R.xv[q].a||'✓')))}
@@ -144,18 +150,18 @@ async function submit(p,a,node){if(solved(p))return true;if(DEF()&&DEF().pen)ret
   try{await putXv(p,{u:UID,a,t:serverTimestamp()});return true}
   catch(e){if(await already(p))return true;set(rr('xwr/'+p),increment(1)).catch(()=>{});if(node!=='quiet'){badFx(node);toast(T2('إجابة خاطئة','Wrong answer'))}return false}}
 function wrongFx(p,node){set(rr('xwr/'+p),increment(1)).catch(()=>{});badFx(node);toast(T2('إجابة خاطئة','Wrong answer'))}
-async function ladSubmit(p,a,node){const P=DEF().pen,n=(R.xn&&R.xn[p])||0;
+async function ladSubmit(p,a,node){const P=DEF().pen,n=(R.xn&&R.xn[p])||0,qt=node==='quiet',toast=(t,m)=>{if(!qt)A.toast(t,m)};
   if(n){const lq=((R.xq||{})[p]||{})[n]||{};if(!lq.w){if(lq.u!==UID&&sNow()-(lq.t||0)<20000){toast(T2('توجد محاولة جارية، انتظر ثانية','Another try is in progress, wait a second'));return false}try{await ladClose(p,n)}catch(e){try{await putXv(p,{u:UID,a:String(lq.a||''),t:serverTimestamp()});return true}catch(e2){toast(T2('آخر محاولة كانت صحيحة لكن ينقصها شرط، مثل قطعة ليست معك. أكملوه وجرّبوا.','Your last try was right but something is missing, like a piece you don’t hold. Fix that and try again.'));return false}}}
     const lock=((R.xpp||{})[p]||0)>=P.cap?P.lk*1000:3000,wait=lock-(sNow()-(lq.t||0));if(wait>0){toast(T2('انتظر ','Wait ')+Math.ceil(wait/1000)+T2(' ث',' s'));return false}}
   const k=((R.xn&&R.xn[p])||0)+1;
   try{await update(rr(),{['xn/'+p]:k,['xq/'+p+'/'+k]:{u:UID,a:String(a),t:serverTimestamp()}})}catch(e){console.error(e);toast(T2('انتظر قليلاً ثم جرّب','Wait a moment, then try'));return false}
   try{await putXv(p,{u:UID,a:String(a),t:serverTimestamp()});return true}
-  catch(e){if(await already(p))return true;try{await ladClose(p,k)}catch(er){console.error('close',er)}wrongFx(p,node);return false}}
+  catch(e){if(await already(p))return true;let ok=1;try{await ladClose(p,k)}catch(er){ok=0;console.error('close',er)}if(qt){if(ok){R.cool=Date.now()+(((R.xpp||{})[p]||0)>=P.cap?P.lk*1000:3000);set(rr('xwr/'+p),increment(1)).catch(()=>{})}return false}wrongFx(p,node);return false}}
 async function ladClose(p,n){const P=DEF().pen,k=((R.xk&&R.xk[p])||0)+1,m=(R.xmr&&R.xmr[p])||0,old=(R.xpp&&R.xpp[p])||0,np=penOf(p,k,m),nt=(R.xpt||0)+np-old;
   await update(rr(),{['xq/'+p+'/'+n+'/w']:serverTimestamp(),['xk/'+p]:k,['xpp/'+p]:np,xlp:p,xpt:nt});
   R.xq=Object.assign({},R.xq);R.xq[p]=Object.assign({},R.xq[p]);R.xq[p][n]=Object.assign({},R.xq[p][n],{w:Date.now()});
   R.xk=Object.assign({},R.xk,{[p]:k});R.xpp=Object.assign({},R.xpp,{[p]:np});R.xpt=nt;
-  const hx=(R.xh||{})[p]||{};let L=0;for(let l=1;l<=3;l++){if(hx[l])continue;if(k>=thrOf(l,P)&&(l===1||hx[l-1]))L=l;break}
+  const hx=(R.xh||{})[p]||{};let L=0;if(!DEF().mod)for(let l=1;l<=3;l++){if(hx[l])continue;if(k>=thrOf(l,P)&&(l===1||hx[l-1]))L=l;break}
   if(L){try{await set(rr('xh/'+p+'/'+L),{u:UID,t:serverTimestamp()})}catch(e){console.error('autohint',e)}}
   if(np>old)if(L)toast(T2('فُتح التلميح ','Unlocked hint ')+L)}
 const inp=(p,v)=>{R.inp=R.inp||{};if(v!==undefined)R.inp[p]=v;return R.inp[p]};
@@ -480,7 +486,7 @@ async function simulCheck(){const d=DEF();if(!d||!R.meta||R.meta.state!=='play')
   if(ok&&r==='1'){try{await set(rr('xgo/'+p),{t:serverTimestamp(),d:2000+Math.floor(Math.random()*3000)})}catch(e){console.error(e)}continue}
   const res=await submit(p,ok?'ok':'r'+r);if(!res&&!solved(p)){await update(rr(),{['xsp/'+p]:null,['xgo/'+p]:null}).catch(()=>{});toast(early?T2('ضغط أحدكم قبل الإشارة الخضراء! من البداية','Someone pressed before the green light! Start over'):T2('لم تضغطوا معاً (الفرق ','Not together (gap ')+spr+T2(' جزء من ألف). من البداية',' ms). Start over'))}}}
 
-async function memTick(old){const d=DEF();if(!d)return;for(const [p,t] of Object.entries(R.xmt||{})){if(!t||old[p]===t)continue;const ms=((d.pz[p].cfg||{}).mem||{}).s||15;if(sNow()-t>ms*1000)continue;if(R.open!==p)openSheet(p);memShow(p,Object.keys(d.seats||{}),t+ms*1000)}}
+async function memTick(old){const d=DEF();if(!d||d.mod)return;for(const [p,t] of Object.entries(R.xmt||{})){if(!t||old[p]===t)continue;const ms=((d.pz[p].cfg||{}).mem||{}).s||15;if(sNow()-t>ms*1000)continue;if(R.open!==p)openSheet(p);memShow(p,Object.keys(d.seats||{}),t+ms*1000)}}
 async function memShow(p,seats,until){R.mm=R.mm||{};for(const s of seats){try{const v=(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val();if(v)R.mm[p+'/'+s]={v:loc(v),until}}catch(e){}}memPaint(p)}
 function memPaint(p){const box=document.getElementById('memb');if(!box)return;box.querySelectorAll('.z-ml:not(.z-dec)').forEach(x=>{const k=p+'/'+x.dataset.s,m=(R.mm||{})[k];const on=m&&sNow()<m.until;x.classList.toggle('z-on',!!on);x.querySelector('.z-mv').textContent=on?((m.v.e||'')+' '+(m.v.t||'')):'?'})}
 function plaques(p){const out=[];ent(DEF().pz).forEach(([q,z])=>{const m=z&&z.cfg&&z.cfg.mem;if(!m||!m.camo||m.sat!==p)return;const td=R.td&&R.td[q];if(td===undefined){tdata(q).then(()=>{if(R.open===p){R.sv=null;renderSheet()}});return}
