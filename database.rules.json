@@ -920,6 +920,10 @@
         "egw": {
           ".write": "auth != null",
           ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+        },
+        "so": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
         }
       },
       "daily": {
@@ -975,6 +979,14 @@
             ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
           },
           "egw": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "so": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "sor": {
             ".write": "auth != null",
             ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
           }
@@ -1117,6 +1129,49 @@
             ".validate": "false"
           }
         }
+      },
+      "so": {
+        ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').exists() || root.child('editors/'+auth.uid+'/p/us').exists()",
+        ".indexOn": [
+          "t"
+        ],
+        "$g": {
+          ".write": "auth != null && !data.exists()",
+          ".validate": "newData.hasChildren(['t','u','b','s','d']) && newData.child('t').val() === now && newData.child('u').val() === auth.uid",
+          "t": {
+            ".validate": "true"
+          },
+          "u": {
+            ".validate": "true"
+          },
+          "b": {
+            ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wc]$/)"
+          },
+          "s": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+          },
+          "o": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "m": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+          },
+          "d": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+          },
+          "f": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3600000"
+          },
+          "g": {
+            ".validate": "newData.isBoolean()"
+          },
+          "x": {
+            ".validate": "newData.val() === true"
+          },
+          "$o": {
+            ".validate": "false"
+          }
+        }
       }
     },
     "presence": {
@@ -1125,6 +1180,46 @@
         ".write": "auth != null && auth.uid === $u",
         ".validate": "newData.val() === true",
         ".read": "auth != null && (auth.uid === $u || root.child('friends').child(auth.uid).child($u).exists())"
+      }
+    },
+    "solo": {
+      ".read": "root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/ov').exists() || root.child('editors/'+auth.uid+'/p/an').exists() || root.child('editors/'+auth.uid+'/p/rm').exists() || root.child('editors/'+auth.uid+'/p/us').exists()",
+      "$u": {
+        ".write": "auth != null && auth.uid === $u",
+        ".validate": "newData.hasChildren(['n','b','t','l','s']) && newData.child('l').val() === now",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 14"
+        },
+        "e": {
+          ".validate": "newData.isString() && newData.val().length <= 8"
+        },
+        "b": {
+          ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wc]$/)"
+        },
+        "t": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+        },
+        "l": {
+          ".validate": "true"
+        },
+        "s": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+        },
+        "o": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+        },
+        "m": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+        },
+        "q": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "i": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "$o": {
+          ".validate": "false"
+        }
       }
     },
     "config": {
@@ -1250,7 +1345,7 @@
           "fa"
         ],
         "$u": {
-          ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u",
+          ".write": "(auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u) || (!newData.exists() && (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))",
           ".validate": "newData.hasChildren(['n','pts','g','t'])",
           "n": {
             ".validate": "newData.isString() && newData.val().length <= 14"
