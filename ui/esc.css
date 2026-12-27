@@ -804,3 +804,5 @@ img.z-emo{display:inline-block;width:1.900em;height:1.900em;object-fit:contain;v
 
 @media(max-height:520px) and (min-width:560px){.esr{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.esc0 b{font-size:21px}.esc0 .rts{margin-top:7px}}
 .esc0{container-type:inline-size}@container (max-width:304px){.esc0 .rtg{height:27px;padding:0 8px;gap:5px;font-size:12.5px;border-radius:8px}.esc0 .rts{gap:5px;flex-wrap:nowrap}.esc0 .ghs s,.esc0 .ghs svg{width:13px;height:13px}.esc0 .rnt{height:25px;font-size:12.5px;padding:0 8px}.esc0 b{font-size:22px}}
+/* صفحة سرّ البتراء على الجوال بالطول: الصورة المربعة فوق كاملة حتى يبيّن الأولاد، والكتابة تحتها */
+.epb .sqt{display:none}.ez[data-o=p] .epb .sqo{display:none}.ez[data-o=p] .epb .sqt{display:block;height:auto;aspect-ratio:1;bottom:auto;animation:none;-webkit-mask-image:linear-gradient(#000 70%,#0000 99%);mask-image:linear-gradient(#000 70%,#0000 99%)}.ez[data-o=p] .epk:has(.sqt){background:#0b0908}.ez[data-o=p] .epk:has(.sqt)::after{background:linear-gradient(#0003,#0000 16%,#0000 30%,#0b0908b0 45%,#0b0908 66%)}
