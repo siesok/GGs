@@ -4,11 +4,11 @@ const W0=2000,H0=1125;
 const CSS=`__CSS__`;
 export function init(api){
 const B=(api.base||'')+'esc/rp/';
-if(!document.getElementById('wmcss')){const s=document.createElement('style');s.id='wmcss';s.textContent=CSS.replace(/url\(esc\/rp\//g,'url('+B);document.head.appendChild(s);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Orbitron:wght@700&family=Cairo:wght@600;700;800&display=swap';document.head.appendChild(l)}
+if(!document.getElementById('wmcss')){const s=document.createElement('style');s.id='wmcss';s.textContent=CSS.replace(/url\(esc\/rp\//g,'url('+B);document.head.appendChild(s);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Orbitron:wght@700&family=Cairo:wght@600;700;800&family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(l)}
 const EN=()=>api.lang==='en',T=(a,e)=>EN()?e:a,E=(c,h)=>{const d=document.createElement('div');if(c)d.className=c;if(h!=null)d.innerHTML=h;return d};
 const root=E('wm');root.innerHTML=`<div class="wm-st"><div class="wm-tn"></div><div class="wm-dk"></div><div class="wm-li"></div><button class="wm-bk" aria-label="↩"><i></i></button><div class="wm-fx"></div><div class="wm-bag"></div><div class="wm-msg"></div><div class="wm-pp"></div></div>`;
 const q=s=>root.querySelector(s),ST=q('.wm-st'),TN=q('.wm-tn'),DK=q('.wm-dk'),FX=q('.wm-fx'),BAG=q('.wm-bag'),MSG=q('.wm-msg'),PP=q('.wm-pp');
-const RM=()=>api.R,XW=s=>({...((RM().xw||{})[s]||{}),...(pend[s]&&pend[s].t?pend[s].o:{})}),clamp=(v,a,b)=>v<a?a:v>b?b:v,sleep=ms=>new Promise(r=>setTimeout(r,ms)),now=()=>api.sNow(),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const RM=()=>api.R,XW=s=>({...((RM().xw||{})[s]||{}),...(pend[s]?{...pend[s].v,...pend[s].o}:{})}),clamp=(v,a,b)=>v<a?a:v>b?b:v,sleep=ms=>new Promise(r=>setTimeout(r,ms)),now=()=>api.sNow(),sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ===== الحالة: المشترك من الغرفة، والشخصي على الجوال ===== */
 const KEY=()=>'rp2_'+(RM().id||'')+'_'+((RM().meta||{}).x0||0);let U={room:'a',wall:0,f:{}},V=null,vLoad=0;
@@ -17,7 +17,7 @@ const once=k=>U.f[k]?false:(U.f[k]=1,save(),true);
 const solved=p=>api.solved(p),SE=['s1','s2','s3','s4','s5','s6'],mine=()=>api.mySeats(),me=()=>mine()[0],own=i=>mine().includes(SE[i]),seatU=i=>(RM().xs||{})[SE[i]],nameOf=u=>u?api.cname(u):'';
 const crew=()=>{const o=[];SE.forEach((s,i)=>{const u=seatU(i);if(u&&!o.includes(u)&&((RM().players||{})[u]||{}).on!==false)o.push(u)});return o},lead=()=>own(0);
 // حالة لحظية: كل مقعد بيكتب عن حاله بس، والقيمة المشتركة = آخر وحدة انكتبت (kT)
-const pend={};function put(s,o){if(!s)return;const p=pend[s]=pend[s]||{o:{},t:0};Object.assign(p.o,o);const r=RM();r.xw=r.xw||{};r.xw[s]={...(r.xw[s]||{}),...o};if(p.t)return;p.t=setTimeout(()=>{const v=p.o;p.o={};p.t=0;api.update(api.rr('xw/'+s),{t:api.serverTimestamp(),...v}).catch(e=>console.warn('xw',e&&e.message))},90)}
+const pend={};function put(s,o){if(!s)return;const p=pend[s]=pend[s]||{o:{},t:0};Object.assign(p.o,o);const r=RM();r.xw=r.xw||{};r.xw[s]={...(r.xw[s]||{}),...o};if(p.t)return;p.t=setTimeout(()=>{const v=p.v=p.o;p.o={};p.t=0;/* اللي انبعت بيضل محسوب لحد ما يرجع من السيرفر، حتى ما تضيع حركة سريعة */setTimeout(()=>{if(p.v===v)p.v=null},400);api.update(api.rr('xw/'+s),{t:api.serverTimestamp(),...v}).catch(e=>console.warn('xw',e&&e.message))},90)}
 const last=k=>{let b=null,t=-1,w='';SE.forEach(s=>{const v=XW(s);if(v[k]!=null&&(v[k+'T']||0)>t){b=v[k];t=v[k+'T']||0;w=s}});return b==null?null:{v:b,t,s:w}},val=(k,d)=>{const l=last(k);return l?l.v:d},say=(k,v,x)=>put(me(),{[k]:v,[k+'T']:Math.round(now()),...x});
 const byMe=l=>l&&mine().includes(l.s);
 async function solve(p,a){if(solved(p))return true;for(let i=0;i<4;i++){const w=(RM().cool||0)-Date.now();if(w>0)await sleep(w+150);if(solved(p))return true;const c=RM().cool;if(await api.submit(p,a,'quiet')||solved(p))return true;if(RM().cool!==c)return false;await sleep(1300)}return false}
