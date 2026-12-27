@@ -67,41 +67,6 @@
   }
  },
  {
-  "id": "GEN-0003",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما أسرع طائر في العالم؟",
-   "en": "What is the fastest bird in the world?"
-  },
-  "answers": {
-   "ar": [
-    "الصقر الشاهين",
-    "الشاهين",
-    "صقر"
-   ],
-   "en": [
-    "Peregrine falcon",
-    "Falcon"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "النسر الذهبي",
-    "السنونو",
-    "الصقر الحر"
-   ],
-   "en": [
-    "Golden eagle",
-    "Swallow",
-    "Saker falcon"
-   ]
-  }
- },
- {
   "id": "GEN-0004",
   "category": "ثقافة عامة",
   "difficulty": "easy",
@@ -232,105 +197,6 @@
     "Monaco",
     "San Marino",
     "Liechtenstein"
-   ]
-  }
- },
- {
-  "id": "GEN-0008",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما أكبر حيوان في العالم؟",
-   "en": "What is the largest animal in the world?"
-  },
-  "answers": {
-   "ar": [
-    "الحوت الأزرق",
-    "الحوت"
-   ],
-   "en": [
-    "Blue whale",
-    "Whale"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الفيل الأفريقي",
-    "القرش الحوتي",
-    "الحوت الأحدب"
-   ],
-   "en": [
-    "African elephant",
-    "Whale shark",
-    "Humpback whale"
-   ]
-  }
- },
- {
-  "id": "GEN-0009",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما أسرع حيوان بري؟",
-   "en": "What is the fastest land animal?"
-  },
-  "answers": {
-   "ar": [
-    "الفهد",
-    "الشيتا"
-   ],
-   "en": [
-    "Cheetah"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الأسد",
-    "الغزال",
-    "النمر"
-   ],
-   "en": [
-    "Lion",
-    "Gazelle",
-    "Leopard"
-   ]
-  }
- },
- {
-  "id": "GEN-0010",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما أطول حيوان في العالم؟",
-   "en": "What is the tallest animal in the world?"
-  },
-  "answers": {
-   "ar": [
-    "الزرافة"
-   ],
-   "en": [
-    "Giraffe"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الفيل",
-    "الجمل",
-    "النعامة"
-   ],
-   "en": [
-    "Elephant",
-    "Camel",
-    "Ostrich"
    ]
   }
  },
@@ -1631,38 +1497,6 @@
   }
  },
  {
-  "id": "GEN-0050",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "أي حيوان يُلقب بسفينة الصحراء؟",
-   "en": "Which animal is called the ship of the desert?"
-  },
-  "answers": {
-   "ar": [
-    "الجمل"
-   ],
-   "en": [
-    "Camel"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الحصان",
-    "الفيل",
-    "الحمار"
-   ],
-   "en": [
-    "Horse",
-    "Elephant",
-    "Donkey"
-   ]
-  }
- },
- {
   "id": "GEN-0051",
   "category": "ثقافة عامة",
   "difficulty": "medium",
@@ -1691,205 +1525,6 @@
     "Emu",
     "Eagle",
     "Penguin"
-   ]
-  }
- },
- {
-  "id": "GEN-0052",
-  "category": "ثقافة عامة",
-  "difficulty": "hard",
-  "question": {
-   "ar": "أي حيوان ينام وهو واقف؟",
-   "en": "Which animal can sleep standing up?"
-  },
-  "answers": {
-   "ar": [
-    "الحصان",
-    "الفرس"
-   ],
-   "en": [
-    "Horse"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "البقرة",
-    "الزرافة",
-    "الجمل"
-   ],
-   "en": [
-    "Cow",
-    "Giraffe",
-    "Camel"
-   ]
-  }
- },
- {
-  "id": "GEN-0053",
-  "category": "ثقافة عامة",
-  "difficulty": "hard",
-  "question": {
-   "ar": "كم قلباً لدى الأخطبوط؟",
-   "en": "How many hearts does an octopus have?"
-  },
-  "answers": {
-   "ar": [
-    "3",
-    "ثلاثة"
-   ],
-   "en": [
-    "3",
-    "three"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "2",
-    "4",
-    "1"
-   ],
-   "en": [
-    "2",
-    "4",
-    "1"
-   ]
-  }
- },
- {
-  "id": "GEN-0054",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما الحيوان الثديي الوحيد الذي يطير؟",
-   "en": "What is the only mammal that can truly fly?"
-  },
-  "answers": {
-   "ar": [
-    "الخفاش"
-   ],
-   "en": [
-    "Bat"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "السنجاب الطائر",
-    "البطريق",
-    "الكوالا"
-   ],
-   "en": [
-    "Flying squirrel",
-    "Penguin",
-    "Koala"
-   ]
-  }
- },
- {
-  "id": "GEN-0055",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما اسم صغير الكلب؟",
-   "en": "What is a baby dog called?"
-  },
-  "answers": {
-   "ar": [
-    "الجرو",
-    "جرو"
-   ],
-   "en": [
-    "Puppy"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الشبل",
-    "الهريرة",
-    "الحوار"
-   ],
-   "en": [
-    "Cub",
-    "Kitten",
-    "Foal"
-   ]
-  }
- },
- {
-  "id": "GEN-0056",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما اسم صغير البقرة؟",
-   "en": "What is a baby cow called?"
-  },
-  "answers": {
-   "ar": [
-    "العجل",
-    "عجل"
-   ],
-   "en": [
-    "Calf"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "المهر",
-    "الحمل",
-    "الجدي"
-   ],
-   "en": [
-    "Foal",
-    "Lamb",
-    "Kid"
-   ]
-  }
- },
- {
-  "id": "GEN-0057",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "أي حشرة تصنع العسل؟",
-   "en": "Which insect makes honey?"
-  },
-  "answers": {
-   "ar": [
-    "النحلة",
-    "النحل"
-   ],
-   "en": [
-    "Bee",
-    "Honeybee"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الدبور",
-    "النملة",
-    "الفراشة"
-   ],
-   "en": [
-    "Wasp",
-    "Ant",
-    "Butterfly"
    ]
   }
  },
@@ -2791,40 +2426,6 @@
   }
  },
  {
-  "id": "GEN-0085",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "أي حشرة تنتج الحرير؟",
-   "en": "Which insect produces silk?"
-  },
-  "answers": {
-   "ar": [
-    "دودة القز",
-    "دودة الحرير"
-   ],
-   "en": [
-    "Silkworm",
-    "Silk moth"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "النحلة",
-    "العنكبوت",
-    "الفراشة"
-   ],
-   "en": [
-    "Bee",
-    "Spider",
-    "Butterfly"
-   ]
-  }
- },
- {
   "id": "GEN-0086",
   "category": "ثقافة عامة",
   "difficulty": "easy",
@@ -3091,38 +2692,6 @@
     "28",
     "30",
     "31"
-   ]
-  }
- },
- {
-  "id": "GEN-0094",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "أي حيوان يُلقب بملك الغابة؟",
-   "en": "Which animal is called the king of the jungle?"
-  },
-  "answers": {
-   "ar": [
-    "الأسد"
-   ],
-   "en": [
-    "Lion"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "النمر",
-    "الفيل",
-    "الغوريلا"
-   ],
-   "en": [
-    "Tiger",
-    "Elephant",
-    "Gorilla"
    ]
   }
  },
@@ -7144,34 +6713,6 @@
   }
  },
  {
-  "id": "SCI-0027",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "كم عدد أرجل العنكبوت؟",
-   "en": ""
-  },
-  "answers": {
-   "ar": [
-    "8",
-    "ثمانية",
-    "ثمان"
-   ],
-   "en": []
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "6",
-    "10",
-    "4"
-   ],
-   "en": []
-  }
- },
- {
   "id": "SCI-0028",
   "category": "علوم",
   "difficulty": "medium",
@@ -8818,284 +8359,6 @@
     "oxygen",
     "helium",
     "hydrogen"
-   ]
-  }
- },
- {
-  "id": "SCI-0076",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما اسم أكبر حيوان بري في العالم؟",
-   "en": "What is the largest land animal?"
-  },
-  "answers": {
-   "ar": [
-    "الفيل",
-    "الفيل الأفريقي",
-    "فيل"
-   ],
-   "en": [
-    "elephant",
-    "the elephant",
-    "African elephant"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "وحيد القرن",
-    "فرس النهر",
-    "الزرافة"
-   ],
-   "en": [
-    "rhino",
-    "hippo",
-    "giraffe"
-   ]
-  }
- },
- {
-  "id": "SCI-0077",
-  "category": "علوم",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما اسم أسرع طائر في العالم؟",
-   "en": "What is the fastest bird in the world?"
-  },
-  "answers": {
-   "ar": [
-    "الصقر الجوال",
-    "الصقر",
-    "الشاهين"
-   ],
-   "en": [
-    "peregrine falcon",
-    "falcon",
-    "the peregrine falcon"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "النسر الذهبي",
-    "الباز",
-    "الطائر الطنان"
-   ],
-   "en": [
-    "golden eagle",
-    "goshawk",
-    "hummingbird"
-   ]
-  }
- },
- {
-  "id": "SCI-0078",
-  "category": "علوم",
-  "difficulty": "medium",
-  "question": {
-   "ar": "كم عدد أرجل الحشرة؟",
-   "en": "How many legs does an insect have?"
-  },
-  "answers": {
-   "ar": [
-    "6",
-    "ست",
-    "ستة"
-   ],
-   "en": [
-    "6",
-    "six"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "8",
-    "4",
-    "10"
-   ],
-   "en": [
-    "8",
-    "4",
-    "10"
-   ]
-  }
- },
- {
-  "id": "SCI-0079",
-  "category": "علوم",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما اسم الحيوان الذي ينتج الحرير؟",
-   "en": "Which animal produces silk?"
-  },
-  "answers": {
-   "ar": [
-    "دودة القز",
-    "القز"
-   ],
-   "en": [
-    "silkworm",
-    "the silkworm"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "النحلة",
-    "دودة الأرض",
-    "النملة"
-   ],
-   "en": [
-    "bee",
-    "earthworm",
-    "ant"
-   ]
-  }
- },
- {
-  "id": "SCI-0080",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما اسم الحيوان الذي يعيش في القطب الشمالي ولونه أبيض؟",
-   "en": "Which white bear lives in the Arctic?"
-  },
-  "answers": {
-   "ar": [
-    "الدب القطبي",
-    "دب قطبي"
-   ],
-   "en": [
-    "polar bear",
-    "the polar bear"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "البطريق",
-    "الفقمة",
-    "الفظ"
-   ],
-   "en": [
-    "penguin",
-    "seal",
-    "walrus"
-   ]
-  }
- },
- {
-  "id": "SCI-0081",
-  "category": "علوم",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما الحيوان الذي يضع بيضاً ويرضع صغاره؟",
-   "en": "Which egg-laying mammal also nurses its young?"
-  },
-  "answers": {
-   "ar": [
-    "خلد الماء",
-    "منقار البط",
-    "خلد الماء (البلاتيبوس)"
-   ],
-   "en": [
-    "platypus",
-    "the platypus"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الكنغر",
-    "الخفاش",
-    "الكوالا"
-   ],
-   "en": [
-    "kangaroo",
-    "bat",
-    "koala"
-   ]
-  }
- },
- {
-  "id": "SCI-0082",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما اسم أكبر طائر في العالم؟",
-   "en": "What is the largest bird in the world?"
-  },
-  "answers": {
-   "ar": [
-    "النعامة",
-    "نعامة"
-   ],
-   "en": [
-    "ostrich",
-    "the ostrich"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الإيمو",
-    "البجعة",
-    "البطريق الإمبراطوري"
-   ],
-   "en": [
-    "emu",
-    "swan",
-    "emperor penguin"
-   ]
-  }
- },
- {
-  "id": "SCI-0083",
-  "category": "علوم",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما اسم الحيوان البحري الذي له ثمانية أذرع؟",
-   "en": "Which sea animal has eight arms?"
-  },
-  "answers": {
-   "ar": [
-    "الأخطبوط",
-    "اخطبوط"
-   ],
-   "en": [
-    "octopus",
-    "the octopus"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الحبار",
-    "نجم البحر",
-    "قنديل البحر"
-   ],
-   "en": [
-    "squid",
-    "starfish",
-    "jellyfish"
    ]
   }
  },
@@ -28229,985 +27492,6 @@
     "Auckland",
     "Christchurch",
     "Queenstown"
-   ]
-  }
- },
- {
-  "id": "ANI-0001",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "أسد"
-   ],
-   "en": [
-    "lion"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦁",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "نمر",
-    "فهد",
-    "لبؤة"
-   ],
-   "en": [
-    "tiger",
-    "cheetah",
-    "lioness"
-   ]
-  }
- },
- {
-  "id": "ANI-0002",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "فيل"
-   ],
-   "en": [
-    "elephant"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐘",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ماموث",
-    "وحيد القرن",
-    "فرس النهر"
-   ],
-   "en": [
-    "mammoth",
-    "rhino",
-    "hippo"
-   ]
-  }
- },
- {
-  "id": "ANI-0003",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "جمل"
-   ],
-   "en": [
-    "camel"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐪",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "لاما",
-    "حصان",
-    "زرافة"
-   ],
-   "en": [
-    "llama",
-    "horse",
-    "giraffe"
-   ]
-  }
- },
- {
-  "id": "ANI-0004",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "حصان"
-   ],
-   "en": [
-    "horse"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐎",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "حمار",
-    "بغل",
-    "مهر"
-   ],
-   "en": [
-    "donkey",
-    "mule",
-    "pony"
-   ]
-  }
- },
- {
-  "id": "ANI-0005",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "بقرة"
-   ],
-   "en": [
-    "cow"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐄",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ثور",
-    "جاموس",
-    "بيسون"
-   ],
-   "en": [
-    "ox",
-    "buffalo",
-    "bison"
-   ]
-  }
- },
- {
-  "id": "ANI-0006",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "خروف",
-    "غنم",
-    "كبش"
-   ],
-   "en": [
-    "sheep",
-    "lamb",
-    "ram"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐑",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ماعز",
-    "لاما",
-    "ألبكة"
-   ],
-   "en": [
-    "goat",
-    "llama",
-    "alpaca"
-   ]
-  }
- },
- {
-  "id": "ANI-0007",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ماعز",
-    "عنزة"
-   ],
-   "en": [
-    "goat"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐐",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "غزال",
-    "وعل",
-    "خروف"
-   ],
-   "en": [
-    "gazelle",
-    "ibex",
-    "sheep"
-   ]
-  }
- },
- {
-  "id": "ANI-0008",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ديك"
-   ],
-   "en": [
-    "rooster",
-    "cock",
-    "chicken"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐓",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دجاجة",
-    "ديك رومي",
-    "طاووس"
-   ],
-   "en": [
-    "hen",
-    "turkey",
-    "peacock"
-   ]
-  }
- },
- {
-  "id": "ANI-0009",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "كلب"
-   ],
-   "en": [
-    "dog"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐕",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ذئب",
-    "ثعلب",
-    "ضبع"
-   ],
-   "en": [
-    "wolf",
-    "fox",
-    "hyena"
-   ]
-  }
- },
- {
-  "id": "ANI-0010",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "قطة",
-    "قط"
-   ],
-   "en": [
-    "cat"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐈",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "نمر",
-    "وشق",
-    "فهد"
-   ],
-   "en": [
-    "tiger",
-    "lynx",
-    "cheetah"
-   ]
-  }
- },
- {
-  "id": "ANI-0011",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "أرنب"
-   ],
-   "en": [
-    "rabbit",
-    "bunny"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐇",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سنجاب",
-    "فأر",
-    "هامستر"
-   ],
-   "en": [
-    "squirrel",
-    "mouse",
-    "hamster"
-   ]
-  }
- },
- {
-  "id": "ANI-0012",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "قرد"
-   ],
-   "en": [
-    "monkey"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐒",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "غوريلا",
-    "شمبانزي",
-    "أورانغوتان"
-   ],
-   "en": [
-    "gorilla",
-    "chimpanzee",
-    "orangutan"
-   ]
-  }
- },
- {
-  "id": "ANI-0013",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "زرافة"
-   ],
-   "en": [
-    "giraffe"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦒",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "جمل",
-    "لاما",
-    "غزال"
-   ],
-   "en": [
-    "camel",
-    "llama",
-    "gazelle"
-   ]
-  }
- },
- {
-  "id": "ANI-0014",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "تمساح"
-   ],
-   "en": [
-    "crocodile",
-    "alligator"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐊",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سحلية",
-    "ورل",
-    "ديناصور"
-   ],
-   "en": [
-    "lizard",
-    "monitor lizard",
-    "dinosaur"
-   ]
-  }
- },
- {
-  "id": "ANI-0015",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ثعبان",
-    "أفعى",
-    "حية"
-   ],
-   "en": [
-    "snake"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐍",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دودة",
-    "ثعبان البحر",
-    "سحلية"
-   ],
-   "en": [
-    "worm",
-    "eel",
-    "lizard"
-   ]
-  }
- },
- {
-  "id": "ANI-0016",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "سلحفاة",
-    "سلحفاه"
-   ],
-   "en": [
-    "turtle",
-    "tortoise"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐢",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "حلزون",
-    "سلطعون",
-    "قنفذ"
-   ],
-   "en": [
-    "snail",
-    "crab",
-    "hedgehog"
-   ]
-  }
- },
- {
-  "id": "ANI-0017",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "دلفين"
-   ],
-   "en": [
-    "dolphin"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐬",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "حوت",
-    "قرش",
-    "فقمة"
-   ],
-   "en": [
-    "whale",
-    "shark",
-    "seal"
-   ]
-  }
- },
- {
-  "id": "ANI-0018",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "قرش"
-   ],
-   "en": [
-    "shark"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦈",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دلفين",
-    "حوت",
-    "سمكة أبو سيف"
-   ],
-   "en": [
-    "dolphin",
-    "whale",
-    "swordfish"
-   ]
-  }
- },
- {
-  "id": "ANI-0019",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "أخطبوط"
-   ],
-   "en": [
-    "octopus"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐙",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "حبار",
-    "قنديل البحر",
-    "نجم البحر"
-   ],
-   "en": [
-    "squid",
-    "jellyfish",
-    "starfish"
-   ]
-  }
- },
- {
-  "id": "ANI-0020",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "بطريق"
-   ],
-   "en": [
-    "penguin"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐧",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "بطة",
-    "نورس",
-    "طائر البفن"
-   ],
-   "en": [
-    "duck",
-    "seagull",
-    "puffin"
-   ]
-  }
- },
- {
-  "id": "ANI-0021",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "نسر",
-    "عقاب"
-   ],
-   "en": [
-    "eagle"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦅",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "صقر",
-    "باز",
-    "غراب"
-   ],
-   "en": [
-    "falcon",
-    "buzzard",
-    "crow"
-   ]
-  }
- },
- {
-  "id": "ANI-0022",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "بومة"
-   ],
-   "en": [
-    "owl"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦉",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "صقر",
-    "ببغاء",
-    "غراب"
-   ],
-   "en": [
-    "falcon",
-    "parrot",
-    "crow"
-   ]
-  }
- },
- {
-  "id": "ANI-0023",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "خفاش",
-    "وطواط"
-   ],
-   "en": [
-    "bat"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦇",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "غراب",
-    "بومة",
-    "طائر"
-   ],
-   "en": [
-    "crow",
-    "owl",
-    "bird"
-   ]
-  }
- },
- {
-  "id": "ANI-0024",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ذئب"
-   ],
-   "en": [
-    "wolf"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐺",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "كلب",
-    "ثعلب",
-    "ضبع"
-   ],
-   "en": [
-    "dog",
-    "fox",
-    "hyena"
-   ]
-  }
- },
- {
-  "id": "ANI-0025",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ثعلب"
-   ],
-   "en": [
-    "fox"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦊",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ذئب",
-    "كلب",
-    "قط بري"
-   ],
-   "en": [
-    "wolf",
-    "dog",
-    "wildcat"
-   ]
-  }
- },
- {
-  "id": "ANI-0026",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "دب"
-   ],
-   "en": [
-    "bear"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐻",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "باندا",
-    "غوريلا",
-    "راكون"
-   ],
-   "en": [
-    "panda",
-    "gorilla",
-    "raccoon"
-   ]
-  }
- },
- {
-  "id": "ANI-0027",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "باندا"
-   ],
-   "en": [
-    "panda",
-    "giant panda"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐼",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دب قطبي",
-    "كوالا",
-    "راكون"
-   ],
-   "en": [
-    "polar bear",
-    "koala",
-    "raccoon"
-   ]
-  }
- },
- {
-  "id": "ANI-0028",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "حمار وحشي",
-    "زيبرا"
-   ],
-   "en": [
-    "zebra"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦓",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "حصان",
-    "حمار",
-    "أوكابي"
-   ],
-   "en": [
-    "horse",
-    "donkey",
-    "okapi"
-   ]
-  }
- },
- {
-  "id": "ANI-0029",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "غوريلا",
-    "غوريلا"
-   ],
-   "en": [
-    "gorilla"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦍",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "شمبانزي",
-    "قرد",
-    "أورانغوتان"
-   ],
-   "en": [
-    "chimpanzee",
-    "monkey",
-    "orangutan"
-   ]
-  }
- },
- {
-  "id": "ANI-0030",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "كنغر"
-   ],
-   "en": [
-    "kangaroo"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦘",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "أرنب",
-    "والابي",
-    "غزال"
-   ],
-   "en": [
-    "rabbit",
-    "wallaby",
-    "deer"
    ]
   }
  },
@@ -84646,580 +82930,6 @@
   }
  },
  {
-  "id": "ANI-0031",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "نحلة",
-    "نحل"
-   ],
-   "en": [
-    "bee",
-    "honeybee"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐝",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دبور",
-    "ذبابة",
-    "دبور أصفر"
-   ],
-   "en": [
-    "wasp",
-    "fly",
-    "hornet"
-   ]
-  }
- },
- {
-  "id": "ANI-0032",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "فراشة"
-   ],
-   "en": [
-    "butterfly"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦋",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "عثة",
-    "يعسوب",
-    "دعسوقة"
-   ],
-   "en": [
-    "moth",
-    "dragonfly",
-    "ladybug"
-   ]
-  }
- },
- {
-  "id": "ANI-0033",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ضفدع",
-    "ضفدعة"
-   ],
-   "en": [
-    "frog"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐸",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سحلية",
-    "سلحفاة",
-    "علجوم"
-   ],
-   "en": [
-    "lizard",
-    "turtle",
-    "toad"
-   ]
-  }
- },
- {
-  "id": "ANI-0034",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "سلطعون",
-    "سرطان",
-    "سرطان البحر",
-    "كابوريا",
-    "قبقب"
-   ],
-   "en": [
-    "crab"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦀",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "كركند",
-    "عقرب",
-    "جمبري"
-   ],
-   "en": [
-    "lobster",
-    "scorpion",
-    "shrimp"
-   ]
-  }
- },
- {
-  "id": "ANI-0035",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "نمر"
-   ],
-   "en": [
-    "tiger"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐅",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "أسد",
-    "فهد",
-    "جاكوار"
-   ],
-   "en": [
-    "lion",
-    "cheetah",
-    "jaguar"
-   ]
-  }
- },
- {
-  "id": "ANI-0036",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ببغاء",
-    "ببغاء ملون",
-    "ببغا"
-   ],
-   "en": [
-    "parrot"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦜",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "طاووس",
-    "كناري",
-    "حمامة"
-   ],
-   "en": [
-    "peacock",
-    "canary",
-    "pigeon"
-   ]
-  }
- },
- {
-  "id": "ANI-0037",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "سنجاب"
-   ],
-   "en": [
-    "squirrel"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐿️",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "فأر",
-    "جرذ",
-    "أرنب"
-   ],
-   "en": [
-    "mouse",
-    "rat",
-    "rabbit"
-   ]
-  }
- },
- {
-  "id": "ANI-0038",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "حلزون",
-    "بزاقة",
-    "حلزونة"
-   ],
-   "en": [
-    "snail"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐌",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سلحفاة",
-    "دودة",
-    "محار"
-   ],
-   "en": [
-    "turtle",
-    "worm",
-    "clam"
-   ]
-  }
- },
- {
-  "id": "ANI-0039",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "عقرب"
-   ],
-   "en": [
-    "scorpion"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦂",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "عنكبوت",
-    "سلطعون",
-    "جرادة"
-   ],
-   "en": [
-    "spider",
-    "crab",
-    "locust"
-   ]
-  }
- },
- {
-  "id": "ANI-0040",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "عنكبوت"
-   ],
-   "en": [
-    "spider"
-   ]
-  },
-  "type": "emoji",
-  "image": "🕷️",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "عقرب",
-    "نملة",
-    "خنفساء"
-   ],
-   "en": [
-    "scorpion",
-    "ant",
-    "beetle"
-   ]
-  }
- },
- {
-  "id": "ANI-0041",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "نملة",
-    "نمل"
-   ],
-   "en": [
-    "ant"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐜",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "نحلة",
-    "خنفساء",
-    "عنكبوت"
-   ],
-   "en": [
-    "bee",
-    "beetle",
-    "spider"
-   ]
-  }
- },
- {
-  "id": "ANI-0042",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "بطة",
-    "بط"
-   ],
-   "en": [
-    "duck"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦆",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "إوزة",
-    "بجعة",
-    "دجاجة"
-   ],
-   "en": [
-    "goose",
-    "swan",
-    "hen"
-   ]
-  }
- },
- {
-  "id": "ANI-0043",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "دجاجة",
-    "دجاج",
-    "فرخة",
-    "جاجة"
-   ],
-   "en": [
-    "chicken",
-    "hen"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐔",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "بطة",
-    "ديك رومي",
-    "إوزة"
-   ],
-   "en": [
-    "duck",
-    "turkey",
-    "goose"
-   ]
-  }
- },
- {
-  "id": "ANI-0044",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "فأر",
-    "جرذ",
-    "فارة"
-   ],
-   "en": [
-    "mouse",
-    "rat"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐭",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سنجاب",
-    "هامستر",
-    "أرنب"
-   ],
-   "en": [
-    "squirrel",
-    "hamster",
-    "rabbit"
-   ]
-  }
- },
- {
-  "id": "ANI-0045",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "سمكة",
-    "سمك"
-   ],
-   "en": [
-    "fish"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐟",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دلفين",
-    "حوت",
-    "ضفدع"
-   ],
-   "en": [
-    "dolphin",
-    "whale",
-    "frog"
-   ]
-  }
- },
- {
-  "id": "ANI-0046",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "عصفور",
-    "عصفورة",
-    "طير",
-    "طائر"
-   ],
-   "en": [
-    "bird",
-    "sparrow"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐦",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "حمامة",
-    "ببغاء",
-    "غراب"
-   ],
-   "en": [
-    "pigeon",
-    "parrot",
-    "crow"
-   ]
-  }
- },
- {
-  "id": "ANI-0047",
-  "category": "حيوانات",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "دودة",
-    "يرقة",
-    "يسروع",
-    "دودة القز"
-   ],
-   "en": [
-    "caterpillar",
-    "worm",
-    "larva"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐛",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ثعبان",
-    "حلزون",
-    "أم أربعة وأربعين"
-   ],
-   "en": [
-    "snake",
-    "snail",
-    "centipede"
-   ]
-  }
- },
- {
   "id": "ANI-0048",
   "category": "حيوانات",
   "difficulty": "easy",
@@ -85250,606 +82960,6 @@
     "grass",
     "fruit",
     "eucalyptus"
-   ]
-  }
- },
- {
-  "id": "ANI-0049",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "فرس النهر",
-    "سيد قشطة",
-    "هيبو"
-   ],
-   "en": [
-    "hippo",
-    "hippopotamus"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦛",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "وحيد القرن",
-    "جاموس",
-    "فيل"
-   ],
-   "en": [
-    "rhino",
-    "buffalo",
-    "elephant"
-   ]
-  }
- },
- {
-  "id": "ANI-0050",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "وحيد القرن",
-    "كركدن",
-    "خرتيت"
-   ],
-   "en": [
-    "rhino",
-    "rhinoceros"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦏",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "فرس النهر",
-    "جاموس",
-    "فيل"
-   ],
-   "en": [
-    "hippo",
-    "buffalo",
-    "elephant"
-   ]
-  }
- },
- {
-  "id": "ANI-0051",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "فلامنغو",
-    "فلامنجو",
-    "نحام",
-    "بشروش",
-    "فلامينغو"
-   ],
-   "en": [
-    "flamingo"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦩",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "طاووس",
-    "لقلق",
-    "بجعة"
-   ],
-   "en": [
-    "peacock",
-    "stork",
-    "swan"
-   ]
-  }
- },
- {
-  "id": "ANI-0052",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "طاووس",
-    "طاؤوس"
-   ],
-   "en": [
-    "peacock",
-    "peafowl"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦚",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ديك رومي",
-    "فلامنغو",
-    "ببغاء"
-   ],
-   "en": [
-    "turkey",
-    "flamingo",
-    "parrot"
-   ]
-  }
- },
- {
-  "id": "ANI-0053",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "قنفذ",
-    "قنفد"
-   ],
-   "en": [
-    "hedgehog"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦔",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سنجاب",
-    "فأر",
-    "خلد"
-   ],
-   "en": [
-    "squirrel",
-    "mouse",
-    "mole"
-   ]
-  }
- },
- {
-  "id": "ANI-0054",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "لاما",
-    "ألبكة",
-    "الباكا"
-   ],
-   "en": [
-    "llama",
-    "alpaca"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦙",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "جمل",
-    "ماعز",
-    "خروف"
-   ],
-   "en": [
-    "camel",
-    "goat",
-    "sheep"
-   ]
-  }
- },
- {
-  "id": "ANI-0055",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "غزال",
-    "أيل",
-    "رنة",
-    "وعل",
-    "ظبي"
-   ],
-   "en": [
-    "deer",
-    "reindeer",
-    "stag"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦌",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ماعز",
-    "حصان",
-    "لاما"
-   ],
-   "en": [
-    "goat",
-    "horse",
-    "llama"
-   ]
-  }
- },
- {
-  "id": "ANI-0056",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "حبار",
-    "سبيدج",
-    "كالاماري",
-    "سيبيا"
-   ],
-   "en": [
-    "squid",
-    "calamari"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦑",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "أخطبوط",
-    "قنديل البحر",
-    "حلزون"
-   ],
-   "en": [
-    "octopus",
-    "jellyfish",
-    "snail"
-   ]
-  }
- },
- {
-  "id": "ANI-0057",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "جمبري",
-    "روبيان",
-    "قريدس",
-    "ربيان"
-   ],
-   "en": [
-    "shrimp",
-    "prawn"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦐",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "كركند",
-    "سلطعون",
-    "حبار"
-   ],
-   "en": [
-    "lobster",
-    "crab",
-    "squid"
-   ]
-  }
- },
- {
-  "id": "ANI-0058",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "كركند",
-    "استاكوزا",
-    "جراد البحر",
-    "لوبستر"
-   ],
-   "en": [
-    "lobster"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦞",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "جمبري",
-    "سلطعون",
-    "عقرب"
-   ],
-   "en": [
-    "shrimp",
-    "crab",
-    "scorpion"
-   ]
-  }
- },
- {
-  "id": "ANI-0059",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "سحلية",
-    "برص",
-    "وزغ",
-    "ضب"
-   ],
-   "en": [
-    "lizard",
-    "gecko"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦎",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "تمساح",
-    "ثعبان",
-    "سلمندر"
-   ],
-   "en": [
-    "crocodile",
-    "snake",
-    "salamander"
-   ]
-  }
- },
- {
-  "id": "ANI-0060",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "دعسوقة",
-    "خنفساء",
-    "أم علي",
-    "خنفسانة"
-   ],
-   "en": [
-    "ladybug",
-    "ladybird",
-    "beetle"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐞",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "نحلة",
-    "عنكبوت",
-    "صرصور"
-   ],
-   "en": [
-    "bee",
-    "spider",
-    "cockroach"
-   ]
-  }
- },
- {
-  "id": "ANI-0061",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "راكون"
-   ],
-   "en": [
-    "raccoon"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦝",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "غرير",
-    "ظربان",
-    "ثعلب"
-   ],
-   "en": [
-    "badger",
-    "skunk",
-    "fox"
-   ]
-  }
- },
- {
-  "id": "ANI-0062",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "بجعة",
-    "بجع",
-    "إوز",
-    "وزة",
-    "تم"
-   ],
-   "en": [
-    "swan"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦢",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "بطة",
-    "إوزة",
-    "فلامنغو"
-   ],
-   "en": [
-    "duck",
-    "goose",
-    "flamingo"
-   ]
-  }
- },
- {
-  "id": "ANI-0063",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ديك رومي",
-    "حبش",
-    "ديك حبش",
-    "دجاج رومي"
-   ],
-   "en": [
-    "turkey"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦃",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "دجاجة",
-    "طاووس",
-    "نعامة"
-   ],
-   "en": [
-    "hen",
-    "peacock",
-    "ostrich"
-   ]
-  }
- },
- {
-  "id": "ANI-0064",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "فهد",
-    "نمر مرقط",
-    "نمر",
-    "نمر منقط"
-   ],
-   "en": [
-    "leopard",
-    "cheetah",
-    "jaguar"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐆",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "أسد",
-    "وشق",
-    "ضبع"
-   ],
-   "en": [
-    "lion",
-    "lynx",
-    "hyena"
-   ]
-  }
- },
- {
-  "id": "ANI-0065",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "جاموس",
-    "جاموسة"
-   ],
-   "en": [
-    "water buffalo",
-    "buffalo"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐃",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "ثور",
-    "بيسون",
-    "بقرة"
-   ],
-   "en": [
-    "ox",
-    "bison",
-    "cow"
    ]
   }
  },
@@ -85952,45 +83062,6 @@
   }
  },
  {
-  "id": "ANI-0069",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "سمكة منتفخة",
-    "سمكة البالون",
-    "أبو نفخة",
-    "سمكة النفاخ",
-    "النفاخ"
-   ],
-   "en": [
-    "pufferfish",
-    "puffer fish",
-    "blowfish",
-    "puffer"
-   ]
-  },
-  "type": "emoji",
-  "image": "🐡",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "سمكة القرش",
-    "سمكة المهرج",
-    "سمكة الشمس"
-   ],
-   "en": [
-    "shark",
-    "clownfish",
-    "sunfish"
-   ]
-  }
- },
- {
   "id": "ANI-0070",
   "category": "حيوانات",
   "difficulty": "medium",
@@ -86023,45 +83094,6 @@
     "jellyfish",
     "starfish",
     "crab"
-   ]
-  }
- },
- {
-  "id": "ANI-0071",
-  "category": "حيوانات",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "جندب",
-    "صرصار الليل",
-    "جرادة",
-    "جراد",
-    "صرصار",
-    "جندب الليل"
-   ],
-   "en": [
-    "cricket",
-    "grasshopper",
-    "locust"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦗",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "نملة",
-    "خنفساء",
-    "صرصور"
-   ],
-   "en": [
-    "ant",
-    "beetle",
-    "cockroach"
    ]
   }
  },
@@ -86384,75 +83416,6 @@
     "carnivores",
     "omnivores",
     "predators"
-   ]
-  }
- },
- {
-  "id": "ANI-0081",
-  "category": "حيوانات",
-  "difficulty": "hard",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "ظربان",
-    "ظربان أمريكي",
-    "سكنك"
-   ],
-   "en": [
-    "skunk"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦨",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "راكون",
-    "غرير",
-    "سنجاب"
-   ],
-   "en": [
-    "raccoon",
-    "badger",
-    "squirrel"
-   ]
-  }
- },
- {
-  "id": "ANI-0082",
-  "category": "حيوانات",
-  "difficulty": "hard",
-  "question": {
-   "ar": "ما هذا الحيوان؟",
-   "en": "What is this animal?"
-  },
-  "answers": {
-   "ar": [
-    "غرير",
-    "غرير العسل",
-    "الغرير الأوروبي"
-   ],
-   "en": [
-    "badger",
-    "honey badger"
-   ]
-  },
-  "type": "emoji",
-  "image": "🦡",
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "راكون",
-    "ظربان",
-    "دب"
-   ],
-   "en": [
-    "raccoon",
-    "skunk",
-    "bear"
    ]
   }
  },
@@ -129610,7 +126573,8 @@
   "answers": {
    "ar": [
     "فهد",
-    "نمر مرقط"
+    "نمر مرقط",
+    "نمر منقط"
    ],
    "en": [
     "Leopard",
@@ -129707,7 +126671,8 @@
   },
   "answers": {
    "ar": [
-    "حمار وحشي"
+    "حمار وحشي",
+    "زيبرا"
    ],
    "en": [
     "Zebra"
@@ -129740,7 +126705,8 @@
   "answers": {
    "ar": [
     "وحيد القرن",
-    "كركدن"
+    "كركدن",
+    "خرتيت"
    ],
    "en": [
     "Rhinoceros",
@@ -129774,7 +126740,8 @@
   "answers": {
    "ar": [
     "فرس النهر",
-    "سيد قشطة"
+    "سيد قشطة",
+    "هيبو"
    ],
    "en": [
     "Hippopotamus",
@@ -130036,7 +127003,8 @@
     "باندا"
    ],
    "en": [
-    "Panda"
+    "Panda",
+    "giant panda"
    ]
   },
   "type": "emoji",
@@ -130195,7 +127163,8 @@
   },
   "answers": {
    "ar": [
-    "قنفذ"
+    "قنفذ",
+    "قنفد"
    ],
    "en": [
     "Hedgehog"
@@ -130360,7 +127329,8 @@
     "أرنب"
    ],
    "en": [
-    "Rabbit"
+    "Rabbit",
+    "bunny"
    ]
   },
   "type": "emoji",
@@ -130389,10 +127359,13 @@
   },
   "answers": {
    "ar": [
-    "فأر"
+    "فأر",
+    "جرذ",
+    "فارة"
    ],
    "en": [
-    "Mouse"
+    "Mouse",
+    "rat"
    ]
   },
   "type": "emoji",
@@ -130553,10 +127526,13 @@
    "ar": [
     "خروف",
     "نعجة",
-    "غنمة"
+    "غنمة",
+    "غنم",
+    "كبش"
    ],
    "en": [
-    "Sheep"
+    "Sheep",
+    "ram"
    ]
   },
   "type": "emoji",
@@ -130652,10 +127628,15 @@
   "answers": {
    "ar": [
     "غزال",
-    "أيل"
+    "أيل",
+    "رنة",
+    "وعل",
+    "ظبي"
    ],
    "en": [
-    "Deer"
+    "Deer",
+    "reindeer",
+    "stag"
    ]
   },
   "type": "emoji",
@@ -130785,7 +127766,8 @@
     "ديك"
    ],
    "en": [
-    "Rooster"
+    "Rooster",
+    "cock"
    ]
   },
   "type": "emoji",
@@ -130815,7 +127797,9 @@
   "answers": {
    "ar": [
     "دجاجة",
-    "جاجة"
+    "جاجة",
+    "دجاج",
+    "فرخة"
    ],
    "en": [
     "Chicken",
@@ -130849,7 +127833,9 @@
   "answers": {
    "ar": [
     "ديك رومي",
-    "حبش"
+    "حبش",
+    "ديك حبش",
+    "دجاج رومي"
    ],
    "en": [
     "Turkey"
@@ -130881,7 +127867,8 @@
   },
   "answers": {
    "ar": [
-    "بطة"
+    "بطة",
+    "بط"
    ],
    "en": [
     "Duck"
@@ -130914,7 +127901,11 @@
   "answers": {
    "ar": [
     "بجعة",
-    "إوزة"
+    "إوزة",
+    "بجع",
+    "إوز",
+    "وزة",
+    "تم"
    ],
    "en": [
     "Swan"
@@ -131011,7 +128002,9 @@
   },
   "answers": {
    "ar": [
-    "ببغاء"
+    "ببغاء",
+    "ببغاء ملون",
+    "ببغا"
    ],
    "en": [
     "Parrot"
@@ -131043,10 +128036,12 @@
   },
   "answers": {
    "ar": [
-    "طاووس"
+    "طاووس",
+    "طاؤوس"
    ],
    "en": [
-    "Peacock"
+    "Peacock",
+    "peafowl"
    ]
   },
   "type": "emoji",
@@ -131076,7 +128071,10 @@
   "answers": {
    "ar": [
     "فلامنغو",
-    "نحام"
+    "نحام",
+    "فلامنجو",
+    "بشروش",
+    "فلامينغو"
    ],
    "en": [
     "Flamingo"
@@ -131273,10 +128271,14 @@
   "answers": {
    "ar": [
     "سحلية",
-    "حرذون"
+    "حرذون",
+    "برص",
+    "وزغ",
+    "ضب"
    ],
    "en": [
-    "Lizard"
+    "Lizard",
+    "gecko"
    ]
   },
   "type": "emoji",
@@ -131437,7 +128439,8 @@
   },
   "answers": {
    "ar": [
-    "دولفين"
+    "دولفين",
+    "دلفين"
    ],
    "en": [
     "Dolphin"
@@ -131501,7 +128504,8 @@
   },
   "answers": {
    "ar": [
-    "سمكة"
+    "سمكة",
+    "سمك"
    ],
    "en": [
     "Fish"
@@ -131534,11 +128538,17 @@
   "answers": {
    "ar": [
     "سمكة منتفخة",
-    "سمكة الأرنب"
+    "سمكة الأرنب",
+    "سمكة البالون",
+    "أبو نفخة",
+    "سمكة النفاخ",
+    "النفاخ"
    ],
    "en": [
     "Pufferfish",
-    "Blowfish"
+    "Blowfish",
+    "puffer fish",
+    "puffer"
    ]
   },
   "type": "emoji",
@@ -131633,10 +128643,13 @@
   "answers": {
    "ar": [
     "حبار",
-    "سبيدج"
+    "سبيدج",
+    "كالاماري",
+    "سيبيا"
    ],
    "en": [
-    "Squid"
+    "Squid",
+    "calamari"
    ]
   },
   "type": "emoji",
@@ -131666,7 +128679,10 @@
   "answers": {
    "ar": [
     "سلطعون",
-    "سرطان البحر"
+    "سرطان البحر",
+    "سرطان",
+    "كابوريا",
+    "قبقب"
    ],
    "en": [
     "Crab"
@@ -131699,7 +128715,9 @@
   "answers": {
    "ar": [
     "كركند",
-    "جراد البحر"
+    "جراد البحر",
+    "استاكوزا",
+    "لوبستر"
    ],
    "en": [
     "Lobster"
@@ -131732,7 +128750,9 @@
   "answers": {
    "ar": [
     "جمبري",
-    "روبيان"
+    "روبيان",
+    "قريدس",
+    "ربيان"
    ],
    "en": [
     "Shrimp",
@@ -131798,7 +128818,9 @@
   "answers": {
    "ar": [
     "حلزون",
-    "بزاق"
+    "بزاق",
+    "بزاقة",
+    "حلزونة"
    ],
    "en": [
     "Snail"
@@ -131863,7 +128885,9 @@
   "answers": {
    "ar": [
     "دودة",
-    "يرقة"
+    "يرقة",
+    "يسروع",
+    "دودة القز"
    ],
    "en": [
     "Caterpillar",
@@ -131896,7 +128920,8 @@
   },
   "answers": {
    "ar": [
-    "نملة"
+    "نملة",
+    "نمل"
    ],
    "en": [
     "Ant"
@@ -131928,7 +128953,8 @@
   },
   "answers": {
    "ar": [
-    "نحلة"
+    "نحلة",
+    "نحل"
    ],
    "en": [
     "Bee",
@@ -131962,11 +128988,15 @@
   "answers": {
    "ar": [
     "خنفساء الدعسوقة",
-    "دعسوقة"
+    "دعسوقة",
+    "خنفساء",
+    "أم علي",
+    "خنفسانة"
    ],
    "en": [
     "Ladybug",
-    "Ladybird"
+    "Ladybird",
+    "beetle"
    ]
   },
   "type": "emoji",
@@ -131996,11 +129026,17 @@
   "answers": {
    "ar": [
     "جرادة",
-    "صرصور الليل"
+    "صرصور الليل",
+    "جندب",
+    "صرصار الليل",
+    "جراد",
+    "صرصار",
+    "جندب الليل"
    ],
    "en": [
     "Cricket",
-    "Grasshopper"
+    "Grasshopper",
+    "locust"
    ]
   },
   "type": "emoji",
@@ -134994,12 +132030,12 @@
   "status": "approved",
   "wrong": {
    "ar": [
-    "الوون",
+    "الين الياباني",
     "الدرام الأرميني",
     "المانات الأذربيجاني"
    ],
    "en": [
-    "Won",
+    "Japanese yen",
     "Armenian dram",
     "Azerbaijani manat"
    ]
@@ -135719,12 +132755,12 @@
   "status": "approved",
   "wrong": {
    "ar": [
-    "الروبل",
+    "الزلوتي البولندي",
     "الدينار المقدوني",
     "الدينار الصربي"
    ],
    "en": [
-    "Ruble",
+    "Polish zloty",
     "Macedonian denar",
     "Serbian dinar"
    ]
@@ -160604,72 +157640,6 @@
   }
  },
  {
-  "id": "SCI-0097",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما الحيوان الذي يغير لونه ليتخفى؟",
-   "en": "Which animal changes color to hide?"
-  },
-  "answers": {
-   "ar": [
-    "الحرباء",
-    "حرباء"
-   ],
-   "en": [
-    "Chameleon"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الضفدع",
-    "الأرنب",
-    "الحمار الوحشي"
-   ],
-   "en": [
-    "Frog",
-    "Rabbit",
-    "Zebra"
-   ]
-  }
- },
- {
-  "id": "SCI-0098",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "بماذا تتنفس الأسماك؟",
-   "en": "What do fish breathe with?"
-  },
-  "answers": {
-   "ar": [
-    "الخياشيم",
-    "خياشيم"
-   ],
-   "en": [
-    "Gills"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الرئتين",
-    "الجلد",
-    "الأنف"
-   ],
-   "en": [
-    "Lungs",
-    "Skin",
-    "Nose"
-   ]
-  }
- },
- {
   "id": "SCI-0099",
   "category": "علوم",
   "difficulty": "easy",
@@ -161006,39 +157976,6 @@
   }
  },
  {
-  "id": "SCI-0109",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما الحيوان الذي يحمل صغيره في جيب على بطنه؟",
-   "en": "Which animal carries its baby in a pouch?"
-  },
-  "answers": {
-   "ar": [
-    "الكنغر",
-    "كنغر"
-   ],
-   "en": [
-    "Kangaroo"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الأرنب",
-    "الدب",
-    "الزرافة"
-   ],
-   "en": [
-    "Rabbit",
-    "Bear",
-    "Giraffe"
-   ]
-  }
- },
- {
   "id": "SCI-0110",
   "category": "علوم",
   "difficulty": "easy",
@@ -161069,73 +158006,6 @@
     "Meat",
     "Fish",
     "Insects"
-   ]
-  }
- },
- {
-  "id": "SCI-0111",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما أطول حيوان في العالم؟",
-   "en": "What is the tallest animal in the world?"
-  },
-  "answers": {
-   "ar": [
-    "الزرافة",
-    "زرافة"
-   ],
-   "en": [
-    "Giraffe"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الفيل",
-    "الجمل",
-    "النعامة"
-   ],
-   "en": [
-    "Elephant",
-    "Camel",
-    "Ostrich"
-   ]
-  }
- },
- {
-  "id": "SCI-0112",
-  "category": "علوم",
-  "difficulty": "easy",
-  "question": {
-   "ar": "ما الحيوان الذي يُسمى «سفينة الصحراء»؟",
-   "en": "Which animal is called the \"ship of the desert\"?"
-  },
-  "answers": {
-   "ar": [
-    "الجمل",
-    "جمل",
-    "البعير"
-   ],
-   "en": [
-    "Camel"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الحصان",
-    "الحمار",
-    "الماعز"
-   ],
-   "en": [
-    "Horse",
-    "Donkey",
-    "Goat"
    ]
   }
  },
@@ -174955,105 +171825,6 @@
   }
  },
  {
-  "id": "GEN-0294",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "أي حيوان يُعد الأقرب شبهاً بالإنسان في الجينات؟",
-   "en": "Which animal is closest to humans genetically?"
-  },
-  "answers": {
-   "ar": [
-    "الشمبانزي",
-    "شمبانزي"
-   ],
-   "en": [
-    "Chimpanzee",
-    "Chimp"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الدلفين",
-    "الغوريلا",
-    "الفيل"
-   ],
-   "en": [
-    "Dolphin",
-    "Gorilla",
-    "Elephant"
-   ]
-  }
- },
- {
-  "id": "GEN-0295",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "أي طائر يستطيع تقليد كلام الإنسان؟",
-   "en": "Which bird can copy human speech?"
-  },
-  "answers": {
-   "ar": [
-    "الببغاء",
-    "ببغاء"
-   ],
-   "en": [
-    "Parrot"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الحمامة",
-    "النسر",
-    "البطة"
-   ],
-   "en": [
-    "Pigeon",
-    "Eagle",
-    "Duck"
-   ]
-  }
- },
- {
-  "id": "GEN-0296",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "أي طائر لا يطير ويعيش في الجليد؟",
-   "en": "Which bird cannot fly and lives on the ice?"
-  },
-  "answers": {
-   "ar": [
-    "البطريق"
-   ],
-   "en": [
-    "Penguin"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "النعامة",
-    "الكيوي",
-    "النورس"
-   ],
-   "en": [
-    "Ostrich",
-    "Kiwi",
-    "Seagull"
-   ]
-  }
- },
- {
   "id": "GEN-0297",
   "category": "ثقافة عامة",
   "difficulty": "medium",
@@ -175087,141 +171858,6 @@
     "Bamboo",
     "Bananas",
     "Grass"
-   ]
-  }
- },
- {
-  "id": "GEN-0298",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "أي طائر ليلي يدير رأسه إلى الخلف تقريباً؟",
-   "en": "Which night bird can turn its head almost backwards?"
-  },
-  "answers": {
-   "ar": [
-    "البومة",
-    "البوم"
-   ],
-   "en": [
-    "Owl"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الصقر",
-    "الغراب",
-    "النسر"
-   ],
-   "en": [
-    "Falcon",
-    "Crow",
-    "Eagle"
-   ]
-  }
- },
- {
-  "id": "GEN-0299",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "كم رجلاً للحشرات؟",
-   "en": "How many legs do insects have?"
-  },
-  "answers": {
-   "ar": [
-    "6",
-    "ستة",
-    "ست"
-   ],
-   "en": [
-    "6",
-    "six"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "4",
-    "8",
-    "10"
-   ],
-   "en": [
-    "4",
-    "8",
-    "10"
-   ]
-  }
- },
- {
-  "id": "GEN-0300",
-  "category": "ثقافة عامة",
-  "difficulty": "hard",
-  "question": {
-   "ar": "ما لون دم الأخطبوط؟",
-   "en": "What color is an octopus's blood?"
-  },
-  "answers": {
-   "ar": [
-    "الأزرق",
-    "أزرق"
-   ],
-   "en": [
-    "Blue"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الأحمر",
-    "الأخضر",
-    "الأصفر"
-   ],
-   "en": [
-    "Red",
-    "Green",
-    "Yellow"
-   ]
-  }
- },
- {
-  "id": "GEN-0301",
-  "category": "ثقافة عامة",
-  "difficulty": "hard",
-  "question": {
-   "ar": "ما الحيوان الذي يُعد أكثر الحيوانات قتلاً للبشر كل عام؟",
-   "en": "Which animal kills the most people every year?"
-  },
-  "answers": {
-   "ar": [
-    "البعوض",
-    "البعوضة",
-    "الناموس"
-   ],
-   "en": [
-    "Mosquito"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "القرش",
-    "الأسد",
-    "الأفعى"
-   ],
-   "en": [
-    "Shark",
-    "Lion",
-    "Snake"
    ]
   }
  },
@@ -176333,76 +172969,6 @@
     "Sudan",
     "Algeria",
     "Iraq"
-   ]
-  }
- },
- {
-  "id": "GEN-0335",
-  "category": "ثقافة عامة",
-  "difficulty": "hard",
-  "question": {
-   "ar": "ما أصغر طائر في العالم؟",
-   "en": "What is the smallest bird in the world?"
-  },
-  "answers": {
-   "ar": [
-    "الطنان",
-    "طائر الطنان",
-    "الطائر الطنان"
-   ],
-   "en": [
-    "Hummingbird",
-    "Bee hummingbird"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "العصفور",
-    "الحسون",
-    "الكناري"
-   ],
-   "en": [
-    "Sparrow",
-    "Goldfinch",
-    "Canary"
-   ]
-  }
- },
- {
-  "id": "GEN-0336",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما أطول الحيوانات عمراً بين الزواحف؟",
-   "en": "Which reptile lives the longest?"
-  },
-  "answers": {
-   "ar": [
-    "السلحفاة",
-    "السلحفاة العملاقة",
-    "السلاحف"
-   ],
-   "en": [
-    "Tortoise",
-    "Turtle"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "التمساح",
-    "الأفعى",
-    "الإغوانا"
-   ],
-   "en": [
-    "Crocodile",
-    "Snake",
-    "Iguana"
    ]
   }
  },
@@ -180199,39 +176765,6 @@
   }
  },
  {
-  "id": "GEN-0449",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما الحيوان الذي يُلقب بصديق الإنسان الوفي؟",
-   "en": "Which animal is called man's best friend?"
-  },
-  "answers": {
-   "ar": [
-    "الكلب",
-    "كلب"
-   ],
-   "en": [
-    "Dog"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "القط",
-    "الحصان",
-    "الحمامة"
-   ],
-   "en": [
-    "Cat",
-    "Horse",
-    "Pigeon"
-   ]
-  }
- },
- {
   "id": "GEN-0450",
   "category": "ثقافة عامة",
   "difficulty": "medium",
@@ -181281,147 +177814,6 @@
   }
  },
  {
-  "id": "GEN-0481",
-  "category": "ثقافة عامة",
-  "difficulty": "easy",
-  "question": {
-   "ar": "كم رِجلاً للعنكبوت؟",
-   "en": "How many legs does a spider have?"
-  },
-  "answers": {
-   "ar": [
-    "8",
-    "ثمانية",
-    "ثماني",
-    "ثمان"
-   ],
-   "en": [
-    "8",
-    "eight"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "6",
-    "4",
-    "10"
-   ],
-   "en": [
-    "6",
-    "4",
-    "10"
-   ]
-  }
- },
- {
-  "id": "GEN-0482",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "كم ذراعاً للأخطبوط؟",
-   "en": "How many arms does an octopus have?"
-  },
-  "answers": {
-   "ar": [
-    "8",
-    "ثمانية",
-    "ثماني",
-    "ثمان"
-   ],
-   "en": [
-    "8",
-    "eight"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "6",
-    "10",
-    "5"
-   ],
-   "en": [
-    "6",
-    "10",
-    "5"
-   ]
-  }
- },
- {
-  "id": "GEN-0483",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "كم قلباً للأخطبوط؟",
-   "en": "How many hearts does an octopus have?"
-  },
-  "answers": {
-   "ar": [
-    "3",
-    "ثلاثة",
-    "ثلاث"
-   ],
-   "en": [
-    "3",
-    "three"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "1",
-    "2",
-    "8"
-   ],
-   "en": [
-    "1",
-    "2",
-    "8"
-   ]
-  }
- },
- {
-  "id": "GEN-0484",
-  "category": "ثقافة عامة",
-  "difficulty": "hard",
-  "question": {
-   "ar": "ما الثدي الوحيد القادر على الطيران؟",
-   "en": "What is the only mammal that can truly fly?"
-  },
-  "answers": {
-   "ar": [
-    "الخفاش",
-    "الوطواط",
-    "خفاش"
-   ],
-   "en": [
-    "Bat"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "السنجاب",
-    "النعامة",
-    "الفراشة"
-   ],
-   "en": [
-    "Squirrel",
-    "Ostrich",
-    "Butterfly"
-   ]
-  }
- },
- {
   "id": "GEN-0485",
   "category": "ثقافة عامة",
   "difficulty": "hard",
@@ -182401,39 +178793,6 @@
     "Sand",
     "Feathers",
     "Ink"
-   ]
-  }
- },
- {
-  "id": "GEN-0515",
-  "category": "ثقافة عامة",
-  "difficulty": "medium",
-  "question": {
-   "ar": "ما الشيء الذي يطلقه الأخطبوط ليهرب من أعدائه؟",
-   "en": "What does an octopus squirt to escape?"
-  },
-  "answers": {
-   "ar": [
-    "الحبر",
-    "حبر"
-   ],
-   "en": [
-    "Ink"
-   ]
-  },
-  "type": "text",
-  "image": null,
-  "status": "approved",
-  "wrong": {
-   "ar": [
-    "الماء الساخن",
-    "السم",
-    "الكهرباء"
-   ],
-   "en": [
-    "Hot water",
-    "Poison",
-    "Electricity"
    ]
   }
  },
@@ -205603,6 +201962,6011 @@
     "Plastic",
     "Paper",
     "Glass"
+   ]
+  }
+ },
+ {
+  "id": "PAN-0087",
+  "category": "حيوانات بالصور",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم هذا الحيوان؟",
+   "en": "What is this animal?"
+  },
+  "answers": {
+   "ar": [
+    "عصفور",
+    "عصفورة",
+    "طير",
+    "طائر"
+   ],
+   "en": [
+    "Bird",
+    "Sparrow"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:1f426",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دجاجة",
+    "بطة",
+    "نسر"
+   ],
+   "en": [
+    "Chicken",
+    "Duck",
+    "Eagle"
+   ]
+  }
+ },
+ {
+  "id": "PAN-0088",
+  "category": "حيوانات بالصور",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم هذا الحيوان؟",
+   "en": "What is this animal?"
+  },
+  "answers": {
+   "ar": [
+    "لاما",
+    "ألبكة",
+    "الباكا"
+   ],
+   "en": [
+    "Llama",
+    "Alpaca"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:1f999",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جمل",
+    "زرافة",
+    "خروف"
+   ],
+   "en": [
+    "Camel",
+    "Giraffe",
+    "Sheep"
+   ]
+  }
+ },
+ {
+  "id": "PAN-0089",
+  "category": "حيوانات بالصور",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم هذا الحيوان؟",
+   "en": "What is this animal?"
+  },
+  "answers": {
+   "ar": [
+    "ظربان",
+    "سكنك"
+   ],
+   "en": [
+    "Skunk"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:1f9a8",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سنجاب",
+    "راكون",
+    "ثعلب"
+   ],
+   "en": [
+    "Squirrel",
+    "Raccoon",
+    "Fox"
+   ]
+  }
+ },
+ {
+  "id": "PAN-0090",
+  "category": "حيوانات بالصور",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم هذا الحيوان؟",
+   "en": "What is this animal?"
+  },
+  "answers": {
+   "ar": [
+    "ماموث"
+   ],
+   "en": [
+    "Mammoth",
+    "Woolly mammoth"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:1f9a3",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيل",
+    "بيسون",
+    "وحيد القرن"
+   ],
+   "en": [
+    "Elephant",
+    "Bison",
+    "Rhino"
+   ]
+  }
+ },
+ {
+  "id": "PAN-0091",
+  "category": "حيوانات بالصور",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم هذا الحيوان؟",
+   "en": "What is this animal?"
+  },
+  "answers": {
+   "ar": [
+    "كتكوت",
+    "صوص",
+    "فرخ",
+    "فرخ الدجاج"
+   ],
+   "en": [
+    "Chick",
+    "Baby chick"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:1f425",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطة",
+    "ببغاء",
+    "عصفور"
+   ],
+   "en": [
+    "Duck",
+    "Parrot",
+    "Sparrow"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0101",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أسرع طائر في العالم؟",
+   "en": "What is the fastest bird in the world?"
+  },
+  "answers": {
+   "ar": [
+    "الصقر الشاهين",
+    "الشاهين",
+    "صقر"
+   ],
+   "en": [
+    "Peregrine falcon",
+    "Falcon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسر الذهبي",
+    "السنونو",
+    "الصقر الحر"
+   ],
+   "en": [
+    "Golden eagle",
+    "Swallow",
+    "Saker falcon"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0102",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما أكبر حيوان في العالم؟",
+   "en": "What is the largest animal in the world?"
+  },
+  "answers": {
+   "ar": [
+    "الحوت الأزرق",
+    "الحوت"
+   ],
+   "en": [
+    "Blue whale",
+    "Whale"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل الأفريقي",
+    "القرش الحوتي",
+    "الحوت الأحدب"
+   ],
+   "en": [
+    "African elephant",
+    "Whale shark",
+    "Humpback whale"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0103",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما أسرع حيوان بري؟",
+   "en": "What is the fastest land animal?"
+  },
+  "answers": {
+   "ar": [
+    "الفهد",
+    "الشيتا"
+   ],
+   "en": [
+    "Cheetah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأسد",
+    "الغزال",
+    "النمر"
+   ],
+   "en": [
+    "Lion",
+    "Gazelle",
+    "Leopard"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0104",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما أطول حيوان في العالم؟",
+   "en": "What is the tallest animal in the world?"
+  },
+  "answers": {
+   "ar": [
+    "الزرافة"
+   ],
+   "en": [
+    "Giraffe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل",
+    "الجمل",
+    "النعامة"
+   ],
+   "en": [
+    "Elephant",
+    "Camel",
+    "Ostrich"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0105",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان يُلقب بسفينة الصحراء؟",
+   "en": "Which animal is called the ship of the desert?"
+  },
+  "answers": {
+   "ar": [
+    "الجمل"
+   ],
+   "en": [
+    "Camel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحصان",
+    "الفيل",
+    "الحمار"
+   ],
+   "en": [
+    "Horse",
+    "Elephant",
+    "Donkey"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0106",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أي حيوان ينام وهو واقف؟",
+   "en": "Which animal can sleep standing up?"
+  },
+  "answers": {
+   "ar": [
+    "الحصان",
+    "الفرس"
+   ],
+   "en": [
+    "Horse"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الزرافة",
+    "الجمل"
+   ],
+   "en": [
+    "Cow",
+    "Giraffe",
+    "Camel"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0107",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم قلباً لدى الأخطبوط؟",
+   "en": "How many hearts does an octopus have?"
+  },
+  "answers": {
+   "ar": [
+    "3",
+    "ثلاثة"
+   ],
+   "en": [
+    "3",
+    "three"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "4",
+    "1"
+   ],
+   "en": [
+    "2",
+    "4",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0108",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الثديي الوحيد الذي يطير؟",
+   "en": "What is the only mammal that can truly fly?"
+  },
+  "answers": {
+   "ar": [
+    "الخفاش"
+   ],
+   "en": [
+    "Bat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السنجاب الطائر",
+    "البطريق",
+    "الكوالا"
+   ],
+   "en": [
+    "Flying squirrel",
+    "Penguin",
+    "Koala"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0109",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حشرة تصنع العسل؟",
+   "en": "Which insect makes honey?"
+  },
+  "answers": {
+   "ar": [
+    "النحلة",
+    "النحل"
+   ],
+   "en": [
+    "Bee",
+    "Honeybee"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدبور",
+    "النملة",
+    "الفراشة"
+   ],
+   "en": [
+    "Wasp",
+    "Ant",
+    "Butterfly"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0110",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حشرة تنتج الحرير؟",
+   "en": "Which insect produces silk?"
+  },
+  "answers": {
+   "ar": [
+    "دودة القز",
+    "دودة الحرير"
+   ],
+   "en": [
+    "Silkworm",
+    "Silk moth"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحلة",
+    "العنكبوت",
+    "الفراشة"
+   ],
+   "en": [
+    "Bee",
+    "Spider",
+    "Butterfly"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0111",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان يُلقب بملك الغابة؟",
+   "en": "Which animal is called the king of the jungle?"
+  },
+  "answers": {
+   "ar": [
+    "الأسد"
+   ],
+   "en": [
+    "Lion"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمر",
+    "الفيل",
+    "الغوريلا"
+   ],
+   "en": [
+    "Tiger",
+    "Elephant",
+    "Gorilla"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0112",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يُعد الأقرب شبهاً بالإنسان في الجينات؟",
+   "en": "Which animal is closest to humans genetically?"
+  },
+  "answers": {
+   "ar": [
+    "الشمبانزي",
+    "شمبانزي"
+   ],
+   "en": [
+    "Chimpanzee",
+    "Chimp"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدلفين",
+    "الغوريلا",
+    "الفيل"
+   ],
+   "en": [
+    "Dolphin",
+    "Gorilla",
+    "Elephant"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0113",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي طائر يستطيع تقليد كلام الإنسان؟",
+   "en": "Which bird can copy human speech?"
+  },
+  "answers": {
+   "ar": [
+    "الببغاء",
+    "ببغاء"
+   ],
+   "en": [
+    "Parrot"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحمامة",
+    "النسر",
+    "البطة"
+   ],
+   "en": [
+    "Pigeon",
+    "Eagle",
+    "Duck"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0114",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي طائر لا يطير ويعيش في الجليد؟",
+   "en": "Which bird cannot fly and lives on the ice?"
+  },
+  "answers": {
+   "ar": [
+    "البطريق"
+   ],
+   "en": [
+    "Penguin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النعامة",
+    "الكيوي",
+    "النورس"
+   ],
+   "en": [
+    "Ostrich",
+    "Kiwi",
+    "Seagull"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0115",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي طائر ليلي يدير رأسه إلى الخلف تقريباً؟",
+   "en": "Which night bird can turn its head almost backwards?"
+  },
+  "answers": {
+   "ar": [
+    "البومة",
+    "البوم"
+   ],
+   "en": [
+    "Owl"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصقر",
+    "الغراب",
+    "النسر"
+   ],
+   "en": [
+    "Falcon",
+    "Crow",
+    "Eagle"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0116",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم رجلاً للحشرات؟",
+   "en": "How many legs do insects have?"
+  },
+  "answers": {
+   "ar": [
+    "6",
+    "ستة",
+    "ست"
+   ],
+   "en": [
+    "6",
+    "six"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "8",
+    "10"
+   ],
+   "en": [
+    "4",
+    "8",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0117",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما لون دم الأخطبوط؟",
+   "en": "What color is an octopus's blood?"
+  },
+  "answers": {
+   "ar": [
+    "الأزرق",
+    "أزرق"
+   ],
+   "en": [
+    "Blue"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأحمر",
+    "الأخضر",
+    "الأصفر"
+   ],
+   "en": [
+    "Red",
+    "Green",
+    "Yellow"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0118",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما أصغر طائر في العالم؟",
+   "en": "What is the smallest bird in the world?"
+  },
+  "answers": {
+   "ar": [
+    "الطنان",
+    "طائر الطنان",
+    "الطائر الطنان"
+   ],
+   "en": [
+    "Hummingbird",
+    "Bee hummingbird"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العصفور",
+    "الحسون",
+    "الكناري"
+   ],
+   "en": [
+    "Sparrow",
+    "Goldfinch",
+    "Canary"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0119",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أطول الحيوانات عمراً بين الزواحف؟",
+   "en": "Which reptile lives the longest?"
+  },
+  "answers": {
+   "ar": [
+    "السلحفاة",
+    "السلحفاة العملاقة",
+    "السلاحف"
+   ],
+   "en": [
+    "Tortoise",
+    "Turtle"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التمساح",
+    "الأفعى",
+    "الإغوانا"
+   ],
+   "en": [
+    "Crocodile",
+    "Snake",
+    "Iguana"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0120",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحيوان الذي يُلقب بصديق الإنسان الوفي؟",
+   "en": "Which animal is called man's best friend?"
+  },
+  "answers": {
+   "ar": [
+    "الكلب",
+    "كلب"
+   ],
+   "en": [
+    "Dog"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القط",
+    "الحصان",
+    "الحمامة"
+   ],
+   "en": [
+    "Cat",
+    "Horse",
+    "Pigeon"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0121",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم رِجلاً للعنكبوت؟",
+   "en": "How many legs does a spider have?"
+  },
+  "answers": {
+   "ar": [
+    "8",
+    "ثمانية",
+    "ثماني",
+    "ثمان"
+   ],
+   "en": [
+    "8",
+    "eight"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "4",
+    "10"
+   ],
+   "en": [
+    "6",
+    "4",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0122",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم ذراعاً للأخطبوط؟",
+   "en": "How many arms does an octopus have?"
+  },
+  "answers": {
+   "ar": [
+    "8",
+    "ثمانية",
+    "ثماني",
+    "ثمان"
+   ],
+   "en": [
+    "8",
+    "eight"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6",
+    "10",
+    "5"
+   ],
+   "en": [
+    "6",
+    "10",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0123",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم أكبر حيوان بري في العالم؟",
+   "en": "What is the largest land animal?"
+  },
+  "answers": {
+   "ar": [
+    "الفيل",
+    "الفيل الأفريقي",
+    "فيل"
+   ],
+   "en": [
+    "elephant",
+    "the elephant",
+    "African elephant"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وحيد القرن",
+    "فرس النهر",
+    "الزرافة"
+   ],
+   "en": [
+    "rhino",
+    "hippo",
+    "giraffe"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0124",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم الحيوان الذي يعيش في القطب الشمالي ولونه أبيض؟",
+   "en": "Which white bear lives in the Arctic?"
+  },
+  "answers": {
+   "ar": [
+    "الدب القطبي",
+    "دب قطبي"
+   ],
+   "en": [
+    "polar bear",
+    "the polar bear"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطريق",
+    "الفقمة",
+    "الفظ"
+   ],
+   "en": [
+    "penguin",
+    "seal",
+    "walrus"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0125",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحيوان الذي يضع بيضاً ويرضع صغاره؟",
+   "en": "Which egg-laying mammal also nurses its young?"
+  },
+  "answers": {
+   "ar": [
+    "خلد الماء",
+    "منقار البط",
+    "خلد الماء (البلاتيبوس)"
+   ],
+   "en": [
+    "platypus",
+    "the platypus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكنغر",
+    "الخفاش",
+    "الكوالا"
+   ],
+   "en": [
+    "kangaroo",
+    "bat",
+    "koala"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0126",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم أكبر طائر في العالم؟",
+   "en": "What is the largest bird in the world?"
+  },
+  "answers": {
+   "ar": [
+    "النعامة",
+    "نعامة"
+   ],
+   "en": [
+    "ostrich",
+    "the ostrich"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإيمو",
+    "البجعة",
+    "البطريق الإمبراطوري"
+   ],
+   "en": [
+    "emu",
+    "swan",
+    "emperor penguin"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0127",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يغير لونه ليتخفى؟",
+   "en": "Which animal changes color to hide?"
+  },
+  "answers": {
+   "ar": [
+    "الحرباء",
+    "حرباء"
+   ],
+   "en": [
+    "Chameleon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضفدع",
+    "الأرنب",
+    "الحمار الوحشي"
+   ],
+   "en": [
+    "Frog",
+    "Rabbit",
+    "Zebra"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0128",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يحمل صغيره في جيب على بطنه؟",
+   "en": "Which animal carries its baby in a pouch?"
+  },
+  "answers": {
+   "ar": [
+    "الكنغر",
+    "كنغر"
+   ],
+   "en": [
+    "Kangaroo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرنب",
+    "الدب",
+    "الزرافة"
+   ],
+   "en": [
+    "Rabbit",
+    "Bear",
+    "Giraffe"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0129",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان المخطط الذي يشبه الحمار؟",
+   "en": "Which striped animal looks like a donkey?"
+  },
+  "answers": {
+   "ar": [
+    "حمار وحشي",
+    "الحمار الوحشي",
+    "حمار الوحش",
+    "الزيبرا",
+    "زيبرا"
+   ],
+   "en": [
+    "Zebra"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمر",
+    "الضبع",
+    "الزرافة"
+   ],
+   "en": [
+    "Tiger",
+    "Hyena",
+    "Giraffe"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0130",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما لون خطوط الحمار الوحشي؟",
+   "en": "What colors are a zebra's stripes?"
+  },
+  "answers": {
+   "ar": [
+    "أبيض وأسود",
+    "أسود وأبيض",
+    "الأسود والأبيض",
+    "الأبيض والأسود"
+   ],
+   "en": [
+    "Black and white",
+    "White and black"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بني وأصفر",
+    "رمادي وأزرق",
+    "برتقالي وأسود"
+   ],
+   "en": [
+    "Brown and yellow",
+    "Gray and blue",
+    "Orange and black"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0131",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان البرتقالي الكبير الذي عليه خطوط سوداء؟",
+   "en": "Which big orange animal has black stripes?"
+  },
+  "answers": {
+   "ar": [
+    "النمر",
+    "ببر",
+    "الببر"
+   ],
+   "en": [
+    "Tiger"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفهد",
+    "الأسد",
+    "الثعلب"
+   ],
+   "en": [
+    "Cheetah",
+    "Lion",
+    "Fox"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0132",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي له رقبة طويلة جداً ويأكل من أعلى الشجر؟",
+   "en": "Which animal has a very long neck and eats treetops?"
+  },
+  "answers": {
+   "ar": [
+    "الزرافة",
+    "زرافة"
+   ],
+   "en": [
+    "Giraffe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل",
+    "الجمل",
+    "الحصان"
+   ],
+   "en": [
+    "Elephant",
+    "Camel",
+    "Horse"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0133",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي له شعر كثيف حول رقبته ويزأر؟",
+   "en": "Which animal has a mane and roars?"
+  },
+  "answers": {
+   "ar": [
+    "الأسد",
+    "أسد"
+   ],
+   "en": [
+    "Lion"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمر",
+    "الذئب",
+    "الدب"
+   ],
+   "en": [
+    "Tiger",
+    "Wolf",
+    "Bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0134",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يحمل بيته على ظهره ويمشي ببطء؟",
+   "en": "Which slow animal carries its home on its back?"
+  },
+  "answers": {
+   "ar": [
+    "السلحفاة",
+    "الحلزون",
+    "سلحفاة",
+    "حلزون"
+   ],
+   "en": [
+    "Turtle",
+    "Tortoise",
+    "Snail"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرنب",
+    "القنفذ",
+    "الضفدع"
+   ],
+   "en": [
+    "Rabbit",
+    "Hedgehog",
+    "Frog"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0135",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي جسمه مغطى بالشوك ويتكور إذا خاف؟",
+   "en": "Which spiky animal rolls into a ball when scared?"
+  },
+  "answers": {
+   "ar": [
+    "القنفذ",
+    "قنفذ"
+   ],
+   "en": [
+    "Hedgehog"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السنجاب",
+    "الأرنب",
+    "الفأر"
+   ],
+   "en": [
+    "Squirrel",
+    "Rabbit",
+    "Mouse"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0136",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يحب الجزر وله أذنان طويلتان؟",
+   "en": "Which animal has long ears and loves carrots?"
+  },
+  "answers": {
+   "ar": [
+    "الأرنب",
+    "أرنب"
+   ],
+   "en": [
+    "Rabbit",
+    "Bunny"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القط",
+    "الدب",
+    "الثعلب"
+   ],
+   "en": [
+    "Cat",
+    "Bear",
+    "Fox"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0137",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يحب أكل الموز ويتسلق الشجر؟",
+   "en": "Which animal climbs trees and loves bananas?"
+  },
+  "answers": {
+   "ar": [
+    "القرد",
+    "قرد",
+    "السعدان"
+   ],
+   "en": [
+    "Monkey"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفيل",
+    "الحصان",
+    "الدب"
+   ],
+   "en": [
+    "Elephant",
+    "Horse",
+    "Bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0138",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يخاف منه الفأر ويطارده في البيت؟",
+   "en": "Which house animal chases mice?"
+  },
+  "answers": {
+   "ar": [
+    "القط",
+    "القطة",
+    "قط",
+    "قطة",
+    "البس"
+   ],
+   "en": [
+    "Cat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكلب",
+    "الأرنب",
+    "الحمامة"
+   ],
+   "en": [
+    "Dog",
+    "Rabbit",
+    "Pigeon"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0139",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يوقظنا بصياحه في الصباح؟",
+   "en": "Which animal wakes us up in the morning?"
+  },
+  "answers": {
+   "ar": [
+    "الديك",
+    "ديك"
+   ],
+   "en": [
+    "Rooster",
+    "Cock"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطة",
+    "الكلب",
+    "الحمار"
+   ],
+   "en": [
+    "Duck",
+    "Dog",
+    "Donkey"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0140",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان نأخذ منه البيض كل يوم؟",
+   "en": "Which animal gives us eggs every day?"
+  },
+  "answers": {
+   "ar": [
+    "الدجاجة",
+    "الدجاج",
+    "دجاجة",
+    "دجاج"
+   ],
+   "en": [
+    "Chicken",
+    "Hen"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الخروف",
+    "الأرنب"
+   ],
+   "en": [
+    "Cow",
+    "Sheep",
+    "Rabbit"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0141",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحيوان الذي يعطينا أغلب الحليب الذي نشربه؟",
+   "en": "Which animal gives us most of our milk?"
+  },
+  "answers": {
+   "ar": [
+    "البقرة",
+    "البقر",
+    "بقرة"
+   ],
+   "en": [
+    "Cow"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحصان",
+    "الدجاجة",
+    "الكلب"
+   ],
+   "en": [
+    "Horse",
+    "Chicken",
+    "Dog"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0142",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم رجلاً للحصان؟",
+   "en": "How many legs does a horse have?"
+  },
+  "answers": {
+   "ar": [
+    "4",
+    "أربعة",
+    "أربع"
+   ],
+   "en": [
+    "4",
+    "four"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "6"
+   ],
+   "en": [
+    "2",
+    "3",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0143",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم رجلاً للدجاجة؟",
+   "en": "How many legs does a chicken have?"
+  },
+  "answers": {
+   "ar": [
+    "2",
+    "اثنان",
+    "اثنين",
+    "اثنتان"
+   ],
+   "en": [
+    "2",
+    "two"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "4",
+    "6"
+   ],
+   "en": [
+    "3",
+    "4",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0144",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم عيناً للسمكة؟",
+   "en": "How many eyes does a fish have?"
+  },
+  "answers": {
+   "ar": [
+    "2",
+    "اثنان",
+    "اثنين",
+    "اثنتان"
+   ],
+   "en": [
+    "2",
+    "two"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0145",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان يمشي إلى الجانب وله كماشتان؟",
+   "en": "Which animal walks sideways and has two claws?"
+  },
+  "answers": {
+   "ar": [
+    "السلطعون",
+    "سلطعون",
+    "السرطان",
+    "سرطان البحر",
+    "الكابوريا"
+   ],
+   "en": [
+    "Crab"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السمكة",
+    "الروبيان",
+    "نجم البحر"
+   ],
+   "en": [
+    "Fish",
+    "Shrimp",
+    "Starfish"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0146",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان بحري له أسنان كثيرة ويخاف منه السباحون؟",
+   "en": "Which toothy sea animal scares swimmers?"
+  },
+  "answers": {
+   "ar": [
+    "القرش",
+    "قرش",
+    "سمك القرش"
+   ],
+   "en": [
+    "Shark"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدلفين",
+    "السلحفاة",
+    "الحوت الأزرق"
+   ],
+   "en": [
+    "Dolphin",
+    "Turtle",
+    "Blue whale"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0147",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان لونه وردي ويقف على رجل واحدة في الماء؟",
+   "en": "Which pink bird stands on one leg in water?"
+  },
+  "answers": {
+   "ar": [
+    "الفلامنغو",
+    "فلامنغو",
+    "فلامنجو",
+    "النحام"
+   ],
+   "en": [
+    "Flamingo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطة",
+    "النعامة",
+    "الحمامة"
+   ],
+   "en": [
+    "Duck",
+    "Ostrich",
+    "Pigeon"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0148",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي طائر يفتح ذيله الملون كالمروحة؟",
+   "en": "Which bird opens its colorful tail like a fan?"
+  },
+  "answers": {
+   "ar": [
+    "الطاووس",
+    "طاووس"
+   ],
+   "en": [
+    "Peacock"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الببغاء",
+    "الديك",
+    "البطة"
+   ],
+   "en": [
+    "Parrot",
+    "Rooster",
+    "Duck"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0149",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حشرة لها أجنحة كبيرة ملونة وكانت دودة؟",
+   "en": "Which insect has colorful wings and was once a caterpillar?"
+  },
+  "answers": {
+   "ar": [
+    "الفراشة",
+    "فراشة"
+   ],
+   "en": [
+    "Butterfly"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحلة",
+    "الذبابة",
+    "النملة"
+   ],
+   "en": [
+    "Bee",
+    "Fly",
+    "Ant"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0150",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حشرة صغيرة تمشي في صف وتجمع الطعام للشتاء؟",
+   "en": "Which tiny insect walks in lines collecting food?"
+  },
+  "answers": {
+   "ar": [
+    "النملة",
+    "النمل",
+    "نملة",
+    "نمل"
+   ],
+   "en": [
+    "Ant",
+    "Ants"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحلة",
+    "الذبابة",
+    "الفراشة"
+   ],
+   "en": [
+    "Bee",
+    "Fly",
+    "Butterfly"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0151",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان ينسج شبكة ليصطاد الذباب؟",
+   "en": "Which animal spins a web to catch flies?"
+  },
+  "answers": {
+   "ar": [
+    "العنكبوت",
+    "عنكبوت"
+   ],
+   "en": [
+    "Spider"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النملة",
+    "العقرب",
+    "السحلية"
+   ],
+   "en": [
+    "Ant",
+    "Scorpion",
+    "Lizard"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0152",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان زاحف طويل ليس له أرجل؟",
+   "en": "Which long reptile has no legs?"
+  },
+  "answers": {
+   "ar": [
+    "الأفعى",
+    "الثعبان",
+    "أفعى",
+    "ثعبان",
+    "الحية",
+    "حية"
+   ],
+   "en": [
+    "Snake"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التمساح",
+    "السحلية",
+    "السلحفاة"
+   ],
+   "en": [
+    "Crocodile",
+    "Lizard",
+    "Turtle"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0153",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان يبني سداً من الأغصان في النهر؟",
+   "en": "Which animal builds dams in rivers?"
+  },
+  "answers": {
+   "ar": [
+    "القندس",
+    "قندس"
+   ],
+   "en": [
+    "Beaver"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدب",
+    "الفأر",
+    "الأرنب"
+   ],
+   "en": [
+    "Bear",
+    "Mouse",
+    "Rabbit"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0154",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان يجمع البندق وله ذيل منفوش؟",
+   "en": "Which animal collects nuts and has a bushy tail?"
+  },
+  "answers": {
+   "ar": [
+    "السنجاب",
+    "سنجاب"
+   ],
+   "en": [
+    "Squirrel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرنب",
+    "الفأر",
+    "القنفذ"
+   ],
+   "en": [
+    "Rabbit",
+    "Mouse",
+    "Hedgehog"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0155",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان أسود وأبيض يأكل الخيزران؟",
+   "en": "Which black and white animal eats bamboo?"
+  },
+  "answers": {
+   "ar": [
+    "الباندا",
+    "باندا"
+   ],
+   "en": [
+    "Panda",
+    "Giant panda"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدب البني",
+    "الحمار الوحشي",
+    "البقرة"
+   ],
+   "en": [
+    "Brown bear",
+    "Zebra",
+    "Cow"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0156",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان يعوي في الليل ويشبه الكلب؟",
+   "en": "Which dog-like animal howls at night?"
+  },
+  "answers": {
+   "ar": [
+    "الذئب",
+    "ذئب",
+    "الذيب"
+   ],
+   "en": [
+    "Wolf"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثعلب",
+    "القط",
+    "الدب"
+   ],
+   "en": [
+    "Fox",
+    "Cat",
+    "Bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0157",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان معروف بالمكر والحيلة في القصص؟",
+   "en": "Which animal is known for being sly in stories?"
+  },
+  "answers": {
+   "ar": [
+    "الثعلب",
+    "ثعلب"
+   ],
+   "en": [
+    "Fox"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرنب",
+    "الحمار",
+    "الخروف"
+   ],
+   "en": [
+    "Rabbit",
+    "Donkey",
+    "Sheep"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0158",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان كان الناس يركبونه في المعارك قديماً؟",
+   "en": "Which animal did warriors ride long ago?"
+  },
+  "answers": {
+   "ar": [
+    "الحصان",
+    "الخيل",
+    "حصان",
+    "الخيول"
+   ],
+   "en": [
+    "Horse",
+    "Horses"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقرة",
+    "الزرافة",
+    "الخروف"
+   ],
+   "en": [
+    "Cow",
+    "Giraffe",
+    "Sheep"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0159",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشيء الذي يغطي جسم الطيور؟",
+   "en": "What covers a bird's body?"
+  },
+  "answers": {
+   "ar": [
+    "الريش",
+    "ريش"
+   ],
+   "en": [
+    "Feathers",
+    "Feather"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحراشف",
+    "الصوف",
+    "الشوك"
+   ],
+   "en": [
+    "Scales",
+    "Wool",
+    "Spikes"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0160",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشيء الذي يغطي جسم السمك؟",
+   "en": "What covers a fish's body?"
+  },
+  "answers": {
+   "ar": [
+    "الحراشف",
+    "القشور",
+    "حراشف",
+    "قشور",
+    "القشر"
+   ],
+   "en": [
+    "Scales"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الريش",
+    "الصوف",
+    "الشعر"
+   ],
+   "en": [
+    "Feathers",
+    "Wool",
+    "Hair"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0161",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "بماذا يلتقط الفيل طعامه؟",
+   "en": "What does an elephant pick up food with?"
+  },
+  "answers": {
+   "ar": [
+    "الخرطوم",
+    "خرطومه",
+    "خرطوم",
+    "بخرطومه"
+   ],
+   "en": [
+    "Trunk"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يده",
+    "ذيله",
+    "أذنه"
+   ],
+   "en": [
+    "Hand",
+    "Tail",
+    "Ear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0162",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أين يخزن الجمل الدهون التي تساعده في الصحراء؟",
+   "en": "Where does a camel store its fat?"
+  },
+  "answers": {
+   "ar": [
+    "السنام",
+    "سنامه",
+    "سنام",
+    "في السنام"
+   ],
+   "en": [
+    "Hump"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذيل",
+    "الأذن",
+    "الرقبة"
+   ],
+   "en": [
+    "Tail",
+    "Ear",
+    "Neck"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0163",
+  "category": "حيوانات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان أليف يحرس البيت والغنم؟",
+   "en": "Which pet guards the house and the sheep?"
+  },
+  "answers": {
+   "ar": [
+    "الكلب",
+    "كلب"
+   ],
+   "en": [
+    "Dog"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القط",
+    "الأرنب",
+    "الحصان"
+   ],
+   "en": [
+    "Cat",
+    "Rabbit",
+    "Horse"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0164",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أسرع سمكة في البحر؟",
+   "en": "What is the fastest fish?"
+  },
+  "answers": {
+   "ar": [
+    "سمكة الشراع",
+    "أبو شراع",
+    "الشراع",
+    "سمك الشراع",
+    "المارلن",
+    "سمكة أبو شراع"
+   ],
+   "en": [
+    "Sailfish",
+    "Marlin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلمون",
+    "القرش الأبيض",
+    "التونة"
+   ],
+   "en": [
+    "Salmon",
+    "Great white shark",
+    "Tuna"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0165",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أكبر قط بري في العالم بعد النمر؟",
+   "en": "What is the second biggest wild cat?"
+  },
+  "answers": {
+   "ar": [
+    "الأسد",
+    "أسد"
+   ],
+   "en": [
+    "Lion"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفهد",
+    "الوشق",
+    "الجاغوار"
+   ],
+   "en": [
+    "Cheetah",
+    "Lynx",
+    "Jaguar"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0166",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أبطأ حيوان ثديي في العالم؟",
+   "en": "What is the slowest mammal?"
+  },
+  "answers": {
+   "ar": [
+    "الكسلان",
+    "كسلان"
+   ],
+   "en": [
+    "Sloth"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلحفاة",
+    "الكوالا",
+    "الفيل"
+   ],
+   "en": [
+    "Turtle",
+    "Koala",
+    "Elephant"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0167",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أكبر زاحف في العالم؟",
+   "en": "What is the largest living reptile?"
+  },
+  "answers": {
+   "ar": [
+    "تمساح المياه المالحة",
+    "التمساح",
+    "تمساح"
+   ],
+   "en": [
+    "Saltwater crocodile",
+    "Crocodile"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأناكوندا",
+    "السلحفاة",
+    "تنين كومودو"
+   ],
+   "en": [
+    "Anaconda",
+    "Turtle",
+    "Komodo dragon"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0168",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أكبر سحلية في العالم؟",
+   "en": "What is the largest lizard?"
+  },
+  "answers": {
+   "ar": [
+    "تنين كومودو",
+    "كومودو"
+   ],
+   "en": [
+    "Komodo dragon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإغوانا",
+    "الحرباء",
+    "الوزغة"
+   ],
+   "en": [
+    "Iguana",
+    "Chameleon",
+    "Gecko"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0169",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أكبر أنواع الدببة؟",
+   "en": "What is the largest kind of bear?"
+  },
+  "answers": {
+   "ar": [
+    "الدب القطبي",
+    "القطبي"
+   ],
+   "en": [
+    "Polar bear"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دب الباندا",
+    "الدب الأسود",
+    "دب الشمس"
+   ],
+   "en": [
+    "Panda",
+    "Black bear",
+    "Sun bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0170",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أكبر أنواع القرود؟",
+   "en": "What is the largest ape?"
+  },
+  "answers": {
+   "ar": [
+    "الغوريلا",
+    "غوريلا"
+   ],
+   "en": [
+    "Gorilla"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشمبانزي",
+    "البابون",
+    "إنسان الغاب"
+   ],
+   "en": [
+    "Chimpanzee",
+    "Baboon",
+    "Orangutan"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0171",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أصغر سلالات الكلاب في العالم؟",
+   "en": "What is the smallest dog breed?"
+  },
+  "answers": {
+   "ar": [
+    "الشيواوا",
+    "شيواوا",
+    "تشيواوا"
+   ],
+   "en": [
+    "Chihuahua"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البودل",
+    "البيغل",
+    "البولدوغ"
+   ],
+   "en": [
+    "Poodle",
+    "Beagle",
+    "Bulldog"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0172",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان له أكبر أذنين في العالم؟",
+   "en": "Which animal has the biggest ears?"
+  },
+  "answers": {
+   "ar": [
+    "الفيل الأفريقي",
+    "الفيل",
+    "فيل"
+   ],
+   "en": [
+    "African elephant",
+    "Elephant"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرنب",
+    "الحمار",
+    "الزرافة"
+   ],
+   "en": [
+    "Rabbit",
+    "Donkey",
+    "Giraffe"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0173",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أكبر بيضة في عالم الطيور اليوم؟ بيضة …",
+   "en": "Which bird lays the biggest egg?"
+  },
+  "answers": {
+   "ar": [
+    "النعامة",
+    "نعامة",
+    "النعام"
+   ],
+   "en": [
+    "Ostrich"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسر",
+    "البطريق",
+    "الإوزة"
+   ],
+   "en": [
+    "Eagle",
+    "Penguin",
+    "Goose"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0174",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أطول الثعابين في العالم؟",
+   "en": "What is the longest snake?"
+  },
+  "answers": {
+   "ar": [
+    "الأصلة الشبكية",
+    "الأصلة",
+    "البايثون",
+    "بايثون"
+   ],
+   "en": [
+    "Reticulated python",
+    "Python"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوبرا",
+    "الأفعى المقرنة",
+    "الأفعى الجرسية"
+   ],
+   "en": [
+    "Cobra",
+    "Horned viper",
+    "Rattlesnake"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0175",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما أثقل الثعابين في العالم؟",
+   "en": "What is the heaviest snake?"
+  },
+  "answers": {
+   "ar": [
+    "الأناكوندا",
+    "اناكوندا"
+   ],
+   "en": [
+    "Anaconda",
+    "Green anaconda"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوبرا",
+    "المامبا",
+    "الأفعى الجرسية"
+   ],
+   "en": [
+    "Cobra",
+    "Mamba",
+    "Rattlesnake"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0176",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي ثعبان ينفخ رقبته مثل القلنسوة؟",
+   "en": "Which snake spreads a hood?"
+  },
+  "answers": {
+   "ar": [
+    "الكوبرا",
+    "كوبرا"
+   ],
+   "en": [
+    "Cobra",
+    "King cobra"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأناكوندا",
+    "البايثون",
+    "المامبا"
+   ],
+   "en": [
+    "Anaconda",
+    "Python",
+    "Mamba"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0177",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان له قرن على أنفه وجلد سميك؟",
+   "en": "Which thick-skinned animal has a horn on its nose?"
+  },
+  "answers": {
+   "ar": [
+    "وحيد القرن",
+    "الكركدن"
+   ],
+   "en": [
+    "Rhino",
+    "Rhinoceros"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرس النهر",
+    "الفيل",
+    "الجاموس"
+   ],
+   "en": [
+    "Hippo",
+    "Elephant",
+    "Buffalo"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0178",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان ضخم يقضي نهاره في النهر ويفتح فمه واسعاً؟",
+   "en": "Which huge river animal opens its mouth very wide?"
+  },
+  "answers": {
+   "ar": [
+    "فرس النهر",
+    "سيد قشطة",
+    "برنيق"
+   ],
+   "en": [
+    "Hippo",
+    "Hippopotamus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وحيد القرن",
+    "الفيل",
+    "الدب"
+   ],
+   "en": [
+    "Rhino",
+    "Elephant",
+    "Bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0179",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يطلق رائحة كريهة ليبعد أعداءه؟",
+   "en": "Which animal sprays a bad smell at enemies?"
+  },
+  "answers": {
+   "ar": [
+    "الظربان",
+    "ظربان",
+    "السكنك"
+   ],
+   "en": [
+    "Skunk"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القنفذ",
+    "الثعلب",
+    "السنجاب"
+   ],
+   "en": [
+    "Hedgehog",
+    "Fox",
+    "Squirrel"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0180",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يضحك بصوته ويأكل الجيف؟",
+   "en": "Which animal has a laughing call and eats dead animals?"
+  },
+  "answers": {
+   "ar": [
+    "الضبع",
+    "ضبع"
+   ],
+   "en": [
+    "Hyena"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذئب",
+    "الثعلب",
+    "النمر"
+   ],
+   "en": [
+    "Wolf",
+    "Fox",
+    "Tiger"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0181",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي قط بري ليس له القدرة على الزئير وهو الأسرع؟",
+   "en": "Which fastest big cat cannot roar?"
+  },
+  "answers": {
+   "ar": [
+    "الفهد",
+    "فهد",
+    "الشيتا"
+   ],
+   "en": [
+    "Cheetah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأسد",
+    "النمر",
+    "الجاغوار"
+   ],
+   "en": [
+    "Lion",
+    "Tiger",
+    "Jaguar"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0182",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي قط بري على أذنيه خصلات شعر سوداء؟",
+   "en": "Which wild cat has black tufts on its ears?"
+  },
+  "answers": {
+   "ar": [
+    "الوشق",
+    "وشق"
+   ],
+   "en": [
+    "Lynx",
+    "Caracal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأسد",
+    "النمر",
+    "الفهد"
+   ],
+   "en": [
+    "Lion",
+    "Tiger",
+    "Cheetah"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0183",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يعيش في الجبال وله قرنان طويلان منحنيان، ونراه في محميات الأردن؟",
+   "en": "Which mountain animal with long curved horns lives in Jordan's reserves?"
+  },
+  "answers": {
+   "ar": [
+    "الوعل",
+    "البدن",
+    "الماعز الجبلي",
+    "وعل"
+   ],
+   "en": [
+    "Ibex",
+    "Nubian ibex"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغزال",
+    "المها",
+    "الجاموس"
+   ],
+   "en": [
+    "Gazelle",
+    "Oryx",
+    "Buffalo"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0184",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يعيش في أستراليا ومنقاره مثل البطة؟",
+   "en": "Which Australian animal has a beak like a duck?"
+  },
+  "answers": {
+   "ar": [
+    "خلد الماء",
+    "منقار البطة"
+   ],
+   "en": [
+    "Platypus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكنغر",
+    "الكيوي",
+    "القندس"
+   ],
+   "en": [
+    "Kangaroo",
+    "Kiwi",
+    "Beaver"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0185",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يعيش في جبال التبت ويحمل الأثقال؟",
+   "en": "Which shaggy animal carries loads in Tibet?"
+  },
+  "answers": {
+   "ar": [
+    "الياك",
+    "ياك",
+    "القطاس"
+   ],
+   "en": [
+    "Yak"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللاما",
+    "الجمل",
+    "الحمار"
+   ],
+   "en": [
+    "Llama",
+    "Camel",
+    "Donkey"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0186",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يحمل الأثقال في جبال البيرو ويبصق إذا غضب؟",
+   "en": "Which Peruvian pack animal spits when angry?"
+  },
+  "answers": {
+   "ar": [
+    "اللاما",
+    "لاما"
+   ],
+   "en": [
+    "Llama"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الياك",
+    "الحصان",
+    "الماعز"
+   ],
+   "en": [
+    "Yak",
+    "Horse",
+    "Goat"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0187",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حيوان يجر الزلاجة على الثلج؟",
+   "en": "Which animals pull sleds on snow?"
+  },
+  "answers": {
+   "ar": [
+    "كلاب الهاسكي",
+    "الهاسكي",
+    "الكلاب",
+    "الكلب",
+    "الرنة"
+   ],
+   "en": [
+    "Huskies",
+    "Husky",
+    "Dogs",
+    "Sled dogs",
+    "Reindeer"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدب القطبي",
+    "البطريق",
+    "الحصان"
+   ],
+   "en": [
+    "Polar bear",
+    "Penguin",
+    "Horse"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0188",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي قارة تعيش البطاريق غالباً؟",
+   "en": "On which continent do most penguins live?"
+  },
+  "answers": {
+   "ar": [
+    "أنتاركتيكا",
+    "القارة القطبية الجنوبية",
+    "القطب الجنوبي",
+    "انتاركتيكا"
+   ],
+   "en": [
+    "Antarctica"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوروبا",
+    "آسيا",
+    "أمريكا الشمالية"
+   ],
+   "en": [
+    "Europe",
+    "Asia",
+    "North America"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0189",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي قارة تعيش الأسود البرية غالباً؟",
+   "en": "On which continent do most wild lions live?"
+  },
+  "answers": {
+   "ar": [
+    "أفريقيا",
+    "افريقيا"
+   ],
+   "en": [
+    "Africa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أوروبا",
+    "أستراليا",
+    "أمريكا الجنوبية"
+   ],
+   "en": [
+    "Europe",
+    "Australia",
+    "South America"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0190",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي قارة تعيش الزرافات؟",
+   "en": "On which continent do giraffes live?"
+  },
+  "answers": {
+   "ar": [
+    "أفريقيا",
+    "افريقيا"
+   ],
+   "en": [
+    "Africa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آسيا",
+    "أوروبا",
+    "أستراليا"
+   ],
+   "en": [
+    "Asia",
+    "Europe",
+    "Australia"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0191",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي دولة تعيش الباندا العملاقة في الطبيعة؟",
+   "en": "In which country do giant pandas live in the wild?"
+  },
+  "answers": {
+   "ar": [
+    "الصين"
+   ],
+   "en": [
+    "China"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهند",
+    "اليابان",
+    "أستراليا"
+   ],
+   "en": [
+    "India",
+    "Japan",
+    "Australia"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0192",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الدولة التي فيها أكبر عدد من النمور البرية؟",
+   "en": "Which country has the most wild tigers?"
+  },
+  "answers": {
+   "ar": [
+    "الهند"
+   ],
+   "en": [
+    "India"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "روسيا",
+    "كينيا"
+   ],
+   "en": [
+    "China",
+    "Russia",
+    "Kenya"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0193",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أي مجموعة ينتمي الدلفين؟",
+   "en": "What kind of animal is a dolphin?"
+  },
+  "answers": {
+   "ar": [
+    "ثديي",
+    "حيوان ثديي",
+    "من الثدييات"
+   ],
+   "en": [
+    "Mammal",
+    "A mammal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سمكة",
+    "زاحف",
+    "طائر"
+   ],
+   "en": [
+    "Fish",
+    "Reptile",
+    "Bird"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0194",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الحيوانات التي تعيش في الماء وعلى اليابسة مثل الضفدع؟",
+   "en": "What are animals like frogs that live in water and on land?"
+  },
+  "answers": {
+   "ar": [
+    "البرمائيات",
+    "برمائيات",
+    "برمائي"
+   ],
+   "en": [
+    "Amphibians",
+    "Amphibian"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزواحف",
+    "الثدييات",
+    "القوارض"
+   ],
+   "en": [
+    "Reptiles",
+    "Mammals",
+    "Rodents"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0195",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الحيوانات التي ترضع صغارها؟",
+   "en": "What are animals that feed their young milk?"
+  },
+  "answers": {
+   "ar": [
+    "الثدييات",
+    "ثدييات",
+    "ثديي"
+   ],
+   "en": [
+    "Mammals",
+    "Mammal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزواحف",
+    "البرمائيات",
+    "الطيور"
+   ],
+   "en": [
+    "Reptiles",
+    "Amphibians",
+    "Birds"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0196",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أي مجموعة ينتمي الثعبان والسلحفاة والتمساح؟",
+   "en": "Snakes, turtles and crocodiles belong to which group?"
+  },
+  "answers": {
+   "ar": [
+    "الزواحف",
+    "زواحف"
+   ],
+   "en": [
+    "Reptiles"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثدييات",
+    "البرمائيات",
+    "القوارض"
+   ],
+   "en": [
+    "Mammals",
+    "Amphibians",
+    "Rodents"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0197",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أي مجموعة ينتمي الفأر والسنجاب والهامستر؟",
+   "en": "Mice, squirrels and hamsters belong to which group?"
+  },
+  "answers": {
+   "ar": [
+    "القوارض",
+    "قوارض"
+   ],
+   "en": [
+    "Rodents"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزواحف",
+    "الحشرات",
+    "القطط"
+   ],
+   "en": [
+    "Reptiles",
+    "Insects",
+    "Cats"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0198",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الحيوانات النشيطة في الليل مثل البومة؟",
+   "en": "What do we call animals active at night?"
+  },
+  "answers": {
+   "ar": [
+    "ليلية",
+    "الليلية",
+    "حيوانات ليلية"
+   ],
+   "en": [
+    "Nocturnal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهارية",
+    "مائية",
+    "أليفة"
+   ],
+   "en": [
+    "Diurnal",
+    "Aquatic",
+    "Tame"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0199",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الحيوانات التي ليس لها عمود فقري؟",
+   "en": "What are animals without a backbone called?"
+  },
+  "answers": {
+   "ar": [
+    "اللافقاريات",
+    "لافقاريات",
+    "لا فقاريات"
+   ],
+   "en": [
+    "Invertebrates",
+    "Invertebrate"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفقاريات",
+    "الثدييات",
+    "الزواحف"
+   ],
+   "en": [
+    "Vertebrates",
+    "Mammals",
+    "Reptiles"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0200",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم عيناً لأغلب العناكب؟",
+   "en": "How many eyes do most spiders have?"
+  },
+  "answers": {
+   "ar": [
+    "8",
+    "ثمانية",
+    "ثماني",
+    "ثمان"
+   ],
+   "en": [
+    "8",
+    "eight"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "4",
+    "6"
+   ],
+   "en": [
+    "2",
+    "4",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0201",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم جناحاً للنحلة؟",
+   "en": "How many wings does a bee have?"
+  },
+  "answers": {
+   "ar": [
+    "4",
+    "أربعة",
+    "أربع"
+   ],
+   "en": [
+    "4",
+    "four"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "6",
+    "8"
+   ],
+   "en": [
+    "2",
+    "6",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0202",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم سناماً للجمل الآسيوي؟",
+   "en": "How many humps does a Bactrian camel have?"
+  },
+  "answers": {
+   "ar": [
+    "2",
+    "اثنان",
+    "اثنين",
+    "اثنتان"
+   ],
+   "en": [
+    "2",
+    "two"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0203",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم ذراعاً لنجم البحر عادةً؟",
+   "en": "How many arms does a starfish usually have?"
+  },
+  "answers": {
+   "ar": [
+    "5",
+    "خمسة",
+    "خمس"
+   ],
+   "en": [
+    "5",
+    "five"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "8"
+   ],
+   "en": [
+    "4",
+    "6",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0204",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الذي يفقده الغزال الذكر كل عام وينمو من جديد؟",
+   "en": "What do male deer lose and regrow every year?"
+  },
+  "answers": {
+   "ar": [
+    "قرونه",
+    "القرون",
+    "قرون"
+   ],
+   "en": [
+    "Antlers",
+    "Antler"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسنانه",
+    "أذناه",
+    "حوافره"
+   ],
+   "en": [
+    "Teeth",
+    "Ears",
+    "Hooves"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0205",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحيوان الذي إذا فقد ذيله نما له ذيل جديد؟",
+   "en": "Which animal can regrow a lost tail?"
+  },
+  "answers": {
+   "ar": [
+    "السحلية",
+    "سحلية",
+    "الوزغة",
+    "أبو بريص"
+   ],
+   "en": [
+    "Lizard",
+    "Gecko"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القط",
+    "الفأر",
+    "التمساح"
+   ],
+   "en": [
+    "Cat",
+    "Mouse",
+    "Crocodile"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0206",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر الذي يستطيع أن يدق الخشب بمنقاره؟",
+   "en": "Which bird drills wood with its beak?"
+  },
+  "answers": {
+   "ar": [
+    "نقار الخشب",
+    "النقار"
+   ],
+   "en": [
+    "Woodpecker"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البومة",
+    "العصفور",
+    "الحمامة"
+   ],
+   "en": [
+    "Owl",
+    "Sparrow",
+    "Pigeon"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0207",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر ذو الكيس الكبير تحت منقاره؟",
+   "en": "Which bird has a big pouch under its beak?"
+  },
+  "answers": {
+   "ar": [
+    "البجع",
+    "بجع",
+    "البجعة"
+   ],
+   "en": [
+    "Pelican"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النورس",
+    "البطة",
+    "اللقلق"
+   ],
+   "en": [
+    "Seagull",
+    "Duck",
+    "Stork"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0208",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر الأبيض طويل الساقين الذي يبني عشه على المداخن والأعمدة؟",
+   "en": "Which long-legged white bird nests on chimneys?"
+  },
+  "answers": {
+   "ar": [
+    "اللقلق",
+    "لقلق"
+   ],
+   "en": [
+    "Stork"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النورس",
+    "البجع",
+    "الإوزة"
+   ],
+   "en": [
+    "Seagull",
+    "Pelican",
+    "Goose"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0209",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر الأبيض الذي نراه على شاطئ البحر والموانئ؟",
+   "en": "Which white bird do we see at beaches and ports?"
+  },
+  "answers": {
+   "ar": [
+    "النورس",
+    "نورس"
+   ],
+   "en": [
+    "Seagull",
+    "Gull"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البومة",
+    "الغراب",
+    "الديك"
+   ],
+   "en": [
+    "Owl",
+    "Crow",
+    "Rooster"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0210",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر الذي له منقار كبير ملوّن ويعيش في غابات أمريكا الجنوبية؟",
+   "en": "Which rainforest bird has a huge colorful beak?"
+  },
+  "answers": {
+   "ar": [
+    "الطوقان",
+    "طوقان",
+    "التوكان",
+    "توكان"
+   ],
+   "en": [
+    "Toucan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الببغاء",
+    "البطريق",
+    "النسر"
+   ],
+   "en": [
+    "Parrot",
+    "Penguin",
+    "Eagle"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0211",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر المستخدم في الصيد عند العرب؟",
+   "en": "Which bird do Arabs train for hunting?"
+  },
+  "answers": {
+   "ar": [
+    "الصقر",
+    "صقر",
+    "الشاهين"
+   ],
+   "en": [
+    "Falcon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسر",
+    "الحمامة",
+    "الغراب"
+   ],
+   "en": [
+    "Eagle",
+    "Pigeon",
+    "Crow"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0212",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطائر الذي يدفن رأسه في الرمل بحسب الخرافة؟",
+   "en": "Which bird is said to bury its head in the sand?"
+  },
+  "answers": {
+   "ar": [
+    "النعامة",
+    "نعامة"
+   ],
+   "en": [
+    "Ostrich"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البومة",
+    "الديك",
+    "الطاووس"
+   ],
+   "en": [
+    "Owl",
+    "Rooster",
+    "Peacock"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0213",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحشرة التي تأكل المحاصيل وتأتي أسراباً كبيرة؟",
+   "en": "Which insects come in huge swarms and eat crops?"
+  },
+  "answers": {
+   "ar": [
+    "الجراد",
+    "جراد",
+    "الجرادة"
+   ],
+   "en": [
+    "Locusts",
+    "Locust"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحل",
+    "الفراش",
+    "النمل"
+   ],
+   "en": [
+    "Bees",
+    "Moths",
+    "Ants"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0214",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحشرة التي أنثاها قد تأكل الذكر وتقف كأنها تصلي؟",
+   "en": "Which insect stands as if praying?"
+  },
+  "answers": {
+   "ar": [
+    "فرس النبي",
+    "السرعوف",
+    "سرعوف"
+   ],
+   "en": [
+    "Praying mantis",
+    "Mantis"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجراد",
+    "النحلة",
+    "الصرصور"
+   ],
+   "en": [
+    "Locust",
+    "Bee",
+    "Cockroach"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0215",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحشرة الحمراء المنقطة بالأسود التي يحبها المزارعون؟",
+   "en": "Which red insect with black dots do farmers like?"
+  },
+  "answers": {
+   "ar": [
+    "الدعسوقة",
+    "دعسوقة",
+    "أم علي",
+    "خنفساء الدعسوقة"
+   ],
+   "en": [
+    "Ladybug",
+    "Ladybird"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذبابة",
+    "النملة",
+    "البعوضة"
+   ],
+   "en": [
+    "Fly",
+    "Ant",
+    "Mosquito"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0216",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشيء الذي تجمعه النحلة من الأزهار لتصنع العسل؟",
+   "en": "What do bees collect from flowers to make honey?"
+  },
+  "answers": {
+   "ar": [
+    "الرحيق",
+    "رحيق"
+   ],
+   "en": [
+    "Nectar"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الماء",
+    "الندى",
+    "البذور"
+   ],
+   "en": [
+    "Water",
+    "Dew",
+    "Seeds"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0217",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما نوع السمكة البرتقالية المخططة في فيلم «البحث عن نيمو»؟",
+   "en": "What kind of fish is Nemo?"
+  },
+  "answers": {
+   "ar": [
+    "سمكة المهرج",
+    "المهرج"
+   ],
+   "en": [
+    "Clownfish",
+    "Clown fish"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سمكة الشراع",
+    "السلمون",
+    "القرش"
+   ],
+   "en": [
+    "Sailfish",
+    "Salmon",
+    "Shark"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0218",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما السمكة التي تسبح عكس تيار النهر لتضع بيضها؟",
+   "en": "Which fish swims upstream to lay eggs?"
+  },
+  "answers": {
+   "ar": [
+    "السلمون",
+    "سلمون"
+   ],
+   "en": [
+    "Salmon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التونة",
+    "السردين",
+    "القرش"
+   ],
+   "en": [
+    "Tuna",
+    "Sardine",
+    "Shark"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0219",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما السمكة النهرية الصغيرة المشهورة بأسنانها الحادة؟",
+   "en": "Which small river fish is famous for sharp teeth?"
+  },
+  "answers": {
+   "ar": [
+    "البيرانا",
+    "بيرانا",
+    "البيرانها"
+   ],
+   "en": [
+    "Piranha"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلمون",
+    "السردين",
+    "الكارب"
+   ],
+   "en": [
+    "Salmon",
+    "Sardine",
+    "Carp"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0220",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما السمكة التي تطلق صدمة كهربائية؟",
+   "en": "Which fish gives an electric shock?"
+  },
+  "answers": {
+   "ar": [
+    "الأنقليس الكهربائي",
+    "الأنقليس",
+    "ثعبان الماء",
+    "سمكة الرعاد",
+    "الرعاد",
+    "الانقليس"
+   ],
+   "en": [
+    "Electric eel",
+    "Eel",
+    "Electric ray"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السلمون",
+    "القرش",
+    "التونة"
+   ],
+   "en": [
+    "Salmon",
+    "Shark",
+    "Tuna"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0221",
+  "category": "حيوانات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحيوان الذي يعيش مع سمكة المهرج ويحميها بلسعته؟",
+   "en": "Which stinging animal shelters clownfish?"
+  },
+  "answers": {
+   "ar": [
+    "شقائق النعمان البحرية",
+    "شقائق النعمان",
+    "شقائق البحر"
+   ],
+   "en": [
+    "Sea anemone",
+    "Anemone"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نجم البحر",
+    "الأخطبوط",
+    "السلطعون"
+   ],
+   "en": [
+    "Starfish",
+    "Octopus",
+    "Crab"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0222",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي له أعلى ضغط دم بسبب طول رقبته؟",
+   "en": "Which animal has the highest blood pressure?"
+  },
+  "answers": {
+   "ar": [
+    "الزرافة",
+    "زرافة"
+   ],
+   "en": [
+    "Giraffe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمل",
+    "الفيل",
+    "الحصان"
+   ],
+   "en": [
+    "Camel",
+    "Elephant",
+    "Horse"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0223",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما أكثر الحيوانات سمّاً في البحر، وهو شفاف؟",
+   "en": "Which see-through sea animal is among the most venomous?"
+  },
+  "answers": {
+   "ar": [
+    "قنديل البحر الصندوقي",
+    "القنديل الصندوقي",
+    "قنديل البحر"
+   ],
+   "en": [
+    "Box jellyfish",
+    "Jellyfish"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأخطبوط الأزرق",
+    "القرش",
+    "سمكة الأسد"
+   ],
+   "en": [
+    "Lionfish",
+    "Shark",
+    "Seahorse"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0224",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما أطول حيوان عمراً بين الفقاريات ويعيش في مياه القطب الشمالي؟",
+   "en": "Which Arctic shark is the longest-living vertebrate?"
+  },
+  "answers": {
+   "ar": [
+    "قرش غرينلاند",
+    "قرش جرينلاند",
+    "غرينلاند"
+   ],
+   "en": [
+    "Greenland shark"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحوت الأزرق",
+    "الفيل",
+    "الدب القطبي"
+   ],
+   "en": [
+    "Blue whale",
+    "Elephant",
+    "Polar bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0225",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحوت الذي له سن طويلة كالقرن؟",
+   "en": "Which whale has a long tusk like a horn?"
+  },
+  "answers": {
+   "ar": [
+    "كركدن البحر",
+    "النروال",
+    "حريش البحر",
+    "نرول",
+    "الناروال"
+   ],
+   "en": [
+    "Narwhal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحوت الأحدب",
+    "الأوركا",
+    "البيلوغا"
+   ],
+   "en": [
+    "Humpback",
+    "Orca",
+    "Beluga"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0226",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان البحري الأسود والأبيض الملقب بالحوت القاتل؟",
+   "en": "What is the killer whale also called?"
+  },
+  "answers": {
+   "ar": [
+    "الأوركا",
+    "أوركا",
+    "اوركا"
+   ],
+   "en": [
+    "Orca"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحوت الأزرق",
+    "النروال",
+    "البيلوغا"
+   ],
+   "en": [
+    "Blue whale",
+    "Narwhal",
+    "Beluga"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0227",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحوت الذي اشتهر بأغانيه الطويلة تحت الماء؟",
+   "en": "Which whale is famous for its long songs?"
+  },
+  "answers": {
+   "ar": [
+    "الحوت الأحدب",
+    "الأحدب",
+    "الاحدب"
+   ],
+   "en": [
+    "Humpback whale",
+    "Humpback"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأوركا",
+    "النروال",
+    "حوت العنبر"
+   ],
+   "en": [
+    "Orca",
+    "Narwhal",
+    "Sperm whale"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0228",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الطائر الذي يطير أبعد مسافة في هجرته بين القطبين؟",
+   "en": "Which bird migrates from pole to pole?"
+  },
+  "answers": {
+   "ar": [
+    "الخرشنة القطبية",
+    "الخرشنة",
+    "خرشنة القطب الشمالي"
+   ],
+   "en": [
+    "Arctic tern",
+    "Tern"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النورس",
+    "اللقلق",
+    "السنونو"
+   ],
+   "en": [
+    "Seagull",
+    "Stork",
+    "Swallow"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0229",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الطائر صاحب أطول جناحين في العالم؟",
+   "en": "Which bird has the longest wingspan?"
+  },
+  "answers": {
+   "ar": [
+    "القطرس",
+    "قطرس",
+    "الألباتروس",
+    "الباتروس"
+   ],
+   "en": [
+    "Albatross",
+    "Wandering albatross"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النسر",
+    "البجع",
+    "النعامة"
+   ],
+   "en": [
+    "Eagle",
+    "Pelican",
+    "Ostrich"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0230",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الطائر المنقرض الذي كان يعيش في جزيرة موريشيوس ولا يطير؟",
+   "en": "Which extinct flightless bird lived in Mauritius?"
+  },
+  "answers": {
+   "ar": [
+    "الدودو",
+    "دودو",
+    "طائر الدودو"
+   ],
+   "en": [
+    "Dodo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكيوي",
+    "البطريق",
+    "النعامة"
+   ],
+   "en": [
+    "Kiwi",
+    "Penguin",
+    "Ostrich"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0231",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان المنقرض الذي يشبه الفيل وله شعر كثيف؟",
+   "en": "Which extinct hairy animal looked like an elephant?"
+  },
+  "answers": {
+   "ar": [
+    "الماموث",
+    "ماموث"
+   ],
+   "en": [
+    "Mammoth",
+    "Woolly mammoth"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الديناصور",
+    "وحيد القرن",
+    "الدب"
+   ],
+   "en": [
+    "Dinosaur",
+    "Rhino",
+    "Bear"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0232",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الديناصور ذو القرون الثلاثة؟",
+   "en": "Which dinosaur had three horns?"
+  },
+  "answers": {
+   "ar": [
+    "ترايسيراتوبس",
+    "تريسيراتوبس",
+    "ثلاثي القرون"
+   ],
+   "en": [
+    "Triceratops"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيركس",
+    "فيلوسيرابتور",
+    "ستيغوسورس"
+   ],
+   "en": [
+    "T-Rex",
+    "Velociraptor",
+    "Stegosaurus"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0233",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اختصار اسم الديناصور آكل اللحوم الشهير بذراعيه القصيرتين؟",
+   "en": "Which famous meat-eating dinosaur had tiny arms?"
+  },
+  "answers": {
+   "ar": [
+    "تيركس",
+    "تي ريكس",
+    "تيرانوصور",
+    "تي ركس",
+    "T-Rex"
+   ],
+   "en": [
+    "T-Rex",
+    "T Rex",
+    "Tyrannosaurus",
+    "Tyrannosaurus rex"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ترايسيراتوبس",
+    "ستيغوسورس",
+    "فيلوسيرابتور"
+   ],
+   "en": [
+    "Triceratops",
+    "Stegosaurus",
+    "Velociraptor"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0234",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الأفعى السوداء الأسرع في العالم وتعيش في أفريقيا؟",
+   "en": "Which fast African snake is black inside its mouth?"
+  },
+  "answers": {
+   "ar": [
+    "المامبا السوداء",
+    "المامبا",
+    "مامبا"
+   ],
+   "en": [
+    "Black mamba",
+    "Mamba"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكوبرا",
+    "الأناكوندا",
+    "البايثون"
+   ],
+   "en": [
+    "Cobra",
+    "Anaconda",
+    "Python"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0235",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم فقرة في رقبة الزرافة؟",
+   "en": "How many bones are in a giraffe's neck?"
+  },
+  "answers": {
+   "ar": [
+    "7",
+    "سبعة",
+    "سبع"
+   ],
+   "en": [
+    "7",
+    "seven"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "20",
+    "30"
+   ],
+   "en": [
+    "12",
+    "20",
+    "30"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0236",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم حجرة في قلب السمكة؟",
+   "en": "How many chambers does a fish's heart have?"
+  },
+  "answers": {
+   "ar": [
+    "2",
+    "اثنان",
+    "اثنين",
+    "اثنتان"
+   ],
+   "en": [
+    "2",
+    "two"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0237",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما لون جلد الدب القطبي تحت الفرو؟",
+   "en": "What color is a polar bear's skin under its fur?"
+  },
+  "answers": {
+   "ar": [
+    "أسود",
+    "الأسود"
+   ],
+   "en": [
+    "Black"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبيض",
+    "وردي",
+    "بني"
+   ],
+   "en": [
+    "White",
+    "Pink",
+    "Brown"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0238",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما لون لسان الزرافة؟",
+   "en": "What color is a giraffe's tongue?"
+  },
+  "answers": {
+   "ar": [
+    "أسود",
+    "بنفسجي",
+    "أزرق",
+    "أسود مزرق",
+    "بنفسجي غامق"
+   ],
+   "en": [
+    "Black",
+    "Purple",
+    "Blue",
+    "Dark purple"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أحمر",
+    "أصفر",
+    "أخضر"
+   ],
+   "en": [
+    "Red",
+    "Yellow",
+    "Green"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0239",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي لا تتشابه بصمة أنفه مع غيره مثل بصمة الإصبع؟",
+   "en": "Which pet has a unique nose print?"
+  },
+  "answers": {
+   "ar": [
+    "الكلب",
+    "كلب",
+    "البقرة"
+   ],
+   "en": [
+    "Dog",
+    "Cow"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفأر",
+    "الدجاجة",
+    "السمكة"
+   ],
+   "en": [
+    "Mouse",
+    "Chicken",
+    "Fish"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0240",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي ينام معلقاً رأسه إلى الأسفل؟",
+   "en": "Which animal sleeps hanging upside down?"
+  },
+  "answers": {
+   "ar": [
+    "الخفاش",
+    "خفاش",
+    "الوطواط"
+   ],
+   "en": [
+    "Bat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البومة",
+    "السنجاب",
+    "القرد"
+   ],
+   "en": [
+    "Owl",
+    "Squirrel",
+    "Monkey"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0241",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا يستخدم الخفاش ليجد طريقه في الظلام؟",
+   "en": "How do bats find their way in the dark?"
+  },
+  "answers": {
+   "ar": [
+    "الصدى",
+    "الصوت",
+    "الموجات الصوتية",
+    "تحديد الموقع بالصدى",
+    "السونار"
+   ],
+   "en": [
+    "Echo",
+    "Echolocation",
+    "Sound",
+    "Sonar"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرائحة",
+    "النظر",
+    "اللمس"
+   ],
+   "en": [
+    "Smell",
+    "Sight",
+    "Touch"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0242",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الذكر الذي يحمل البيض والصغار في جيبه بدل الأنثى؟",
+   "en": "Which male carries the babies in a pouch?"
+  },
+  "answers": {
+   "ar": [
+    "فرس البحر",
+    "حصان البحر"
+   ],
+   "en": [
+    "Seahorse"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البطريق",
+    "الكنغر",
+    "السلحفاة"
+   ],
+   "en": [
+    "Penguin",
+    "Kangaroo",
+    "Turtle"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0243",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي تتحرك كل عين من عينيه وحدها؟",
+   "en": "Which animal moves each eye separately?"
+  },
+  "answers": {
+   "ar": [
+    "الحرباء",
+    "حرباء"
+   ],
+   "en": [
+    "Chameleon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البومة",
+    "الأرنب",
+    "السلحفاة"
+   ],
+   "en": [
+    "Owl",
+    "Rabbit",
+    "Turtle"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0244",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم سنة تقريباً تحمل الأفيال صغارها؟ أقرب إلى …",
+   "en": "An elephant pregnancy lasts about how many years?"
+  },
+  "answers": {
+   "ar": [
+    "2",
+    "سنتان",
+    "سنتين",
+    "اثنان",
+    "اثنين",
+    "اثنتان"
+   ],
+   "en": [
+    "2",
+    "two"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": [
+    "1",
+    "3",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0245",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الملقب بـ«الليث» عند العرب؟",
+   "en": ""
+  },
+  "answers": {
+   "ar": [
+    "الأسد",
+    "أسد"
+   ],
+   "en": []
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمر",
+    "الذئب",
+    "الصقر"
+   ],
+   "en": []
+  }
+ },
+ {
+  "id": "ANI-0246",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي يسميه العرب «أبو الحصين»؟",
+   "en": ""
+  },
+  "answers": {
+   "ar": [
+    "الثعلب",
+    "ثعلب"
+   ],
+   "en": []
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذئب",
+    "الضبع",
+    "الأسد"
+   ],
+   "en": []
+  }
+ },
+ {
+  "id": "ANI-0247",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي يسميه العرب «السرحان»؟",
+   "en": ""
+  },
+  "answers": {
+   "ar": [
+    "الذئب",
+    "ذئب"
+   ],
+   "en": []
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثعلب",
+    "النمر",
+    "الكلب"
+   ],
+   "en": []
+  }
+ },
+ {
+  "id": "ANI-0248",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما القرد الكبير ذو الشعر البرتقالي الطويل الذي يعيش في إندونيسيا؟",
+   "en": "Which orange-haired ape lives in Indonesia?"
+  },
+  "answers": {
+   "ar": [
+    "إنسان الغاب",
+    "أورانغوتان",
+    "أورانجوتان",
+    "الأورانغوتان"
+   ],
+   "en": [
+    "Orangutan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغوريلا",
+    "البابون",
+    "الشمبانزي"
+   ],
+   "en": [
+    "Gorilla",
+    "Baboon",
+    "Chimpanzee"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0249",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الأفريقي الذي يقف على رجليه الخلفيتين ليراقب، مثل «تيمون»؟",
+   "en": "Which African animal stands up to keep watch, like Timon?"
+  },
+  "answers": {
+   "ar": [
+    "السرقاط",
+    "سرقاط",
+    "الميركات",
+    "ميركات"
+   ],
+   "en": [
+    "Meerkat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمس",
+    "السنجاب",
+    "ابن عرس"
+   ],
+   "en": [
+    "Mongoose",
+    "Squirrel",
+    "Weasel"
+   ]
+  }
+ },
+ {
+  "id": "ANI-0250",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الحيوان الذي يأكل الأفاعي ولا يتأثر كثيراً بسمّ الكوبرا؟",
+   "en": "Which animal fights cobras and resists their venom?"
+  },
+  "answers": {
+   "ar": [
+    "النمس",
+    "نمس"
+   ],
+   "en": [
+    "Mongoose"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرنب",
+    "الثعلب",
+    "القنفذ"
+   ],
+   "en": [
+    "Rabbit",
+    "Fox",
+    "Squirrel"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0519",
+  "category": "ثقافة عامة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الذي نضعه على الجرح الصغير؟",
+   "en": "What do we put on a small cut?"
+  },
+  "answers": {
+   "ar": [
+    "لصقة",
+    "لاصق",
+    "اللصقة",
+    "لاصق جروح",
+    "بلاستر"
+   ],
+   "en": [
+    "Bandage",
+    "Plaster",
+    "Band-Aid"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملصق",
+    "شريط هدايا",
+    "ورق"
+   ],
+   "en": [
+    "Sticker",
+    "Ribbon",
+    "Paper"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0520",
+  "category": "ثقافة عامة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الذي يعطيه المطعم لنختار الطعام منه؟",
+   "en": "What does a restaurant give us to choose food from?"
+  },
+  "answers": {
+   "ar": [
+    "قائمة الطعام",
+    "المنيو",
+    "القائمة",
+    "منيو"
+   ],
+   "en": [
+    "Menu"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفاتورة",
+    "الجريدة",
+    "التذكرة"
+   ],
+   "en": [
+    "Bill",
+    "Newspaper",
+    "Ticket"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0521",
+  "category": "ثقافة عامة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "بماذا نأكل الشوربة؟",
+   "en": "What do we eat soup with?"
+  },
+  "answers": {
+   "ar": [
+    "الملعقة",
+    "ملعقة"
+   ],
+   "en": [
+    "Spoon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشوكة",
+    "السكين",
+    "العيدان"
+   ],
+   "en": [
+    "Fork",
+    "Knife",
+    "Chopsticks"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0522",
+  "category": "ثقافة عامة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الذي نشتريه لندخل السينما أو الطائرة؟",
+   "en": "What do we buy to enter a cinema or plane?"
+  },
+  "answers": {
+   "ar": [
+    "التذكرة",
+    "تذكرة"
+   ],
+   "en": [
+    "Ticket"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخريطة",
+    "الجريدة",
+    "المفتاح"
+   ],
+   "en": [
+    "Map",
+    "Newspaper",
+    "Key"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0523",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الختم أو الإذن الذي نحتاجه لدخول بعض الدول؟",
+   "en": "What permission stamp do some countries ask for?"
+  },
+  "answers": {
+   "ar": [
+    "التأشيرة",
+    "الفيزا",
+    "تأشيرة",
+    "فيزا"
+   ],
+   "en": [
+    "Visa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهوية",
+    "التذكرة",
+    "الرخصة"
+   ],
+   "en": [
+    "ID card",
+    "Ticket",
+    "License"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0524",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشارع الأشهر في باريس الذي فيه قوس النصر؟",
+   "en": "Which famous Paris avenue leads to the Arc de Triomphe?"
+  },
+  "answers": {
+   "ar": [
+    "الشانزليزيه",
+    "شانزليزيه",
+    "الشانزلزيه"
+   ],
+   "en": [
+    "Champs-Elysees",
+    "Champs Elysees",
+    "Champs-Élysées"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وول ستريت",
+    "أكسفورد",
+    "برودواي"
+   ],
+   "en": [
+    "Wall Street",
+    "Oxford Street",
+    "Broadway"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0525",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما البيت الذي يسكنه رئيس أمريكا؟",
+   "en": "Where does the US president live?"
+  },
+  "answers": {
+   "ar": [
+    "البيت الأبيض",
+    "الأبيض"
+   ],
+   "en": [
+    "White House",
+    "The White House"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البنتاغون",
+    "الكرملين",
+    "الكابيتول"
+   ],
+   "en": [
+    "Pentagon",
+    "Kremlin",
+    "Capitol"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0526",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما القصر الذي يعمل فيه رئيس روسيا؟",
+   "en": "Which building is home to Russia's president?"
+  },
+  "answers": {
+   "ar": [
+    "الكرملين",
+    "كرملين"
+   ],
+   "en": [
+    "Kremlin",
+    "The Kremlin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البيت الأبيض",
+    "قصر باكنغهام",
+    "فرساي"
+   ],
+   "en": [
+    "White House",
+    "Buckingham Palace",
+    "Versailles"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0527",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما قصر ملك بريطانيا في لندن؟",
+   "en": "Which London palace belongs to the British king?"
+  },
+  "answers": {
+   "ar": [
+    "باكنغهام",
+    "قصر باكنغهام",
+    "بكنغهام",
+    "باكنجهام"
+   ],
+   "en": [
+    "Buckingham",
+    "Buckingham Palace"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرساي",
+    "الكرملين",
+    "الحمراء"
+   ],
+   "en": [
+    "Versailles",
+    "Kremlin",
+    "Alhambra"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0528",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي مدينة إسبانية يقع قصر الحمراء؟",
+   "en": "In which Spanish city is the Alhambra?"
+  },
+  "answers": {
+   "ar": [
+    "غرناطة"
+   ],
+   "en": [
+    "Granada"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قرطبة",
+    "إشبيلية",
+    "مدريد"
+   ],
+   "en": [
+    "Cordoba",
+    "Seville",
+    "Madrid"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0529",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المبنى الخماسي الذي فيه وزارة الدفاع الأمريكية؟",
+   "en": "What five-sided building holds the US defense department?"
+  },
+  "answers": {
+   "ar": [
+    "البنتاغون",
+    "البنتاجون",
+    "بنتاغون"
+   ],
+   "en": [
+    "Pentagon",
+    "The Pentagon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكابيتول",
+    "البيت الأبيض",
+    "الكرملين"
+   ],
+   "en": [
+    "Capitol",
+    "White House",
+    "Kremlin"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0530",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العملة التي تستعملها حوالي عشرين دولة أوروبية؟",
+   "en": "Which currency do about twenty European countries share?"
+  },
+  "answers": {
+   "ar": [
+    "اليورو",
+    "يورو"
+   ],
+   "en": [
+    "Euro"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجنيه",
+    "الفرنك",
+    "الكرونة"
+   ],
+   "en": [
+    "Pound",
+    "Franc",
+    "Krona"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0531",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم اتفاق خروج بريطانيا من الاتحاد الأوروبي؟",
+   "en": "What was Britain leaving the EU called?"
+  },
+  "answers": {
+   "ar": [
+    "بريكست",
+    "البريكست",
+    "بريكسيت"
+   ],
+   "en": [
+    "Brexit"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شنغن",
+    "ناتو",
+    "ماستريخت"
+   ],
+   "en": [
+    "Schengen",
+    "NATO",
+    "Maastricht"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0532",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما التأشيرة التي تسمح بزيارة أغلب دول أوروبا؟",
+   "en": "Which visa lets you visit most of Europe?"
+  },
+  "answers": {
+   "ar": [
+    "شنغن",
+    "الشنغن",
+    "شينغن"
+   ],
+   "en": [
+    "Schengen"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بريكست",
+    "ناتو",
+    "يورو"
+   ],
+   "en": [
+    "Brexit",
+    "NATO",
+    "Euro"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0533",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الدولة التي بدأت فيها الثورة الصناعية؟",
+   "en": "Where did the Industrial Revolution begin?"
+  },
+  "answers": {
+   "ar": [
+    "بريطانيا",
+    "إنجلترا",
+    "انجلترا",
+    "المملكة المتحدة"
+   ],
+   "en": [
+    "Britain",
+    "England",
+    "UK",
+    "United Kingdom"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "ألمانيا",
+    "أمريكا"
+   ],
+   "en": [
+    "France",
+    "Germany",
+    "USA"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0534",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كاتب نظرية التطور؟",
+   "en": "Who wrote about the theory of evolution?"
+  },
+  "answers": {
+   "ar": [
+    "داروين",
+    "تشارلز داروين"
+   ],
+   "en": [
+    "Darwin",
+    "Charles Darwin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوتن",
+    "مندل",
+    "باستور"
+   ],
+   "en": [
+    "Newton",
+    "Mendel",
+    "Pasteur"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0535",
+  "category": "ثقافة عامة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشيء الذي نفتحه فوق رؤوسنا على الشاطئ لنجلس في الظل؟",
+   "en": "What do we open on the beach to sit in the shade?"
+  },
+  "answers": {
+   "ar": [
+    "الشمسية",
+    "المظلة",
+    "مظلة",
+    "شمسية"
+   ],
+   "en": [
+    "Umbrella",
+    "Parasol"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المنشفة",
+    "الخيمة",
+    "السترة"
+   ],
+   "en": [
+    "Towel",
+    "Raincoat",
+    "Tent"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0536",
+  "category": "ثقافة عامة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم إصبعاً في اليد الواحدة؟",
+   "en": "How many fingers are on one hand, thumb included?"
+  },
+  "answers": {
+   "ar": [
+    "5",
+    "خمسة",
+    "خمس"
+   ],
+   "en": [
+    "5",
+    "five"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "10"
+   ],
+   "en": [
+    "4",
+    "6",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0537",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشراب الذي يُصنع من أوراق نبات ويشتهر به الإنجليز في العصر؟",
+   "en": "Which leaf drink do the English enjoy in the afternoon?"
+  },
+  "answers": {
+   "ar": [
+    "الشاي",
+    "شاي"
+   ],
+   "en": [
+    "Tea"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القهوة",
+    "الكاكاو",
+    "الحليب"
+   ],
+   "en": [
+    "Coffee",
+    "Cocoa",
+    "Milk"
+   ]
+  }
+ },
+ {
+  "id": "GEN-0538",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي حبوب يُصنع أغلب الخبز؟",
+   "en": "Which grain is most bread made from?"
+  },
+  "answers": {
+   "ar": [
+    "القمح",
+    "قمح"
+   ],
+   "en": [
+    "Wheat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرز",
+    "الذرة",
+    "الشوفان"
+   ],
+   "en": [
+    "Rice",
+    "Corn",
+    "Oats"
    ]
   }
  }

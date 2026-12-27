@@ -903,7 +903,7 @@ function showCev(){
   if(!R.cqRun)cqNext();
 }
 let LIB={},BANK_OK=false,BANKMETA={};
-const BKV='502a6b97';
+const BKV='3900a826';
 async function loadBank(i){
   const r=await fetch('bank.json?v='+BKV,{cache:i?'reload':'force-cache'});
   if(!r.ok)throw new Error('bank '+r.status);
