@@ -38,13 +38,13 @@ function drag(e,o){let on=null;e.style.touchAction='none';e.addEventListener('po
   e.addEventListener('pointermove',v=>{if(!on||v.pointerId!==on.id)return;const p=wp(v);on.mv=Math.max(on.mv,Math.hypot(p[0]-on.p0[0],p[1]-on.p0[1]));const d=[p[0]-on.p[0],p[1]-on.p[1]];on.p=p;o.move&&o.move(p,on,d)});
   const up=v=>{if(!on||v.pointerId!==on.id)return;const g=on;on=null;if(g.mv<14&&o.tap&&v.type!=='pointercancel')o.tap(g.p,g);o.end&&o.end(g.p,g)};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);return e}
 /* ===== المشاهد: حيط ← تقريب (رزمة طبقات) ===== */
-const WALLS={},ZOOMS={},ACT={},DONE={},LIVE=[],TICK=[];let stack=[],busy=0;const cur=()=>stack[stack.length-1],zoomed=()=>stack.length>1;
+const PREV={b:'a',c:'b'},WALLS={},ZOOMS={},ACT={},DONE={},LIVE=[],TICK=[];let stack=[],busy=0;const cur=()=>stack[stack.length-1],zoomed=()=>stack.length>1;
 function mkView(def){const l=E('wm-l'),v={def,l,id:def.id};v.src=typeof def.img==='function'?def.img():def.img;const m=document.createElement('img');m.className='wm-bg';m.src=I(v.src);m.alt='';m.draggable=false;l.append(m);v.bg=m;v.ui=E('wm-ui');l.append(v.ui);(def.hs||[]).forEach(h=>{const d=E('wm-hs');put2(d,h.r[0],h.r[1],h.r[2]-h.r[0],h.r[3]-h.r[1]);d.dataset.h=h.id;v.ui.append(d)});if(def.open)def.open(v);return v}
 function swapImg(v,n,ms=1500){if(!v||v.src===n)return;v.src=n;const old=v.bg,m=document.createElement('img');m.className='wm-bg';m.alt='';m.draggable=false;m.src=I(n);m.style.cssText=old.style.cssText;m.style.opacity=0;old.after(m);v.bg=m;pre(n).then(()=>{const a=m.animate([{opacity:0},{opacity:1}],{duration:ms,easing:'ease-in-out'});m.style.opacity=1;a.onfinish=()=>old.remove()})}
 function mkWorld(v){const t=E('wm-t'),w=E('wm-w'),c=E('wm-c');c.append(v.l);w.append(c);t.append(w);t._c=c;return t}
 const wallsOf=()=>WALLS[U.room]||WALLS.a;
 function showWall(){const v=mkView(wallsOf()[U.wall]);stack.forEach(x=>x.def.close&&x.def.close(x));stack=[v];TN.replaceChildren(mkWorld(v));arrows();warm();if(v.def.enter)v.def.enter(v)}
-const arrows=()=>root.classList.toggle('zm',zoomed());
+const arrows=()=>root.classList.toggle('zm',zoomed()||!!PREV[U.room]);
 function warm(){const w=wallsOf(),n=w.length;[1,n-1].forEach(d=>{const x=w[(U.wall+d)%n];pre(typeof x.img==='function'?x.img():x.img)});setTimeout(()=>{const l=w[U.wall];l&&(l.pre||[]).forEach(pre)},500)}
 let swp=0;ST.addEventListener('pointerdown',()=>snd());q('.wm-bk').onclick=()=>back();
 addEventListener('keydown',e=>{if(!root.isConnected||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;if(e.key==='Escape')back()});
@@ -58,7 +58,7 @@ async function zoom(id){const z=ZOOMS[id];if(!z||busy)return;busy=1;MSG.classLis
 async function unzoom(){if(!zoomed()||busy)return;busy=1;MSG.classList.remove('on');const v=stack.pop(),o=cur();SFX.unzoom();o.l.style.display='';refresh();if(o.def.frame)o.def.frame(o,0,performance.now()/1000);arrows();await walk(o,v,1,0,(v.def.ms||900)*.8);o.l.style.transform='';v.def.close&&v.def.close(v);v.l.remove();busy=0;refresh()}
 async function goRoom(r,w=0,o={}){if(busy)return;busy=1;const d=E('wm-blk');FX.append(d);if(o.steps)SFX.steps();await d.animate([{opacity:0},{opacity:1}],{duration:o.ms||650,fill:'forwards',easing:'ease-in'}).finished.catch(()=>{});U.room=r;U.wall=w;save();const f=wallsOf()[w];await ready([typeof f.img==='function'?f.img():f.img],2500);busy=0;showWall();refresh();await d.animate([{opacity:1},{opacity:0}],{duration:900,fill:'forwards',easing:'ease-out'}).finished.catch(()=>{});d.remove()}
 /* ===== رسائل وشنطة ودفتر ===== */
-let mT=0;function msg(t,ms=2800,up){MSG.textContent=t;MSG.classList.toggle('up',!!up);MSG.classList.add('on');clearTimeout(mT);mT=setTimeout(()=>MSG.classList.remove('on'),ms);msgAt()}
+let mT=0;function msg(t,ms=2800,up){MSG.textContent=t;MSG.classList.toggle('up',!!up||!!(cur()&&cur().def.up));MSG.classList.add('on');clearTimeout(mT);mT=setTimeout(()=>MSG.classList.remove('on'),ms);msgAt()}
 // رسالتنا اللي فوق بتنزل تحت رسالة الموقع («فلان حلّ…») إذا طلعوا سوا
 let mI=0;function msgAt(){clearInterval(mI);const at=()=>{if(!MSG.classList.contains('on')){clearInterval(mI);return}let y='';const q=document.getElementById('est2');if(MSG.classList.contains('up')&&q&&q.classList.contains('xon')){let t=0,e=MSG.offsetParent;while(e&&e.id!=='ez'){t+=e.offsetTop;e=e.offsetParent}y=Math.max(0,q.offsetTop+q.offsetHeight+6-t)+'px'}if(MSG.style.top!==y)MSG.style.top=y};at();mI=setInterval(at,120)}
 function bad(t){if(t)msg(t,3600);api.badFx(ST);api.vib&&api.vib([90,50,160]);SFX.wrong()}
@@ -68,11 +68,10 @@ const unpaper=()=>{if(!PP.classList.contains('on'))return;PP.classList.remove('o
 PP.addEventListener('click',e=>{const a=e.target.closest('[data-do]');if(a){const f=DO[a.dataset.do];f&&f(a);return}if(e.target===PP||e.target.closest('[data-x]'))unpaper();});
 const PZN=[],unlocked=k=>{const z=((api.DEF()||{}).pz||{})[k];return !!z&&['rq','rq2','rq3'].every(r=>!z[r]||solved(z[r]))};
 const loc=t=>String(api.loc?api.loc(t||''):t||'');
-const letters=()=>msg(T('ما معك ملف بعد','You have no file yet'),2200);
 function hintSheet(){const v=cur(),k0=v.def.pz&&(typeof v.def.pz==='function'?v.def.pz():v.def.pz),k=k0&&unlocked(k0)&&!solved(k0)?k0:(PZN.find(p=>unlocked(p.k)&&!solved(p.k))||{}).k,p=PZN.find(x=>x.k===k);if(!p){msg(T('ما ضل ألغاز هون','No puzzles left here'));return}const n=Math.min((U.f['h_'+k]||0)+1,p.h.length);U.f['h_'+k]=n;save();paper(`<div class="wm-pg"><h3>${T(...p.n)}</h3><p class="g">${T(...p.g)}</p>${p.h.slice(0,n).map(h=>`<p>${T(...h)}</p>`).join('')}${n<p.h.length?`<button class="wm-b" data-do="hint">${T('تلميح آخر','Another hint')}</button>`:''}</div>`,'pg')}
 DO.hint=()=>hintSheet();
 function mark(){cur().l.querySelectorAll('.wm-hs,.wm-tp').forEach(h=>{h.classList.add('gl');setTimeout(()=>h.classList.remove('gl'),1700)});SFX.shim()}
-function back(){if(PP.classList.contains('on'))return unpaper();if(BAG.classList.contains('on')){BAG.classList.remove('on');return}if(cur()&&cur().def.lock&&cur().def.lock(cur()))return;unzoom()}
+function back(){if(PP.classList.contains('on'))return unpaper();if(BAG.classList.contains('on')){BAG.classList.remove('on');return}if(cur()&&cur().def.lock&&cur().def.lock(cur()))return;if(!zoomed()&&PREV[U.room])return goRoom(PREV[U.room],0,{steps:1});unzoom()}
 /* ===== الصوت: كله مولّد بالكود ===== */
 let AC=null,OUT=null,DRY=null,REV=null,NB=null,LP={};
 const live=()=>root.isConnected&&!document.hidden&&!RM().xe&&!api.muted;
