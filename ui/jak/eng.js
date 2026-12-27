@@ -12,10 +12,10 @@ export const own=i=>i>>2,baseOf=s=>s*PER,rel=(s,p,N)=>(p-s*PER+N)%N,mate=(s,np)=
 const blank=()=>({o:0,f:[],b:0,sp:0,any:0,eat:0,sw:0,sa:0,bn:0,bp:0,cl:0,w:0});
 export const DEF=()=>{const C={};RK.forEach(k=>C[k]=blank());for(let n=2;n<=10;n++)C[n].f=[n];C[4].f=[];C[4].b=4;C[5].any=1;C[7].sp=2;C[10].bn=1;C[10].bp=1;
   Object.assign(C.A,{o:1,f:[1,11]});Object.assign(C.J,{f:[11],sw:1});Object.assign(C.Q,{f:[12],bn:2});Object.assign(C.K,{o:1,f:[13],eat:1});C.JK.w=1;return C};
-// قوانين الطاولة: jk عدد الجواكر، dl التوزيع، wl الجدار (0 آخر كرة بس، 1 بتتخطى وحدة وبتاكل اللي بعدها)، kw اللي بياكل طريقه بيكسر الجدار، mt أكل كرات الشريك، lp لفّة ثانية، dr كرة الخصم على باب البيت بتسكّره،
+// قوانين الطاولة: jk عدد الجواكر (قرار محمد: بدون جوكر، فمسموح صفر بس)، dl التوزيع (4 ثم 4 ثم 5 وبعدها بتنخلط الرزمة كاملة من جديد)، wl الجدار (0 آخر كرة بس، 1 بتتخطى وحدة وبتاكل اللي بعدها)، kw اللي بياكل طريقه بيكسر الجدار، mt أكل كرات الشريك، lp لفّة ثانية، dr كرة الخصم على باب البيت بتسكّره،
 // pb تحريك كرة خصم عن بيسها، st بلا حركة (0 ورقة، 1 كل الورق)، hp مساعدة الشريك بعد ما تخلص، s1 كرة على البيس من البداية، bh الرجوع من البيس لباب البيت
-export const TDEF={jk:2,dl:0,wl:0,kw:1,mt:1,lp:0,dr:1,pb:0,st:0,s1:0};
-export const TOPT={jk:[0,2,4],dl:[0,1,2],wl:[0,1],kw:[0,1],mt:[0,1],lp:[0,1],dr:[0,1],pb:[0,1],st:[0,1],s1:[0,1]};
+export const TDEF={jk:0,dl:0,wl:0,kw:1,mt:1,lp:0,dr:1,pb:0,st:1,s1:0};
+export const TOPT={jk:[0],dl:[0,1,2],wl:[0,1],kw:[0,1],mt:[0,1],lp:[0,1],dr:[0,1],pb:[0,1],st:[0,1],s1:[0,1]};
 export const DLS=[[4,4,5],[4],[5]];
 const it=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
 export function clean(r){const D=DEF(),C={},T={};r=r&&typeof r==='object'?r:{};const rc=r.c||{},rt=r.t||{};
@@ -28,7 +28,7 @@ export function clean(r){const D=DEF(),C={},T={};r=r&&typeof r==='object'?r:{};c
 export function pack(r){r=clean(r);const D=DEF(),o={c:{},t:{}};RK.forEach(k=>{if(JSON.stringify(r.c[k])!==JSON.stringify(D[k]))o.c[k]=r.c[k]});Object.keys(TDEF).forEach(k=>{if(r.t[k]!==TDEF[k])o.t[k]=r.t[k]});if(r.np!==4)o.np=r.np;return Object.keys(o.c).length||Object.keys(o.t).length||o.np?JSON.stringify(o):''}
 export const unpack=s=>{try{return clean(s?JSON.parse(s):{})}catch(e){return clean({})}};
 // ===== الورق =====
-// الستة بيلعبوا برزمتين (13 ورقة × 6 = 78)
+// أربعة: 52 ورقة بتخلص كلها بـ4+4+5. الستة بيلعبوا برزمتين (13 ورقة × 6 = 78)، لأنه 52 ما بتكفّيهم
 export function deck(T,rnd=Math.random,np=4){const d=[];for(let q=0;q<(np>4?2:1);q++)SU.forEach(s=>RK.forEach(k=>{if(k!=='JK')d.push(k+s)}));for(let i=0;i<T.jk;i++)d.push('JK'+(i%2?'r':'b'));for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 export const rk=c=>c.slice(0,2)==='JK'?'JK':c.slice(0,-1),su=c=>c.slice(-1);
 // ===== الحركة =====
