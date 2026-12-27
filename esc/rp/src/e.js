@@ -31,9 +31,9 @@ DONE[TP]=()=>{SFX.right();setTimeout(()=>msg(opA()?T('الترتيب صحيح، 
 ZOOMS.crew={img:'n_t1',q:TW,f:TF,pz:TP,ms:1050,pre:['n_tag','n_pin'],open(v){hFont();const m=E('wm-mp');v.ui.append(m);v.cr=crewArt(m,1.5);const z=E('wm-tp');put2(z,600,130,802,870);z.style.borderRadius=0;v.ui.append(z);
     const at=p=>cKs().find((s,i)=>{const[x,y]=cAt(i);return Math.abs(p[0]-x)<112&&p[1]>y-48&&p[1]<y+262}),nearB=p=>p[0]>1190&&p[0]<1400&&p[1]>150&&p[1]<300;let lp=null;
     drag(z,{start(p){if(cBusy||solved(TP)||!unlocked(TP))return;lp=p},move(p,g){if(!lp||g.mv<14||cVal().fin)return;if(Math.hypot(p[0]-lp[0],p[1]-lp[1])>70){SFX.pull();lp=p}v.cr.th.hold([clamp(p[0],580,1420),clamp(p[1],110,1020)])},
-      tap(p){if(solved(TP))return;if(!unlocked(TP))return msg(T('ليس الآن','Not yet'),1800);if(nearB(p))return cFin();const s=at(p);if(s)cHook(s,1)},
+      tap(p){if(solved(TP))return;if(!unlocked(TP)){const r=PZN.find(p=>unlocked(p.k)&&!solved(p.k));return msg(r?T('أنهوا أولاً: ','Finish this first: ')+T(...r.n):T('ليس الآن','Not yet'),2200)}if(nearB(p))return cFin();const s=at(p);if(s)cHook(s,1)},
       end(p,g){if(!v.cr.th.held){lp=null;return}lp=null;const s=nearB(p)?0:at(p);if(s===0){if(cVal().o.length<cKs().length)v.cr.th.drop();cFin()}else if(s&&!cVal().o.includes(s))cHook(s);else v.cr.th.drop()}})},
-  enter(){if(!solved(TP)&&once('crewT'))msg(T('اسحب الخيط من صورة إلى صورة بالترتيب، ثم ثبّته على دبوس النهاية','Drag the thread from photo to photo in order, then fix it to the End pin'),6500)},
+  enter(){if(!solved(TP)&&unlocked(TP)&&once('crewT'))msg(T('اسحب الخيط من صورة إلى صورة بالترتيب، ثم ثبّته على دبوس النهاية','Drag the thread from photo to photo in order, then fix it to the End pin'),6500)},
   frame(v,dt){v.cr.draw(dt)}};
 ACT.crew=()=>pw()?zoom('crew'):msg(T('الضوء لا يكفي لقراءة الأوراق. أعيدوا الطاقة أولاً','It is too dark to read the papers. Restore the power first'),2800);
 {const w=WALLS.a[0],op=w.open,fr=w.frame;w.pre.push('n_t1','n_w1o','n_tag','n_pin');w.open=v=>{op(v);v.dr=doorArt(v,'n_w1o',1500,322,425,633,opA);if(pzs()[TP])v.cr=crewArt(MQ(v.ui,TF,TW),1)};w.frame=(v,dt)=>{fr(v,dt);const b=Math.max(.4+.26*lSum(),full());v.dr.draw(b);v.cr&&v.cr.draw(dt,b)}}

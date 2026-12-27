@@ -1,0 +1,20 @@
+// مولّد ألغاز «محطة رم» الجديدة (بدون ولا حل محفوظ: كل نسخة بتتولّد عشوائي).
+/* لغز الشيفرة (تصميم محمد): على شاشة المكتب كلمة من 6 أحرف، وكل حرف فيها بدل حرف ثاني. كل الملفات فيها نفس الرسالة (شرح اللعبة نفسه، 6 أسطر):
+   3 ملفات عليها دوائر حمرا (حرفين بكل ملف، الأحرف المكتوبة على الشاشة)، والـ3 الباقية دوائر زرقا (الأحرف الصحيحة). الأحمر والأزرق اللي بنفس السطر هم حرف ومعناه، وبكل سطر زوج واحد بس.
+   بالنص: [H] دائرة حمرا، (D) دائرة زرقا. */
+// الدوائر على السطر الإنجليزي (الشاشة ولوحة المفاتيح إنجليزي)، وتحته معناه بالعربي بعد « // »، فاللاعب بيفهم الشرح بلغته
+export const TEXT=['THE WORD ON THE DESK SCREEN IS FAKE','EVERY SINGLE LETTER WAS SWAPPED','FIND THE SCREEN LETTER MARKED IN RED','BLUE MARKS THE TRUE LETTER BEHIND IT','MATCHING PAIRS KEEP THE SAME LINE','ASK YOUR TEAM AND TYPE THE REAL WORD'],
+ TEXTA=['الكلمة على شاشة المكتب ليست حقيقية','كل حرف فيها تبدّل بحرف آخر','الدائرة الحمراء: حرف مكتوب على الشاشة','الدائرة الزرقاء: الحرف الصحيح بدلاً منه','الأحمر والأزرق في السطر نفسه زوج واحد','اسألوا بعضكم، ثم اكتبوا الكلمة الصحيحة'];
+const WD='ACTION ANCHOR ARTIST AUTHOR BASKET BRIDGE BRIGHT BROKEN BUTANE CARBON CASTLE CHROME COPIES COUNTY CREDIT DANGER DESIGN DIRECT DOUBLE DRAGON DRIVEN ENGLAND FALCON FAMILY FATHER FINGER FLOWER FOREST FRIDAY FRIEND FROZEN GARDEN GOLDEN GROUND HELMET HUNTER ISLAND KNIGHT LAUNCH LEADER LISTEN MAGNET MARKET MASTER METALS MINUTE MOBILE MONDAY MONKEY MOTHER NATURE NUMBER ORANGE OXYGEN PALACE PENCIL PLANET PLATES POCKET POLICE POWDER PRINCE RECORD REMOTE RESCUE ROCKET SAFETY SAMPLE SECOND SHADOW SIGNAL SILVER SIMPLE SMOKED SPIDER SPRING STREAM STRONG SUNDAY SWITCH SYMBOL TICKET TRAVEL TURKEY VOLUME WINDOW WINTER WONDER YELLOW'.split(' ').filter(w=>w.length===6&&new Set(w).size===6);
+export const words=()=>[...WD];
+const pk=(a,r)=>a[Math.floor(r()*a.length)],shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// أي سطر بيحمل أي حرف: السطر لازم يكون فيه الحرف المكتوب والحرف الصحيح سوا
+export function place(a,m,r=Math.random){const o=Array(6).fill(-1),go=(i,Q)=>{if(i===6)return true;const k=Q[i];for(const l of shuf([0,1,2,3,4,5],r))if(o[l]<0&&TEXT[l].includes(m[k])&&TEXT[l].includes(a[k])){o[l]=k;if(go(i+1,Q))return true;o[l]=-1}return false};const n=k=>TEXT.filter(t=>t.includes(m[k])&&t.includes(a[k])).length;return go(0,[0,1,2,3,4,5].sort((x,y)=>n(x)-n(y)))?o:null}
+const mark=(l,ch,b,r)=>{const i=pk([...l].map((x,i)=>x===ch?i:-1).filter(i=>i>=0),r);return l.slice(0,i)+b[0]+ch+b[1]+l.slice(i+1)};
+// بيرجّع {a الجواب, m المكتوب على الشاشة, c:{s1..s6} نص كل ملف}. skip = كلمات مستعملة بمكان ثاني
+export function cipherGen(r=Math.random,skip=[]){const L=WD.filter(w=>!skip.includes(w));for(let t=0;t<4000;t++){const a=pk(L,r),m=pk(L,r);if(a===m||[...a].some((x,i)=>x===m[i]))continue;const o=place(a,m,r);if(!o)continue;
+    // كل ملف سطرين، وتقسيم الأحمر غير تقسيم الأزرق: كل واحد بدّه شخصين
+    let R,B;do{R=shuf([0,1,2,3,4,5],r);B=shuf([0,1,2,3,4,5],r)}while([0,2,4].some(i=>[0,2,4].some(j=>[R[i],R[i+1]].every(x=>x===B[j]||x===B[j+1]))));const c={};[0,1,2].forEach(i=>{const T=(P,w,b)=>TEXT.map((l,k)=>k===P[2*i]||k===P[2*i+1]?mark(l,w[o[k]],b,r):l).map((l,k)=>l+' // '+TEXTA[k]).join('\n');c['s'+(2*i+1)]=T(R,m,'[]');c['s'+(2*i+2)]=T(B,a,'()')});if(!cipherOk(m,a,c))return{a,m,c}}return null}
+// فحص من نصوص الملفات نفسها. بيرجّع '' إذا تمام
+export function cipherOk(m,a,C){const rd={},bl={},K=Object.keys(C);for(const s of K){const L=C[s].split('\n').map(l=>l.split(' // ')[0]);if(L.length!==6)return'أسطر';let n=0;for(let k=0;k<6;k++){if(L[k].replace(/[[\]()]/g,'')!==TEXT[k])return'النص مختلف';for(const x of L[k].matchAll(/\[([A-Z])\]/g)){if(rd[k])return'أحمر مكرر';rd[k]=x[1];n++}for(const x of L[k].matchAll(/\(([A-Z])\)/g)){if(bl[k])return'أزرق مكرر';bl[k]=x[1];n++}}if(n!==2)return'عدد الدوائر'}
+  const I={};for(let k=0;k<6;k++){if(!rd[k]||!bl[k])return'سطر ناقص';if(I[rd[k]])return'حرف مكرر';I[rd[k]]=bl[k]}return[...m].map(x=>I[x]||'?').join('')===a?'':'الجواب'}
