@@ -1205,6 +1205,9 @@
           "p": {
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6"
           },
+          "s": {
+            ".validate": "newData.val() === 4 || newData.val() === 6"
+          },
           "n": {
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 200"
           },
