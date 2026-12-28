@@ -12,10 +12,10 @@ export const own=i=>i>>2,baseOf=s=>s*PER,rel=(s,p,N)=>(p-s*PER+N)%N,mate=(s,np)=
 const blank=()=>({o:0,f:[],b:0,sp:0,any:0,eat:0,sw:0,sa:0,bn:0,bp:0,cl:0,w:0});
 export const DEF=()=>{const C={};RK.forEach(k=>C[k]=blank());for(let n=2;n<=10;n++)C[n].f=[n];C[4].f=[];C[4].b=4;C[5].any=1;C[7].sp=2;C[10].bn=1;C[10].bp=1;
   Object.assign(C.A,{o:1,f:[1,11]});Object.assign(C.J,{f:[11],sw:1});Object.assign(C.Q,{f:[12],bn:2});Object.assign(C.K,{o:1,f:[13],eat:1});C.JK.w=1;return C};
-// قوانين الطاولة: dl التوزيع (0 = قول محمد: أربعة لاعبين 4 ثم 4 ثم 5، وستة 4 ثم 5، وبعدها بتنخلط الرزمة كاملة من جديد)، wl الجدار (0 آخر كرة بس، 1 بتتخطى وحدة وبتاكل اللي بعدها)، kw اللي بياكل طريقه بيكسر الجدار، mt أكل كرات الشريك، lp لفّة ثانية، dr كرة الخصم على باب البيت بتسكّره،
+// قوانين الطاولة: dl التوزيع (0 = قول محمد: أربعة لاعبين 4 ثم 4 ثم 5، وستة 4 ثم 5، وبعدها بتنخلط الرزمة كاملة من جديد)، wl الجدار (0 آخر كرة بس، 1 بتتخطى وحدة وبتاكل اللي بعدها)، kw اللي بياكل طريقه بيكسر الجدار، mt أكل كرات الشريك، lp لفّة ثانية، dr كرة غيرك على باب بيتك (1 بتسكّره دايماً، 2 كرة الشريك بتنمرق، 0 ما بتمنع)، وكرتك انت بتسكّره بكل الأحوال،
 // pb تحريك كرة خصم عن بيسها، st بلا حركة (0 ورقة، 1 كل الورق)، hp مساعدة الشريك بعد ما تخلص، s1 كرة على البيس من البداية، bh الرجوع من البيس لباب البيت
 export const TDEF={dl:0,wl:0,kw:1,mt:1,lp:0,dr:1,pb:0,st:1,s1:0};
-export const TOPT={dl:[0,1,2],wl:[0,1],kw:[0,1],mt:[0,1],lp:[0,1],dr:[0,1],pb:[0,1],st:[0,1],s1:[0,1]};
+export const TOPT={dl:[0,1,2],wl:[0,1],kw:[0,1],mt:[0,1],lp:[0,1],dr:[0,1,2],pb:[0,1],st:[0,1],s1:[0,1]};
 export const dls=(R)=>R.t.dl===1?[4]:R.t.dl===2?[5]:R.np>4?[4,5]:[4,4,5];
 const it=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
 export function clean(r){const D=DEF(),C={},T={};r=r&&typeof r==='object'?r:{};const rc=r.c||{},rt=r.t||{};
@@ -56,7 +56,7 @@ function walk(m,i,n,{T,eat,me,back}){const N=len(m),tm=x=>team(x,cnt(m)),ENT=N-2
       if(o===s)return null;// ثابت: ما حدا بيقفز عن كرته (ولا جوّا بيته)
       if(wallAt(m,q,i)&&!(T.wl&&end&&run===1&&k+1===lim))return null}
     return {path,E}};
-  if(!back&&!foe){const d=ENT-rel(s,p,N);if(d>=0&&n>d){const k=n-d-1,x=at(m,(s*PER+ENT)%N),shut=T.dr&&!eat&&d>0&&x>=0&&tm(own(x))!==tm(me);if(k<=3&&!shut){const a=go(d,false);if(a){let ok=true;for(let j=0;j<=k&&ok;j++){if(at4(m,s,j)>=0)ok=false;a.path.push(HOME+j)}if(ok)R.push({to:HOME+k,path:a.path,eat:a.E})}}
+  if(!back&&!foe){const d=ENT-rel(s,p,N);if(d>=0&&n>d){const k=n-d-1,x=at(m,(s*PER+ENT)%N),shut=T.dr&&!eat&&d>0&&x>=0&&(T.dr===1||tm(own(x))!==tm(me));if(k<=3&&!shut){const a=go(d,false);if(a){let ok=true;for(let j=0;j<=k&&ok;j++){if(at4(m,s,j)>=0)ok=false;a.path.push(HOME+j)}if(ok)R.push({to:HOME+k,path:a.path,eat:a.E})}}
       if(!T.lp)return R}}
   const a=go(n,true);if(a)R.push({to:a.path[n-1],path:a.path,eat:a.E});return R}
 const kill=(m,L)=>L.forEach(x=>m[x]=-1);
