@@ -1118,3 +1118,33 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 @media(min-width:900px){:where(.pg,#hd,#tb,#sh,#ov,#inv) .stage .tbg{width:min(420px,100%);height:420px}}
 :where(.pg,#hd,#tb,#sh,#ov,#inv) .stage .tbg.bkr{width:auto;height:280px;aspect-ratio:420/594;border-radius:14px}@media(min-width:900px){:where(.pg,#hd,#tb,#sh,#ov,#inv) .stage .tbg.bkr{height:420px;border-radius:20px}}
 #tbb:disabled{background:rgb(var(--i)/.12);color:var(--mu)}
+
+/* أسئلة الخرائط: صورة عريضة */
+.pg .qc .qim.mpi.mpi{width:min(86vw,400px,48dvh);height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;filter:none;box-shadow:0 10px 24px -8px #000a}
+.kb .pg .qz .qim.mpi.mpi{width:min(58vw,240px,34dvh)}
+@media(min-width:900px){.pg .qc .qim.mpi.mpi{width:min(440px,46dvh)}}
+@media(max-width:380px),(max-height:700px) and (max-width:899px){.pg .qc .qim.mpi.mpi{width:min(50vw,28dvh)}.kb .pg .qz .qim.mpi.mpi{width:min(28vw,24dvh)}}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1100px){.pg .qz .qbd:has(.mpi){grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 20px}.pg .qz .qim.mpi.mpi{grid-row:1/9;width:min(34vw,64dvh)}.kb .pg .qz .qim.mpi.mpi{width:min(26vw,50dvh)}}
+
+/* رتّب الحروف: خانات فارغة، وتحتها المربعات الملخبطة */
+.lts{display:flex;justify-content:center;gap:clamp(3px,1.2vw,8px);width:100%;max-width:620px;padding:0 2px}
+.lts i{--w:min(54px,calc((min(92vw,620px) - (var(--n) - 1)*clamp(3px,1.2vw,8px))/var(--n)));width:var(--w);height:calc(var(--w)*1.12);flex:none;display:grid;place-content:center;font-style:normal;font-weight:800;font-size:calc(var(--w)*.54);line-height:1;border-radius:calc(var(--w)*.24);color:var(--ink);background:rgb(var(--b)/.55);box-shadow:inset 0 0 0 2px rgb(var(--i)/.28);transition:box-shadow .15s,background .15s}
+.lts i.sp{background:none;box-shadow:none;width:calc(var(--w)*.4)}
+.lts i.nx{box-shadow:inset 0 0 0 2.5px var(--co)}
+.lts i.on{background:var(--up2);box-shadow:inset 0 0 0 2px rgb(var(--i)/.5);z-index:2}
+.lts.ok i.on{background:#1f9d63;box-shadow:none;color:#fff}
+.lts.no{animation:ltno .4s}.lts.no i:not(.sp){background:#a92a2a;box-shadow:none;color:#fff}
+@keyframes ltno{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.ltt{--g:10px;--s:min(16vw,8.6dvh,72px);--t:min(max(var(--s),46px),calc((min(92vw,620px) - (var(--c) - 1)*var(--g))/var(--c)));display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);width:calc(var(--c)*(var(--t) + var(--g)) - var(--g) + 1px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ltt button{width:var(--t);height:var(--t);border-radius:16px;font-size:calc(var(--t)*.5);font-weight:800;line-height:1;color:var(--ink);background:var(--up2);box-shadow:inset 0 0 0 2px rgb(var(--i)/.16),0 4px 0 rgb(0 0 0/.45);transition:transform .1s,opacity .15s;touch-action:none}
+.ltt button:active{transform:translateY(3px)}
+.ltt button.us{opacity:.16;transform:scale(.9)}
+.ltt button.no{background:#c43a3a;color:#fff}
+.lts.ok+.ltt{opacity:0;transition:opacity .2s}
+.pg .qts:has([data-v=lt]){grid-template-columns:repeat(2,1fr)}
+@media(min-width:520px){.pg .qts:has([data-v=lt]){grid-template-columns:repeat(4,1fr)}}
+@media(max-height:700px) and (max-width:899px){.ltt{--g:8px;--s:min(14.5vw,8.4dvh,60px)}.lts i{--w:min(42px,calc((min(92vw,620px) - (var(--n) - 1)*clamp(3px,1.2vw,8px))/var(--n)))}}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1100px){.ltt{--g:7px;--s:13dvh;--t:max(38px,min(13dvh,50px));width:100%}.lts i{--w:min(36px,calc((min(60vw,620px) - (var(--n) - 1)*6px)/var(--n)))}}
+@media(max-width:899px) and (orientation:portrait){.pg .qz:has(.ltt) .qim.mpi.mpi{width:min(66vw,30dvh)}}
+@media(max-height:700px) and (max-width:899px) and (orientation:portrait){.pg .qz:has(.ltt) .qim.mpi.mpi{width:min(40vw,19dvh);border-radius:13px}.pg .qz:has(.ltt) .qim{width:64px}.pg .qz:has(.ltt) .qc,.pg .qz:has(.ltt) .qbd{gap:8px}.pg .qz:has(.ltt) .xtm{width:50px;height:50px}.pg .qz:has(.ltt) .qc h1{font-size:19px}}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1100px){.pg .qz .qbd:has(.mpi) .lts{gap:4px}.pg .qz .qbd:has(.mpi) .lts i{--w:min(34px,calc((min(42vw,460px) - (var(--n) - 1)*4px)/var(--n)))}.pg .qz .qbd:has(.mpi) .ltt{--t:max(36px,min(12dvh,46px))}}
