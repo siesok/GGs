@@ -1,3 +1,6 @@
 صور أسئلة «صراع الإجابات»: Microsoft Fluent Emoji 3D
 Copyright (c) Microsoft Corporation. MIT License.
 https://github.com/microsoft/fluentui-emoji
+
+خرائط مجال «خرائط العالم» (aa-، ab-، ac-): مرسومة من Natural Earth (ملكية عامة) عن طريق world-atlas
+https://www.naturalearthdata.com  ·  https://github.com/topojson/world-atlas (ISC License)

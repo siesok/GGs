@@ -905,7 +905,7 @@ function showCev(){
   if(!R.cqRun)cqNext();
 }
 let LIB={},BANK_OK=false,BANKMETA={};
-const BKV='3900a826';
+const BKV='12c594bf';
 async function loadBank(i){
   const r=await fetch('bank.json?v='+BKV,{cache:i?'reload':'force-cache'});
   if(!r.ok)throw new Error('bank '+r.status);
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=68;
+const APPV=69;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -958,6 +958,7 @@ function dedupe(pl){
 }
 const playersSorted=()=>Object.entries(R.players||{}).sort((a,b)=>(a[1].j||0)-(b[1].j||0));
 // صور الأسئلة: Q:رمز = qi/رمز.webp (صور Fluent 3D)، وغير هيك إيموجي
+const isMap=v=>/^(?:Q:)?a[abc]-/.test(String(v||''));
 function picNode(v){const d=el('div','pic');const m=/^Q:([0-9a-f-]+)$/.exec(String(v));if(m){const im=document.createElement('img');im.className='qimg';im.src='qi/'+m[1]+'.webp';im.alt='';im.draggable=false;d.append(im)}else d.textContent=v;return d}
 const qDec=o=>({cat:o.c,q:o.q,a:o.a,img:o.i,qe:o.qe,ae:o.ae,w:o.w,we:o.we}),Qd=(g,i)=>qDec(g.qs[i]);
 // ⚡ ع السريع: صح وخطأ / اختيار من متعدد
@@ -987,6 +988,36 @@ const quickOk=(q,x)=>{const m=qAns(q).map(a=>norm(String(a).slice(0,28)));if(/^[
 const quickPts=(g,u,t,flip)=>{const sa=showAtFor(g,u),en=qEndFor(g,u),tt=t+Math.min(3000,(R.players[u]&&R.players[u].vb)||0),s=Math.floor(Math.max(0,flip?tt-sa:en-tt)/1000);return 50*Math.max(1,s)};
 const qText=q=>LANG==='en'&&q.qe?q.qe:q.q;
 const qAns=q=>(q.a||[]).concat(q.ae||[]);
+// ===== فحص الإجابة المكتوبة: نفس الكلمة بأي كتابة معقولة =====
+// anN: بدون مسافات ولا رموز ولا همزات. anF: للأسماء الأجنبية (غ ج ق، ط ت، تش ش، ڤ ف…)
+const anR=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g,'').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}]/gu,'');
+const anN=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f\u0653-\u0655]/g,'').replace(/[ء'’`ʿʾ]/g,'').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ڤ/g,'ف').replace(/پ/g,'ب').replace(/[گڨ]/g,'ج').replace(/چ/g,'تش').replace(/(\d)[,٬](?=\d{3})/g,'$1').replace(/٫/g,'.').replace(/(\d)\.(?=\d)/g,'$1§').replace(/&/g,'and').replace(/^the /,'').replace(/[^\p{L}\p{N}§+%]/gu,'');
+const anQ=[['ج','ت'],['ك','ت'],['ج','س'],['ك','س']],anF=(s,i)=>s.replace(/تش/g,'ش').replace(/ق/g,anQ[i][0]).replace(/ث/g,anQ[i][1]).replace(/غ/g,'ج').replace(/ط/g,'ت').replace(/[صزظ]/g,'س').replace(/[ضذ]/g,'د').replace(/ه$/,'ا').replace(/([^اوي])\1+/g,'$1');
+// الحروف الساكنة لازم تتطابق، وحروف المد ممكن تزيد أو تنقص شوي حسب طول الاسم
+const anV=s=>{const c=[],v=[''];for(const x of s)if('اوي'.includes(x))v[v.length-1]+=x;else{c.push(x);v.push('')}return [c.join(''),v]},anL=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(p[j]+1,n[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]?1:0));p=n}return p[b.length]};
+const anS=(a,b)=>{const m=Math.max(a.length,b.length),lim=/[حع]/.test(a+b)||m<5?0:m<7?1:m<9?2:3,[c,v]=anV(a),[d,w]=anV(b);return c.length>1&&c===d&&v.reduce((n,x,i)=>n+anL(x,w[i]),0)<=lim};
+// الجواب اسم أجنبي (أو معروف بلفظه): لفظه بالعربي قريب من كتابته بالإنجليزي
+const anE=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the /,'').replace(/[^a-z]/g,'').replace(/ph/g,'f').replace(/tch|ch|sh|sch/g,'s').replace(/c(?=[eiy])/g,'s').replace(/x/g,'ks').replace(/[ckqgj]/g,'k').replace(/[pb]/g,'b').replace(/[td]/g,'t').replace(/[fv]/g,'f').replace(/z/g,'s').replace(/[aeiouywh]/g,'').replace(/(.)\1+/g,'$1'),
+ anA=s=>anN(s).replace(/تش/g,'s').replace(/[كقغجخ]/g,'k').replace(/ب/g,'b').replace(/[تطدضثذ]/g,'t').replace(/ف/g,'f').replace(/[سصزظش]/g,'s').replace(/ل/g,'l').replace(/م/g,'m').replace(/ن/g,'n').replace(/ر/g,'r').replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1'),
+ anFor=(a,E)=>{const x=anA(a);return x.length>1&&E.some(e=>{const y=anE(e);return y&&anL(x,y)<=Math.max(x.length,y.length)*.34})};
+// كلمة عامة قبل الاسم: «نهر النيل» = «النيل»
+const anH=/^(?:ال)?(?:نهر|بحيرة|بحيره|جبل|جزيرة|جزيره|جزر|مدينة|مدينه|كوكب|دولة|دوله|قارة|قاره|ملعب|استاد|نادي|فريق|منتخب|فيلم|مسلسل|لعبة|لعبه|شركة|شركه|تطبيق|برنامج|سورة|سوره|سيدنا|النبي|محافظة|محافظه|ولاية|ولايه|حيوان|طائر|عنصر|غاز|معدن|حجر|كأس|كاس|رياضة|رياضه|مادة|ماده|العالم|الفنان|الفنانة|الممثل|الممثلة|المخرج|اللاعب|الشاعر|الكاتب|الملك|القائد|الإمام|الامام|الخليفة|الخليفه|الصحابي)\s+(?=\S{2})/,anX=s=>String(s).trim().replace(anH,'');
+const anW='صفر,واحد,اثنان,ثلاثه,اربعه,خمسه,سته,سبعه,ثمانيه,تسعه,عشره,احدعشر,اثناعشر,ثلاثهعشر,اربعهعشر,خمسهعشر,ستهعشر,سبعهعشر,ثمانيهعشر,تسعهعشر,عشرون'.split(','),anD={اثنين:2,ثلاث:3,اربع:4,خمس:5,ست:6,سبع:7,ثمان:8,ثماني:8,تسع:9,عشر:10,احدىعشر:11,احدىعشره:11,اثنيعشر:12,اثناعشره:12,عشرين:20,ثلاثون:30,ثلاثين:30,اربعون:40,اربعين:40,خمسون:50,خمسين:50,ستون:60,ستين:60,سبعون:70,سبعين:70,ثمانون:80,ثمانين:80,تسعون:90,تسعين:90,ميه:100,مايه:100,الف:1000,مليون:1000000,zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};anW.forEach((w,i)=>anD[w]=i);
+// اسم مكتوب بالإنجليزي: نفس الفكرة (حرف مد زيادة أو ناقص، حرف مكرر، ph = f، ck = k)
+const anL2=s=>anN(s).replace(/ph/g,'f').replace(/ck|q|c(?=[^h]|$)/g,'k').replace(/([^aeiouy])\1+/g,'$1'),anM=s=>{const c=[],v=[''];for(const x of s)if('aeiouy'.includes(x))v[v.length-1]+=x;else{c.push(x);v.push('')}return [c.join(''),v]},anT=(a,b)=>{const m=Math.max(a.length,b.length),lim=m<5?0:m<8?1:m<11?2:3,[c,v]=anM(a),[d,w]=anM(b);return c.length>1&&c===d&&v.reduce((n,x,i)=>n+anL(x,w[i]),0)<=lim};
+// كل اسم ثاني معروف بالبنك (جواب أو خيار غلط) مع معناه بالإنجليزي: حتى ما ينقبل «النيجر» بدل «نيجيريا»
+let anK=null,anKn=0;const anKey=()=>{const n=Object.values(LIB).reduce((a,v)=>a+v.length,0);if(anK&&anKn===n)return anK;anK=new Map();anKn=n;const put=(a,E)=>{const k=anN(a);if(!k)return;let s=anK.get(k);if(!s)anK.set(k,s=[]);E.forEach(e=>{e&&s.push(anN(e))});if(!E.length)s.push('')};
+  Object.values(LIB).forEach(v=>v.forEach(q=>{(q[1]||[]).forEach(a=>put(a,q[4]||[]));(q[6]||[]).forEach((w,i)=>put(w,q[7]&&q[7][i]?[q[7][i]]:[]))}));return anK};
+// السالب غير الموجب، والمكتوب حرفياً زي خيار غلط (× بدل ÷) غلط
+const anZ=s=>String(s).replace(/[\u200e\u200f\u2066-\u2069]/g,'').replace(/[−–]/g,'-').replace(/\s+/g,'').toLowerCase(),anG=(a,x)=>{const u=anZ(a),v=anZ(x);return /^-?[\d٠-٩.]+$/.test(u)&&/^-?[\d٠-٩.]+$/.test(v)&&(u[0]==='-')!==(v[0]==='-')};
+function ansOk(q,x){const z=anZ(x),A=(q.a||[]).map(String).filter(a=>!anG(a,x)),E=(q.ae||[]).map(String).filter(a=>!anG(a,x)),n=norm(x);if(!n)return false;if(A.concat(E).some(a=>anZ(a)===z))return true;if((q.w||[]).concat(q.we||[]).some(w=>anZ(w)===z))return false;if(A.concat(E).some(a=>norm(a)===n))return true;
+  const t=anN(x),tx=anN(anX(x)),tr=anR(x);if(!t)return false;for(const a of A.concat(E)){const b=anN(a);if(!b)continue;if(b===t||b===tx||(/\p{L}/u.test(tr)&&anR(a)===tr)||anN(anX(a))===t||anN(anX(a))===tx)return true;if(/^\d+$/.test(b)&&(anD[t]===+b||anD[tr]===+b||new RegExp('^'+b+'(?:\\s|%|°)').test(n)))return true}
+  // الغلط الموجود بالسؤال ما بينقبل أبداً
+  if((q.w||[]).concat(q.we||[]).some(w=>anN(w)===t||anN(w)===tx))return false;
+  // الإملاء نفسه هو السؤال باللغة العربية، والكلمة الموجودة بالسؤال مش جواب
+  if(t.length<3||/\d/.test(t)||(q.cat||q.c)==='لغة عربية'||(' '+norm(q.q||'')+' ').includes(' '+n+' '))return false;const T=tx.length>2?[t,tx]:[t],AR=/[\u0621-\u064a]/.test(t);
+  const L=E.length?E:A.flatMap(a=>anKey().get(anN(a))||[]).filter(Boolean);const EN0=y=>y.replace(/ه$/,'ا');const hit=(AR&&t.length>3&&A.some(a=>{const b=EN0(anN(a));return T.some(y=>EN0(y)===b)}))||(!AR?E.some(e=>/^[a-z]+$/.test(anN(e))&&anT(anL2(e),anL2(x))):A.some(a=>{if(!anFor(a,L))return false;const B=[anN(a),anN(anX(a))];return anQ.some((_,i)=>B.some(b=>T.some(y=>{const u=anF(b,i),z=anF(y,i);return u===z||anS(u,z)})))}));if(!hit)return false;
+  const k=anKey().get(t)||anKey().get(tx);if(!k)return true;const Z=L.map(e=>anN(e));return k.some(e=>!e||Z.some(z=>z===e||z.length>3&&e.includes(z)||e.length>3&&z.includes(e)))}
 const ansShow=q=>LANG==='en'&&q.ae&&q.ae[0]?q.ae[0]:q.a[0];
 
 let presOff=null;
@@ -1674,7 +1705,7 @@ async function judge(id,v,g,q,qk,P){
   const fx=g.fx||{},num=typeof g.startAt==='number'&&typeof v.t==='number';
   const late=num&&v.t>qEndFor(g,v.u)+600,soon=num&&v.t<showAtFor(g,v.u)-400;
   const QK=qKind(g,g.qi,q)!=='w',gsq=(R.curQ&&R.curQ.qk===qk&&R.curQ.gs)||{},again=QK&&Object.entries(gsq).some(([i2,w])=>i2<id&&w&&w.u===v.u);
-  const ok=!late&&!soon&&!again&&!(fx.rest&&fx.rest[v.u])&&(P.includes(v.u)||isGhost(g,v.u))&&(QK?quickOk(q,v.x||''):qAns(q).some(a=>norm(a)===norm(v.x)));
+  const ok=!late&&!soon&&!again&&!(fx.rest&&fx.rest[v.u])&&(P.includes(v.u)||isGhost(g,v.u))&&(QK?quickOk(q,v.x||''):ansOk(q,v.x||''));
   try{
     const nx=norm(v.x||''),gs0=(R.curQ&&R.curQ.qk===qk&&R.curQ.gs)||{};
     const pen=!QK&&!ok&&!g.tb&&!late&&!soon&&nx&&!(fx.rest&&fx.rest[v.u])&&P.includes(v.u)&&R.players[v.u]&&!Object.entries(gs0).some(([i2,w])=>i2<id&&w&&w.u===v.u&&norm(w.x||'')===nx);
@@ -2367,7 +2398,7 @@ function drawQ(){
   else if(early)cdEl=bn('first','','','keep');else if(fx.late&&fx.late.m&&fx.late.m[UID])cdEl=bn('late','','','keep');
   if(fx.late&&fx.late.m&&!fx.late.m[UID])bn('late','أول 4 بيتأخروا 3 ثواني','The top 4 start 3 seconds late');
   const tq=qText(q),cl=QQ&&QQ.tf?`<p class="clm">${QQ.neg?T2('الإجابة <u>ليست</u>: ','The answer is <u>not</u>: '):T2('الإجابة: ','The answer is: ')}<b>${esc(QQ.cand)}</b></p>`:'',
-    im=q.img?(/^Q:([0-9a-f-]+)$/.test(String(q.img))?`<img class="qim" src="qi/${String(q.img).slice(2)}.webp" alt="" draggable="false">`:`<div class="qem">${esc(q.img)}</div>`):'';
+    im=q.img?(/^Q:([0-9a-f-]+)$/.test(String(q.img))?`<img class="qim${isMap(q.img)?' mpi':''}" src="qi/${String(q.img).slice(2)}.webp" alt="" draggable="false">`:`<div class="qem">${esc(q.img)}</div>`):'';
   pg('play',`<section class="qz ${QQ?'':'wq'}" id="qz">${qBg()}<div class="qh">${qTop(g)}${ppsH(g,P)}</div><div class="qc" id="qc"><div class="qbs" id="qbs"></div><div class="tmw"><div class="wgs" aria-hidden="true"></div><div class="xtm" id="tm" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" stroke="rgb(var(--i)/.18)"/><circle id="tr" cx="50" cy="50" r="43" stroke-dasharray="270.2"/></svg><b id="tn"></b></div><div class="wgs" aria-hidden="true"></div></div><p class="xcat">${catImg(q.cat)}${esc(catName(q.cat))}</p><div class="qbd" id="qbd">${im}<h1 class="${tq.length>70?'xlg':''}" id="qq"></h1>${cl}${QQ?`<div class="op ${QQ.tf?'xtf':''}" id="op"></div>`:''}${!QQ&&!spec?`<form class="xwr" id="af"><div class="xmsg"><input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60" placeholder="${T2('اكتب إجابتك','Type your answer')}" aria-label="${T2('إجابتك','Your answer')}"><button id="ab" aria-label="${T2('أجب','Answer')}">${ic('send','fl')}</button></div></form>`:''}</div><div class="xfb" id="fb" role="status">${spec?rested?T2('لا يمكنك الإجابة عن هذا السؤال','You sit this one out'):T2('أنت تشاهد هذه الجولة','You’re watching this round'):''}</div>${QQ?'':'<div class="wgw" id="wgw" aria-hidden="true"></div>'}</div><div class="hand" id="hnd"></div></section>`,{bare:1,re:()=>{R.view=null;render()}});
   qBind();document.querySelectorAll('.pp').forEach(e=>R.av[e.dataset.u]={el:e,av:e.querySelector('.ava')});ban.forEach(d=>$('#qbs').append(d));
   R.timers.push(setTimeout(()=>ban.forEach(d=>{if(d.querySelector('img')&&!d.classList.contains('keep')&&!d.classList.contains('red'))d.classList.add('sm')}),5200));
@@ -3152,13 +3183,13 @@ async function soStart(){
   $('#qx').onclick=soAsk;if(inp)inp.disabled=true;
   const score=()=>{const c=$('#soc'),n=SO.s,o=SO.old;c.textContent=N2(n);c.classList.remove('bmp');void c.offsetWidth;c.classList.add('bmp');$('#sob').style.width=(o?Math.min(100,n/o*100):n?100:0)+'%';if(o&&n===o+1){$('#qz').classList.add('rec');$('#sor').textContent=T2('رقم قياسي جديد!','New record!');sfx('win');confetti(40)}};
   const next=()=>{const pv=SO.q,q=SO.q=SO.nx;if(t&&SO.end&&Date.now()>=SO.end){SO.q=pv;return}if(!q)return done();const d=q.d,x=qText(d);markSeen(q.o);say('');if(!t){SO.end=Date.now()+SO.tot;ls=-1}
-    const e=$('#soq');e.className='';e.innerHTML=`<p class="xcat">${catImg(d.cat)}${esc(catName(d.cat))}</p>${d.img?q.pic?`<img class="qim" src="qi/${q.pic}.webp" alt="" draggable="false">`:`<div class="qem">${esc(d.img)}</div>`:''}<h1 class="${x.length>70?'xlg':''}">${esc(x)}</h1>${q.op?`<div class="op" id="op">${q.op.map((o,i)=>`<button type="button" data-so="${i}">${esc(o)}</button>`).join('')}</div>`:''}`;if(!calm())e.classList.add('inn');
+    const e=$('#soq');e.className='';e.innerHTML=`<p class="xcat">${catImg(d.cat)}${esc(catName(d.cat))}</p>${d.img?q.pic?`<img class="qim${isMap(q.pic)?' mpi':''}" src="qi/${q.pic}.webp" alt="" draggable="false">`:`<div class="qem">${esc(d.img)}</div>`:''}<h1 class="${x.length>70?'xlg':''}">${esc(x)}</h1>${q.op?`<div class="op" id="op">${q.op.map((o,i)=>`<button type="button" data-so="${i}">${esc(o)}</button>`).join('')}</div>`:''}`;if(!calm())e.classList.add('inn');
     if(q.op)e.querySelectorAll('[data-so]').forEach(z=>z.onclick=()=>pick(z,q));$('#qc').scrollTop=0;if(inp)inp.value='';SO.lock=false;SO.qt=Date.now();SO.nx=soPick();soLive()};
   const good=ms=>{SO.lock=true;SO.s++;const f=Date.now()-SO.qt;if(!SO.f||f<SO.f)SO.f=f;score();sfx('gain');vib(40);say(T2('إجابة صحيحة!','Correct!'),'g');after(ms,next)};
   const over=(q,ms)=>{SO.te=Date.now();SO.lock=true;SO.miss.push(q);clearInterval(SO.tk);tension(false);after(ms,done)};
   function pick(z,q){if(SO.lock||!live()||Date.now()>SO.end)return;const L=[...document.querySelectorAll('#op button')],r=z.textContent===q.d.right;L.forEach(y=>{y.disabled=true;if(y!==z)y.classList.add('dim')});
     if(r){z.classList.add('xok');return good(420)}z.classList.add('no');const c=L.find(y=>y.textContent===q.d.right);if(c){c.classList.remove('dim');c.classList.add('xok')}shk();sfx('bad');vib(250);if(!t)return over(q,1900);SO.lock=true;SO.miss.push(q);after(2000,next)}
-  if(inp){$('#af').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();inp.focus({preventScroll:true});if(SO.lock||!live()||!v||Date.now()>SO.end)return;if(qAns(SO.q.d).some(a=>norm(a)===norm(v)))return good(420);inp.value='';shk();sfx('bad');vib(120);say(T2('خطأ، حاول مرة أخرى','Wrong, try again'),'r')};
+  if(inp){$('#af').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();inp.focus({preventScroll:true});if(SO.lock||!live()||!v||Date.now()>SO.end)return;if(ansOk(SO.q.d,v))return good(420);inp.value='';shk();sfx('bad');vib(120);say(T2('خطأ، حاول مرة أخرى','Wrong, try again'),'r')};
     $('#qz').addEventListener('click',e=>{if(!inp.disabled&&live()&&!e.target.closest('button,a,input'))inp.focus({preventScroll:true})});
     const k=$('#skp');if(k){k.onpointerdown=e=>e.preventDefault();k.onclick=()=>{if(SO.lock||!live())return;SO.lock=true;SO.miss.push(SO.q);sfx('click');say(T2('الإجابة: ','Answer: ')+A(SO.q),'sk1');inp.value='';inp.focus({preventScroll:true});after(1300,next)}}}
   // النهاية
