@@ -68,6 +68,9 @@ function invited(id,m,P){const h=P[m.host]||Object.values(P)[0]||{},n=Object.val
   pg('oz',`<section class="full">${picH(GM.out)}<div class="tx"><div class="who">${avP(h)}<div><b>${T2(`${esc(iso(h.name)||'صديق')} يدعوك`,`${esc(iso(h.name)||'Your friend')} invited you`)}</b><div class="xmu">${m.state==='playing'?T2('اللعبة بدأت، وتدخل مع الجولة القادمة.','The game is on. You join from the next round.'):n?T2(`في الغرفة ${pnum(n)}`,`${pnum(n)} in the room`):''}</div></div></div><h1>${t2(GM.out.n)}</h1><p style="font-size:17px;color:var(--i2)">${t2(GM.out.s)}</p><form id="nf" style="display:grid;gap:11px"><input id="nfn" placeholder="${T2('ما اسمك؟','What’s your name?')}" aria-label="${T2('اسمك','Your name')}" maxlength="14" autocomplete="nickname" ${own?'hidden':''}><button class="cta">${own?T2(`الدخول باسم ${esc(iso(own))}`,`Join as ${esc(iso(own))}`):T2('ادخل والعب','Join the game')}</button></form><div class="trust"><span>${ic('ok')}${T2('بدون تحميل','No download')}</span><span>${ic('ok')}${T2('مجاناً','Free')}</span></div></div></section>`,{bare:1,re:()=>invited(id,m,P)});
   const i=$('#nfn');i.value=own||A.guest();$('#nf').onsubmit=async e=>{e.preventDefault();const nm=i.value.trim().slice(0,14);if(!nm){i.focus();return}A.setName(nm);A.gate(async()=>{if($('#nf'))$('#nf .cta').disabled=true;try{await set(rr('players/'+UID),meP());go(id)}catch(x){err(x);if($('#nf'))$('#nf .cta').disabled=false}},'#room-'+id)}}
 const link=()=>location.origin+location.pathname+'#room-'+R.id,invO=()=>({link:link(),id:R.id,g:GM.out,has:u=>!!(R.players||{})[u],n:t2(GM.out.n)});
+// عدّاد جولاتي بهاللعبة (محفوظ بالتبويب حتى يضل بعد تحديث الصفحة، وكل جولة بتنحسب مرة)
+const cntG=g=>{let c=null;try{c=JSON.parse(sessionStorage.getItem('gg_oc'))}catch(e){}return c&&c.id===R.id+g.gid?c:{id:R.id+g.gid,v:0,b:0,c:0,k:''}};
+function cntR(g){const c=cntG(g);if(c.k===g.k||!(g.in||{})[UID])return;c.k=g.k;if(g.o===UID){if(!g.cg)c.b++;if(g.rt)c.c++}else if((g.dl||{})[UID])c.v++;try{sessionStorage.setItem('gg_oc',JSON.stringify(c))}catch(e){}}
 async function go(id){R.id=id;R.t0=sNow();try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.oz){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({oz:1},'',u)}else history.replaceState({oz:1},'',u)}catch(e){}
   try{const pr=(await get(rr('players/'+UID))).val();if(pr){if(pr.on===false)await set(rr('players/'+UID+'/on'),true);onDisconnect(rr('players/'+UID+'/on')).set(false)}}catch(e){err(e)}if(R.id!==id)return;
   hbStart(id);
@@ -86,12 +89,12 @@ function onGame(o,g){if(!g)return;const key=g.gid+g.k+g.ph+(g.si||0)+(g.sp||'');
   if(ph==='ask'){S.ss=Date.now();if(!first)SFX.turn();if((g.q[g.si]||[])[g.sp==='a'?1:0]===UID)vib([70,50,70]);if(g.sp==='q')S.sq=(S.sq||0)+1}
   if(ph==='vote'){SFX.vote();vib(80);shut()}
   if(ph==='guess'){if(g.o===UID)vib([100,60,100])}
-  if(ph==='sum'&&!first)(g.rt?SFX.ok:SFX.no)();
+  if(ph==='sum'){if(!first)(g.rt?SFX.ok:SFX.no)();cntR(g)}
   if(ph==='void')SFX.no();
   if(ph!=='deal')L$('#ov .ozv').forEach(x=>x.remove());
   if(ph==='end'){A.lobEnd();if(!first||sNow()-(g.t1||0)<15e3){SFX.win();if(!calm()&&(g.rk||[])[0]&&g.rk[0][0]===UID)A.win()}if(g.resId)tryClaim(g);
-    // عدّادات الحساب (مرة وحدة لكل لعبة): og ألعاب، ow المركز الأول
-    const me=(g.rk||[]).find(x=>x[0]===UID);if(ISREG&&me&&g.dn&&sNow()-(g.t1||0)<6e5&&A.once('o'+R.id+g.gid))A.ms({og:1,ow:me[2]?0:1},null,null,4200)}}
+    // عدّادات الحساب والأوسمة (مرة وحدة لكل لعبة): og ألعاب، ow المركز الأول، ov كشف اللي برّا، ob نجا وهو برّا، oc عرف الكلمة وهو برّا، ho استضافة
+    const me=(g.rk||[]).find(x=>x[0]===UID);if(ISREG&&me&&g.dn&&sNow()-(g.t1||0)<6e5&&A.once('o'+R.id+g.gid)){const c=cntG(g);A.ms({og:1,ow:me[2]?0:1,ov:c.v,ob:c.b,oc:c.c,ho:R.meta.owner===UID?1:0},null,null,4200)}}}
 
 // ====== المضيف: إدارة الجولات ======
 async function startGame(){const ids=Object.keys(R.players).filter(on1);if(ids.length<MIN){toast(T2(`يلزم ${MIN} لاعبين على الأقل`,`You need at least ${MIN} players`));return}
