@@ -1148,3 +1148,8 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 @media(max-width:899px) and (orientation:portrait){.pg .qz:has(.ltt) .qim.mpi.mpi{width:min(66vw,30dvh)}}
 @media(max-height:700px) and (max-width:899px) and (orientation:portrait){.pg .qz:has(.ltt) .qim.mpi.mpi{width:min(40vw,19dvh);border-radius:13px}.pg .qz:has(.ltt) .qim{width:64px}.pg .qz:has(.ltt) .qc,.pg .qz:has(.ltt) .qbd{gap:8px}.pg .qz:has(.ltt) .xtm{width:50px;height:50px}.pg .qz:has(.ltt) .qc h1{font-size:19px}}
 @media(max-height:520px) and (orientation:landscape) and (max-width:1100px){.pg .qz .qbd:has(.mpi) .lts{gap:4px}.pg .qz .qbd:has(.mpi) .lts i{--w:min(34px,calc((min(42vw,460px) - (var(--n) - 1)*4px)/var(--n)))}.pg .qz .qbd:has(.mpi) .ltt{--t:max(36px,min(12dvh,46px))}}
+/* رتّب الحروف بالفردي */
+.sol .lsk{min-height:46px;padding:0 26px;border-radius:16px;background:rgb(var(--i)/.16);color:var(--ink);font-weight:700;font-size:15px}
+.sol .xfb{min-height:26px}
+@media(max-width:419px){.pg .sow #sok button{font-size:13.5px;gap:5px;padding-inline:3px}.pg .sow #sok svg{width:15px;height:15px}.pg .rk1.two{grid-template-columns:1fr;gap:8px}}
+@media(max-width:350px){.pg .sow #sok svg{display:none}}

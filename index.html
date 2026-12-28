@@ -319,7 +319,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 </style>
 <link rel="modulepreload" href="./ui/js/fb-10.12.2.js">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="ui/ggs.css?v=65" rel="stylesheet">
+<link href="ui/ggs.css?v=70" rel="stylesheet">
 <link id="css-maf" href="ui/maf.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-esc" href="ui/esc.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-jak" href="ui/jak.css?v=65" rel="stylesheet" media="print" onload="this.media='all'">
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=69;
+const APPV=70;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2056,7 +2056,7 @@ const rkTop=(a,f)=>{const cell=(x,r)=>x?`<div style="--d:${[.24,.12,0][r-1]}s">$
   return `<div class="pod xrk">${cell(a[1],2)}${cell(a[0],1)}${cell(a[2],3)}</div><ol class="rkl">${a.slice(3).map(([u,v],i)=>`<li class="${u===UID?'mine':''}"><i>${N2(i+4)}</i>${avH(v.e,v.n)}<span class="xnm">${esc(cleanNm(v.n))}</span><b>${f(v)}</b></li>`).join('')}</ol>`};
 async function rankScreen(){
   if(FL.solo===false)RKG=0;const sl=!!RKG,sg=(L,on,a)=>`<div class="xseg">${L.map(([v,l])=>`<button class="${on===v?'xon':''}" data-${a}="${v}">${l}</button>`).join('')}</div>`;
-  clearSubs();pg('rank',`<div class="pg0 rk0"><h1>${T2('الترتيب','Ranks')}</h1>${FL.solo===false?'':sg([[0,T2('جماعي','Group')],[1,T2('فردي','Solo')]],RKG,'rg')}</div><div class="rk1 ${sl?'two':''}">${sg(sl?[[0,T2('الأسبوع','Week')],[1,T2('الكل','All')]]:[[0,T2('هذا الأسبوع','This week')],[1,T2('كل الأوقات','All time')]],RKP,'rp')}${sl?sg([['w',soKn('w')],['c',soKn('c')]],RKK,'rk'):''}</div><div class="tabs" style="position:static">${(sl?RKSB():RKL.map(x=>[x[0],t2(x[1])])).map(x=>`<button class="${x[0]===(sl?RKB:RKM)?'xon':''}" data-rt="${x[0]}">${x[1]}</button>`).join('')}</div><div id="rkb"></div>`,{keep:SCR==='rank'});
+  clearSubs();pg('rank',`<div class="pg0 rk0"><h1>${T2('الترتيب','Ranks')}</h1>${FL.solo===false?'':sg([[0,T2('جماعي','Group')],[1,T2('فردي','Solo')]],RKG,'rg')}</div><div class="rk1 ${sl?'two':''}">${sg(sl?[[0,T2('الأسبوع','Week')],[1,T2('الكل','All')]]:[[0,T2('هذا الأسبوع','This week')],[1,T2('كل الأوقات','All time')]],RKP,'rp')}${sl?sg(SOKS.map(k=>[k,soKn(k)]),RKK,'rk'):''}</div><div class="tabs" style="position:static">${(sl?RKSB():RKL.map(x=>[x[0],t2(x[1])])).map(x=>`<button class="${x[0]===(sl?RKB:RKM)?'xon':''}" data-rt="${x[0]}">${x[1]}</button>`).join('')}</div><div id="rkb"></div>`,{keep:SCR==='rank'});
   const on=(a,f)=>document.querySelectorAll('[data-'+a+']').forEach(b=>b.onclick=()=>{f(b.getAttribute('data-'+a));rankScreen()});on('rp',v=>RKP=+v);on('rg',v=>RKG=+v);on('rk',v=>RKK=v);on('rt',v=>sl?RKB=v:RKM=v);
   const o=$('#rkb'),m=RKM,per=RKP?'all':weekId();
   if(isG()){o.innerHTML=`<div class="gst"><h2>${T2('الترتيب للمسجّلين','Ranks are for members')}</h2><p>${T2('سجّل مجاناً ليظهر اسمك هنا.','Sign up free and get your name on the board.')}</p><button class="cta" data-nav="reg">${T2('تسجيل حسابي','Create my account')}</button></div>`;return}
@@ -3147,11 +3147,11 @@ let QRP=null;const qrGo=()=>QRP||(QRP=new Promise(r=>{const s=document.createEle
   addEventListener('touchstart',e=>{if(s)end(1);const t=e.touches[0];if(e.touches.length!==1||!UID||!TABS().some(x=>x[0]===SCR)||!(app.contains(e.target)||e.target===document.body||e.target===document.documentElement)||t.clientX<22||t.clientX>innerWidth-22||$('#sh.xon')||$('.whl-ov')||e.target.closest('input,textarea,select,.hero,[data-nosw]'))return;s={x:t.clientX,y:t.clientY,t:e.target,at:Date.now()};document.addEventListener('touchmove',move,{passive:false})},{passive:true});
   addEventListener('touchend',()=>end(),{passive:true});addEventListener('touchcancel',()=>end(1),{passive:true})})();
 // ===== النمط الفردي: ضد الوقت، وأطول سلسلة =====
-// ثمان لوحات: (60 أو 120 أو 180 ثانية، أو سلسلة sk) × (كتابة w أو اختيارات c). الرقم الشخصي users/{uid}/st/so/{لوحة}، والعام lb/so_{لوحة} وlb/so_{لوحة}_{أسبوع}
-const SOT=[60,120,180],SOS={w:15,c:10},SOC={n:10,o:1,r:50},SOA=['t60','t120','t180','sk'].flatMap(x=>['w','c'].map(k=>x+k)),SODP=['e','e','m','e','m','h'],SO={on:false,id:0,rec:{},uid:null};
-const SOK=(()=>{let v={};try{v=JSON.parse(localStorage.getItem('gg_sok')||'{}')||{}}catch(e){}return {m:v.m==='s'?'s':'t',t:SOT.includes(v.t)?v.t:60,k:v.k==='c'?'c':'w'}})();
+// 12 لوحة: (60 أو 120 أو 180 ثانية، أو سلسلة sk) × (كتابة w أو رتّب الحروف l أو اختيارات c). الرقم الشخصي users/{uid}/st/so/{لوحة}، والعام lb/so_{لوحة} وlb/so_{لوحة}_{أسبوع}
+const SOKS=['w','l','c'],SOT=[60,120,180],SOS={w:15,l:20,c:10},SOC={n:10,o:1,r:50},SOA=['t60','t120','t180','sk'].flatMap(x=>SOKS.map(k=>x+k)),SODP=['e','e','m','e','m','h'],SO={on:false,id:0,rec:{},uid:null};
+const SOK=(()=>{let v={};try{v=JSON.parse(localStorage.getItem('gg_sok')||'{}')||{}}catch(e){}return {m:v.m==='s'?'s':'t',t:SOT.includes(v.t)?v.t:60,k:SOKS.includes(v.k)?v.k:'w'}})();
 const soB=o=>(o.m==='t'?'t'+o.t:'sk')+o.k,soLb=(b,w)=>'lb/so_'+b+(w?'_'+weekId():''),
- soMn=t=>({60:T2('دقيقة','1 min'),120:T2('دقيقتان','2 min'),180:T2('3 دقائق','3 min')})[t],soMd=m=>m==='t'?T2('ضد الوقت','Beat the clock'):T2('أطول سلسلة','Longest streak'),soKn=k=>k==='w'?T2('كتابة','Typing'):T2('اختيارات','Choices'),
+ soMn=t=>({60:T2('دقيقة','1 min'),120:T2('دقيقتان','2 min'),180:T2('3 دقائق','3 min')})[t],soMd=m=>m==='t'?T2('ضد الوقت','Beat the clock'):T2('أطول سلسلة','Longest streak'),soKn=k=>k==='w'?T2('كتابة','Typing'):k==='l'?t2(QTN.lt):T2('اختيارات','Choices'),
  soPay=(o,s)=>s>o?{a:o*SOC.o,n:(s-o)*SOC.n,r:SOC.r}:{a:s*SOC.o,n:0,r:0},soSum=p=>Math.round((p.a+p.n+p.r)*cMul()),
  soLoc=()=>{try{return JSON.parse(localStorage.getItem('gg_so')||'{}')||{}}catch(e){return {}}};
 async function soRecs(){const u=UID,g=!isReg();if(g){SO.uid=u;SO.rec=soLoc();return}if(SO.uid!==u)SO.rec={};SO.uid=u;try{SO.rec=(await get(ref(db,'users/'+u+'/st/so'))).val()||{}}catch(e){}}
@@ -3162,14 +3162,14 @@ function soloScreen(){
   pg('solo',`<section class="so0"><div class="soh">${dbH(im,'')}${backB()}${rwP('solo')}<div class="sox"><h1>${T2('فردي','Solo')}</h1><p>${T2('العب وحدك واكسر رقمك','Play alone and beat your best')}</p></div></div>
 <div class="sow"><div class="som" role="radiogroup" aria-label="${T2('نمط اللعب','Mode')}">${tile('t')}${tile('s')}</div>
 <div class="sot"><div class="xseg wd" id="sot">${SOT.map(t=>`<button data-sot="${t}">${soMn(t)}</button>`).join('')}</div><p id="sos"></p></div>
-<div class="xseg wd" id="sok">${['w','c'].map(k=>`<button data-sok="${k}">${ic(k==='w'?'pen':'opt')}${soKn(k)}</button>`).join('')}</div><p class="xhint" id="soi"></p>
+<div class="xseg wd" id="sok">${SOKS.map(k=>`<button data-sok="${k}">${ic({w:'pen',l:'ltr',c:'opt'}[k])}${soKn(k)}</button>`).join('')}</div><p class="xhint" id="soi"></p>
 <button class="sor" id="sor"><span><small>${T2('رقمك القياسي','Your best')}</small><b id="som1">–</b></span><span><small>${T2('الأول هذا الأسبوع','This week’s leader')}</small><b id="som2">–</b></span>${ic('tr')}</button></div>
 <div class="mkb"><button class="cta" id="sog">${T2('ابدأ','Start')}</button></div></section>`,{bare:1,re:soloScreen});
   let n=0;const draw=()=>{const t=SOK.m==='t',b=soB(SOK);
     document.querySelectorAll('[data-som]').forEach(e=>{const o=e.dataset.som===SOK.m,v=SO.rec[soB({...SOK,m:e.dataset.som})];e.classList.toggle('xon',o);e.setAttribute('aria-checked',o);e.querySelector('small').textContent=v?T2('رقمك ','Best ')+N2(v):e.dataset.som==='t'?T2('أجب أكثر قبل أن ينتهي','Answer all you can'):T2('إجابات متتالية بلا خطأ','Right answers in a row')});
     document.querySelectorAll('[data-sot]').forEach(e=>e.classList.toggle('xon',+e.dataset.sot===SOK.t));document.querySelectorAll('[data-sok]').forEach(e=>e.classList.toggle('xon',e.dataset.sok===SOK.k));
-    $('#sot').hidden=!t;const s=$('#sos');s.hidden=t;s.innerHTML=ic('clk')+T2(`${N2(SOS[SOK.k])} ${SOK.k==='w'?'ثانية':'ثوانٍ'} لكل سؤال`,`${SOS[SOK.k]} seconds per question`);
-    $('#soi').textContent=t?SOK.k==='w'?T2('حاول بلا حد، وإذا لم تعرف اضغط «تخطّي».','Try as often as you like, or skip.'):T2('كل خطأ يوقفك ثانيتين.','Each wrong pick costs you two seconds.'):SOK.k==='w'?T2('حاول بلا حد حتى ينتهي وقت السؤال. إذا انتهى توقفت السلسلة.','Try as often as you like. If time runs out, the streak ends.'):T2('أول خطأ ينهي السلسلة.','The first wrong pick ends the streak.');
+    $('#sot').hidden=!t;const s=$('#sos');s.hidden=t;s.innerHTML=ic('clk')+T2(`${N2(SOS[SOK.k])} ${SOK.k==='c'?'ثوانٍ':'ثانية'} لكل سؤال`,`${SOS[SOK.k]} seconds per question`);
+    $('#soi').textContent=SOK.k==='l'?t?T2('اضغط الحروف بالترتيب. الحرف الخطأ يعيدك إلى أول الكلمة، ويمكنك «تخطّي».','Tap the letters in order. A wrong letter restarts the word, and you can skip.'):T2('اضغط الحروف بالترتيب. إذا انتهى وقت السؤال توقفت السلسلة.','Tap the letters in order. If time runs out, the streak ends.'):t?SOK.k==='w'?T2('حاول بلا حد، وإذا لم تعرف اضغط «تخطّي».','Try as often as you like, or skip.'):T2('كل خطأ يوقفك ثانيتين.','Each wrong pick costs you two seconds.'):SOK.k==='w'?T2('حاول بلا حد حتى ينتهي وقت السؤال. إذا انتهى توقفت السلسلة.','Try as often as you like. If time runs out, the streak ends.'):T2('أول خطأ ينهي السلسلة.','The first wrong pick ends the streak.');
     $('#som1').textContent=SO.rec[b]?N2(SO.rec[b]):'–';top1(b)};
   const T1={},top1=async b=>{const m=++n,o=$('#som2'),put=v=>{if(m===n&&o&&o.isConnected)o.innerHTML=v?`<bdi class="xnm">${esc(cleanNm(v.n)||T2('لاعب','Player'))}</bdi> ${N2(v.pts)}`:T2('لا أحد بعد','Nobody yet')};if(b in T1)return put(T1[b]);o.textContent='–';
     try{let v=null;(await get(query(ref(db,soLb(b,1)),orderByChild('pts'),limitToLast(1)))).forEach(x=>{v=x.val()});T1[b]=v;put(v)}catch(e){}};
@@ -3179,12 +3179,13 @@ function soloScreen(){
   if(SO.uid!==UID)SO.rec={};draw();soRecs().then(()=>{if(SCR==='solo')draw()});needB();
 }
 // ---------- الأسئلة: كل المجالات، نفس نسبة الصعوبة للجميع، والتي لم يرها اللاعب أولاً ----------
-function soQs(){const en=LANG==='en',P=BANKMETA.px||{},B={e:[],m:[],h:[]},A=[];Object.keys(LIB).filter(k=>!COFF.has(k)&&(!en||hasEN(k))).forEach(k=>LIB[k].forEach((q,i)=>{if(!en||q[3])A.push([k,i,P[k]&&q[8]!=null&&MYQS[P[k]]&&qsHas(MYQS[P[k]],q[8])?1:0])}));
-  shuffle(A).sort((a,b)=>a[2]-b[2]).forEach(x=>B[(LIB[x[0]][x[1]][5]||'e')in B?LIB[x[0]][x[1]][5]||'e':'e'].push(x));return B}
+function soQs(){const en=LANG==='en',lt=SOK.k==='l',P=BANKMETA.px||{},B={e:[],m:[],h:[]},A=[];Object.keys(LIB).filter(k=>!COFF.has(k)&&(!en||hasEN(k))).forEach(k=>LIB[k].forEach((q,i)=>{if((!en||q[3])&&(!lt||q[5]!=='h'&&ltOk({a:q[1],qe:q[3],ae:q[4]},3)))A.push([k,i,P[k]&&q[8]!=null&&MYQS[P[k]]&&qsHas(MYQS[P[k]],q[8])?1:0])}));
+  // رتّب الحروف: الصعوبة من طول الكلمة
+  const dl=q=>{const n=ltN(ltAr(q[1]));return n<=LTL[1]?'e':n<=LTL[2]?'m':'h'};shuffle(A).sort((a,b)=>a[2]-b[2]).forEach(x=>{const q=LIB[x[0]][x[1]],d=lt?dl(q):q[5];B[d in B?d:'e'].push(x)});return B}
 function soPick(){const B=SO.B;for(let g=0;g<400;g++){let L=B[SODP[SO.pi%SODP.length]];if(!L.length)L=B.e.length?B.e:B.m.length?B.m:B.h;if(!L.length){SO.B=soQs();return soPick()}
     let j=0;while(j<20&&L[j]&&L[j][0]===SO.lc)j++;if(!L[j]||L[j][2]!==L[0][2])j=0;const [k,i]=L.splice(j,1)[0],q=LIB[k][i],o={c:k,q:q[0],a:q[1],id:q[8],i:q[2]||null,qe:q[3]||null,ae:q[4]||[],w:q[6]||null,we:q[7]||null},d=qDec(o),en=LANG==='en'&&!!d.qe;let op=null;
     if(SOK.k==='c'){const r=String(((en?d.ae:d.a)||[])[0]||''),w=qWrong(d,en,Math.random);if(!r||w.length<3)continue;op=shuffle([r,...w]);d.right=r}
-    SO.pi++;SO.lc=k;const m=/^Q:([0-9a-f-]+)$/.exec(String(d.img||''));if(m)new Image().src='qi/'+m[1]+'.webp';return {o,d,op,pic:m?m[1]:''}}return null}
+    const lw=SOK.k==='l'?ltW(d):'';if(SOK.k==='l'&&!lw)continue;SO.pi++;SO.lc=k;const m=/^Q:([0-9a-f-]+)$/.exec(String(d.img||''));if(m)new Image().src='qi/'+m[1]+'.webp';return {o,d,op,lw,pic:m?m[1]:''}}return null}
 // ---------- للوحة التحكم: الجولة الجارية solo/{uid} (تُمسح عند النهاية أو الانقطاع)، وسجل الجولات stats/so ----------
 let SOL='';
 const soLive=()=>{if(!SO.on||!UID)return;const r=ref(db,'solo/'+UID),q=SO.q;SOL=UID;onDisconnect(r).remove().catch(()=>{});set(r,{n:(myN()||'لاعب').slice(0,14),e:String(selfAv()[0]||'').slice(0,8),b:SO.b,t:SO.ls0,l:serverTimestamp(),s:SO.s,o:SO.old||0,m:SO.miss.length,q:q?String(qText(q.d)||'').slice(0,200):'',i:q&&q.pic?String(q.pic).slice(0,30):''}).catch(()=>{})},
@@ -3196,12 +3197,13 @@ async function soStart(){
   if(banActive()){bannedScreen();return}if(!UID){loginScreen();return}if(!await needB())return;soStop();clearSubs();R.view=null;
   const t=SOK.m==='t',w=SOK.k==='w',b=soB(SOK),id=SO.id;Object.assign(SO,{on:true,b,s:0,miss:[],lock:true,old:SO.rec[b]||0,B:soQs(),pi:0,lc:'',end:0,f:0,te:0,xq:false,tot:(t?SOK.t:SOS[SOK.k])*1000,t0:Date.now(),q:null});SO.nx=soPick();
   pg('play',`<section class="qz sol ${w?'wq':''}" id="qz"><div class="bgx">${dbH('ui/img/m_solo.webp','')}</div><div class="qh"><div class="qt"><button class="back" id="qx" aria-label="${T2('إنهاء الجولة','End the round')}">${ic('no')}</button><div class="sop"><div><i id="sob"></i></div><small id="sor">${SO.old?T2('رقمك ','Best ')+N2(SO.old):soMd(SOK.m)}</small></div><b class="soc" id="soc">${N2(0)}</b></div></div>
-<div class="qc" id="qc"><div class="tmw"><div class="xtm" id="tm" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" stroke="rgb(var(--i)/.18)"/><circle id="tr" cx="50" cy="50" r="43" stroke-dasharray="270.2"/></svg><b id="tn">${N2(SO.tot/1000)}</b></div></div><div class="qbd" id="qbd"><div id="soq"></div>${w?`<form class="xwr" id="af"><div class="xmsg ${t?'sk0':''}">${t?`<button type="button" id="skp">${T2('تخطّي','Skip')}</button>`:''}<input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60" placeholder="${T2('اكتب إجابتك','Type your answer')}" aria-label="${T2('إجابتك','Your answer')}"><button id="ab" aria-label="${T2('أجب','Answer')}">${ic('send','fl')}</button></div></form>`:''}</div><div class="xfb" id="fb" role="status"></div></div></section>`,{bare:1,re:soloScreen});
+<div class="qc" id="qc"><div class="tmw"><div class="xtm" id="tm" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" stroke="rgb(var(--i)/.18)"/><circle id="tr" cx="50" cy="50" r="43" stroke-dasharray="270.2"/></svg><b id="tn">${N2(SO.tot/1000)}</b></div></div><div class="qbd" id="qbd"><div id="soq"></div>${w?`<form class="xwr" id="af"><div class="xmsg ${t?'sk0':''}">${t?`<button type="button" id="skp">${T2('تخطّي','Skip')}</button>`:''}<input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60" placeholder="${T2('اكتب إجابتك','Type your answer')}" aria-label="${T2('إجابتك','Your answer')}"><button id="ab" aria-label="${T2('أجب','Answer')}">${ic('send','fl')}</button></div></form>`:SOK.k==='l'&&t?`<button type="button" class="lsk" id="skp">${T2('تخطّي','Skip')}</button>`:''}</div><div class="xfb" id="fb" role="status"></div></div></section>`,{bare:1,re:soloScreen});
   const live=()=>SO.on&&SO.id===id,fb=$('#fb'),inp=$('#ai'),say=(x,c='')=>{fb.className='xfb '+c;fb.textContent=x},after=(ms,f)=>setTimeout(()=>{if(live())f()},ms),A=q=>ansShow(q.d);let ls=-1,ten=false;
   $('#qx').onclick=soAsk;if(inp)inp.disabled=true;
   const score=()=>{const c=$('#soc'),n=SO.s,o=SO.old;c.textContent=N2(n);c.classList.remove('bmp');void c.offsetWidth;c.classList.add('bmp');$('#sob').style.width=(o?Math.min(100,n/o*100):n?100:0)+'%';if(o&&n===o+1){$('#qz').classList.add('rec');$('#sor').textContent=T2('رقم قياسي جديد!','New record!');sfx('win');confetti(40)}};
   const next=()=>{const pv=SO.q,q=SO.q=SO.nx;if(t&&SO.end&&Date.now()>=SO.end){SO.q=pv;return}if(!q)return done();const d=q.d,x=qText(d);markSeen(q.o);say('');if(!t){SO.end=Date.now()+SO.tot;ls=-1}
-    const e=$('#soq');e.className='';e.innerHTML=`<p class="xcat">${catImg(d.cat)}${esc(catName(d.cat))}</p>${d.img?q.pic?`<img class="qim${isMap(q.pic)?' mpi':''}" src="qi/${q.pic}.webp" alt="" draggable="false">`:`<div class="qem">${esc(d.img)}</div>`:''}<h1 class="${x.length>70?'xlg':''}">${esc(x)}</h1>${q.op?`<div class="op" id="op">${q.op.map((o,i)=>`<button type="button" data-so="${i}">${esc(o)}</button>`).join('')}</div>`:''}`;if(!calm())e.classList.add('inn');
+    const e=$('#soq');e.className='';e.innerHTML=`<p class="xcat">${catImg(d.cat)}${esc(catName(d.cat))}</p>${d.img?q.pic?`<img class="qim${isMap(q.pic)?' mpi':''}" src="qi/${q.pic}.webp" alt="" draggable="false">`:`<div class="qem">${esc(d.img)}</div>`:''}<h1 class="${x.length>70?'xlg':''}">${esc(x)}</h1>${q.op?`<div class="op" id="op">${q.op.map((o,i)=>`<button type="button" data-so="${i}">${esc(o)}</button>`).join('')}</div>`:''}${q.lw?ltH(q.lw):''}`;if(!calm())e.classList.add('inn');
+    if(q.lw)ltBind(q.lw,()=>live()&&!SO.lock&&Date.now()<=SO.end,()=>{$('#lts').classList.add('ok');good(420)},ok=>ok?say(''):say(T2('خطأ، ابدأ من أول حرف','Wrong, start from the first letter'),'r'));
     if(q.op)e.querySelectorAll('[data-so]').forEach(z=>z.onclick=()=>pick(z,q));$('#qc').scrollTop=0;if(inp)inp.value='';SO.lock=false;SO.qt=Date.now();SO.nx=soPick();soLive()};
   const good=ms=>{SO.lock=true;SO.s++;const f=Date.now()-SO.qt;if(!SO.f||f<SO.f)SO.f=f;score();sfx('gain');vib(40);say(T2('إجابة صحيحة!','Correct!'),'g');after(ms,next)};
   const over=(q,ms)=>{SO.te=Date.now();SO.lock=true;SO.miss.push(q);clearInterval(SO.tk);tension(false);after(ms,done)};
@@ -3209,7 +3211,8 @@ async function soStart(){
     if(r){z.classList.add('xok');return good(420)}z.classList.add('no');const c=L.find(y=>y.textContent===q.d.right);if(c){c.classList.remove('dim');c.classList.add('xok')}shk();sfx('bad');vib(250);if(!t)return over(q,1900);SO.lock=true;SO.miss.push(q);after(2000,next)}
   if(inp){$('#af').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();inp.focus({preventScroll:true});if(SO.lock||!live()||!v||Date.now()>SO.end)return;if(ansOk(SO.q.d,v))return good(420);inp.value='';shk();sfx('bad');vib(120);say(T2('خطأ، حاول مرة أخرى','Wrong, try again'),'r')};
     $('#qz').addEventListener('click',e=>{if(!inp.disabled&&live()&&!e.target.closest('button,a,input'))inp.focus({preventScroll:true})});
-    const k=$('#skp');if(k){k.onpointerdown=e=>e.preventDefault();k.onclick=()=>{if(SO.lock||!live())return;SO.lock=true;SO.miss.push(SO.q);sfx('click');say(T2('الإجابة: ','Answer: ')+A(SO.q),'sk1');inp.value='';inp.focus({preventScroll:true});after(1300,next)}}}
+    }
+  const sk=$('#skp');if(sk){sk.onpointerdown=e=>e.preventDefault();sk.onclick=()=>{if(SO.lock||!live()||Date.now()>SO.end)return;SO.lock=true;SO.miss.push(SO.q);sfx('click');say(T2('الإجابة: ','Answer: ')+A(SO.q),'sk1');if(inp){inp.value='';inp.focus({preventScroll:true})}after(1300,next)}}
   // النهاية
   function done(){if(!live())return;clearInterval(SO.tk);tension(false);SO.lock=true;SO.on=false;soDead();const u=SO.s,o=SO.old,L={m:SO.miss.length,f:Math.round(SO.f),x:SO.xq,d:Math.max(0,Math.min(t?SOK.t:86400,Math.round(((SO.te||Date.now())-SO.t0)/1000)))};soEnd(soSave(b,u,o,L),u,o,L)}
   SO.fin=()=>{SO.xq=true;shut();done()};
