@@ -22,7 +22,7 @@
             ".validate": "newData.val() === now && root.child('rooms/'+$r+'/meta/state').val() !== 'play'"
           },
           "xt": {
-            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 120 && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || newData.val() === data.val() || (!data.exists() && newData.val() === 0))"
+            ".validate": "newData.isNumber() && ((newData.val() >= 0 && newData.val() <= 120 && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/rm').val() === 'w') || newData.val() === data.val() || (!data.exists() && newData.val() === 0))) || (newData.val() === 900 && (data.val() === 900 || (root.child('rooms/'+$r+'/meta/state').val() === 'end' && root.child('rooms/'+$r+'/xe/w').val() === false && !root.child('rooms/'+$r+'/xe/a').exists()))))"
           },
           "vr": {
             ".validate": "newData.isString() && newData.val().length <= 3 && root.child('escsec/'+newData.parent().child('rm').val()+'/v/'+newData.val()+'/s').exists() && root.child('rooms/'+$r+'/meta/state').val() !== 'play'"
