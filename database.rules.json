@@ -1290,7 +1290,7 @@
             ".validate": "true"
           },
           "b": {
-            ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wcl]$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wclr]$/)"
           },
           "s": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
@@ -1339,7 +1339,7 @@
           ".validate": "newData.isString() && newData.val().length <= 8"
         },
         "b": {
-          ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wcl]$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wclr]$/)"
         },
         "t": {
           ".validate": "newData.isNumber() && newData.val() <= now + 60000"
