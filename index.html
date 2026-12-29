@@ -851,7 +851,7 @@ const DICT=`ميزة الأصدقاء للمسجلين فقط. سجّل بحسا
 متعدد|Multiple choice
 ✗ إجابة غلط، استنى السؤال الجاي|✗ Wrong, wait for the next question
 غششني: شلنا خيارين غلط|Peek: two wrong options removed
-صح وخطأ أو اختيار من متعدد. محاولة وحدة بكل سؤال، والنقاط = 50 × الثواني الباقية: كل ما جاوبت أسرع أخذت أكثر.|True/false or multiple choice. One try per question; points = 50 × seconds left, so the faster you answer the more you get.
+صح وخطأ أو اختيار من متعدد. محاولة وحدة بكل سؤال، والنقاط حتى 500: كل ما جاوبت أسرع أخذت أكثر.|True/false or multiple choice. One try per question; up to 500 points, so the faster you answer the more you get.
 فريقان أحمر وأزرق. بكل سؤال الفريق اللي معدّل نقاط لاعبيه أعلى بياخد نقطة (المعدّل = مجموع نقاط الفريق ÷ عدد لاعبيه)، وإذا تساوى المعدّل بياخدها الأسرع بمعدّل وقت الإجابة. الفريق الأكثر نقاطاً بيفوز.|Two teams, red and blue. Each question the team with the higher average points per player scores a point (average = team points ÷ team size); if the averages tie, the faster team by average answer time takes it. The team with the most points wins.
 مين أخذ نقطة هالسؤال؟ 🤔|Who took this question's point? 🤔
 كسب النقطة!|took the point!
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=70;
+const APPV=71;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -990,7 +990,10 @@ function quickQ(g,qi,q){
 }
 const LTM=10,QSEC={tf:8,mc:12},qSecs=(g,qi,o,b)=>{b=b||(R.meta&&R.meta.secs)||15;if(!o)return b;const q=qDec(o);const k=qKind(g,qi,q);return k==='w'?b:k==='lt'?Math.max(b,LTM):Math.min(b,quickQ(g,qi,q).tf?QSEC.tf:QSEC.mc)};
 const quickOk=(q,x)=>{const m=qAns(q).map(a=>norm(String(a).slice(0,28)));if(/^[TF]\|/.test(x)){const c=norm(x.slice(2));return (x[0]==='T')===m.includes(c)}return m.includes(norm(String(x).slice(0,28)))};
-const quickPts=(g,u,t,flip)=>{const sa=showAtFor(g,u),en=qEndFor(g,u),tt=t+Math.min(3000,(R.players[u]&&R.players[u].vb)||0),s=Math.floor(Math.max(0,flip?tt-sa:en-tt)/1000);return 50*Math.max(1,s)};
+// صح وخطأ والمتعدد ورتّب الحروف: 500 × (1 − المستعمل ÷ وقت السؤال الأصلي)، بين 50 و500. المستعمل من ظهور السؤال للعموم (بعد «قبل الكل»)، فأي كرت بيقصّر وقت لاعب ما بيزيد نقاطه
+const isTm=k=>isQk(k)||k==='lt',curTm=g=>!!(g&&g.qs&&g.qs[g.qi]&&isTm(qKind(g,g.qi,qDec(g.qs[g.qi])))),
+ tmPts=(used,tot,flip)=>{const f=Math.max(0,Math.min(1,used/tot));return Math.max(50,Math.round(500*(flip?f:1-f)))},
+ quickPts=(g,u,t,flip)=>tmPts(t+Math.min(3000,(R.players[u]&&R.players[u].vb)||0)-g.startAt-(g.fx&&g.fx.early?3000:0),g.secs*1000,flip);
 const qText=q=>LANG==='en'&&q.qe?q.qe:q.q;
 const qAns=q=>(q.a||[]).concat(q.ae||[]);
 // ===== فحص الإجابة المكتوبة: نفس الكلمة بأي كتابة معقولة =====
@@ -1581,8 +1584,11 @@ const cardList=()=>{const l=R.meta&&typeof R.meta.cl==='string'?R.meta.cl.split(
 const TARGETED=new Set(['rest','spec','steal','gift','phil','swap','drain']),TWO=new Set(['phil','swap']);
 const ext=g=>((g.fx&&g.fx.early)?3000:0)+((g.fx&&g.fx.late)?3000:0);
 const qEnd=g=>g.startAt+g.secs*1000+ext(g);
-const showAtFor=(g,u)=>g.startAt+((g.fx&&g.fx.early&&!g.fx.early[u])?3000:0)+((g.fx&&g.fx.late&&g.fx.late.m&&g.fx.late.m[u])?3000:0);
-const qEndFor=(g,u)=>{const f=g.fx||{};return (f.half&&f.half.u!==u&&foe(g,u,f.half.u))?showAtFor(g,u)+g.secs*500:qEnd(g)};
+// وقت كل لاعب بالسؤال من مكان واحد: s ظهوره، c وضوحه (بعد التشويش)، e نهايته. مهما اجتمعت الكروت بيضل MINA واضحة: منطوّل نهايته لحد نهاية السؤال، وإذا ما كفى منقصّر التشويش ثم التأخير
+const MINA=3500,blurFor=(g,u)=>Math.max(0,...Object.entries((g.fx||{}).blur||{}).filter(([x])=>x!==u&&foe(g,x,u)).map(x=>x[1]))*1000,
+ qWin=(g,u)=>{const f=g.fx||{},E=qEnd(g),b=blurFor(g,u);let s=g.startAt+(f.early&&!f.early[u]?3000:0)+(f.late&&f.late.m&&f.late.m[u]?3000:0),
+  e=f.half&&f.half.u!==u&&foe(g,u,f.half.u)?s+g.secs*500:E;e=Math.min(E,Math.max(e,s+b+MINA));s=Math.max(g.startAt,Math.min(s,e-MINA));return {s,e,c:Math.max(s,Math.min(s+b,e-MINA))}},
+ showAtFor=(g,u)=>qWin(g,u).s,qEndFor=(g,u)=>qWin(g,u).e;
 function eligible2(k,g,f){
   const P=part(),sc=u=>(R.players[u]&&R.players[u].score)||0,on=P.filter(u=>u!==UID&&u!==f&&R.players[u]&&R.players[u].on!==false);
   if(k==='phil')return on;
@@ -1786,7 +1792,7 @@ async function endQ(){
     const fxx=g.fx||{};
     const sq=[],sd=[],sbn=[];
     const xm=(g.xq&&g.qi>=g.xq.s&&!g.tb&&!warX(g))?g.xq.m:null,smr=[];
-    o.forEach(([u,t0],k)=>{const kk=fxx.flip?o.length-1-k:k,p0=g.tb?0:curQuick(g)?quickPts(g,u,t0,!!fxx.flip):(POINTS[kk]??REST);let p=p0;if(fxx.dbl&&fxx.dbl[u])p*=2;const p1=p;if(fxx.bon&&fxx.bon[u])p=Math.round(p*1.2);const p2=p;if(xm&&xm[u])p=Math.round(p*(1+xm[u]/100));smr.push([u,p-p2,'more']);last[u]=p;upd['players/'+u+'/score']=(R.players[u].score||0)+p;sq.push([u,p0,'q']);sd.push([u,p1-p0,'dbl']);sbn.push([u,p2-p1,'bon'])});
+    o.forEach(([u,t0],k)=>{const kk=fxx.flip?o.length-1-k:k,p0=g.tb?0:curTm(g)?quickPts(g,u,t0,!!fxx.flip):(POINTS[kk]??REST);let p=p0;if(fxx.dbl&&fxx.dbl[u])p*=2;const p1=p;if(fxx.bon&&fxx.bon[u])p=Math.round(p*1.2);const p2=p;if(xm&&xm[u])p=Math.round(p*(1+xm[u]/100));smr.push([u,p-p2,'more']);last[u]=p;upd['players/'+u+'/score']=(R.players[u].score||0)+p;sq.push([u,p0,'q']);sd.push([u,p1-p0,'dbl']);sbn.push([u,p2-p1,'bon'])});
     if(!g.tb){sevPut(upd,sq);sevPut(upd,sd);sevPut(upd,sbn);sevPut(upd,smr)}
     if(!g.tb&&fxx.flip&&fxx.flip.b&&P.includes(fxx.flip.u)&&R.players[fxx.flip.u]){const u=fxx.flip.u;upd['players/'+u+'/score']=(upd['players/'+u+'/score']!==undefined?upd['players/'+u+'/score']:(R.players[u].score||0))+fxx.flip.b;sevPut(upd,[[u,fxx.flip.b,'flip']])}
     const rs={c:o.length,n:P.length};if(o.length){rs.f=o[0][0];rs.t=Math.max(0,o[0][1]-showAtFor(g,o[0][0]))}
@@ -1823,7 +1829,7 @@ async function endQ(){
     }else if(g.war)upd['game/war/q']=null;
     if(g.elim){
       const E=g.elim,gp=Object.assign({},E.gp||{});
-      Object.entries(sol).filter(([u])=>(E.out||[]).includes(u)&&R.players[u]).sort((a,b)=>a[1]-b[1]).forEach(([u],k)=>{gp[u]=(gp[u]||0)+(POINTS[k]??REST)});
+      Object.entries(sol).filter(([u])=>(E.out||[]).includes(u)&&R.players[u]).sort((a,b)=>a[1]-b[1]).forEach(([u,t],k)=>{gp[u]=(gp[u]||0)+(curTm(g)?quickPts(g,u,t,!!fxx.flip):(POINTS[k]??REST))});
       if(Object.keys(gp).length)upd['game/elim/gp']=gp;
       if(!isDud){
         const sc=u=>upd['players/'+u+'/score']!==undefined?upd['players/'+u+'/score']:((R.players[u]&&R.players[u].score)||0);
@@ -2393,7 +2399,7 @@ function drawQ(){
   (fx.sp||[]).forEach(x=>{const t={gift:['أهدى نقاط لـ'+(x.to||''),'gave points to '+(x.to||'')],grab:['سرق من الجميع','stole from everyone'],quake:['أحدث زلزالاً','shook the board'],match:['لحق الأول','drew level with first'],split:['قسم النقاط بالتساوي','split all points evenly'],zero:['صفّر نقاط الجميع','reset everyone to zero']}[x.id];if(t)bn(x.id,x.by+' '+t[0],x.by+' '+t[1])});
   if(fx.blk&&fx.blk[UID]){const b=fx.blk[UID];bn('shield','درعك صدّ '+(b.a||'هجمة'),'Your shield blocked '+(b.a||'an attack'))}
   if(fx.flip)bn('flip','مقلوبة: الأبطأ يأخذ أكثر','Upside down: the slowest scores most','keep');
-  const blurS=Math.max(0,...Object.entries(fx.blur||{}).filter(([u])=>u!==UID&&foe(g,u,UID)).map(x=>x[1]));
+  const blurS=(w=>Math.round((w.c-w.s)/100)/10)(qWin(g,UID));
   if(blurS&&!spec)bn('blur','السؤال مشوّش '+N2(blurS)+' ثواني','Blurred for '+blurS+' seconds');
   if(fx.blur&&fx.blur[UID])bn('blur','واضح إلك بس','Clear for you only');
   {const dr=((g.drn||{})[UID]||[]).filter(d=>d&&R.players[d.a]);if(dr.length&&!g.tb&&!warX(g)&&g.kind!=='playoff')bn('drain','كل ثانية بتأخذ منك 10 نقاط','Every second costs you 10 points','red')}
@@ -2411,7 +2417,7 @@ function drawQ(){
   const box=$('#qz'),qEl=$('#qq'),bd=$('#qbd'),inp=$('#ai'),go=$('#ab'),fb=$('#fb'),tb=$('#tn'),tcr=$('#tr'),qbtns=[],say=(t,c='')=>{fb.className='xfb '+c;fb.textContent=t};qEl.textContent=tq;
   if(QQ){const mk=(h,x)=>{const b=document.createElement('button');b.type='button';b.innerHTML=h;b.dataset.x=x;b.disabled=spec;b.onclick=()=>quickPick(b);$('#op').append(b);qbtns.push(b)};
     if(QQ.tf){const c=QQ.cand.slice(0,28),ng=!!QQ.neg;mk(ic('ok')+T2('صح','True'),(ng?'F|':'T|')+c);mk(ic('no')+T2('خطأ','False'),(ng?'T|':'F|')+c)}else QQ.opts.forEach(o=>mk(esc(o),o.slice(0,30)))}
-  if(blurS&&!spec){const sh=w=>{const a=[...w];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.join('')};qEl.textContent=tq.split(' ').map(sh).join(' ');bd.classList.add('blr0');R.timers.push(setTimeout(()=>{qEl.textContent=tq;bd.classList.remove('blr0')},Math.max(0,showAtFor(g,UID)+blurS*1000-sNow())))}
+  if(blurS&&!spec){const sh=w=>{const a=[...w];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.join('')};qEl.textContent=tq.split(' ').map(sh).join(' ');bd.classList.add('blr0');R.timers.push(setTimeout(()=>{qEl.textContent=tq;bd.classList.remove('blr0')},Math.max(0,qWin(g,UID).c-sNow())))}
   if(!g.cd||!waiting()){if(fx.flip&&fx.flip.u!==UID)boom('flip');if(blurS&&!spec)boom('blur')}
   let revealed=!waiting();if(!revealed){box.classList.add('wt0');if(inp)inp.disabled=true}
   const showPeek=f=>{if(spec||!(f||(fx.peek&&fx.peek[UID])))return;sfx('card');if(QQ&&!QQ.tf){const rn=norm(QQ.right.slice(0,30));qbtns.filter(b=>norm(b.dataset.x)!==rn).slice(0,2).forEach(b=>b.classList.add('xgone'));return}
@@ -2991,7 +2997,7 @@ function ePay(o){const b=(EPB[o.df]||EPB[2])*cMul(),k=o.rep?.2:1,r=x=>Math.round
 let WON=null;function wonSet(id,c){WON=[id,c];const e=$('#fwc');if(e)e.innerHTML=wonH()}
 const wonH=()=>{const g=R.game;return WON&&g&&g.resId===WON[0]&&WON[1]>0?`${T2('ربحت','You earned')} ${cnI}<bdi dir="ltr">+${N2(WON[1])}</bdi>`:''};
 // ===== شرح النقاط والمكافآت: الأرقام من ثوابت اللعبة نفسها =====
-let RWK='ans',RWN={ans:6,maf:8,out:6,jak:4},RWD=1,RWS=6;
+let RWK='ans',RWN={ans:6,maf:8,out:6,jak:4},RWD=1,RWS=3;
 const RWT=[['ans',()=>t2(GM.ans.n)],['maf',()=>t2(GM.maf.n)],['out',()=>t2(GM.out.n)],['jak',()=>t2(GM.jak.n)],['esc',()=>t2(GM.esc.n)],['vip',()=>'VIP']],
  rwQ={jak:['كيف تُكسب العملات؟','How do I earn coins?'],ans:['كيف تُحسب النقاط؟','How are points counted?'],out:['كيف تُحسب النقاط؟','How are points counted?'],maf:['كيف تُكسب العملات؟','How do I earn coins?'],esc:['كيف تُكسب العملات؟','How do I earn coins?'],solo:['كيف تُكسب العملات؟','How do I earn coins?'],vip:['نظام VIP','The VIP system']},
  rwLnk=(k,c='')=>`<button class="rpl rwl ${c}" data-rw="${k}">${ic(k==='ans'||k==='out'?'tr':'coin')}${t2(rwQ[k])}</button>`,
@@ -3001,8 +3007,8 @@ const RWT=[['ans',()=>t2(GM.ans.n)],['maf',()=>t2(GM.maf.n)],['out',()=>t2(GM.ou
  rwU=L=>`<ul class="rwu">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const rwSo=()=>{const m=cMul(),z=v=>rwCn(Math.round(v*m*10)/10,'+');return rwC(T2('كل إجابة فوق رقمك القياسي','Each right answer past your best'),z(SOC.n))+rwC(T2('كل إجابة ضمن رقمك القياسي','Each right answer up to your best'),z(SOC.o))+rwC(T2('كسر رقمك القياسي','Beating your best'),z(SOC.r))};
 const RWH={
-ans:()=>{const P=[...POINTS,REST],n=RWN.ans;return `<h3>${T2('الكتابة ورتّب الحروف: الأسرع يكسب أكثر','Typing and Unscramble: fastest wins more')}</h3><div class="rwb" dir="ltr">${P.map((p,i)=>`<div><b>${N2(p)}</b><i style="height:${Math.round(p/500*74)+4}px"></i><small>${N2(i+1)}${i===P.length-1?'+':''}</small></div>`).join('')}</div><p class="xmu">${T2('الرقم الأسفل هو ترتيب إجابتك الصحيحة بين اللاعبين.','The number below is where your right answer landed.')}</p>
-<h3>${T2('صح وخطأ واختيار من متعدد: كل ثانية باقية بـ 50 نقطة','True or false and multiple choice: 50 points per second left')}</h3><label class="rws"><input type="range" id="rws" min="0" max="12" value="${RWS}" aria-label="${T2('الثواني الباقية','Seconds left')}"><output id="rwo">${rwSO()}</output></label>
+ans:()=>{const P=[...POINTS,REST],n=RWN.ans;return `<h3>${T2('الكتابة: الأسرع يكسب أكثر','Typing: fastest wins more')}</h3><div class="rwb" dir="ltr">${P.map((p,i)=>`<div><b>${N2(p)}</b><i style="height:${Math.round(p/500*74)+4}px"></i><small>${N2(i+1)}${i===P.length-1?'+':''}</small></div>`).join('')}</div><p class="xmu">${T2('الرقم الأسفل هو ترتيب إجابتك الصحيحة بين اللاعبين.','The number below is where your right answer landed.')}</p>
+<h3>${T2('صح وخطأ والمتعدد ورتّب الحروف: كلما أسرعت زادت نقاطك، حتى 500','True or false, multiple choice and Unscramble: faster means more, up to 500')}</h3><label class="rws"><input type="range" id="rws" min="0" max="10" value="${RWS}" aria-label="${T2('ثواني إجابتك','Seconds you took')}"><output id="rwo">${rwSO()}</output></label>
 ${rwC(T2('إجابة خاطئة في الكتابة','Wrong typed answer'),`<bdi dir="ltr">−${N2(WRONGP)}</bdi>`,'neg0')}${rwC(T2('حرف خاطئ في رتّب الحروف (تبدأ الكلمة من جديد)','Wrong letter in Unscramble (the word restarts)'),N2(0))}${rwC(T2('إجابة خاطئة في صح وخطأ أو المتعدد (محاولة واحدة)','Wrong pick, one try only'),N2(0))}${rwC(T2('الأول في 3 أسئلة متتالية','First on 3 questions in a row'),`<bdi dir="ltr">+${N2(100)}</bdi>`,'pos0')}
 ${rwU([T2('الكروت تغيّر النقاط، وأثر كل كرت مكتوب على ظهره.','Cards change the score. Each card says what it does on its back.'),T2('في الحرب: نقطة السؤال للفريق الأعلى في معدّل النقاط، وعند التعادل للأسرع. وتنتهي الحرب مبكراً إذا صار الفرق أكبر من الأسئلة الباقية، وإذا تعادل الفريقان في النهاية يحسمها سؤال فاصل.','In War, the point goes to the team with the higher average score. Ties go to the faster team. The war ends early once the gap is bigger than the questions left, and a tie at the end goes to a tie-breaker question.'),T2('في الاستبعاد: من السؤال 11 يخرج أصحاب أقل النقاط.','In Elimination, the lowest scores go out from question 11.')])}
 <h3>${T2('العملات في نهاية اللعبة','Coins at the end')}</h3>${rwN('ans',3,20)}${[T2('المركز الأول','First place'),T2('المركز الثاني','Second place'),T2('المركز الثالث','Third place'),T2('المركز الرابع','Fourth place'),T2('باقي اللاعبين','Everyone else')].map((l,i)=>i<n?rwC(l,rwCn(coinsFor(i,n))):'').join('')}${rwU([T2('كلما زاد عدد اللاعبين، زادت العملات.','More players means more coins.'),T2('للاعبين المسجّلين، ومن 3 لاعبين فأكثر.','For registered players, with 3 or more in the room.')])}${FL.solo===false?'':`<h3>${T2('النمط الفردي','Solo mode')}</h3>${rwSo()}`}`},
@@ -3011,8 +3017,8 @@ maf:()=>{const n=RWN.maf;return `<p class="xmu">${T2('لا توجد نقاط ف�
 jak:()=>{const n=RWN.jak,m=cMul();return `<p class="xmu">${T2('لا توجد نقاط في جاكارو. الفريق كله يكسب العملات في نهاية اللعبة.','Jackaroo has no points. The whole team earns coins at the end.')}</p>${rwN('jak',3,6)}${rwC(T2('الفريق الفائز','Winning team'),rwCn(Math.round(40*n*m)))}${rwC(T2('الفريق الخاسر','Losing team'),rwCn(Math.round(10*n*m)))}${rwU([T2('يُحسب عدد اللاعبين الحقيقيين، والكمبيوتر لا يُحسب.','Only real players count, not the computer.'),T2('للاعبين المسجّلين في اللعب أونلاين، ومن 3 لاعبين فأكثر.','For registered players online, with 3 or more real players.')])}`},
 out:()=>{const n=RWN.out,p=(v,x='pos0')=>[`<bdi dir="ltr">+${N2(v)}</bdi>`,x];return `<h3>${T2('نقاط كل جولة','Points each round')}</h3>${rwC(T2('صوّتَّ على من كان برّا السالفة','You voted for the one who was out'),...p(100))}${rwC(T2('كنت برّا السالفة ولم تنكشف','You were out and got away with it'),...p(150))}${rwC(T2('كنت برّا السالفة وعرفت الكلمة','You were out and guessed the word'),...p(100))}${rwU([T2('ينكشف إذا كان وحده صاحب أكثر الأصوات. وعند التعادل ينجو.','They’re caught only if they alone have the most votes. A tie lets them off.')])}<h3>${T2('العملات في نهاية اللعبة','Coins at the end')}</h3>${rwN('out',3,12)}${[T2('المركز الأول','First place'),T2('المركز الثاني','Second place'),T2('المركز الثالث','Third place'),T2('المركز الرابع','Fourth place'),T2('باقي اللاعبين','Everyone else')].map((l,i)=>i<n?rwC(l,rwCn(coinsFor(i,n))):'').join('')}${rwU([T2('هذه عملات لعبة من 5 جولات، وتقلّ أو تزيد مع عدد الجولات.','This is for a 5-round game. Shorter games pay less, longer ones pay more.'),T2('من ينضم متأخراً يأخذ بقدر الجولات التي لعبها.','Join late and you’re paid for the rounds you played.'),T2('للاعبين المسجّلين، ومن 3 لاعبين فأكثر.','For registered players, with 3 or more in the game.'),T2('اللعب بجهاز واحد بدون عملات.','One-phone games don’t pay coins.')])}`},
 esc:()=>{const w=ePay({df:RWD,win:1,left:1,tot:1}),L=ePay({df:RWD,win:0,sv:1,all:1}),q=ePay({df:RWD,win:1,left:0,tot:1,hints:1,rep:1});return `<p class="xmu">${T2('كل لاعب في الفريق يكسب نفس العملات، حسب صعوبة الغرفة.','Everyone on the team earns the same, based on how hard the room is.')}</p><div class="xseg wd rwd">${[['سهلة','Easy'],['متوسطة','Medium'],['صعبة','Hard'],['خبراء','Expert']].map((x,i)=>`<button class="${i+1===RWD?'xon':''}" data-rwd="${i+1}">${t2(x)}</button>`).join('')}</div>${rwC(T2('هربتم من الغرفة','You escaped'),rwCn(w.b))}${rwC(T2('الوقت الباقي (كلما أسرعتم زادت)','Time left (faster pays more)'),T2('حتى ','up to ')+rwCn(w.t,'+'))}${rwC(T2('بدون أي تلميح','No hints used'),rwCn(w.h,'+'))}${rwC(T2('لم تهربوا: حسب الألغاز التي حللتموها','Didn’t escape: by puzzles solved'),T2('حتى ','up to ')+rwCn(L.l))}${rwU([T2('للاعبين المسجّلين.','For registered players.'),T2(`إذا لعبت نفس الألغاز من قبل تكسب خُمس المكافأة فقط (${N2(q.b)}). معظم الغرف لها أكثر من نسخة، ونختار لكم نسخة جديدة كل مرة.`,`If you already played the same puzzles, you earn a fifth (${N2(q.b)}). Most rooms have several versions, and we pick a new one for you each time.`),T2('بعض الغرف تعطي أيضاً تقييماً من 1000: الألغاز 600، الوقت 200، المساهمة 100، بدون تلميحات 100.','Some rooms also give a rating out of 1000: puzzles 600, time 200, teamwork 100, no hints 100.')])}`},
-vip:()=>`<p class="xmu">${T2('مكافأة للاعبين المخضرمين في صراع الإجابات: كل 500 فوز بالمركز الأول ترفعك محطة.','A reward for Answer Clash veterans: every 500 first-place wins takes you up a level.')}</p>${vipRow(isReg()?VW:0)}${isReg()?vipBar(VW):`<p class="vnx">${T2('سجّل حسابك لتُحسب مراكزك الأولى.','Sign up so your wins count.')}</p>`}${rwC(T2('كل محطة تعطيك','Each level gives you'),vTx(1))}${rwC(T2('الحد الأقصى','Maximum'),vTx(6))}${rwU([T2('تُخصم الأفضلية من وقت إجابتك الصحيحة، فتسبق من أجاب معك في نفس اللحظة.','It’s taken off your answer time, so you beat anyone who answered at the same moment.'),T2('تعمل في أسئلة الكتابة. في صح وخطأ والمتعدد النقاط حسب الثواني الفعلية للجميع.','It works on typing questions. True or false and multiple choice use everyone’s real time.'),T2('تظهر شارة VIP بلون محطتك على صورتك داخل الغرف.','Your VIP tag shows on your picture in every room.')])}${FL.vet===false?`<p class="xmu">${T2('أفضلية الوقت متوقفة حالياً، والشارة محفوظة لك.','The head start is off right now. Your level is kept.')}</p>`:''}`};
-function rwSO(){const p=50*Math.max(1,RWS);return T2(`بقي ${N2(RWS)} ${RWS>=3&&RWS<=10?'ثوانٍ':'ثانية'} = <b>${N2(p)}</b> نقطة`,`${N2(RWS)} s left = <b>${N2(p)}</b> points`)}
+vip:()=>`<p class="xmu">${T2('مكافأة للاعبين المخضرمين في صراع الإجابات: كل 500 فوز بالمركز الأول ترفعك محطة.','A reward for Answer Clash veterans: every 500 first-place wins takes you up a level.')}</p>${vipRow(isReg()?VW:0)}${isReg()?vipBar(VW):`<p class="vnx">${T2('سجّل حسابك لتُحسب مراكزك الأولى.','Sign up so your wins count.')}</p>`}${rwC(T2('كل محطة تعطيك','Each level gives you'),vTx(1))}${rwC(T2('الحد الأقصى','Maximum'),vTx(6))}${rwU([T2('تُخصم الأفضلية من وقت إجابتك الصحيحة، فتسبق من أجاب معك في نفس اللحظة.','It’s taken off your answer time, so you beat anyone who answered at the same moment.'),T2('تعمل في أسئلة الكتابة. في صح وخطأ والمتعدد ورتّب الحروف النقاط حسب الوقت الفعلي للجميع.','It works on typing questions. True or false, multiple choice and Unscramble use everyone’s real time.'),T2('تظهر شارة VIP بلون محطتك على صورتك داخل الغرف.','Your VIP tag shows on your picture in every room.')])}${FL.vet===false?`<p class="xmu">${T2('أفضلية الوقت متوقفة حالياً، والشارة محفوظة لك.','The head start is off right now. Your level is kept.')}</p>`:''}`};
+function rwSO(){const p=N2(tmPts(RWS,10));return T2(`في سؤال وقته ${N2(10)} ثوانٍ، أجبت بعد ${RWS===0?'أقل من ثانية':RWS===1?'ثانية':RWS===2?'ثانيتين':N2(RWS)+' ثوانٍ'} = <b>${p}</b> نقطة`,`On a 10-second question, answering after ${N2(RWS)} s = <b>${p}</b> points`)}
 const rwIn=k=>`<div class="rwx" data-rwx="${k}">${RWH[k]()}</div>`;
 function rwPaint(k){document.querySelectorAll('.rwx').forEach(e=>{if(k)e.dataset.rwx=k;e.innerHTML=RWH[e.dataset.rwx]()})}
 function rwSheet(k,o){if(!RWH[k])return;try{document.activeElement.blur()}catch(e){}if(k==='esc'&&o&&o.df)RWD=o.df;if(o&&o.n)RWN[k]=Math.max(k==='maf'?5:3,Math.min(k==='out'?12:k==='jak'?6:20,o.n));sheet(`<h2>${t2(rwQ[k])}</h2>${rwIn(k)}${k==='ans'?`<button class="cta alt" data-rw="vip">${T2('نظام VIP للمخضرمين','VIP for veterans')}</button>`:''}<button class="cta" data-shut>${T2('حسناً','Got it')}</button>`)}
