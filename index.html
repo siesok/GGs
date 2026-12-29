@@ -319,7 +319,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 </style>
 <link rel="modulepreload" href="./ui/js/fb-10.12.2.js">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="ui/ggs.css?v=72" rel="stylesheet">
+<link href="ui/ggs.css?v=73" rel="stylesheet">
 <link id="css-maf" href="ui/maf.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-esc" href="ui/esc.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-jak" href="ui/jak.css?v=65" rel="stylesheet" media="print" onload="this.media='all'">
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=72;
+const APPV=73;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -2270,6 +2270,7 @@ async function makeRoom(cats,n,secs,mode,lv){
 const mSum=m=>[t2(MDN[m.mode]||MDN.classic),T2(N2(m.n)+(m.n>10?' سؤال':' أسئلة'),m.n+' questions'),N2(m.secs)+T2(' ث',' s')].join(T2('، ',', '));
 async function joinFlow(id){
   if(banActive()){bannedScreen();return}
+  if(UID)try{const k=(await get(ref(db,'rooms/'+id+'/kk/'+UID))).val();if(k){kkScreen(id,k);return}}catch(e){}
   R.id=id;
   try{
     const m=(await get(rr('meta'))).val();
@@ -2962,8 +2963,8 @@ function supScreen(){clearSubs();R.view=null;RP={};pg('support',`<div class="pg0
 let PLC=null,RQU='',RQS=null,RQP=[],rqT=0;
 const frOk=(u,p)=>isReg()&&!!PROFILE&&!!p&&!!p.rg&&u!==UID&&!FR.fr[u];
 function plSheet(u,p,rm){if(!u||u===UID||!p)return;try{document.activeElement.blur()}catch(e){}const nm=cleanNm(p.name)||T2('لاعب','Player');PLC={u,p,rm:rm||'',sent:null};
-  sheet(`<div class="fsp plc">${avP(p,72)}<div><b dir="auto">${esc(nm)}</b>${ttlH(p)||`<span class="xmu">${p.rg?T2('لاعب مسجّل','Registered player'):T2('ضيف','Guest')}</span>`}</div></div><div id="plf"></div><button class="cta alt" data-shut>${T2('أغلق','Close')}</button><button class="rpl" id="plr">${ic('flag')}${T2('إرسال شكوى','Send a report')}</button>`);
-  $('#plr').onclick=()=>rpSheet('pl',{rm,u,un:nm,ue:p.e,one:1});plPaint();
+  sheet(`<div class="fsp plc">${avP(p,72)}<div><b dir="auto">${esc(nm)}</b>${ttlH(p)||`<span class="xmu">${p.rg?T2('لاعب مسجّل','Registered player'):T2('ضيف','Guest')}</span>`}</div></div><div id="plf"></div>${kkCan(u)?`<button class="cta alt kkx" id="plx">${ic('no')} ${T2('إخراج من الغرفة','Remove from the room')}</button>`:''}<button class="cta alt" data-shut>${T2('أغلق','Close')}</button><button class="rpl" id="plr">${ic('flag')}${T2('إرسال شكوى','Send a report')}</button>`);
+  $('#plr').onclick=()=>rpSheet('pl',{rm,u,un:nm,ue:p.e,one:1});plPaint();if($('#plx'))$('#plx').onclick=()=>kkAsk(u,p);
   if(frOk(u,p)&&!FR.reqs[u]){const c=PLC;get(ref(db,'friendReq/'+u+'/'+UID)).then(s=>{if(PLC===c){c.sent=s.exists();plPaint()}}).catch(()=>{if(PLC===c){c.sent=false;plPaint()}})}}
 function plPaint(){const f=$('#plf'),c=PLC;if(!f||!c)return;const {u,p}=c,note=(t,x='')=>`<p class="xmu pln">${t}</p>${x}`,lob=!!$('#sg,#mzl,#ezl,#ozl,#jzl');
   f.innerHTML=!isReg()?note(T2('إضافة الأصدقاء للحسابات المسجّلة.','You need an account to add friends.'),lob?`<button class="cta" id="pl0">${T2('تسجيل حسابي مجاناً','Create my free account')}</button>`:''):!PROFILE?note(T2('أنشئ ملفك الشخصي أولاً من «حسابي».','Create your profile first, under Account.')):!p.rg?note(T2('يلعب كضيف. يمكنك إضافته بعد أن يسجّل حسابه.','Playing as a guest. You can add them once they sign up.')):FR.fr[u]?`<p class="plk">${ic('ok')}${T2('أنتما صديقان','You are friends')}</p>`:FR.reqs[u]?note(T2('أرسل لك طلب صداقة.','Sent you a friend request.'),`<button class="cta" id="pl2">${T2('قبول الطلب','Accept')}</button><button class="cta alt" id="pl3">${T2('رفض الطلب','Decline')}</button>`):c.sent?`<p class="plk">${ic('ok')}${T2('تم إرسال الطلب','Request sent')}</p><button class="cta alt" id="pl4">${T2('إلغاء الطلب','Cancel the request')}</button>`:`<button class="cta" id="pl1" ${c.sent===null?'disabled':''}>${ic('plus')} ${T2('إضافة صديق','Add friend')}</button>`;
@@ -2979,6 +2980,25 @@ function rqShow(){clearTimeout(rqT);RQP=RQP.filter(x=>FR.reqs[x.u]&&/^#room-/.te
   rqT=setTimeout(rqShow,1000);const h=SCR==='play'&&R.view&&R.view[0]==='q'||!!$('#sh.xon');if(h){if(b)b.remove();return}const x=RQP[0],v=FR.reqs[x.u];if(!x.t)x.t=Date.now();if(b&&b.dataset.u===x.u)return;if(b)b.remove();
   b=document.createElement('div');b.id='rqb';b.dataset.u=x.u;b.className='ivt';b.setAttribute('role','status');b.innerHTML=`${avH(v.e,v.n,null,42)}<p><b dir="auto">${esc(cleanNm(v.n)||T2('لاعب','A player'))}</b> ${T2('يريد إضافتك صديقاً','wants to be friends')}</p><button class="cta" id="rqy">${T2('قبول','Accept')}</button><button class="mre" id="rqn" aria-label="${T2('لاحقاً','Later')}">${ic('no')}</button>`;$('#ov').append(b);
   const go=()=>{RQP=RQP.filter(y=>y.u!==x.u);rqShow()};$('#rqn').onclick=go;$('#rqy').onclick=guard(async()=>{await acceptReq(x.u);go();toast(T2('أصبحتما صديقين','You are now friends'))})}
+// ===== الإخراج من غرفة الانتظار: جزء واحد للألعاب الخمس =====
+// rooms/{id}/kk/{لاعب}={n,e,fr,t,r كم رفض,q وقت طلب العودة}. القاعدة بتمنع اللي إله kk من الدخول لحد ما المضيف يمسحه (قبول)
+let KK={};const kkId=()=>(location.hash.match(/^#room-([a-z0-9]{6})$/)||[])[1]||'',kkR=(p='')=>ref(db,'rooms/'+KK.id+'/kk'+p),kkCan=u=>!!(KK.id&&KK.m&&KK.m.host===UID&&KK.m.state==='lobby'&&u!==UID&&u!==KK.m.owner);
+function kkAsk(u,p){const nm=esc(iso(cleanNm(p.name)||T2('هذا اللاعب','this player')));sheet(`<h2>${T2(`إخراج ${nm} من الغرفة؟`,`Remove ${nm} from the room?`)}</h2><p class="xmu">${T2('لا يستطيع الدخول من جديد إلا إذا طلب العودة وقبلت طلبه.','They can’t come back unless they ask and you accept.')}</p><button class="cta dng" id="kk1">${T2('إخراج','Remove')}</button><button class="cta alt" data-shut>${T2('إلغاء','Cancel')}</button>`);
+  $('#kk1').onclick=async e=>{e.currentTarget.disabled=true;const id=KK.id;try{if(!kkCan(u))throw new Error('state');const sl=KK.m.game==='escape'?(await get(ref(db,'rooms/'+id+'/slot'))).val()||{}:{},v={n:cleanNm(p.name)||T2('لاعب','Player'),e:String(p.e||''),t:serverTimestamp(),r:0};if(p.fr)v.fr=p.fr;const up={['players/'+u]:null,['kk/'+u]:v,['vote/st/'+u]:null,['mt/'+u]:null,['xmp/'+u]:null};Object.keys(sl).forEach(k=>{if(sl[k]===u)up['slot/'+k]=null});await update(ref(db,'rooms/'+id),up);shut();toast(T2('خرج من الغرفة','Removed from the room'))}catch(x){console.error(x);shut();toast(T2('تعذّر إخراجه الآن','That didn’t work, try again'))}}}
+// شاشة اللي طلع: طلب العودة (مرتين كحد أقصى)
+function kkScreen(id,k){if(R.id)clearSubs();const M=KK.id===id?KK.m:undefined,end=M===null||!!(M&&M.cz),no=k.r>=2||end,ply=!!M&&M.state!=='lobby';
+  pg('kk',`<section class="full one1">${picH(GM[{mafia:'maf',escape:'esc',out:'out',jak:'jak'}[M&&M.game]]||GM.ans)}<div class="tx"><h1>${T2('أخرجك المضيف من الغرفة','The host removed you from the room')}</h1><p role="status">${end?T2('وأُغلقت الغرفة بعدها.','The room has closed since then.'):no?T2('لم يقبل المضيف عودتك إلى هذه الغرفة.','The host didn’t accept you back into this room.'):k.q&&ply?T2('اللعبة بدأت. يصل طلبك إلى المضيف عندما يعودون إلى غرفة الانتظار.','The game has started. The host will see your request when they’re back in the lobby.'):k.q?T2('وصل طلبك إلى المضيف. انتظر قليلاً، وستدخل فور قبوله.','Your request reached the host. You’ll go in as soon as they accept.'):k.r?T2('رفض المضيف طلبك. يمكنك المحاولة مرة أخيرة.','The host declined. You can ask one last time.'):T2('وتقدر تطلب العودة.','You can ask to come back.')}</p>${no?'':`<button class="cta" id="kkq" ${k.q?'disabled':''}>${k.q?T2('بانتظار المضيف…','Waiting for the host…'):T2('اطلب العودة','Ask to come back')}</button>`}<button class="cta alt" data-nav="home">${T2('الرئيسية','Home')}</button></div></section>`,{bare:1,re:()=>kkScreen(id,KK.me||k)});
+  if($('#kkq'))$('#kkq').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await set(ref(db,'rooms/'+id+'/kk/'+UID+'/q'),serverTimestamp());sfx('ping')}catch(x){console.error(x);b.disabled=false;toast(T2('لم يُرسل الطلب','Request not sent'))}}}
+// قُبل: بيدخل لحاله بنفس الاسم
+async function kkBack(id){toast(T2('قبل المضيف عودتك','The host let you back in'));sfx('win');await joinFlow(id);for(let i=0;i<60;i++){if(kkId()!==id)return;const f=$('#nf'),n=$('#nfn');if(f){if(n&&(n.value.trim()||n.hidden))f.requestSubmit();return}await new Promise(r=>setTimeout(r,120))}}
+// طلبات العودة عند المضيف (أو اللي استلم الإدارة)
+function kkBar(){const L=kkCan('')?Object.entries(KK.L||{}).filter(([,v])=>v&&v.q&&v.r<2).sort((a,b)=>a[1].q-b[1].q):[];let b=$('#kkb');if(!L.length||$('#sh.xon')){if(b)b.remove();return}
+  const [u,v]=L[0];if(b&&b.dataset.u===u)return;if(b)b.remove();b=document.createElement('div');b.id='kkb';b.dataset.u=u;b.className='ivt';b.setAttribute('role','status');b.innerHTML=`${avH(v.e,v.n,v.fr,42)}<p><b dir="auto">${esc(cleanNm(v.n)||T2('لاعب','A player'))}</b> ${T2('يطلب العودة إلى الغرفة','asks to come back')}</p><div><button class="cta" id="kky">${T2('قبول','Accept')}</button><button class="cta alt" id="kkn">${T2('رفض','Decline')}</button></div>`;$('#ov').append(b);sfx('ping');
+  const go=up=>async()=>{b.querySelectorAll('button').forEach(x=>x.disabled=true);try{await update(kkR('/'+u),up)}catch(x){console.error(x);toast(T2('تعذّر ذلك، حاول مرة أخرى','That didn’t work, try again'))}b.remove()};$('#kky').onclick=async()=>{$('#kky').disabled=$('#kkn').disabled=true;try{await remove(kkR('/'+u))}catch(x){console.error(x)}b.remove()};$('#kkn').onclick=go({q:null,r:(v.r||0)+1})}
+setInterval(()=>{const id=UID?kkId():'',key=id&&id+UID;
+  if(KK.key!==key){(KK.s||[]).forEach(f=>f());if(KK.hs)KK.hs();KK={key,id,s:[]};if(!id){kkBar();return}const K=KK,bad=()=>{};
+    K.s=[onValue(ref(db,'rooms/'+id+'/meta'),x=>{const o=K.m;K.m=x.val();if(KK===K&&K.me&&(!o||!K.m||o.state!==K.m.state||!o.cz!==!K.m.cz))kkScreen(id,K.me)},bad),onValue(ref(db,'rooms/'+id+'/kk/'+UID),x=>{if(KK!==K)return;const v=x.val(),was=K.me;K.me=v;if(v){shut();kkScreen(id,v)}else if(was)kkBack(id)},bad)]}
+  const h=!!(KK.id&&KK.m&&KK.m.host===UID);if(h&&!KK.hs){const K=KK;K.hs=onValue(kkR(),x=>{K.L=x.val()||{}},()=>{})}else if(!h&&KK.hs){KK.hs();KK.hs=null;KK.L={}}kkBar()},500);
 // ===== VIP: كل 500 مركز أول بصراع الإجابات = محطة ونصف ثانية، ست محطات (3 ثوانٍ) =====
 const VIP=[['برونزي','Bronze','#ffd3a8','#c47d43','#5a2f12'],['فضي','Silver','#ffffff','#aeb6c6','#4c5465'],['ذهبي','Gold','#fff3c0','#e9b233','#7a4d04'],['بلاتيني','Platinum','#ffffff','#a9d0dc','#3a6272'],['زمردي','Emerald','#c4ffe2','#22b277','#054429'],['ألماسي','Diamond','#ffffff','#6cc0ff','#2546ad']],
  vTier=w=>Math.min(6,Math.floor(Math.max(0,w||0)/500)),vipOf=p=>vTier(p&&p.vb),vSec=t=>N2(t%2?(t/2).toFixed(1):t/2),vTx=t=>T2(['','نصف ثانية','ثانية واحدة','ثانية ونصف','ثانيتان','ثانيتان ونصف','3 ثوانٍ'][t],vSec(t)+' s'),vNm=t=>'VIP '+t2(VIP[t-1]),
