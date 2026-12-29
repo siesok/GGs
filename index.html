@@ -319,7 +319,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 </style>
 <link rel="modulepreload" href="./ui/js/fb-10.12.2.js">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="ui/ggs.css?v=70" rel="stylesheet">
+<link href="ui/ggs.css?v=72" rel="stylesheet">
 <link id="css-maf" href="ui/maf.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-esc" href="ui/esc.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-jak" href="ui/jak.css?v=65" rel="stylesheet" media="print" onload="this.media='all'">
@@ -929,7 +929,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=71;
+const APPV=72;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1091,7 +1091,7 @@ function logGame(){
 }
 const isReg=()=>!!auth.currentUser&&!auth.currentUser.isAnonymous;
 let WAL={},WOFF=null;
-const coinBal=()=>Math.max(0,(WAL.e||0)+(WAL.a||0)-(WAL.s||0));
+const coinBal=()=>Math.max(0,(WAL.e||0)+(WAL.a||0)+(WAL.c||0)-(WAL.s||0));
 let SPNG=false;function updCoins(){if(SPNG)return;
   let b=document.getElementById('coinb');
   if(!isReg()){if(b)b.remove();return}
@@ -1350,13 +1350,7 @@ function elimPick(g,sc,fa,cnt){
 }
 const isGhost=(g,u)=>!!(g&&g.elim&&!g.tb&&(g.elim.out||[]).includes(u)&&R.meta&&R.meta.state==='playing');
 const elimChance=(g,u,sc,cnt)=>{const act=(g.elim.act||[]).filter(x=>R.players[x]),srt=act.slice().sort((a,b)=>sc(a)-sc(b)),line=srt[cnt]!==undefined?sc(srt[cnt]):sc(u),gap=Math.max(0,line-sc(u));return Math.max(3,Math.min(50,Math.round(50*(1-gap/500))))};
-const ELTIP={dbl:'«دبلها» هلأ بتضاعف نقاطك بالسؤال الجاي',bon:'«مكافأة» بتزيدك 20% بالسؤال الجاي',steal:'«سرقة» بتاخدلك 100 نقطة من اللي فوقك',rest:'«ريح معلم» بتوقف أقرب منافس إلك',late:'«ريمونتادا» بتأخّر الأوائل 3 ثوانٍ',half:'«بكفيكم نص» بتخلي وقتهم نص وقتك',first:'«قبل الكل» بتبلّشك قبلهم بـ3 ثوانٍ',peek:'«غششني» بتوريك الإجابة أول السؤال',spec:'«الاختصاص» بتختار مجالك القوي',shield:''};
-function elimTip(g){
-  const t=[];const c1=R.myCard,c2=R.myCard2;
-  if(c1&&!c1.u&&ELTIP[c1.c])t.push('💡 '+tr('نصيحة: ')+tr(ELTIP[c1.c]));
-  if(c2&&!c2.u&&CARDS[c2.c]&&invL(c2.c))t.push('💡 '+tr('استخدم بطاقتك الخاصة')+' «'+tr(CARDS[c2.c].n)+'» '+tr('هلأ، هاد وقتها!'));
-  return t;
-}
+const ELTIP=new Set(['rest','late','half','first','peek','blur','flip']);
 const qpart=g=>(g&&g.tb&&g.tb.m)?g.tb.m:part();
 const qh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
 const qk=(t,i)=>qh(i?t+'|'+i:t);
@@ -1425,36 +1419,32 @@ function waitWrap(fn,msg){return async function(...a){const t=setTimeout(()=>sho
   const arm=()=>{if(off)return;off=setTimeout(()=>{off=null;if(document.getElementById('splash'))return arm();showWait('الاتصال ضعيف… لا تخرج، انتظر قليلاً');const w=WAITEL;setTimeout(()=>{if(w&&w===WAITEL)w.firstChild.append(ckLnk())},9000)},5000)};
   onValue(ref(db,'.info/connected'),s=>{if(s.val()){if(off){clearTimeout(off);off=null}hideWait()}else arm()});
 })();
-const CARDS={
-  rest:{n:'ريح معلم',e:'😴',c:'#8b5cf6',d:'أوقف لاعباً واحداً عن سؤال واحد، يتفرج فقط بدون إجابة. ما تقدر توقف نفسك ولا لاعباً أُوقف من قبل.'},
-  first:{n:'قبل الكل',e:'⚡',c:'#f59e0b',d:'يظهر لك السؤال التالي قبل الجميع بـ3 ثوانٍ، والكل بيعرف إنك بدأت قبلهم!'},
-  spec:{n:'الاختصاص',e:'🎯',c:'#06b6d4',d:'اختر مجالك والسؤال التالي منه، والجميع بيعرف إنه سؤال اختصاصك.'},
-  steal:{n:'سرقة',e:'🕵️',c:'#ef4444',d:'اسرق 100 نقطة من أحد أول 4 لاعبين. الكل بيعرف إنك سرقت، بس ما بيعرفوا من مين!'},
-  dbl:{n:'دبلها',e:'💰',c:'#eab308',d:'ضاعف نقاطك في السؤال القادم.'},
-  peek:{n:'غششني',e:'👁️',c:'#0ea5e9',d:'استخدمها خلال السؤال: بتظهرلك الإجابة لثانيتين (وبالمتعدد بتشيل خيارين غلط)، لك وحدك.'},
-  half:{n:'بكفيكم نص',e:'⏳',c:'#ef4444',d:'وقت السؤال القادم يصير النص لكل اللاعبين ما عداك.'},
-  bon:{n:'مكافأة',e:'🎁',c:'#10b981',d:'تاخد زيادة 20% على نقاطك في السؤال القادم.'},
-  late:{n:'ريمونتادا',e:'🐢',c:'#f97316',d:'أول 4 لاعبين بالترتيب يتأخروا 3 ثوانٍ عن السؤال القادم.'},
-  shield:{n:'درع',e:'🛡️',c:'#64748b',d:'يحميك من «ريح معلم» والسرقة والسرقة الكبرى والزلزال لـ3 أسئلة، ويرجّعلك أي نقاط انسرقت منك بنفس الاستراحة.'}
-};
-const TIERS={rare:['#3b82f6','نادرة',400],epic:['#a855f7','ملحمية',800],leg:['#f59e0b','أسطورية',1500]};
+// 24 كرت: 10 مجانية (CARDS، مستوى واحد) و14 مدفوعة (SPEC، 3 مستويات). كل أرقام المستويات من LV، ومدة الكروت الممتدة من LXN، والقوة من PWR
+const CARDS={rest:{n:'ريح معلم',e:'😴',c:'#8b5cf6'},first:{n:'قبل الكل',e:'⚡',c:'#f59e0b'},peek:{n:'غششني',e:'👁️',c:'#0ea5e9'},half:{n:'بكفيكم نص',e:'⏳',c:'#ef4444'},late:{n:'ريمونتادا',e:'🐢',c:'#f97316'},gift:{n:'تبرع سخي',e:'🎁',c:'#22c55e'},more:{n:'كمان 2',e:'➕',c:'#8b5cf6'},carry:{n:'خذوني معكم',e:'🚌',c:'#0ea5e9'},blur:{n:'صعبها عليهم',e:'😵',c:'#64748b'},flip:{n:'مقلوبة',e:'🙃',c:'#ec4899'}};
+const ALLC=Object.keys(CARDS);
+const LV={steal:[200,250,300],spec:[25,35,50],shield:[3,4,5],grab:[50,75,100],quake:[[5,15],[8,18],[10,25]],bon:[50,60,75],phil:[15,20,25],trap:[200,300,400],dbl:[2,2.25,2.5]};
+// الكروت الممتدة: عدد الأسئلة. وLX1 ما بتتكرر فوق بعض
+const LXN={first:5,late:2,half:2,blur:2,flip:2,spec:2,bon:2,dbl:1},LX1=new Set(['late','half','flip','spec']);
+// القوة من 10 (0 = هدية). المدفوعة لكل مستوى
+const PWR={more:2,carry:3,peek:3,rest:3,first:4,late:4,half:4,blur:4,flip:4,gift:0,swap:[3,4,6],grab:[4,5,6],steal:[4,5,5],spec:[4,5,5],shield:[4,4,5],quake:[4,5,6],bon:[4,5,6],phil:[4,5,6],trap:[4,5,6],dbl:[5,5,6],zero:[7,8,8],split:[7,8,8],drain:[7,7,7],match:[10,10,10]};
+const TIERS={rare:['#3b82f6','نادرة',200],epic:['#a855f7','ملحمية',350],leg:['#f59e0b','أسطورية',500]};
 const SPEC={
-  gift:{n:'تبرع سخي',e:'🎁',t:'rare',d:L=>'تبرّع بـ'+[100,150,200][L-1]+' نقطة من نقاطك لأي لاعب تختاره.'},
-  grab:{n:'السرقة الكبرى',e:'🦹',t:'epic',d:L=>'اسرق '+[25,35,50][L-1]+' نقطة من كل لاعب.'},
-  quake:{n:'زلزال',e:'🌋',t:'epic',d:L=>'هبوط عشوائي لنقاط الجميع ما عداك بين '+[[5,15],[8,18],[10,25]][L-1].join(' و ')+'%.'},
-  match:{n:'راس براس',e:'🤝',t:'epic',d:L=>'تصير نقاطك مثل نقاط الأول'+['',' مع زيادة 25',' مع زيادة 50'][L-1]+'. ممنوعة بآخر 3 أسئلة.'},
-  split:{n:'قسمة بالعدل',e:'⚖️',t:'leg',d:L=>'تُجمع نقاط الجميع وتُقسم بالتساوي'+['',' وتاخد 50 زيادة',' وتاخد 100 زيادة'][L-1]+'.'},
+  swap:{n:'بدلهم',e:'🔀',t:'rare',d:L=>['بدّل نقاط لاعبين متجاورين بالترتيب','بدّل نقاط أي لاعبين ما عدا الأول','بدّل نقاط أي لاعبين تختارهم'][L-1]+' (غيرك).'},
+  grab:{n:'السرقة الكبرى',e:'🦹',t:'rare',d:L=>'اسرق '+LV.grab[L-1]+' نقطة من كل لاعب.'},
+  steal:{n:'سرقة',e:'🕵️',t:'rare',d:L=>'اسرق '+LV.steal[L-1]+' نقطة من واحد من أول 4. الكل بيعرف إنك سرقت، بس مش من مين.'},
+  spec:{n:'الاختصاص',e:'🎯',t:'rare',d:L=>'السؤالين الجايين من المجال اللي بتختاره، ونقاطك فيهم بتزيد '+LV.spec[L-1]+'%.'},
+  shield:{n:'درع',e:'🛡️',t:'rare',d:L=>'بيحميك من أي هجمة لـ'+LV.shield[L-1]+' أسئلة. وإذا هاجمك حدا بتقدر تصدّه فوراً وترجع نقاطك.'},
+  quake:{n:'زلزال',e:'🌋',t:'epic',d:L=>'هبوط عشوائي لنقاط الجميع ما عداك بين '+LV.quake[L-1].join(' و ')+'%.'},
+  bon:{n:'مكافأة',e:'🎁',t:'epic',d:L=>'نقاطك بالسؤالين الجايين بتزيد '+LV.bon[L-1]+'%.'},
+  phil:{n:'فاعل خير',e:'🤲',t:'epic',d:L=>'خذ '+LV.phil[L-1]+'% من نقاط لاعب وأهدها للاعب ثاني تختاره.'},
+  trap:{n:'فخ',e:'🪤',t:'epic',d:L=>'فخ سرّي لـ3 أسئلة: أي بطاقة تضرّك بتنصدّ، واللي استخدمها بيخسر '+LV.trap[L-1]+' نقطة لإلك.'},
+  dbl:{n:'دبلها',e:'💰',t:'epic',d:L=>'نقاطك بالسؤال الجاي بتنضرب بـ'+LV.dbl[L-1]+'.'},
   zero:{n:'على الصفر',e:'🔄',t:'leg',d:L=>'تصفير نقاط الجميع'+['',' وتبقى لك 50',' وتبقى لك 100'][L-1]+'. ممنوعة بآخر 3 أسئلة.'},
-  phil:{n:'فاعل خير',e:'🤲',t:'rare',d:L=>'خذ '+[15,20,25][L-1]+'% من نقاط لاعب وأهدها للاعب ثاني تختاره.'},
-  blur:{n:'صعبها عليهم',e:'😵',t:'rare',d:L=>'السؤال الجاي بيطلع للكل غيرك مشوّش أول '+[3,5,7][L-1]+' ثوانٍ.'},
-  carry:{n:'خذوني معكم',e:'🚌',t:'rare',d:L=>'إذا ما كنت من أول 4 بآخر اللعبة بتتأهل خامس للتصفيات'+(L===3?'، وإذا طلعت ثالث بالتصفيات بتدخل النهائي':'')+'.'},
-  swap:{n:'بدلهم',e:'🔀',t:'epic',d:L=>['بدّل نقاط لاعبين متجاورين بالترتيب','بدّل نقاط أي لاعبين ما عدا الأول','بدّل نقاط أي لاعبين تختارهم'][L-1]+' (غيرك).'},
-  trap:{n:'فخ',e:'🪤',t:'epic',d:L=>'فخ سرّي لـ3 أسئلة: أي بطاقة تضرّك بتنصدّ، واللي استخدمها بيخسر '+[100,150,200][L-1]+' نقطة لإلك.'},
-  flip:{n:'مقلوبة',e:'🙃',t:'epic',d:L=>'بالسؤال الجاي النقاط بتنقلب: الأبطأ بالإجابة الصحيحة بياخد أعلى نقاط'+['',' وإنت بتاخد +50',' وإنت بتاخد +100'][L-1]+'.'},
-  more:{n:'كمان 2',e:'➕',t:'leg',d:L=>'زيد سؤالين على اللعبة'+['',' وإنت بتاخد +5% على نقاطك فيهم',' وإنت بتاخد +10% على نقاطك فيهم'][L-1]+'. مش بنمط الاستبعاد.'},
-  drain:{n:'استنزاف',e:'🩸',t:'leg',d:L=>'اختر لاعب، ولآخر اللعبة بتسحب منه 10 نقاط عن كل ثانية بيتأخرها بالإجابة، بحد أقصى 100 بالسؤال. الدرع بيصدّها.'}
+  split:{n:'قسمة بالعدل',e:'⚖️',t:'leg',d:L=>'تُجمع نقاط الجميع وتُقسم بالتساوي'+['',' وتاخد 50 زيادة',' وتاخد 100 زيادة'][L-1]+'.'},
+  drain:{n:'استنزاف',e:'🩸',t:'leg',d:L=>'اختر لاعب، ولمدة نص أسئلة اللعبة بتسحب منه 10 نقاط عن كل ثانية بيتأخرها، بحد أقصى 100 بالسؤال. الدرع بيصدّها.'},
+  match:{n:'راس براس',e:'🤝',t:'leg',d:L=>'تصير نقاطك مثل نقاط الأول'+['',' مع زيادة 25',' مع زيادة 50'][L-1]+'. ممنوعة بآخر 3 أسئلة.'}
 };
-Object.keys(SPEC).forEach(k=>{CARDS[k]={n:SPEC[k].n,e:SPEC[k].e,c:TIERS[SPEC[k].t][0],d:SPEC[k].d(1)}});
+Object.keys(SPEC).forEach(k=>{CARDS[k]={n:SPEC[k].n,e:SPEC[k].e,c:TIERS[SPEC[k].t][0]}});
 const spPrice=(id,L)=>{const b=SPEC[id].pr!=null?SPEC[id].pr:TIERS[SPEC[id].t][2];return L===1?b:L===2?Math.ceil(b/2):b};
 const FRAMES=[
   {id:'f_green',n:'زمردي',p:300,t:'rare'},{id:'f_gold',n:'ذهبي',p:500,t:'rare'},{id:'f_neon',n:'نيون',p:600,t:'rare'},
@@ -1572,7 +1562,6 @@ const frCls=f=>f&&/^f_[a-z]+$/.test(f)&&!DEL.has(f)?' fr '+f+(FRX[f]?' '+FRX[f]:
 let INV={},PICK2=null;
 const invL=k=>(INV[k]&&(USD[k]||0)<INV[k])?INV[k]:0;
 
-const ALLC=['rest','first','spec','steal','dbl','peek','half','bon','late','shield'];
 function todayCards(){
   const c=CONFIG.cards,pool=ALLC.filter(x=>!BOFF.has(x));
   if(c&&c.mode==='manual'&&typeof c.list==='string'){const l=c.list.split(',').filter(x=>pool.includes(x));if(l.length)return l.slice(0,4)}
@@ -1580,14 +1569,19 @@ function todayCards(){
   for(let i=a.length-1;i>0;i--){h=(h*1664525+1013904223)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}
   return a.slice(0,4);
 }
-const cardList=()=>{const l=R.meta&&typeof R.meta.cl==='string'?R.meta.cl.split(',').filter(x=>ALLC.includes(x)):[];return l.length?l:todayCards()};
+// كرت اليوم اللي ما بيشتغل بنمط الغرفة بيطلع مكانه كرت مجاني ثاني (نفسه عند الكل)
+const noCd=m=>m==='elim'?['more','carry']:m==='war'?['carry']:[];
+const cardList=()=>{const m=R.meta||{},c=typeof m.cl==='string'?m.cl.split(',').filter(x=>ALLC.includes(x)):[],l=c.length?c:todayCards(),bad=noCd(m.mode),L=l.filter(x=>!bad.includes(x)),i=ALLC.indexOf(l[0]);
+  for(let j=0;j<10&&L.length<l.length;j++){const k=ALLC[(i+1+3*j)%10];if(!l.includes(k)&&!bad.includes(k)&&!BOFF.has(k))L.push(k)}return L};
 const TARGETED=new Set(['rest','spec','steal','gift','phil','swap','drain']),TWO=new Set(['phil','swap']);
-const ext=g=>((g.fx&&g.fx.early)?3000:0)+((g.fx&&g.fx.late)?3000:0);
+// السؤال الجاي (المُعاد نفس الرقم، فالكروت الممتدة ما بتضيع)، والممتدة الشغّالة: game/lx/{كرت_لاعب}={c,u,by,e آخر سؤال}
+const nxQ=g=>g.dud?g.qi:g.qi+1,lxOn=(g,c,q)=>Object.values(g.lx||{}).filter(x=>x&&x.c===c&&x.e>=q);
+const earlyMs=g=>g.secs<=5?1000:3000,ext=g=>g.fx&&g.fx.early?earlyMs(g):0;
 const qEnd=g=>g.startAt+g.secs*1000+ext(g);
-// وقت كل لاعب بالسؤال من مكان واحد: s ظهوره، c وضوحه (بعد التشويش)، e نهايته. مهما اجتمعت الكروت بيضل MINA واضحة: منطوّل نهايته لحد نهاية السؤال، وإذا ما كفى منقصّر التشويش ثم التأخير
-const MINA=3500,blurFor=(g,u)=>Math.max(0,...Object.entries((g.fx||{}).blur||{}).filter(([x])=>x!==u&&foe(g,x,u)).map(x=>x[1]))*1000,
- qWin=(g,u)=>{const f=g.fx||{},E=qEnd(g),b=blurFor(g,u);let s=g.startAt+(f.early&&!f.early[u]?3000:0)+(f.late&&f.late.m&&f.late.m[u]?3000:0),
-  e=f.half&&f.half.u!==u&&foe(g,u,f.half.u)?s+g.secs*500:E;e=Math.min(E,Math.max(e,s+b+MINA));s=Math.max(g.startAt,Math.min(s,e-MINA));return {s,e,c:Math.max(s,Math.min(s+b,e-MINA))}},
+// وقت كل لاعب بالسؤال من مكان واحد: s ظهوره، c وضوحه (بعد التشويش)، e نهايته. ريمونتادا والتشويش بيتركوا آخر 6 ثواني، وبكفيكم نص أول 5. وإذا السؤال أقصر، أو اجتمعت الكروت، بيضل MINA واضحة
+const MINA=3500,lastW=g=>g.secs>6?6000:MINA,blurOn=(g,u)=>Object.keys((g.fx||{}).blur||{}).some(x=>x!==u&&foe(g,x,u)),
+ qWin=(g,u)=>{const f=g.fx||{},E=qEnd(g);let s=g.startAt+(f.early&&!f.early[u]?earlyMs(g):0);if(f.late&&f.late.m&&f.late.m[u])s=Math.max(s,E-lastW(g));
+  let c=blurOn(g,u)?Math.max(s,E-lastW(g)):s,e=f.half&&f.half.u!==u&&foe(g,u,f.half.u)?s+(g.secs>5?5000:MINA):E;e=Math.min(E,Math.max(e,c+MINA));s=Math.max(g.startAt,Math.min(s,e-MINA));return {s,e,c:Math.max(s,Math.min(c,e-MINA))}},
  showAtFor=(g,u)=>qWin(g,u).s,qEndFor=(g,u)=>qWin(g,u).e;
 function eligible2(k,g,f){
   const P=part(),sc=u=>(R.players[u]&&R.players[u].score)||0,on=P.filter(u=>u!==UID&&u!==f&&R.players[u]&&R.players[u].on!==false);
@@ -1603,7 +1597,7 @@ function eligible(k,g){
   if(k==='steal')return P.slice().sort((a,b)=>sc(b)-sc(a)).slice(0,4).filter(u=>u!==UID);
   const on=P.filter(u=>u!==UID&&R.players[u]&&R.players[u].on!==false);
   if(k==='phil')return on.filter(u=>sc(u)>0);
-  if(k==='drain'){const d=(g.drn)||{};return on.filter(u=>foe(g,u,UID)&&!(d[u]||[]).some(x=>x.a===UID))}
+  if(k==='drain'){const d=(g.drn)||{};return on.filter(u=>foe(g,u,UID)&&!(d[u]||[]).some(x=>x.a===UID&&!(x.e<nxQ(g))))}
   if(k==='swap'){const S=on.slice().sort((a,b)=>sc(b)-sc(a)),top=P.slice().sort((a,b)=>sc(b)-sc(a))[0],L=(R.myCard2&&R.myCard2.l)||1;return L===2?S.filter(u=>u!==top):S}
   return Object.keys(LIB);
 }
@@ -1612,7 +1606,8 @@ function pickSpecial(cat,g){
   const lvx=curLv(),LL=LIB[cat].map((q,i)=>(DIFF[q[5]]||1)<=lvx?L[i]:null).filter(Boolean),base=LL.length?LL:L,free=base.filter(x=>!used.has(x.q)),pool=free.length?free:base;return pool[Math.floor(Math.random()*pool.length)];
 }
 function resolveCards(g){
-  const acts=R.acts||{},cd=R.cardsData||{},P=part(),fx={},upd={},rested=(g.rested||[]).slice(),sh=Object.assign({},g.sh||{});let specQ=null,specDone=false;
+  const acts=R.acts||{},cd=R.cardsData||{},P=part(),fx={},upd={},rested=(g.rested||[]).slice(),sh=g.sh||{},nx=nxQ(g),lx={};let specQ=null;
+  Object.entries(g.lx||{}).forEach(([k,x])=>{if(x&&x.e>=nx)lx[k]=x});
   const nm=u=>(R.players[u]&&R.players[u].name)||'لاعب',scores={};P.forEach(u=>scores[u]=(R.players[u]&&R.players[u].score)||0);
   const top4=P.slice().sort((a,b)=>scores[b]-scores[a]).slice(0,4);
   const cd2=R.cd2||{},acts2=R.acts2||{},init=Object.assign({},scores);
@@ -1620,40 +1615,33 @@ function resolveCards(g){
   ALLA.filter(([u,a,sl])=>{const c=sl===1?cd[u]:cd2[u];return a&&a.c&&P.includes(u)&&c&&c.c===a.c&&!c.u&&typeof a.t==='number'}).sort((x,y)=>x[1].t-y[1].t).forEach(([u,a,sl])=>{
     const use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true};
     if(POINTC.has(a.c)){if(!(R.appl&&R.appl[g.gid+'_'+g.qi+sl+u])&&TARGETED.has(a.c))use();return}
-    const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,spr=(...x)=>{(fx.sp=fx.sp||[]).push(Object.assign({id:a.c,by:nm(u)},...x))};
-    const late3=g.qi+1>=g.qs.length-3,shd=x=>(sh[x]||-1)>=g.qi+1;
+    const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,add=o=>{lx[a.c+'_'+u]=Object.assign({c:a.c,u,by:nm(u),e:nx+LXN[a.c]-1},o);use()};
     if(sl===2&&g.kind==='playoff')return;
-    if(a.c==='gift'){const t=a.tg;if(!t||t===u||!P.includes(t)){use();return}const amt=Math.min([100,150,200][lv-1],scores[u]);scores[u]-=amt;scores[t]+=amt;spr({to:nm(t)});use();return}
-    if(a.c==='grab'){const n=[25,35,50][lv-1];P.forEach(x=>{if(x===u||shd(x))return;const k=Math.min(n,scores[x]);scores[x]-=k;scores[u]+=k});spr();use();return}
-    if(a.c==='quake'){const R2=[[5,15],[8,18],[10,25]][lv-1];P.forEach(x=>{if(x===u||shd(x))return;const pct=R2[0]+Math.floor(Math.random()*(R2[1]-R2[0]+1));scores[x]-=Math.floor(scores[x]*pct/100)});spr();use();return}
-    if(a.c==='match'){if(late3)return;const top=Math.max(...P.map(x=>scores[x]));scores[u]=top+[0,25,50][lv-1];spr();use();return}
-    if(a.c==='split'){const tot=P.reduce((q,x)=>q+scores[x],0),avg=Math.round(tot/P.length);P.forEach(x=>{scores[x]=avg});scores[u]+=[0,50,100][lv-1];spr();use();return}
-    if(a.c==='zero'){if(late3)return;P.forEach(x=>{scores[x]=0});scores[u]=[0,50,100][lv-1];spr();use();return}
-    if(a.c==='first'){fx.early=fx.early||{};fx.early[u]=nm(u);use()}
-    else if(a.c==='dbl'){(fx.dbl=fx.dbl||{})[u]=true;use()}
+    if(a.c==='spec'&&(!a.tg||!LIB[a.tg])){use();return}
+    if(LX1.has(a.c)){const x=Object.values(lx).find(y=>y.c===a.c);if(x){(fx.notes=fx.notes||{})[u]={k:'dup',by:x.by};return}}
+    if(a.c==='first'||a.c==='half'||a.c==='blur'||a.c==='flip')add();
+    else if(a.c==='dbl'||a.c==='bon')add({x:LV[a.c][lv-1]});
+    else if(a.c==='spec')add({x:LV.spec[lv-1],cat:a.tg});
+    else if(a.c==='late'){const m={};(g.war?P.filter(x=>foe(g,x,u)).sort((a,b)=>scores[b]-scores[a]).slice(0,4):top4.filter(x=>x!==u)).forEach(x=>{m[x]=true});add({m})}
     else if(a.c==='peek'){(fx.peek=fx.peek||{})[u]=true;use()}
-    else if(a.c==='bon'){(fx.bon=fx.bon||{})[u]=true;use()}
-    else if(a.c==='flip'){if(fx.flip){(fx.notes=fx.notes||{})[u]={k:'dup',by:fx.flip.by};return}fx.flip={u:u,by:nm(u),b:[0,50,100][lv-1]};use()}
-    else if(a.c==='blur'){(fx.blur=fx.blur||{})[u]=[3,5,7][lv-1];(fx.blurBy=fx.blurBy||{})[u]=nm(u);use()}
-    else if(a.c==='half'){if(fx.half){(fx.notes=fx.notes||{})[u]={k:'dup',by:fx.half.by};return}fx.half={u:u,by:nm(u)};use()}
-    else if(a.c==='late'){if(fx.late){(fx.notes=fx.notes||{})[u]={k:'dup',by:fx.late.by};return}const m={};(g.war?P.filter(x=>foe(g,x,u)).sort((a,b)=>scores[b]-scores[a]).slice(0,4):top4.filter(x=>x!==u)).forEach(x=>{m[x]=true});fx.late={by:nm(u),m:m};use()}
-    else if(a.c==='shield'){sh[u]=g.qi+3;upd['game/sh/'+u]=g.qi+3;use()}
     else if(a.c==='rest'){
       const t=a.tg;if(!t||t===u||!P.includes(t)||!foe(g,t,u)){use();return}
-      if((sh[t]||-1)>=g.qi+1){use();(fx.notes=fx.notes||{})[u]={k:'blocked',by:nm(t),c:a.c};(fx.blk=fx.blk||{})[t]={a:nm(u),c:a.c};return}
-      {const T=(g.trap||{})[t];if(T&&T.q>=g.qi+1){use();const n=Math.min(T.n,Math.max(0,scores[u]));scores[u]-=n;scores[t]+=n;sevPut(upd,[[u,-n,'trap'],[t,n,'trap']]);(fx.notes=fx.notes||{})[u]={k:'trapped',by:nm(t)};(fx.trp=fx.trp||{})[t]=nm(u);return}}
+      if((sh[t]||-1)>=nx){use();(fx.notes=fx.notes||{})[u]={k:'blocked',by:nm(t),c:a.c};(fx.blk=fx.blk||{})[t]={a:nm(u),c:a.c};return}
+      {const T=(g.trap||{})[t];if(T&&T.q>=nx){use();const n=Math.min(T.n,Math.max(0,scores[u]));scores[u]-=n;scores[t]+=n;sevPut(upd,[[u,-n,'trap'],[t,n,'trap']]);(fx.notes=fx.notes||{})[u]={k:'trapped',by:nm(t)};(fx.trp=fx.trp||{})[t]=nm(u);return}}
       if(rested.includes(t)||(fx.rest&&fx.rest[t])){(fx.notes=fx.notes||{})[u]={k:'rest',by:(fx.rest&&fx.rest[t])||''};return}
       fx.rest=fx.rest||{};fx.rest[t]=nm(u);rested.push(t);use();
-    }else if(a.c==='spec'){
-      if(!a.tg||!LIB[a.tg]){use();return}
-      if(specDone){(fx.notes=fx.notes||{})[u]={k:'spec',by:fx.spec.by};return}specDone=true;fx.spec={by:nm(u),cat:a.tg};specQ=pickSpecial(a.tg,g);use();
-    }else if(a.c==='steal'){
-      const t=a.tg;if(!t||t===u||!top4.includes(t)){use();return}
-      if((sh[t]||-1)>=g.qi+1){use();(fx.notes=fx.notes||{})[u]={k:'blocked',by:nm(t),c:a.c};(fx.blk=fx.blk||{})[t]={a:nm(u),c:a.c};return}
-      const amt=Math.min(100,scores[t]);scores[t]-=amt;scores[u]+=amt;
-      upd['players/'+t+'/score']=scores[t];upd['players/'+u+'/score']=scores[u];(fx.steal=fx.steal||[]).push({by:nm(u)});use();
     }
   });
+  // تأثير السؤال الجاي من كل الكروت الممتدة. صاحبها لازم يكون لسا باللعبة
+  Object.values(lx).forEach(x=>{if(!P.includes(x.u))return;const f=c=>fx[c]=fx[c]||{};
+    if(x.c==='first'){if(R.players[x.u]&&R.players[x.u].on!==false)f('early')[x.u]=x.by}
+    else if(x.c==='blur')f('blur')[x.u]=true;
+    else if(x.c==='dbl'||x.c==='bon')f(x.c)[x.u]=x.x;
+    else if(x.c==='half')fx.half={u:x.u,by:x.by};
+    else if(x.c==='late')fx.late={u:x.u,by:x.by,m:x.m||{}};
+    else if(x.c==='flip')fx.flip={u:x.u,by:x.by,b:100};
+    else if(x.c==='spec'&&LIB[x.cat]){fx.spec={u:x.u,by:x.by,cat:x.cat,x:x.x};specQ=pickSpecial(x.cat,g)}});
+  upd['game/lx']=Object.keys(lx).length?lx:null;
   P.forEach(x=>{if(scores[x]!==init[x])upd['players/'+x+'/score']=Math.round(scores[x])});
   return {fx,upd,rested,specQ};
 }
@@ -1668,34 +1656,34 @@ function applyNow(){
   if(!L.length)return;
   const sc={};P.forEach(u=>sc[u]=(R.players[u]&&R.players[u].score)||0);const init=Object.assign({},sc);
   const upd={},sh=Object.assign({},g.sh||{}),hit=JSON.parse(JSON.stringify(g.hit||{})),ev=[],done=[];
-  const nm=u=>(R.players[u]&&R.players[u].name)||'لاعب',shd=x=>(sh[x]||-1)>=g.qi+1,late3=g.qi+1>=g.qs.length-3,pos=x=>Math.max(0,sc[x]||0);
+  const nx=nxQ(g),nm=u=>(R.players[u]&&R.players[u].name)||'لاعب',shd=x=>(sh[x]||-1)>=nx,late3=g.qi+1>=g.qs.length-3,pos=x=>Math.max(0,sc[x]||0);
   const addHit=(v,k,by,n)=>{if(n>0)(hit[v]=hit[v]||[]).push({k:k,a:by,n:n,t:sNow()})};
   const trap=JSON.parse(JSON.stringify(g.trap||{})),drn=JSON.parse(JSON.stringify(g.drn||{})),qsN=g.qs.slice();let xq=g.xq?JSON.parse(JSON.stringify(g.xq)):null,drnCh=false;
-  const trapd=(x,att)=>{const T=trap[x];if(!T||T.q<g.qi+1||x===att)return false;const n=Math.min(T.n,pos(att));sc[att]-=n;sc[x]+=n;tpd=true;ev.push({id:'trapd',a:att,v:x,an:nm(att),vn:nm(x),n:n});return true};
+  const trapd=(x,att)=>{const T=trap[x];if(!T||T.q<nx||x===att)return false;const n=Math.min(T.n,pos(att));sc[att]-=n;sc[x]+=n;tpd=true;ev.push({id:'trapd',a:att,v:x,an:nm(att),vn:nm(x),n:n});return true};
   let tpd=false,nCard=0;
   L.forEach(([u,a,sl])=>{const b4=Object.assign({},sc),n0=ev.length;tpd=false;card1(u,a,sl);const ch=P.filter(x=>Math.round(sc[x])!==Math.round(b4[x])).map(x=>[x,sc[x]-b4[x],tpd&&!['grab','quake'].includes(a.c)?'trap':a.c]);const b=ch.length?sevPut(upd,ch):n0<ev.length?Date.now()*100+(SEVN++%100):0;for(let i=n0;i<ev.length;i++){ev[i].b=b;if(ev[i].id==='blk'){ev[i].c=a.c;ev[i].an=nm(ev[i].a);ev[i].vn=nm(ev[i].v)}}if(b)nCard++});
   function card1(u,a,sl){
-    if(sl===2&&g.kind==='playoff')return;
+    if(g.kind==='playoff'&&(sl===2||a.c==='more'||a.c==='carry'))return;
     const lv=sl===2?Math.min(3,Math.max(1,(cd2[u]&&cd2[u].l)||1)):1,use=()=>{upd[(sl===1?'cards/':'cards2/')+u+'/u']=true;R.appl[key+sl+u]=1;done.push(key+sl+u)};
     const c=a.c,t=a.tg;
-    if(c==='shield'){const sv=a.r?Math.max(sh[u]||-1,g.qi+1):g.qi+3;sh[u]=sv;upd['game/sh/'+u]=sv;if(drn[u]){const k2=drn[u].filter(d=>d.q!==g.qi);if(k2.length!==drn[u].length){drn[u]=k2;drnCh=true}}let back=0;(hit[u]||[]).forEach(h=>{back+=h.n;sc[u]+=h.n;if(h.k!=='quake'&&sc[h.a]!==undefined)sc[h.a]-=h.n});delete hit[u];use();ev.push({id:'shield',u:u,by:nm(u),n:back});return}
-    if(c==='steal'){if(!P.includes(t)||t===u){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}if(trapd(t,u)){use();return}const n=Math.min(100,pos(t));sc[t]-=n;sc[u]+=n;addHit(t,'steal',u,n);use();ev.push({id:'steal',by:nm(u)});return}
-    if(c==='gift'){if(!P.includes(t)||t===u){use();return}const n=Math.min([100,150,200][lv-1],pos(u));sc[u]-=n;sc[t]+=n;use();ev.push({id:'gift',by:nm(u),to:nm(t)});return}
-    if(c==='grab'){const n=[25,35,50][lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(trapd(x,u))return;const k=Math.min(n,pos(x));sc[x]-=k;sc[u]+=k;addHit(x,'grab',u,k)});use();ev.push({id:'grab',by:nm(u)});return}
-    if(c==='quake'){const r=[[5,15],[8,18],[10,25]][lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(sc[x]<=0||trapd(x,u))return;const pct=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)),k=Math.floor(sc[x]*pct/100);sc[x]-=k;addHit(x,'quake',u,k)});use();ev.push({id:'quake',by:nm(u)});return}
+    if(c==='shield'){const sv=a.r?Math.max(sh[u]||-1,nx):nx+LV.shield[lv-1]-1;sh[u]=sv;upd['game/sh/'+u]=sv;if(drn[u]){const k2=drn[u].filter(d=>d.q!==g.qi);if(k2.length!==drn[u].length){drn[u]=k2;drnCh=true}}let back=0;(hit[u]||[]).forEach(h=>{back+=h.n;sc[u]+=h.n;if(h.k!=='quake'&&sc[h.a]!==undefined)sc[h.a]-=h.n});delete hit[u];use();ev.push({id:'shield',u:u,by:nm(u),n:back});return}
+    if(c==='steal'){if(!P.includes(t)||t===u){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}if(trapd(t,u)){use();return}const n=Math.min(LV.steal[lv-1],pos(t));sc[t]-=n;sc[u]+=n;addHit(t,'steal',u,n);use();ev.push({id:'steal',by:nm(u),n});return}
+    if(c==='gift'){if(!P.includes(t)||t===u){use();return}const n=Math.min(100,pos(u));sc[u]-=n;sc[t]+=n;use();ev.push({id:'gift',by:nm(u),to:nm(t)});return}
+    if(c==='grab'){const n=LV.grab[lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(trapd(x,u))return;const k=Math.min(n,pos(x));sc[x]-=k;sc[u]+=k;addHit(x,'grab',u,k)});use();ev.push({id:'grab',by:nm(u)});return}
+    if(c==='quake'){const r=LV.quake[lv-1];P.forEach(x=>{if(x===u)return;if(shd(x)){ev.push({id:'blk',a:u,v:x});return}if(sc[x]<=0||trapd(x,u))return;const pct=r[0]+Math.floor(Math.random()*(r[1]-r[0]+1)),k=Math.floor(sc[x]*pct/100);sc[x]-=k;addHit(x,'quake',u,k)});use();ev.push({id:'quake',by:nm(u)});return}
     if(c==='match'){if(late3)return;sc[u]=Math.max(...P.map(x=>sc[x]))+[0,25,50][lv-1];use();ev.push({id:'match',by:nm(u)});return}
     if(c==='split'){const avg=Math.round(P.reduce((q,x)=>q+sc[x],0)/P.length);P.forEach(x=>{sc[x]=avg});sc[u]+=[0,50,100][lv-1];use();ev.push({id:'split',by:nm(u)});return}
     if(c==='zero'){if(late3)return;P.forEach(x=>{sc[x]=0});sc[u]=[0,50,100][lv-1];use();ev.push({id:'zero',by:nm(u)});return}
     if(c==='phil'){const [f,to]=String(t||'').split('|');if(!P.includes(f)||!P.includes(to)||f===to||f===u||to===u){use();return}if(shd(f)){use();ev.push({id:'blk',a:u,v:f});return}if(trapd(f,u)){use();return}
-      const n=Math.floor(pos(f)*[15,20,25][lv-1]/100);sc[f]-=n;sc[to]+=n;addHit(f,'phil',to,n);use();ev.push({id:'phil',by:nm(u),fr:nm(f),to:nm(to)});return}
+      const n=Math.floor(pos(f)*LV.phil[lv-1]/100);sc[f]-=n;sc[to]+=n;addHit(f,'phil',to,n);use();ev.push({id:'phil',by:nm(u),fr:nm(f),to:nm(to)});return}
     if(c==='swap'){const [x,y]=String(t||'').split('|');if(!P.includes(x)||!P.includes(y)||x===y||x===u||y===u){use();return}const sb=shd(x)?x:shd(y)?y:null;if(sb){use();ev.push({id:'blk',a:u,v:sb});return}if(trapd(x,u)||trapd(y,u)){use();return}
       const d=sc[x]-sc[y];sc[x]-=d;sc[y]+=d;if(d>0)addHit(x,'swap',y,d);else if(d<0)addHit(y,'swap',x,-d);use();ev.push({id:'swap',by:nm(u),fr:nm(x),to:nm(y)});return}
-    if(c==='trap'){trap[u]={q:g.qi+3,n:[100,150,200][lv-1]};upd['game/trap/'+u]=trap[u];use();return}
+    if(c==='trap'){trap[u]={q:nx+2,n:LV.trap[lv-1]};upd['game/trap/'+u]=trap[u];use();return}
     if(c==='drain'){if(!P.includes(t)||t===u||!foe(g,t,u)){use();return}if(shd(t)){use();ev.push({id:'blk',a:u,v:t});return}if(trapd(t,u)){use();return}
-      (drn[t]=drn[t]||[]).push({a:u,c:100,q:g.qi});(hit[t]=hit[t]||[]).push({k:'drain',a:u,n:0,t:sNow()});drnCh=true;use();ev.push({id:'drain',by:nm(u),to:nm(t)});return}
+      (drn[t]=drn[t]||[]).push({a:u,c:100,q:g.qi,e:Math.min(g.qs.length-1,nx+Math.ceil(g.qs.length/2)-1)});(hit[t]=hit[t]||[]).push({k:'drain',a:u,n:0,t:sNow()});drnCh=true;use();ev.push({id:'drain',by:nm(u),to:nm(t)});return}
     if(c==='more'){if(g.elim)return;for(let i=0;i<2;i++){const nq=freshQ(Object.assign({},g,{qs:qsN}));if(nq){upd['game/qs/'+qsN.length]=nq;upd['qmem/'+qk(nq.q,nq.i)]=true;qsN.push(nq)}}
-      xq=xq||{s:g.qs.length,m:{}};xq.m[u]=[0,5,10][lv-1];upd['game/xq']=xq;use();ev.push({id:'more',by:nm(u)});return}
-    if(c==='carry'){if(g.elim||g.war)return;upd['game/carry/'+u]=lv;use();ev.push({id:'carry',by:nm(u)});return}
+      xq=xq||{s:g.qs.length,m:{}};xq.m[u]=0;upd['game/xq']=xq;use();ev.push({id:'more',by:nm(u)});return}
+    if(c==='carry'){if(g.elim||g.war)return;upd['game/carry/'+u]=1;use();ev.push({id:'carry',by:nm(u)});return}
   }
   if(!done.length)return;
   P.forEach(x=>{if(sc[x]!==init[x])upd['players/'+x+'/score']=Math.round(sc[x])});
@@ -1728,6 +1716,7 @@ async function judge(id,v,g,q,qk,P){
 }
 function supervise(){
   const m=R.meta,g=R.game;if(!m||!R.rd.m||!R.rd.p)return;
+  shieldWatch();
   if(m.host!==UID){
     if(m.owner===UID&&Date.now()-(R.rcT||0)>2500){R.rcT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}
     const h=R.players[m.host];
@@ -1751,7 +1740,7 @@ function supervise(){
     if(curQuick(g)&&act.length&&c&&c.qk===g.gid+'_'+g.qi){const wr=new Set(Object.entries(c.gs).filter(([id])=>R.vd[id]===false).map(([,v])=>v.u));if(act.every(u=>(R.sv&&R.sv[u])||wr.has(u))){endQ();return}}if(c&&c.qk===g.gid+'_'+g.qi)Object.entries(c.gs).forEach(([id,v])=>{if(R.vd[id]===undefined)judge(id,v,g,c.q,c.qk,P)});
   }else if(typeof g.resAt==='number'){
     applyNow();const now=sNow();if(now-brk(g)<(g.war&&!g.dud&&(warK(g).over||g.qi+1>=g.qs.length)?1500:7000))return;if(typeof g.rx==='number'&&now<g.rx+600)return;
-    {const cdd=R.cardsData||{},hs=shHits(g);if(Object.keys(hs).some(v=>cdd[v]&&cdd[v].c==='shield'&&!cdd[v].u&&hs[v].some(h=>now<h.t+5600)))return}
+    if(g.kind!=='playoff'){const cdd=R.cd2||{},hs=shHits(g);if(Object.keys(hs).some(v=>cdd[v]&&cdd[v].c==='shield'&&!cdd[v].u&&hs[v].some(h=>now<h.t+5600)))return}
     if([...Object.values(R.acts||{}),...Object.values(R.acts2||{})].some(a=>a&&TARGETED.has(a.c)&&!a.tg&&typeof a.t==='number'&&now<a.t+(TWO.has(a.c)?8600:5600)))return;
     nextQ();
   }
@@ -1790,11 +1779,11 @@ async function endQ(){
     const sol=(await get(rr('solved/'+key))).val()||{},o=Object.entries(sol).filter(x=>P.includes(x[0])&&R.players[x[0]]).sort((a,b)=>a[1]-b[1]),upd={},last={};
     {const pk=(await get(rr('act/'+key+'p')).catch(()=>null));const pv=(pk&&pk.val())||{};Object.entries(pv).forEach(([u,a])=>{if(a&&a.c==='peek'&&R.cardsData&&R.cardsData[u]&&R.cardsData[u].c==='peek')upd['cards/'+u+'/u']=true})}
     const fxx=g.fx||{};
-    const sq=[],sd=[],sbn=[];
+    const sq=[],sd=[],ssp=[],sbn=[],isDud=o.length===0&&(g.duds||0)<4;
     const xm=(g.xq&&g.qi>=g.xq.s&&!g.tb&&!warX(g))?g.xq.m:null,smr=[];
-    o.forEach(([u,t0],k)=>{const kk=fxx.flip?o.length-1-k:k,p0=g.tb?0:curTm(g)?quickPts(g,u,t0,!!fxx.flip):(POINTS[kk]??REST);let p=p0;if(fxx.dbl&&fxx.dbl[u])p*=2;const p1=p;if(fxx.bon&&fxx.bon[u])p=Math.round(p*1.2);const p2=p;if(xm&&xm[u])p=Math.round(p*(1+xm[u]/100));smr.push([u,p-p2,'more']);last[u]=p;upd['players/'+u+'/score']=(R.players[u].score||0)+p;sq.push([u,p0,'q']);sd.push([u,p1-p0,'dbl']);sbn.push([u,p2-p1,'bon'])});
-    if(!g.tb){sevPut(upd,sq);sevPut(upd,sd);sevPut(upd,sbn);sevPut(upd,smr)}
-    if(!g.tb&&fxx.flip&&fxx.flip.b&&P.includes(fxx.flip.u)&&R.players[fxx.flip.u]){const u=fxx.flip.u;upd['players/'+u+'/score']=(upd['players/'+u+'/score']!==undefined?upd['players/'+u+'/score']:(R.players[u].score||0))+fxx.flip.b;sevPut(upd,[[u,fxx.flip.b,'flip']])}
+    o.forEach(([u,t0],k)=>{const kk=fxx.flip?o.length-1-k:k,p0=g.tb?0:curTm(g)?quickPts(g,u,t0,!!fxx.flip):(POINTS[kk]??REST);let p=p0;const mul=(L,k,m)=>{const n=Math.round(p*m);L.push([u,n-p,k]);p=n};if(fxx.dbl&&fxx.dbl[u])mul(sd,'dbl',fxx.dbl[u]);if(fxx.spec&&fxx.spec.u===u)mul(ssp,'spec',1+fxx.spec.x/100);if(fxx.bon&&fxx.bon[u])mul(sbn,'bon',1+fxx.bon[u]/100);if(xm&&xm[u])mul(smr,'more',1+xm[u]/100);last[u]=p;upd['players/'+u+'/score']=(R.players[u].score||0)+p;sq.push([u,p0,'q'])});
+    if(!g.tb){sevPut(upd,sq);sevPut(upd,sd);sevPut(upd,ssp);sevPut(upd,sbn);sevPut(upd,smr)}
+    if(!g.tb&&!isDud&&fxx.flip&&fxx.flip.b&&P.includes(fxx.flip.u)&&R.players[fxx.flip.u]){const u=fxx.flip.u;upd['players/'+u+'/score']=(upd['players/'+u+'/score']!==undefined?upd['players/'+u+'/score']:(R.players[u].score||0))+fxx.flip.b;sevPut(upd,[[u,fxx.flip.b,'flip']])}
     const rs={c:o.length,n:P.length};if(o.length){rs.f=o[0][0];rs.t=Math.max(0,o[0][1]-showAtFor(g,o[0][0]))}
     if(g.tb){
       const f=g.tb.f||0;let w=o.length?o[0][0]:null;
@@ -1811,15 +1800,14 @@ async function endQ(){
       if(stk[w]>=3){bonus=w;stk[w]=0;last[w]=(last[w]||0)+100;upd['players/'+w+'/score']=(upd['players/'+w+'/score']||0)+100;sevPut(upd,[[w,100,'stk']])}}
     const fa=Object.assign({},g.fa||{});o.forEach(([u,t])=>{const ms=Math.max(0,t-showAtFor(g,u));if(fa[u]===undefined||ms<fa[u])fa[u]=ms});upd['game/fa']=fa;
     upd['game/stk']=stk;upd['game/bonus']=bonus;
-    if(g.drn&&g.kind!=='playoff'&&!warX(g)){
+    if(g.drn&&!isDud&&g.kind!=='playoff'&&!warX(g)){
       const cur=u=>upd['players/'+u+'/score']!==undefined?upd['players/'+u+'/score']:((R.players[u]&&R.players[u].score)||0),sv=Object.fromEntries(o),dl=[];
       Object.entries(g.drn).forEach(([x,L])=>{if(!P.includes(x)||!R.players[x]||(fxx.rest&&fxx.rest[x])||((g.sh||{})[x]||-1)>=g.qi)return;
         const sa=showAtFor(g,x),secs=Math.max(0,((sv[x]!==undefined?sv[x]:qEndFor(g,x))-sa)/1000);
-        (L||[]).forEach(d=>{if(!d||!P.includes(d.a)||!R.players[d.a])return;const n=Math.min(100,d.c||100,Math.round(secs*10),Math.max(0,cur(x)));if(n<=0)return;upd['players/'+x+'/score']=cur(x)-n;upd['players/'+d.a+'/score']=cur(d.a)+n;if(g.war){last[x]=(last[x]||0)-n;last[d.a]=(last[d.a]||0)+n}dl.push([x,-n,'drain'],[d.a,n,'drain'])})});
+        (L||[]).forEach(d=>{if(!d||d.e<g.qi||!P.includes(d.a)||!R.players[d.a])return;const n=Math.min(100,d.c||100,Math.round(secs*10),Math.max(0,cur(x)));if(n<=0)return;upd['players/'+x+'/score']=cur(x)-n;upd['players/'+d.a+'/score']=cur(d.a)+n;if(g.war){last[x]=(last[x]||0)-n;last[d.a]=(last[d.a]||0)+n}dl.push([x,-n,'drain'],[d.a,n,'drain'])})});
       if(dl.length)sevPut(upd,dl);
     }
     upd['game/phase']='result';upd['game/last']=last;upd['game/resAt']=serverTimestamp();upd['game/rs']=rs;
-    const isDud=(o.length===0&&(g.duds||0)<4);
     upd['game/dud']=isDud?true:null;
     if(g.war&&!isDud){
       const W=g.war,full=(g.secs||20)*1000,tav=t=>{const m=Object.keys(W.tm).filter(u=>W.tm[u]===t&&R.players[u]&&R.players[u].on!==false);if(!m.length)return [0,full];let p=0,ms=0;m.forEach(u=>{p+=last[u]||0;ms+=typeof sol[u]==='number'?Math.min(full,Math.max(0,sol[u]-showAtFor(g,u))):full});return [Math.round(p/m.length),Math.round(ms/m.length)]};
@@ -1871,7 +1859,6 @@ async function nextQ(){
       }
       await update(rr(),{'meta/state':'finished'});logGame();return}
     const r=resolveCards(g),idx=dud?g.qi:g.qi+1;
-    if(dud&&g.fx)['dbl','bon'].forEach(k=>{if(g.fx[k])r.fx[k]=Object.assign({},g.fx[k],r.fx[k]||{})});
     const u=Object.assign(eu,{'game/qi':idx,'game/phase':'question','game/startAt':serverTimestamp(),'game/last':null,'game/rs':null,'game/dud':null,'game/cd':null,'game/bonus':null,'game/fx':Object.keys(r.fx).length?r.fx:null,'game/hit':null,'game/rh':null,'game/cev':null,'game/sev':null,'game/rx':null,'game/rested':r.rested.length?r.rested:null},r.upd);
     const nq=r.specQ||(dud?freshQ(g):null);
     if(dud){u['game/gid']=g.gid+'r'+((g.duds||0)+1);u['game/duds']=(g.duds||0)+1}
@@ -1967,7 +1954,7 @@ function chrome(tab,o={}){
   hd.innerHTML=`<button data-nav="${UID?'home':'login'}" aria-label="GGS">${logoH('xlg')}</button><nav>${L.map(x=>`<button class="${x[0]===tab?'xon':''}" data-nav="${x[0]}">${t2(x[1])}</button>`).join('')}${xt.map(x=>`<button class="${x[0]===tab?'xon':''}" data-nav="${x[0]}">${t2(x[1])}</button>`).join('')}</nav><span class="xsp"></span>`+(!UID?`<button class="cta" data-nav="login">${T2('دخول','Sign in')}</button>`:isReg()?`<button class="coin" data-nav="coins" aria-label="${T2('عملاتك','Your coins')}">${cnI}<span id="hcn">${N2(coinBal())}</span></button>`:`<button class="cta" data-nav="reg">${T2('تسجيل','Sign up')}</button>`)+(UID?`<button class="hv" data-nav="me" aria-label="${T2('حسابي','Account')}">${meAv()}</button>`:'');
   tb.innerHTML=L.map(x=>`<button class="tab ${x[0]===tab?'xon':''}" data-nav="${x[0]}"${x[0]===tab?' aria-current="page"':''}>${ic(x[2])}${t2(x[1])}${x[0]==='friends'&&nq?`<i class="bdgn">${N2(nq)}</i>`:''}</button>`).join('');msTick();rpWatch();rpDot();
 }
-function pg(k,h,o={}){if(MAFX&&!/^(mz|new-maf|pass)$/.test(k))MAFX.leave();if(ESCX&&!/^(ez|new-esc)$/.test(k))ESCX.leave();if(OUTX&&!/^(oz|new-out|pass-out)$/.test(k))OUTX.leave();if(JAKX&&!/^(jz|new-jak|pass-jak)$/.test(k))JAKX.leave();if(SO.on&&k!=='play')soStop();SCR=k;if(k!=='play')tension(false);vxStop();CUR=PAGES[k]||o.re||null;FR.vsubs.forEach(f=>f());FR.vsubs=[];if(!$('#sh .rpf'))shut();app.className='pg'+(o.bare?' bare':'');app.innerHTML=h;chrome(o.tab===undefined?k:o.tab,o);if(!o.keep)scrollTo(0,0);if(k==='home'||k==='store'||k==='me')setTimeout(()=>{refundOld();refundMsg()},1100)}
+function pg(k,h,o={}){if(MAFX&&!/^(mz|new-maf|pass)$/.test(k))MAFX.leave();if(ESCX&&!/^(ez|new-esc)$/.test(k))ESCX.leave();if(OUTX&&!/^(oz|new-out|pass-out)$/.test(k))OUTX.leave();if(JAKX&&!/^(jz|new-jak|pass-jak)$/.test(k))JAKX.leave();if(SO.on&&k!=='play')soStop();SCR=k;if(k!=='play')tension(false);vxStop();CUR=PAGES[k]||o.re||null;FR.vsubs.forEach(f=>f());FR.vsubs=[];if(!$('#sh .rpf'))shut();app.className='pg'+(o.bare?' bare':'');app.innerHTML=h;chrome(o.tab===undefined?k:o.tab,o);if(!o.keep)scrollTo(0,0);if(k==='home'||k==='store'||k==='me')setTimeout(()=>{refundOld();refundMsg();refundCd()},1100)}
 const picH=g=>`<picture><img class="bg" src="ui/img/${g.p}.webp" alt=""></picture>`,backB=(k='home')=>`<button class="back" data-nav="${k}" aria-label="${T2('رجوع','Back')}">${ic('bk','fl')}</button>`,lgbH=()=>`<button class="lgb" data-lang>${T2('English','عربي')}</button>`;
 // مفتوح كتطبيق مثبّت؟
 const stdA=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
@@ -2196,13 +2183,12 @@ const ttlH=p=>{const t=ttlOf(p);if(!t)return '';const c=p.tt==='t_custom',x=TITL
 const ov=()=>$('#ov'),ovA=(c,h,s)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h||'';if(s)d.style.cssText=s;ov().append(d);return d};
 function toast(t){document.querySelectorAll('.tst').forEach(x=>x.remove());const d=ovA('tst','');d.setAttribute('role','status');d.textContent=noE(tr(String(t)));setTimeout(()=>d.remove(),2700)}
 // ===== الكروت ثلاثية الأبعاد =====
-const TI={basic:['أساسية','Basic'],rare:['نادرة','Rare'],epic:['ملحمية','Epic'],leg:['أسطورية','Legendary']};
-const CD={rest:['ريّح معلم','Take a Break','basic',0,'#2c1a5c','#8b6cf0','بتوقّف لاعب عن سؤال واحد، بيتفرّج بس.','One player sits out a question.'],first:['قبل الكل','Head Start','basic',0,'#4d3206','#f0a52e','السؤال الجاي بيطلعلك قبل الكل بـ3 ثواني.','You see the next question 3 seconds before everyone.'],spec:['الاختصاص','My Specialty','basic',0,'#0c4150','#2fbcd4','السؤال الجاي من المجال اللي بتختاره.','The next question comes from a topic you pick.'],steal:['سرقة','Steal','basic',0,'#4d1016','#e8505a','بتسرق 100 نقطة من واحد من أول 4.','Steal 100 points from one of the top four.'],peek:['غششني','Give Me a Hint','basic',0,'#0d3b5e','#38a8ec','بتشوف الجواب ثانيتين، وبالخيارات بتشيل خيارين غلط.','See the answer for 2 seconds, or remove two wrong choices.'],half:['بكفيكم نص','Half Time','basic',0,'#54160c','#f06a4a','وقت السؤال الجاي بيصير النص للكل إلا إنت.','Everyone but you gets half the time on the next question.'],bon:['مكافأة','Bonus','basic',0,'#0c4332','#2dc48c','بتاخد 20% زيادة على نقاط السؤال.','Earn 20% extra on the question.'],late:['ريمونتادا','Comeback','basic',0,'#54260a','#f58a3c','أول 4 بالترتيب بيتأخروا 3 ثواني عن السؤال الجاي.','The top four start the next question 3 seconds late.'],shield:['درع','Shield','basic',0,'#1d3f63','#4f9fe0','بيحميك من أي هجمة لـ3 أسئلة.','Blocks every attack for 3 questions.'],dbl:['دبلها','Double Up','basic',0,'#5a3a08','#e5a52a','نقاطك بهالسؤال بتصير ضعفين.','Your points on this question count twice.'],
-gift:['تبرّع سخي','Generous Gift','rare',400,'#0f4a3a','#2fc592','بتهدي 100 نقطة من نقاطك لأي لاعب.','Give 100 of your points to any player.'],blur:['صعّبها عليهم','Make It Hard','rare',400,'#143a66','#46a6e8','السؤال الجاي بيطلع مشوّش للكل غيرك أول 3 ثواني.','The next question is blurred for everyone else for 3 seconds.'],carry:['خذوني معكم','Take Me Along','rare',400,'#0f4660','#3cc4d8','إذا ما طلعت من أول 4 بتتأهل خامس للتصفيات.','Miss the top 4 and you still qualify in fifth.'],phil:['فاعل خير','Good Samaritan','rare',400,'#4d1b3d','#e572b0','بتاخد 15% من نقاط لاعب وبتعطيها لغيره.','Take 15% of one player’s points and give them to another.'],
-quake:['زلزال','Earthquake','epic',800,'#5c1a0c','#f0672e','نقاط الكل بتنزل من 5 لـ15% إلا إنت.','Everyone but you loses 5 to 15% of their points.'],grab:['السرقة الكبرى','Grand Heist','epic',800,'#2c1259','#8b4be0','بتسرق 25 نقطة من كل لاعب.','Steal 25 points from every player.'],match:['راس براس','Head to Head','epic',800,'#5b0f22','#e2435f','نقاطك بتصير قد نقاط الأول.','Your score jumps level with first place.'],swap:['بدّلهم','Swap Them','epic',800,'#123c5c','#5a7bf0','بتبدّل نقاط لاعبين جنب بعض بالترتيب.','Swap the points of two players next to each other.'],trap:['فخ','Trap','epic',800,'#3a2410','#c98142','اللي بيهاجمك بيخسر 100 نقطة لإلك.','Whoever attacks you loses 100 points to you.'],flip:['مقلوبة','Upside Down','epic',800,'#3d1259','#d15be0','بالسؤال الجاي الأبطأ بياخد أعلى نقاط.','On the next question, the slowest scores the most.'],
-zero:['على الصفر','Back to Zero','leg',1500,'#1c2350','#8c9dff','بترجّع نقاط الكل للصفر.','Resets everyone to zero.'],split:['قسمة بالعدل','Fair Split','leg',1500,'#4a3506','#e8b83c','بتنجمع نقاط الكل وبتنقسم بالتساوي.','All points are pooled and split evenly.'],more:['كمان 2','Two More','leg',1500,'#0d3f52','#35b9e0','بتزيد سؤالين على اللعبة.','Adds two more questions to the game.'],drain:['استنزاف','Drain','leg',1500,'#4d0713','#e0263f','كل ثانية بيتأخرها خصمك بتاخد منه 10 نقاط.','Take 10 points for every second your rival is late.']};
-const cdN=k=>CD[k]?T2(CD[k][0],CD[k][1]):noE(tr((CARDS[k]||{}).n||'')),cdD=(k,l)=>SPEC[k]?LANG==='en'?SDE[k](l||1):DG(SPEC[k].d(l||1)):T2(CD[k][6],CD[k][7]);
-const cardH=(k,o={})=>{const c=CD[k],l=o.l||1;return `<div class="k3 ${c[2]} ${o.c||''}" data-k="${k}" data-l="${l}" style="--h1:${c[4]};--h2:${c[5]}" ${o.a||''}><div class="xin"><div class="ed"></div><div class="f"><div class="ar"><img src="ui/cards/${k}.webp" alt=""><i class="sk"></i></div><div class="fo"></div><i class="gm"></i><div class="xpl">${cdN(k)}${SPEC[k]?`<div class="pp3"><i class="xon"></i><i class="${l>1?'xon':''}"></i><i class="${l>2?'xon':''}"></i></div>`:''}</div></div><div class="bk0"><div class="bx0" style="background:linear-gradient(#08070ccc,#08070cee),var(--im-${k},url(ui/cards/${k}.webp)) 50% 20%/cover!important"><svg aria-hidden="true"><use href="#lo"/></svg><b>${cdN(k)}</b><p>${esc(cdD(k,l))}</p><small>${t2(TI[c[2]])}</small></div></div></div></div>`};
+const TI={basic:['مجانية','Free'],rare:['نادرة','Rare'],epic:['ملحمية','Epic'],leg:['أسطورية','Legendary']};
+// [الاسم، بالإنجليزي، الفئة، لونين، وصف المجانية بلغتين]. وصف المدفوعة من SPEC.d وSDE لأنه بيتغيّر مع المستوى
+const CD={rest:['ريّح معلم','Take a Break','basic','#2c1a5c','#8b6cf0','بتوقّف لاعب عن سؤال واحد، بيتفرّج بس.','One player sits out a question.'],first:['قبل الكل','Head Start','basic','#4d3206','#f0a52e','بتشوف السؤال قبل الكل بـ3 ثواني، لـ5 أسئلة. وإذا وقت السؤال 5 ثواني فثانية وحدة.','You see each question 3 seconds before everyone, for 5 questions. With 5-second questions it’s 1 second.'],peek:['غششني','Give Me a Hint','basic','#0d3b5e','#38a8ec','بتشوف الجواب ثانيتين، وبالخيارات بتشيل خيارين غلط.','See the answer for 2 seconds, or remove two wrong choices.'],half:['بكفيكم نص','Half Time','basic','#54160c','#f06a4a','لسؤالين، إلك الوقت كامل والباقي معهم أول 5 ثواني بس.','For 2 questions you get full time and the others only get the first 5 seconds.'],late:['ريمونتادا','Comeback','basic','#54260a','#f58a3c','لسؤالين، أول 4 بالترتيب بيبدوا متأخرين وبيضل لهم آخر 6 ثواني بس.','For 2 questions the top four start late, with only the last 6 seconds left.'],gift:['تبرّع سخي','Generous Gift','basic','#0f4a3a','#2fc592','بتهدي 100 نقطة من نقاطك لأي لاعب.','Give 100 of your points to any player.'],more:['كمان 2','Two More','basic','#0d3f52','#35b9e0','بتزيد سؤالين على اللعبة.','Adds two more questions to the game.'],carry:['خذوني معكم','Take Me Along','basic','#0f4660','#3cc4d8','إذا ما طلعت من أول 4 بتتأهل خامس للتصفيات.','Miss the top 4 and you still qualify in fifth.'],blur:['صعّبها عليهم','Make It Hard','basic','#143a66','#46a6e8','لسؤالين، السؤال مشوّش للكل غيرك، وبيخف شوي شوي وبيوضح بآخر 6 ثواني.','For 2 questions it’s blurred for everyone else. It eases bit by bit and clears for the last 6 seconds.'],flip:['مقلوبة','Upside Down','basic','#3d1259','#d15be0','لسؤالين، الأبطأ بالإجابة الصحيحة بياخد أعلى نقاط، وإنت إلك 100 زيادة بكل سؤال.','For 2 questions the slowest right answer scores the most, and you get +100 on each.'],
+swap:['بدّلهم','Swap Them','rare','#123c5c','#5a7bf0'],grab:['السرقة الكبرى','Grand Heist','rare','#2c1259','#8b4be0'],steal:['سرقة','Steal','rare','#4d1016','#e8505a'],spec:['الاختصاص','My Specialty','rare','#0c4150','#2fbcd4'],shield:['درع','Shield','rare','#1d3f63','#4f9fe0'],quake:['زلزال','Earthquake','epic','#5c1a0c','#f0672e'],bon:['مكافأة','Bonus','epic','#0c4332','#2dc48c'],phil:['فاعل خير','Good Samaritan','epic','#4d1b3d','#e572b0'],trap:['فخ','Trap','epic','#3a2410','#c98142'],dbl:['دبلها','Double Up','epic','#5a3a08','#e5a52a'],zero:['على الصفر','Back to Zero','leg','#1c2350','#8c9dff'],split:['قسمة بالعدل','Fair Split','leg','#4a3506','#e8b83c'],drain:['استنزاف','Drain','leg','#4d0713','#e0263f'],match:['راس براس','Head to Head','leg','#5b0f22','#e2435f']};
+const cdN=k=>CD[k]?T2(CD[k][0],CD[k][1]):noE(tr((CARDS[k]||{}).n||'')),cdD=(k,l)=>SPEC[k]?LANG==='en'?SDE[k](l||1):DG(SPEC[k].d(l||1)):T2(CD[k][5],CD[k][6]);
+const cardH=(k,o={})=>{const c=CD[k],l=o.l||1;return `<div class="k3 ${c[2]} ${o.c||''}" data-k="${k}" data-l="${l}" style="--h1:${c[3]};--h2:${c[4]}" ${o.a||''}><div class="xin"><div class="ed"></div><div class="f"><div class="ar"><img src="ui/cards/${k}.webp" alt=""><i class="sk"></i></div><div class="fo"></div><i class="gm"></i><div class="xpl">${cdN(k)}${SPEC[k]?`<div class="pp3"><i class="xon"></i><i class="${l>1?'xon':''}"></i><i class="${l>2?'xon':''}"></i></div>`:''}</div></div><div class="bk0"><div class="bx0" style="background:linear-gradient(#08070ccc,#08070cee),var(--im-${k},url(ui/cards/${k}.webp)) 50% 20%/cover!important"><svg aria-hidden="true"><use href="#lo"/></svg><b>${cdN(k)}</b>${pwH(k,l)}<p>${esc(cdD(k,l))}</p><small>${t2(TI[c[2]])}</small></div></div></div></div>`};
 let HC=null,HO=null,HT=0,HX=0,HM=null;
 function flipOff(){clearTimeout(HT);document.querySelectorAll('.pk3').forEach(e=>e.remove());if(HO){HO.classList.remove('turn');HO=null}}
 function flipOn(c){if(!c.isConnected)return;if(c.offsetWidth>=150){c.classList.add('turn');HO=c;return}const r=c.getBoundingClientRect(),k=c.dataset.k,d=ovA('pk3',k[0]==='@'?MAFX.card(k.slice(1),{c:'idle'}):cardH(k,{c:'idle',l:+c.dataset.l})),w=d.offsetWidth,h=d.offsetHeight,cl=(v,a,b)=>Math.max(a,Math.min(b,v));let y=r.top-h-16;if(y<10)y=r.bottom+h+26<innerHeight?r.bottom+16:cl(r.top+r.height/2-h/2,10,innerHeight-h-10);d.style.left=cl(r.left+r.width/2-w/2,10,innerWidth-w-10)+'px';d.style.top=y+'px';setTimeout(()=>d.firstChild&&d.firstChild.classList.add('turn'),260)}
@@ -2216,7 +2202,7 @@ function untilt(){document.querySelectorAll('.k3.live').forEach(c=>{c.classList.
 function burst(k,x,y,n=46){if(calm()||!ov())return;for(let i=0;i<n;i++){const p=document.createElement('i'),fire=k==='fire',gold=k==='gold',a=Math.random()*6.283,v=(fire?120:150)+Math.random()*(fire?190:240),s=6+Math.random()*7;p.className='ptc';p.style.cssText=`width:${gold?s*1.500:s}px;height:${gold?s*1.500:fire?s*.6:s*1.700}px;border-radius:${gold?'50%':'2px'};background:${gold?'radial-gradient(#ffe9a8 45%,#d6952a)':['#ff5f4c','#ffc24b','#46d18a','#6fb4ff','#f7f1e6','#c07bff'][i%6]};${fire?'box-shadow:0 0 9px currentColor;':''}`;ov().append(p);
   const dx=Math.cos(a)*v,dy=Math.sin(a)*v-(gold?0:90);p.animate(gold?[{transform:`translate(${x+(Math.random()-.5)*innerWidth*.9}px,-30px) rotateY(0)`},{transform:`translate(${x+(Math.random()-.5)*innerWidth*.9}px,${innerHeight+40}px) rotateY(${900+v}deg)`}]:[{transform:`translate(${x}px,${y}px) scale(1)`,opacity:1},{transform:`translate(${x+dx}px,${y+dy}px) rotate(${v*2}deg)`,opacity:1,offset:.45},{transform:`translate(${x+dx*1.250}px,${y+dy+260}px) rotate(${v*4}deg)`,opacity:0}],{duration:1500+Math.random()*1100,delay:gold?Math.random()*700:0,easing:'cubic-bezier(.15,.7,.4,1)',fill:'backwards'}).onfinish=()=>p.remove()}}
 // الكرت بيطير لنص الشاشة لما حدا يلعبه. وقت السؤال صوت ورجّة بس، حتى ما يغطي السؤال
-function castFx(k,txt){const c=CD[k];if(!c||!ov())return;document.querySelectorAll('.cast').forEach(x=>x.remove());const o=ovA('cast',`<i class="ry"></i>${cardH(k)}<h2>${esc(txt||cdN(k))}</h2>`,`--h2:${c[5]}`);setTimeout(()=>o.isConnected&&burst('fire',innerWidth/2,innerHeight*.45,36),850);setTimeout(()=>o.remove(),2300)}
+function castFx(k,txt){const c=CD[k];if(!c||!ov())return;document.querySelectorAll('.cast').forEach(x=>x.remove());const o=ovA('cast',`<i class="ry"></i>${cardH(k)}<h2>${esc(txt||cdN(k))}</h2>`,`--h2:${c[4]}`);setTimeout(()=>o.isConnected&&burst('fire',innerWidth/2,innerHeight*.45,36),850);setTimeout(()=>o.remove(),2300)}
 function boom(k,txt){const f=FXC[k]||[0,0,'card',[40,30,40]],now=Date.now(),at=Math.max(now,R.boomAt||0),q=R.view&&R.view[0]==='q';R.boomAt=at+(q?300:1500);setTimeout(()=>{sfx(f[2]);vib(f[3]);if(!q)castFx({blk:'shield',trapd:'trap'}[k]||k,txt)},at-now)}
 function shk(){const c=$('#qz');ovA('glw','');setTimeout(()=>{const g=$('.glw');if(g)g.remove()},820);if(c&&!calm()){c.classList.remove('xbad');void c.offsetWidth;c.classList.add('xbad')}}
 function flash(c,k){if(k==='ok'){const r=(c||app).getBoundingClientRect();burst('conf',r.left+r.width/2,r.top+r.height/2,26)}else shk()}
@@ -2310,7 +2296,7 @@ function pickSet(p){try{const v=JSON.stringify(p);sessionStorage.setItem(pkKey()
 async function ensureCards(){if(R.ecB===R.id||!R.rd.c||!R.rd.c2||!R.players[UID])return;R.ecB=R.id;const p=pickGet();
   try{if(!R.myCard&&p.c)await set(rr('cards/'+UID),{c:p.c,u:false});if(!R.myCard2&&p.s&&INV[p.s])await set(rr('cards2/'+UID),{c:p.s,u:false,l:INV[p.s]})}catch(e){console.error(e)}}
 function cardSheet(){
-  const p=pickGet(),S=spOwn();const draw=()=>{sheet(`<h2>${T2('اختر كرتك','Pick your card')}</h2><p class="xmu">${T2('تلعبه مرة واحدة في اللعبة. اضغط عليه مطوّلاً لقراءة شرحه.','You play it once per game. Hold it to see what it does.')}</p><div class="pks">${cardList().map(k=>`<button data-pc="${k}" class="${p.c===k?'xon':''}" aria-pressed="${p.c===k}">${cardH(k,{c:'xmini'})}<span>${cdN(k)}</span></button>`).join('')}</div>${S.length?`<h2>${T2('وكرت خاص من كروتك','Plus a special card you own')}</h2><div class="pks">${S.map(k=>`<button data-ps="${k}" class="${p.s===k?'xon':''}" aria-pressed="${p.s===k}">${cardH(k,{c:'xmini',l:INV[k]})}<span>${cdN(k)}</span></button>`).join('')}</div>`:''}<button class="cta" data-shut>${T2('تمام','Done')}</button>`);
+  const p=pickGet(),S=spOwn();const draw=()=>{sheet(`<h2>${T2('اختر كرتك','Pick your card')}</h2><p class="xmu">${T2('تلعبه مرة واحدة في اللعبة. اضغط عليه مطوّلاً لقراءة شرحه.','You play it once per game. Hold it to see what it does.')}</p><div class="pks">${cardList().map(k=>`<button data-pc="${k}" class="${p.c===k?'xon':''}" aria-pressed="${p.c===k}">${cardH(k,{c:'xmini'})}<span>${cdN(k)}</span>${pwH(k)}</button>`).join('')}</div>${S.length?`<h2>${T2('وكرت خاص من كروتك','Plus a special card you own')}</h2><div class="pks">${S.map(k=>`<button data-ps="${k}" class="${p.s===k?'xon':''}" aria-pressed="${p.s===k}">${cardH(k,{c:'xmini',l:INV[k]})}<span>${cdN(k)}</span>${pwH(k,INV[k])}</button>`).join('')}</div>`:''}<button class="cta" data-shut>${T2('تمام','Done')}</button>`);
     document.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{p.c=b.dataset.pc;pickSet(p);draw();lbCardDraw()});document.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{p.s=p.s===b.dataset.ps?'':b.dataset.ps;pickSet(p);draw();lbCardDraw()})};draw()}
 function lbCardDraw(){const b=$('#lcd');if(!b)return;const p=pickGet();b.innerHTML=`<span class="lc2">${cardH(p.c,{c:'xmini'})}${p.s?cardH(p.s,{c:'xmini',l:INV[p.s]}):''}</span><span><small>${T2('كرتك','Your card')}</small><b>${cdN(p.c)}${p.s?T2(' و',' + ')+cdN(p.s):''}</b></span>${R.myCard?'':`<em>${T2('تغيير','Change')}</em>`}`}
 // ===== غرفة الانتظار =====
@@ -2363,7 +2349,10 @@ function showInvites(){
   b.innerHTML=L.map(([f,v])=>`<div class="ivt"><p><b>${esc(cleanNm(v.f)||T2('صديقك','A friend'))}</b> ${T2('يدعوك إلى','invited you to')} ${esc(v.n||T2('غرفة','a room'))}</p><button class="cta" data-ij="${esc(f)}">${T2('دخول','Join')}</button><button class="mre" data-ix="${esc(f)}" aria-label="${T2('ليس الآن','Not now')}">${ic('no')}</button></div>`).join('');
   b.onclick=e=>{const j=e.target.closest('[data-ij]'),x=e.target.closest('[data-ix]'),f=j?j.dataset.ij:x&&x.dataset.ix;if(!f)return;const v=FR.inv[f];remove(ref(db,'invites/'+UID+'/'+f)).catch(()=>{});if(j&&v){clearSubs();joinFlow(v.r)}}}
 // ===== غرفة الأسئلة =====
-const SDE={gift:L=>`Give ${[100,150,200][L-1]} of your points to any player.`,grab:L=>`Steal ${[25,35,50][L-1]} points from every player.`,quake:L=>`Everyone but you loses ${[[5,15],[8,18],[10,25]][L-1].join(' to ')}% of their points.`,match:L=>'Your score jumps level with first place'+['',', plus 25',', plus 50'][L-1]+'. Not in the last 3 questions.',split:L=>'All points are pooled and split evenly'+['',', and you get 50 extra',', and you get 100 extra'][L-1]+'.',zero:L=>'Resets everyone to zero'+['',' and leaves you 50',' and leaves you 100'][L-1]+'. Not in the last 3 questions.',phil:L=>`Take ${[15,20,25][L-1]}% of one player’s points and give them to another.`,blur:L=>`The next question is blurred for everyone else for ${[3,5,7][L-1]} seconds.`,carry:L=>'Miss the top 4 and you still qualify in fifth'+(L===3?', and third place in the playoffs reaches the final':'')+'.',swap:L=>['Swap two players next to each other in the ranking','Swap any two players except first place','Swap any two players you choose'][L-1]+' (not yourself).',trap:L=>`A secret trap for 3 questions: attacks on you fail, and the attacker loses ${[100,150,200][L-1]} points to you.`,flip:L=>'On the next question, the slowest right answer scores the most'+['',', and you get +50',', and you get +100'][L-1]+'.',more:L=>'Adds two questions to the game'+['',', with +5% on your points in them',', with +10% on your points in them'][L-1]+'. Not in Knockout.',drain:L=>'Pick a player: until the game ends you take 10 points for every second they are slow, up to 100 per question.'};
+const SDE={swap:L=>['Swap two players next to each other in the ranking','Swap any two players except first place','Swap any two players you choose'][L-1]+' (not yourself).',grab:L=>`Steal ${LV.grab[L-1]} points from every player.`,steal:L=>`Steal ${LV.steal[L-1]} points from one of the top four. Everyone sees you stole, but not from whom.`,spec:L=>`The next two questions come from a topic you pick, and your points on them go up ${LV.spec[L-1]}%.`,shield:L=>`Blocks every attack for ${LV.shield[L-1]} questions. If someone attacks you, you can block it on the spot and get your points back.`,quake:L=>`Everyone but you loses ${LV.quake[L-1].join(' to ')}% of their points.`,bon:L=>`Your points on the next two questions go up ${LV.bon[L-1]}%.`,phil:L=>`Take ${LV.phil[L-1]}% of one player’s points and give them to another.`,trap:L=>`A secret trap for 3 questions: attacks on you fail, and the attacker loses ${LV.trap[L-1]} points to you.`,dbl:L=>`Your points on the next question are multiplied by ${LV.dbl[L-1]}.`,zero:L=>'Resets everyone to zero'+['',' and leaves you 50',' and leaves you 100'][L-1]+'. Not in the last 3 questions.',split:L=>'All points are pooled and split evenly'+['',', and you get 50 extra',', and you get 100 extra'][L-1]+'.',drain:L=>'Pick a player: for half the game’s questions you take 10 points for every second they are slow, up to 100 per question. A shield blocks it.',match:L=>'Your score jumps level with first place'+['',', plus 25',', plus 50'][L-1]+'. Not in the last 3 questions.'};
+// شريط القوة من 10 خانات. n = المستوى الجاي (الخانات اللي بتزيد مع الترقية)
+const pwV=(k,l)=>Array.isArray(PWR[k])?PWR[k][(l||1)-1]:PWR[k];
+const pwH=(k,l,n)=>{const v=pwV(k,l),w=n?pwV(k,n):v;return v?`<i class="pw" role="img" aria-label="${T2(`القوة ${v} من 10`,`Power ${v} of 10`)}">${Array.from({length:10},(_,i)=>`<i class="${i<v?'xon':i<w?'nx':''}"></i>`).join('')}</i>`:`<i class="pw gf">${T2('هدية','Gift')}</i>`};
 const iso=s=>s?'\u2068'+s+'\u2069':'',nmP=u=>iso((R.players[u]&&R.players[u].name)||T2('لاعب','Player')),scP=u=>(R.players[u]&&R.players[u].score)||0,ptsW=n=>T2(N2(n)+' نقطة',n+' points'),sgn=n=>'\u2066'+(n>0?'+':n<0?'−':'')+N2(Math.abs(n))+'\u2069';
 const sg0=n=>n<0?sgn(n):N2(n);
 const msPk=()=>myPacks().filter(k=>!PACKS[k].em),qmOk=()=>FL.msgs!==false&&isReg()&&msPk().length>0;
@@ -2391,24 +2380,25 @@ function drawQ(){
   if(ghost)bn('gho','أنت شبح: أجب واجمع النقاط'+(g.elim.rt?'':'، وأفضل شبح يعود بعد السؤال '+N2(g.qs.length-5)),'You’re a ghost: keep scoring'+(g.elim.rt?'':', the best ghost returns after question '+(g.qs.length-5)));
   {const n=g.war&&!spec?warN(g,1):null;if(n)bn('swd',n.t,n.t,n.c||'keep')}
   if(g.elim&&!g.tb&&qi===g.qs.length-1&&(g.elim.act||[]).length===2)bn('swd','المواجهة: '+(g.elim.act||[]).map(nmP).join(' و '),'Showdown: '+(g.elim.act||[]).map(nmP).join(' vs '));
-  if(fx.spec)bn('spec','اختصاص '+fx.spec.by+': '+catName(fx.spec.cat),fx.spec.by+'’s specialty: '+catName(fx.spec.cat));
+  const lf=c=>{const x=(g.lx||{})[c+'_'+UID],n=x?x.e-qi:0;return n>0?T2('، وباقي ',', ')+qnN(n)+T2(' بعده',' left after')+'':''};
+  if(fx.spec)bn('spec','اختصاص '+fx.spec.by+': '+catName(fx.spec.cat)+(fx.spec.u===UID?'، نقاطك +'+N2(fx.spec.x)+'%'+lf('spec'):''),fx.spec.by+'’s specialty: '+catName(fx.spec.cat)+(fx.spec.u===UID?', +'+fx.spec.x+'% for you'+lf('spec'):''));
   (fx.steal||[]).forEach(x=>bn('steal',x.by+' سرق نقاط',x.by+' stole points'));
-  if(fx.dbl)Object.keys(fx.dbl).forEach(u=>bn('dbl',u===UID?'نقاطك مضاعفة في هذا السؤال':'نقاط '+nmP(u)+' مضاعفة',u===UID?'Your points count twice':nmP(u)+' scores double'));
-  if(fx.bon)Object.keys(fx.bon).forEach(u=>bn('bon',u===UID?'لك 20% زيادة':nmP(u)+' له 20% زيادة',u===UID?'You get 20% extra':nmP(u)+' gets 20% extra'));
-  if(fx.half)fx.half.u===UID?bn('half','وقتك كامل، والباقون نصف الوقت','Full time for you, half for the rest'):!foe(g,UID,fx.half.u)?bn('half','وقت فريقك كامل، والخصم نصف الوقت','Full time for your team, half for the rivals'):bn('half','وقتك النصف، من '+fx.half.by,'Half time for you, thanks to '+fx.half.by,'red');
+  if(fx.dbl)Object.keys(fx.dbl).forEach(u=>bn('dbl',u===UID?'نقاطك مضروبة بـ'+N2(fx.dbl[u]):'نقاط '+nmP(u)+' مضروبة بـ'+N2(fx.dbl[u]),u===UID?'Your points ×'+fx.dbl[u]:nmP(u)+' scores ×'+fx.dbl[u]));
+  if(fx.bon)Object.keys(fx.bon).forEach(u=>bn('bon',u===UID?'لك '+N2(fx.bon[u])+'% زيادة'+lf('bon'):nmP(u)+' له '+N2(fx.bon[u])+'% زيادة',u===UID?'You get '+fx.bon[u]+'% extra'+lf('bon'):nmP(u)+' gets '+fx.bon[u]+'% extra'));
+  if(fx.half)fx.half.u===UID?bn('half','وقتك كامل، والباقون لهم البداية فقط'+lf('half'),'Full time for you, the others only get the start'+lf('half')):!foe(g,UID,fx.half.u)?bn('half','وقت فريقك كامل، وللخصم البداية فقط','Full time for your team, the rivals only get the start'):bn('half','وقتك قصير، من '+fx.half.by,'Short time for you, thanks to '+fx.half.by,'red');
   (fx.sp||[]).forEach(x=>{const t={gift:['أهدى نقاط لـ'+(x.to||''),'gave points to '+(x.to||'')],grab:['سرق من الجميع','stole from everyone'],quake:['أحدث زلزالاً','shook the board'],match:['لحق الأول','drew level with first'],split:['قسم النقاط بالتساوي','split all points evenly'],zero:['صفّر نقاط الجميع','reset everyone to zero']}[x.id];if(t)bn(x.id,x.by+' '+t[0],x.by+' '+t[1])});
   if(fx.blk&&fx.blk[UID]){const b=fx.blk[UID];bn('shield','درعك صدّ '+(b.a||'هجمة'),'Your shield blocked '+(b.a||'an attack'))}
-  if(fx.flip)bn('flip','مقلوبة: الأبطأ يأخذ أكثر','Upside down: the slowest scores most','keep');
+  if(fx.flip)bn('flip','مقلوبة: الأبطأ يأخذ أكثر'+(fx.flip.u===UID?'، ولك +100'+lf('flip'):''),'Upside down: the slowest scores most'+(fx.flip.u===UID?', +100 for you'+lf('flip'):''),'keep');
   const blurS=(w=>Math.round((w.c-w.s)/100)/10)(qWin(g,UID));
-  if(blurS&&!spec)bn('blur','السؤال مشوّش '+N2(blurS)+' ثواني','Blurred for '+blurS+' seconds');
-  if(fx.blur&&fx.blur[UID])bn('blur','واضح إلك بس','Clear for you only');
-  {const dr=((g.drn||{})[UID]||[]).filter(d=>d&&R.players[d.a]);if(dr.length&&!g.tb&&!warX(g)&&g.kind!=='playoff')bn('drain','كل ثانية بتأخذ منك 10 نقاط','Every second costs you 10 points','red')}
+  if(blurS&&!spec)bn('blur','السؤال مشوّش، وبيوضح بالآخر','Blurred, it clears near the end');
+  if(fx.blur&&fx.blur[UID])bn('blur','واضح إلك بس'+lf('blur'),'Clear for you only'+lf('blur'));
+  {const dr=((g.drn||{})[UID]||[]).filter(d=>d&&!(d.e<qi)&&R.players[d.a]);if(dr.length&&!g.tb&&!warX(g)&&g.kind!=='playoff')bn('drain','كل ثانية بتأخذ منك 10 نقاط','Every second costs you 10 points','red')}
   if(fx.trp&&fx.trp[UID])bn('trap','فخك صاد '+fx.trp[UID],'Your trap caught '+fx.trp[UID]);
   {const nt=fx.notes&&fx.notes[UID];if(nt)nt.k==='trapped'?bn('trap','وقعت في فخ '+nt.by,'You hit '+nt.by+'’s trap','red'):nt.k==='blocked'?bn('shield','لم ينجح كرتك: '+(nt.by||'اللاعب')+' معه درع','Your card failed: '+(nt.by||'the player')+' has a shield'):bn(null,nt.by?nt.by+' سبقك بنفس الكرت، وكرتك ما زال معك':'هذا اللاعب موقوف أصلاً، وكرتك ما زال معك',nt.by?nt.by+' played it first, you keep yours':'That player is already out, you keep your card')}
   const enames=early?Object.values(early).join(T2('، ',', ')):'';
-  if(early&&early[UID])bn('first','بدأت قبل الكل','You started before everyone');
+  if(early&&early[UID])bn('first','بدأت قبل الكل'+lf('first'),'You started before everyone'+lf('first'));
   else if(early)cdEl=bn('first','','','keep');else if(fx.late&&fx.late.m&&fx.late.m[UID])cdEl=bn('late','','','keep');
-  if(fx.late&&fx.late.m&&!fx.late.m[UID])bn('late','أول 4 بيتأخروا 3 ثواني','The top 4 start 3 seconds late');
+  if(fx.late&&fx.late.m&&!fx.late.m[UID])bn('late','أول 4 بيبدوا متأخرين'+lf('late'),'The top 4 start late'+lf('late'));
   const tq=qText(q),cl=QQ&&QQ.tf?`<p class="clm">${QQ.neg?T2('الإجابة <u>ليست</u>: ','The answer is <u>not</u>: '):T2('الإجابة: ','The answer is: ')}<b>${esc(QQ.cand)}</b></p>`:'',
     im=q.img?(/^Q:([0-9a-f-]+)$/.test(String(q.img))?`<img class="qim${isMap(q.img)?' mpi':''}" src="qi/${String(q.img).slice(2)}.webp" alt="" draggable="false">`:`<div class="qem">${esc(q.img)}</div>`):'';
   pg('play',`<section class="qz ${QQ||LT?'':'wq'}" id="qz">${qBg()}<div class="qh">${qTop(g)}${ppsH(g,P)}</div><div class="qc" id="qc"><div class="qbs" id="qbs"></div><div class="tmw"><div class="wgs" aria-hidden="true"></div><div class="xtm" id="tm" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" stroke="rgb(var(--i)/.18)"/><circle id="tr" cx="50" cy="50" r="43" stroke-dasharray="270.2"/></svg><b id="tn"></b></div><div class="wgs" aria-hidden="true"></div></div><p class="xcat">${catImg(q.cat)}${esc(catName(q.cat))}</p><div class="qbd" id="qbd">${im}<h1 class="${tq.length>70?'xlg':''}" id="qq"></h1>${cl}${QQ?`<div class="op ${QQ.tf?'xtf':''}" id="op"></div>`:''}${LT?ltH(LT,spec):''}${!QQ&&!LT&&!spec?`<form class="xwr" id="af"><div class="xmsg"><input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60" placeholder="${T2('اكتب إجابتك','Type your answer')}" aria-label="${T2('إجابتك','Your answer')}"><button id="ab" aria-label="${T2('أجب','Answer')}">${ic('send','fl')}</button></div></form>`:''}</div><div class="xfb" id="fb" role="status">${spec?rested?T2('لا يمكنك الإجابة عن هذا السؤال','You sit this one out'):T2('أنت تشاهد هذه الجولة','You’re watching this round'):''}</div>${QQ||LT?'':'<div class="wgw" id="wgw" aria-hidden="true"></div>'}</div><div class="hand" id="hnd"></div></section>`,{bare:1,re:()=>{R.view=null;render()}});
@@ -2417,7 +2407,8 @@ function drawQ(){
   const box=$('#qz'),qEl=$('#qq'),bd=$('#qbd'),inp=$('#ai'),go=$('#ab'),fb=$('#fb'),tb=$('#tn'),tcr=$('#tr'),qbtns=[],say=(t,c='')=>{fb.className='xfb '+c;fb.textContent=t};qEl.textContent=tq;
   if(QQ){const mk=(h,x)=>{const b=document.createElement('button');b.type='button';b.innerHTML=h;b.dataset.x=x;b.disabled=spec;b.onclick=()=>quickPick(b);$('#op').append(b);qbtns.push(b)};
     if(QQ.tf){const c=QQ.cand.slice(0,28),ng=!!QQ.neg;mk(ic('ok')+T2('صح','True'),(ng?'F|':'T|')+c);mk(ic('no')+T2('خطأ','False'),(ng?'T|':'F|')+c)}else QQ.opts.forEach(o=>mk(esc(o),o.slice(0,30)))}
-  if(blurS&&!spec){const sh=w=>{const a=[...w];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.join('')};qEl.textContent=tq.split(' ').map(sh).join(' ');bd.classList.add('blr0');R.timers.push(setTimeout(()=>{qEl.textContent=tq;bd.classList.remove('blr0')},Math.max(0,qWin(g,UID).c-sNow())))}
+  if(blurS&&!spec){const sh=w=>shuffle([...w]).join(''),W=tq.split(' '),S=W.map(sh),od=shuffle(W.map((_,i)=>i)),w0=qWin(g,UID),t0=Math.max(0,w0.s-sNow()),D=Math.max(0,w0.c-sNow()-t0),put=n=>{qEl.textContent=W.map((w,i)=>od.indexOf(i)<n?w:S[i]).join(' ')};put(0);bd.style.setProperty('--bl',D+'ms');bd.style.setProperty('--bw',t0+'ms');bd.classList.add('blr0');
+    if(D>1500)for(let n=1;n<W.length;n++)R.timers.push(setTimeout(put,t0+D*(.5+.5*n/W.length),n));R.timers.push(setTimeout(()=>{qEl.textContent=tq;bd.classList.remove('blr0')},t0+D))}
   if(!g.cd||!waiting()){if(fx.flip&&fx.flip.u!==UID)boom('flip');if(blurS&&!spec)boom('blur')}
   let revealed=!waiting();if(!revealed){box.classList.add('wt0');if(inp)inp.disabled=true}
   const showPeek=f=>{if(spec||!(f||(fx.peek&&fx.peek[UID])))return;sfx('card');if(QQ&&!QQ.tf){const rn=norm(QQ.right.slice(0,30));qbtns.filter(b=>norm(b.dataset.x)!==rn).slice(0,2).forEach(b=>b.classList.add('xgone'));return}
@@ -2492,46 +2483,50 @@ function handQ(g,P,spec,qk,can,peek){const h=$('#hnd');if(!h||!P.includes(UID)||
     b.disabled=true;try{await set(rr('act/'+qk+'p/'+UID),{c:'peek',t:serverTimestamp()});mc._pu=true;qgCard();b.classList.add('xused');peek(true);boom('peek')}catch(e){console.error(e);b.disabled=false;toast(T2('تعذّر لعب الكرت، حاول مرة أخرى','The card didn’t work, try again'))}})}
 // كروت بيطلع إلها حدث عند الكل من المضيف، فما منكرّر الحركة
 const EVK=new Set(['steal','gift','grab','quake','match','split','zero','phil','swap','drain','more','carry']);
-function cardBlk(g,mc,sl){const k=mc.c,sp=sl===2;
-  if(sp&&g.kind==='playoff')return T2('الكروت الخاصة غير مسموحة في التصفيات.','Special cards aren’t allowed in the playoffs.');
-  if(sp&&(k==='match'||k==='zero')&&g.qi+1>=g.qs.length-3)return T2('هذا الكرت ممنوع في آخر 3 أسئلة.','This card is off for the last 3 questions.');
-  if(sp&&k==='carry'&&(g.elim||g.war))return T2('هذا الكرت للنمط الكلاسيكي فقط.','This card only works in Classic.');
-  if(sp&&k==='more'&&g.elim)return T2('هذا الكرت غير متاح في الاستبعاد.','This card is off in Knockout.');
-  if(sp&&isReg()&&!invL(k))return T2('انتهت استعمالاته. يمكنك شراؤه من جديد من المتجر.','You’ve used it up. You can buy it again in the store.');
-  if(!sp&&k==='peek')return T2('هذا الكرت يُلعب أثناء السؤال.','You play this one during a question.');return ''}
+// استعمال الكرت الخاص بينحسب مرة وحدة باللعبة، حتى لو رجع لصاحبه لأن غيره سبقه
+const usK=g=>R.id+String(g.gid).slice(0,8),usOn=g=>{try{return localStorage.getItem('ggs_us')===usK(g)}catch(e){return false}},usUp=(g,k)=>{if(!isReg()||usOn(g))return;try{localStorage.setItem('ggs_us',usK(g))}catch(e){}const us=(USD[k]||0)+1;update(ref(db),{['users/'+UID+'/usd/'+k]:us}).then(()=>{USD[k]=us}).catch(e=>console.error(e))};
+const qnN=n=>T2(n===1?'سؤال واحد':n===2?'سؤالين':N2(n)+' أسئلة',n===1?'1 question':n+' questions');
+function cardBlk(g,mc,sl){const k=mc.c,sp=sl===2,po=g.kind==='playoff',x=LX1.has(k)&&lxOn(g,k,nxQ(g))[0];
+  if(sp&&po)return T2('الكروت الخاصة غير مسموحة في التصفيات.','Special cards aren’t allowed in the playoffs.');
+  if((k==='match'||k==='zero')&&g.qi+1>=g.qs.length-3)return T2('هذا الكرت ممنوع في آخر 3 أسئلة.','This card is off for the last 3 questions.');
+  if(k==='carry'&&(g.elim||g.war||po))return T2('هذا الكرت للنمط الكلاسيكي فقط.','This card only works in Classic.');
+  if(k==='more'&&(g.elim||po))return T2('هذا الكرت غير متاح هنا.','This card is off here.');
+  if(sp&&isReg()&&!invL(k)&&!usOn(g))return T2('انتهت استعمالاته. يمكنك شراؤه من جديد من المتجر.','You’ve used it up. You can buy it again in the store.');
+  if(x)return T2(`${iso(x.by)} لعب نفس الكرت. يمكنك لعبه بعد ${qnN(x.e-nxQ(g)+1)}.`,`${x.by} has the same card running. You can play yours after ${qnN(x.e-nxQ(g)+1)}.`);
+  if(k==='peek')return T2('هذا الكرت يُلعب أثناء السؤال.','You play this one during a question.');return ''}
 const cdWin=g=>typeof g.resAt!=='number'?-1:sNow()<brk(g)?0:Math.max(-1,Math.ceil((brk(g)+6500-sNow())/1000));
 function handR(g){const h=$('#hnd');if(!h)return;if(g.war&&R.warDone===g.gid+'_'+g.qi&&warK(g).over||g.tb||g.dud&&0||!part().includes(UID)||g.qi+1>=g.qs.length||R.meta.state!=='playing')return;const L=myHand();if(!L.length)return;
   h.innerHTML=`<p class="hnt" id="hnt"></p>`+handHt(L,(c,s)=>cardBlk(g,c,s)?'idl':'go');h.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>raise(+b.dataset.h));
   const f=()=>{const t=$('#hnt'),w=cdWin(g);if(!t)return;const any=L.some(x=>!cardBlk(g,x[0],x[1]));h.classList.toggle('dead',w<0||!any);t.textContent=!any?'':w>0?T2('العب كرتك: '+N2(w)+' ث','Play a card: '+w+' s'):w===0?T2('الكروت بعد كشف النقطة','Cards open after the reveal'):''};f();R.timers.push(setInterval(f,250))}
 function raise(sl){
   const g=R.game,mc=sl===2?R.myCard2:R.myCard;if(!g||g.phase!=='result'||!mc||mc.u)return;const blk=cardBlk(g,mc,sl);sfx('whoosh');
-  const o=ovA('ovl',`${cardH(mc.c,{c:'idle',l:mc.l})}<p>${esc(blk||cdD(mc.c,mc.l))}</p><div class="bt"><button class="cta alt" data-c0>${blk?T2('أغلق','Close'):T2('ليس الآن','Not now')}</button>${blk?'':`<button class="cta" data-c1>${T2('العبه','Play it')}</button>`}</div>`);
+  const o=ovA('ovl',`${cardH(mc.c,{c:'idle',l:mc.l})}${pwH(mc.c,mc.l)}<p>${esc(blk||cdD(mc.c,mc.l))}</p><div class="bt"><button class="cta alt" data-c0>${blk?T2('أغلق','Close'):T2('ليس الآن','Not now')}</button>${blk?'':`<button class="cta" data-c1>${T2('العبه','Play it')}</button>`}</div>`);
   o.onclick=e=>{if(e.target===o||e.target.closest('[data-c0]')){if(!o.dataset.lk)o.remove()}};const b=o.querySelector('[data-c1]');if(!b)return;
   const f=()=>{const w=cdWin(g);b.disabled=w<=0;b.textContent=w>0?T2('العبه','Play it')+' ('+N2(w)+')':w===0?T2('بعد كشف النقطة','After the reveal'):T2('انتهى الوقت','Time’s up')};f();const iv=setInterval(()=>o.isConnected&&!o.dataset.lk?f():clearInterval(iv),250);R.timers.push(iv);
   b.onclick=()=>{b.disabled=true;useCard(mc.c,o,sl)}}
-const PLD={first:['السؤال القادم يظهر لك قبل الجميع بـ3 ثوانٍ','You see the next question 3 seconds early'],dbl:['نقاطك مضاعفة في السؤال القادم','Your next question counts twice'],half:['الباقون بنصف الوقت في السؤال القادم','The others get half the time next'],bon:['\u2066+20%\u2069 على نقاطك بالسؤال الجاي','+20% on your next question'],late:['أول 4 يتأخرون 3 ثوانٍ','The top 4 start 3 seconds late'],shield:['أنت محمي لـ3 أسئلة','You’re protected for 3 questions'],grab:['أخذت من كل لاعب','You took from everyone'],quake:['نقاط الجميع نزلت إلا أنت','Everyone else lost points'],match:['نقاطك تساوي نقاط الأول','You draw level with first'],split:['تنقسم النقاط بالتساوي','Points are being split evenly'],zero:['الجميع يعود إلى الصفر','Everyone goes back to zero'],trap:['فخك جاهز لـ3 أسئلة، ولا أحد يعرف','Your trap is set for 3 questions, and nobody knows'],flip:['نقاط السؤال القادم مقلوبة','Next question scores upside down'],blur:['السؤال القادم مشوّش عليهم','The next question is blurred for them'],more:['أُضيف سؤالان إلى اللعبة','Two questions added'],carry:['إذا لم تكن من أول 4 تتأهل خامساً','Miss the top 4 and you qualify in fifth']};
+const PLD={first:['تشوف السؤال قبل الجميع لـ5 أسئلة','You see the question first for 5 questions'],dbl:L=>['نقاطك في السؤال القادم مضروبة بـ'+N2(LV.dbl[L-1]),'Your next question counts ×'+LV.dbl[L-1]],half:['للباقين أول 5 ثوانٍ فقط، لسؤالين','The others get 5 seconds, for 2 questions'],bon:L=>['\u2066+'+N2(LV.bon[L-1])+'%\u2069 على نقاطك لسؤالين','+'+LV.bon[L-1]+'% on your next 2 questions'],late:['لأول 4 آخر 6 ثوانٍ فقط، لسؤالين','The top 4 get the last 6 seconds, for 2 questions'],shield:L=>['أنت محمي لـ'+qnN(LV.shield[L-1]),'You’re protected for '+qnN(LV.shield[L-1])],grab:['أخذت من كل لاعب','You took from everyone'],quake:['نقاط الجميع نزلت إلا أنت','Everyone else lost points'],match:['نقاطك تساوي نقاط الأول','You draw level with first'],split:['تنقسم النقاط بالتساوي','Points are being split evenly'],zero:['الجميع يعود إلى الصفر','Everyone goes back to zero'],trap:['فخك جاهز لـ3 أسئلة، ولا أحد يعرف','Your trap is set for 3 questions, and nobody knows'],flip:['النقاط مقلوبة لسؤالين، ولك +100 في كل سؤال','Scores flip for 2 questions, +100 each for you'],blur:['السؤال مشوّش عليهم لسؤالين','Blurred for them for 2 questions'],more:['أُضيف سؤالان إلى اللعبة','Two questions added'],carry:['إذا لم تكن من أول 4 تتأهل خامساً','Miss the top 4 and you qualify in fifth']};
 async function useCard(k,o,sl){
   const AP=sl===2?'act2/':'act/',g=R.game,key=g.gid+'_'+g.qi,opts=eligible(k,g).filter(x=>k!=='spec'||LANG!=='en'||hasEN(x)),bad=t=>{toast(t);if(o.isConnected)o.remove()};
   if(!opts.length)return bad(T2('لا يوجد لاعب مناسب الآن','There’s no suitable player right now'));if(cdWin(g)<=0)return bad(T2('انتهى وقت الكروت','Card time is over'));
   try{await set(rr(AP+key+'/'+UID),{c:k,t:serverTimestamp()});qgCard()}catch(e){console.error(e);return bad(T2('تعذّر لعب الكرت، حاول مرة أخرى','The card didn’t work, try again'))}
-  if(sl===2&&isReg()){const lv=INV[k]||1,us=(USD[k]||0)+1;update(ref(db),{['users/'+UID+'/usd/'+k]:us}).then(()=>{USD[k]=us}).catch(e=>console.error(e))}
+  const LVL=sl===2?Math.min(3,Math.max(1,(R.myCard2&&R.myCard2.l)||1)):1;if(sl===2)usUp(g,k);
   const hb=$(`#hnd [data-h="${sl}"]`);if(hb)hb.classList.add('xused');
-  if(PLD[k]){o.remove();if(!EVK.has(k))boom(k);toast(t2(PLD[k]));return}
+  if(PLD[k]){o.remove();if(!EVK.has(k))boom(k);{const z=PLD[k];toast(t2(typeof z==='function'?z(LVL):z))}return}
   o.dataset.lk=1;const end=sNow()+(TWO.has(k)?8000:5000);let done=false,iv=null;
   const fin=t=>{done=true;clearInterval(iv);o.remove();if(t)toast(t)},
    pick=async v=>{if(done)return;try{done=true;clearInterval(iv);await set(rr(AP+key+'/'+UID+'/tg'),v);fin();if(!EVK.has(k))boom(k);else toast(T2('تم','Done'))}catch(e){console.error(e);fin(T2('تعذّر الاختيار','That choice didn’t work'))}},
    list=(t,L,cb,sc)=>{o.innerHTML=`<h2>${t}</h2><div class="tbr"><i style="animation-duration:${Math.max(.1,(end-sNow())/1000)}s"></i></div><div class="tgs">${L.map(u=>`<button data-tg="${esc(u)}">${avP(R.players[u],58)}<b>${esc(nmP(u))}</b>${sc?`<small>${N2(scP(u))}</small>`:''}</button>`).join('')}</div>`;o.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>cb(b.dataset.tg))};
   iv=setInterval(()=>{if(sNow()>=end&&!done)fin(T2('انتهى الوقت وضاع الكرت','Time ran out and the card is gone'))},200);R.timers.push(iv);
-  if(k==='spec'){o.innerHTML=`<h2>${T2('من أي مجال السؤال القادم؟','Which topic comes next?')}</h2><div class="tbr"><i style="animation-duration:5s"></i></div><div class="tps">${opts.map(c=>`<button class="tp" data-tg="${esc(c)}">${catImg(c)}<b>${esc(catName(c))}</b></button>`).join('')}</div>`;o.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>pick(b.dataset.tg));return}
+  if(k==='spec'){o.innerHTML=`<h2>${T2('من أي مجال السؤالان القادمان؟','Which topic for the next two?')}</h2><div class="tbr"><i style="animation-duration:5s"></i></div><div class="tps">${opts.map(c=>`<button class="tp" data-tg="${esc(c)}">${catImg(c)}<b>${esc(catName(c))}</b></button>`).join('')}</div>`;o.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>pick(b.dataset.tg));return}
   if(TWO.has(k)){const ph=k==='phil',s1=()=>list(ph?T2('ممّن تريد أن تأخذ؟','Who do you take from?'):T2('اختر اللاعب الأول','Pick the first player'),opts,f=>{const o2=eligible2(k,g,f);if(!o2.length){toast(T2('لا يوجد لاعب مناسب معه، اختر غيره','No match for that player, pick another'));return}list(ph?T2('ولمن تعطيها؟','And who gets them?'):T2('واللاعب الثاني؟','And the second player?'),o2,t=>pick(f+'|'+t),1)},1);s1();return}
-  list({rest:T2('من يستريح في السؤال القادم؟','Who sits out the next question?'),gift:T2('لمن الهدية؟','Who gets the gift?'),steal:T2('ممّن تسرق 100 نقطة؟','Who do you steal 100 points from?'),drain:T2('من تريد أن تستنزف؟','Who do you want to drain?')}[k]||'',opts,pick,1)}
+  list({rest:T2('من يستريح في السؤال القادم؟','Who sits out the next question?'),gift:T2('لمن الهدية؟','Who gets the gift?'),steal:T2('ممّن تسرق '+N2(LV.steal[LVL-1])+' نقطة؟','Who do you steal '+LV.steal[LVL-1]+' points from?'),drain:T2('من تريد أن تستنزف؟','Who do you want to drain?')}[k]||'',opts,pick,1)}
 // أحداث الكروت بالاستراحة
 function evT(o){const e=Object.assign({},o);['by','to','fr','an','vn'].forEach(k=>{if(e[k])e[k]=iso(e[k])});const c=e.c&&CD[e.c]?'«'+cdN(e.c)+'»':T2('الكرت','the card'),E=(a,x)=>T2(a,x),n=N2(e.n||0);
   switch(e.id){
     case 'blk':return ['shield',e.a===UID?E(`لم ينجح ${c}: ${e.vn||'اللاعب'} معه درع`,`${c} failed: ${e.vn||'they'} had a shield`):e.v===UID?E(`درعك حماك من ${c}`,`Your shield stopped ${c}`):E(`درع ${e.vn||''} صدّ ${c}`,`${e.vn||'A'}’s shield blocked ${c}`)];
     case 'trapd':return ['trap',e.a===UID?E(`وقعت في فخ ${e.vn} وخسرت ${n}`,`You hit ${e.vn}’s trap and lost ${n}`):e.v===UID?E(`فخك صاد ${e.an} وأخذت ${n}`,`Your trap caught ${e.an} for ${n}`):E(`${e.an} وقع في فخ ${e.vn}`,`${e.an} hit ${e.vn}’s trap`)];
     case 'shield':return e.n>0?['shield',e.u===UID?E(`درعك أعاد لك ${n} نقطة`,`Your shield returned ${n} points`):E(`درع ${e.by} أعاد له ${n} نقطة`,`${e.by}’s shield returned ${n} points`)]:o.u===UID?null:['shield',E(`${e.by} أصبح محمياً`,`${e.by} is protected`)];
-    case 'steal':return ['steal',E(`${e.by} سرق 100 نقطة`,`${e.by} stole 100 points`)];case 'gift':return ['gift',E(`${e.by} أهدى نقاط لـ${e.to||''}`,`${e.by} gave points to ${e.to||''}`)];
+    case 'steal':return ['steal',E(`${e.by} سرق ${n} نقطة`,`${e.by} stole ${n} points`)];case 'gift':return ['gift',E(`${e.by} أهدى نقاط لـ${e.to||''}`,`${e.by} gave points to ${e.to||''}`)];
     case 'grab':return ['grab',E(`${e.by} سرق من الجميع`,`${e.by} stole from everyone`)];case 'quake':return ['quake',E(`${e.by} أحدث زلزالاً`,`${e.by} caused an earthquake`)];case 'match':return ['match',E(`${e.by} لحق الأول`,`${e.by} drew level with first`)];
     case 'split':return ['split',E(`${e.by} قسم النقاط بالتساوي`,`${e.by} split the points evenly`)];case 'zero':return ['zero',E(`${e.by} صفّر نقاط الجميع`,`${e.by} reset everyone`)];case 'phil':return ['phil',E(`${e.by} أخذ من ${e.fr} وأعطى ${e.to}`,`${e.by} took from ${e.fr} and gave ${e.to}`)];
     case 'swap':return ['swap',E(`${e.by} بدّل نقاط ${e.fr} و${e.to}`,`${e.by} swapped ${e.fr} and ${e.to}`)];case 'drain':return ['drain',E(`${e.by} بدأ يستنزف ${e.to}`,`${e.by} is draining ${e.to}`)];case 'more':return ['more',E(`${e.by} أضاف سؤالين`,`${e.by} added two questions`)];case 'carry':return ['carry',E(`${e.by} حجز مكاناً في التصفيات`,`${e.by} booked a playoff spot`)]}
@@ -2542,10 +2537,10 @@ const sevLbl=k=>({q:T2('إجابة صحيحة','right answer'),wrong:T2('خطأ'
 function sevShow(L){const v=R.view&&R.view[0];let me=null;L.forEach(e=>{if(v==='r'&&e.k==='q')return;if(e.k==='wrong'&&v==='q'&&e.u!==UID){const a=R.av&&R.av[e.u]&&R.av[e.u].av;if(a&&a.offsetParent)popAt(a,sgn(e.d),false);return}const t=sgn(e.d)+' '+sevLbl(e.k),r=document.querySelector(`.brw[data-u="${e.u}"]`)||(R.av&&R.av[e.u]&&R.av[e.u].av);if(e.u===UID&&e.k!=='wrong'&&v!=='q')me=[t,e];else if(r||v!=='q'||e.k==='wrong')popAt(r,t,e.d>0)});if(me){popAt(null,me[0],me[1].d>0,true);sfx(me[1].d>0?'gain':'loss');vib(me[1].d>0?[30,40,30]:[180])}}
 function scoreWatch(){document.querySelectorAll('.pp').forEach(e=>{const p=R.players[e.dataset.u],b=e.querySelector('b:last-of-type');if(!p)return;const t=sg0(p.score||0);if(b.textContent!==t)b.textContent=t;e.classList.toggle('off',p.on===false)})}
 function shieldWatch(){
-  const g=R.game,mc=R.myCard,pop=$('#shpop'),key=g?g.gid+'_'+g.qi:'',hs=(g&&g.phase==='result'&&mc&&mc.c==='shield'&&!mc.u&&R.shUsed!==key)?((shHits(g)[UID])||[]).filter(h=>sNow()<h.t+5000):[];
+  const g=R.game,mc=R.myCard2,pop=$('#shpop'),key=g?g.gid+'_'+g.qi:'',hs=(g&&g.phase==='result'&&mc&&mc.c==='shield'&&!mc.u&&R.shUsed!==key&&!cardBlk(g,mc,2))?((shHits(g)[UID])||[]).filter(h=>sNow()<h.t+5000):[];
   if(!hs.length){if(pop)pop.remove();return}const h=hs.sort((a,b)=>b.t-a.t)[0],left=Math.max(1,Math.ceil((h.t+5000-sNow())/1000));if(pop){pop.querySelector('.shc').textContent=N2(left);return}
-  const d=ovA('shp',`${cardH('shield',{c:'idle xmini'})}<div><b>${esc(T2(nmP(h.a)+' هاجمك بـ«'+cdN(h.k)+'»',nmP(h.a)+' attacked you with '+cdN(h.k)))}</b><button class="cta">${T2('صدّ الهجمة','Block it')} (<span class="shc">${N2(left)}</span>)</button></div>`);d.id='shpop';
-  d.querySelector('.cta').onclick=async e=>{e.currentTarget.disabled=true;try{await set(rr('act/'+key+'/'+UID),{c:'shield',t:serverTimestamp(),r:1});R.shUsed=key;qgCard();d.remove();boom('shield',T2('صددت الهجمة ورجعت نقاطك','Blocked! Your points are back'))}catch(x){console.error(x);d.remove();R.shUsed=key;toast(T2('تعذّر استخدام الدرع','The shield didn’t work'))}};sfx('card');vib([80,40,80])}
+  const d=ovA('shp',`${cardH('shield',{c:'idle xmini'})}<div><b>${esc(T2(nmP(h.a)+' هاجمك بـ«'+cdN(h.k)+'»',nmP(h.a)+' attacked you with '+cdN(h.k)))}</b><button class="cta"><span>${T2('صدّ الهجمة','Block it')} (<span class="shc">${N2(left)}</span>)</span></button></div>`);d.id='shpop';
+  d.querySelector('.cta').onclick=async e=>{e.currentTarget.disabled=true;try{await set(rr('act2/'+key+'/'+UID),{c:'shield',t:serverTimestamp(),r:1});R.shUsed=key;usUp(g,'shield');qgCard();d.remove();boom('shield',T2('صددت الهجمة ورجعت نقاطك','Blocked! Your points are back'))}catch(x){console.error(x);d.remove();R.shUsed=key;toast(T2('تعذّر استخدام الدرع','The shield didn’t work'))}};sfx('card');vib([80,40,80])}
 // ===== نتيجة السؤال =====
 // تنبيه الحسم: للفريق المتأخر وللمتقدم. cur = وقت السؤال نفسه
 function warN(g,cur){const k=warK(g,cur),my=teamOf(g,UID),lo=k.lo&&k.lo===my,hi=k.lo&&(my==='r'||my==='b')&&!lo;
@@ -2586,7 +2581,7 @@ function drawResult(){
   if(none)sfx('lose');else if(!R.mySolved)sfx('end');else sfx('ping');
   const inf=[],add=(k,t,s='',c='')=>inf.push(`<div class="inr ${c}">${CD[k]?`<img src="ui/cards/${k}.webp" alt="">`:ic(k)}<p><b>${esc(t)}</b>${s?`<span>${esc(s)}</span>`:''}</p></div>`);
   if(g.bonus&&R.players[g.bonus]){add('fire',T2(nmP(g.bonus)+' الأول 3 مرات متتالية: \u2066+100\u2069',nmP(g.bonus)+' came first 3 times in a row: +100'),'','gold');setTimeout(()=>{confetti(60);sfx('win')},120)}
-  {const sq=(g.sh||{})[UID];if(typeof sq==='number'&&sq>=g.qi+1)add('shield',T2('درعك مفعّل','Your shield is up'),T2('باقي '+N2(sq-g.qi)+' أسئلة',(sq-g.qi)+' questions left'))}
+  if(!g.tb&&!warX(g)&&R.meta.state==='playing'&&(g.dud||g.qi+1<g.qs.length)){const nx=nxQ(g),mx=g.qs.length-nx,on=(k,e)=>{const n=Math.min(mx,e-nx+1);if(n>0)add(k,T2('كرت «'+cdN(k)+'» شغّال',cdN(k)+' is on'),T2('باقي ',' ')+qnN(n)+T2('',' left'))};if(typeof (g.sh||{})[UID]==='number')on('shield',g.sh[UID]);if((g.trap||{})[UID])on('trap',g.trap[UID].q);Object.values(g.lx||{}).forEach(x=>{if(x&&x.u===UID)on(x.c,x.e)});Object.values(g.drn||{}).forEach(L=>(L||[]).forEach(d=>{if(d&&d.a===UID&&d.e!==undefined)on('drain',d.e)}))}
   let wq=null;if(g.war){wq=g.war.q;const hid=!!wq&&R.warDone!==wk;inf.unshift(`<div id="wrb">${warH(g,hid)}</div>`)}
   if(g.elim&&!g.tb){
     const E=g.elim,ann=(E.ann&&E.ann.u)||[],rb=E.ann&&E.ann.r&&R.players[E.ann.r]?E.ann.r:null;
@@ -2596,7 +2591,7 @@ function drawResult(){
     if(!g.dud&&act.length>1&&R.meta.state==='playing'){
       if(g.qi+1<first-2)add('kox',T2('ما حدا بيطلع لحد السؤال '+N2(first),'Nobody goes out until question '+first),T2('اجمع النقاط الآن','Collect points now'));
       else if(nx){const [qn,c]=nx,E2=Object.assign({},g,{qi:qn,elim:Object.assign({},E,{act},E1)}),cand=elimPick(E2,scP,g.fa,c),soon=qn===g.qi+1,me=cand.includes(UID),t=soon?T2('بعد السؤال الجاي بيطلع '+N2(c),c+' out after the next question'):T2('بعد السؤال '+N2(qn+1)+' بيطلع '+N2(c),c+' out after question '+(qn+1));
-        if(me){const h=elimChance(E2,UID,scP,c),tip=R.myCard&&!R.myCard.u&&ELTIP[R.myCard.c]?T2('كرت «'+cdN(R.myCard.c)+'» يفيدك الآن','Your '+cdN(R.myCard.c)+' card helps now'):'';add('kox',T2('أنت مهدد! فرصة نجاتك تقريباً '+N2(h)+'%','You’re at risk! About '+h+'% to survive'),[t,tip].filter(Boolean).join(T2('، ',', ')),'red');if(soon)sfx('bad')}
+        if(me){const h=elimChance(E2,UID,scP,c),tip=R.myCard&&!R.myCard.u&&ELTIP.has(R.myCard.c)?T2('كرت «'+cdN(R.myCard.c)+'» يفيدك الآن','Your '+cdN(R.myCard.c)+' card helps now'):'';add('kox',T2('أنت مهدد! فرصة نجاتك تقريباً '+N2(h)+'%','You’re at risk! About '+h+'% to survive'),[t,tip].filter(Boolean).join(T2('، ',', ')),'red');if(soon)sfx('bad')}
         else add('kox',t,T2('المهددين: ','At risk: ')+cand.map(nmP).join(T2('، ',', ')))}}}
   const ln=none?(g.dud?T2('لم يجب أحد. سؤال بديل قادم.','Nobody got it. A replacement is coming.'):T2('لم يجب أحد عن هذا السؤال.','Nobody got this one.')):`${rs.f&&R.players[rs.f]?T2(`الأسرع ${esc(nmP(rs.f))}: ${DG((rs.t/1000).toFixed(2))} ث`,`Fastest: ${esc(nmP(rs.f))}, ${(rs.t/1000).toFixed(2)} s`)+' · ':''}${T2(`${N2(rs.c)} من ${N2(rs.n)} أجابوا إجابة صحيحة`,`${rs.c} of ${rs.n} got it`)}`;
   pg('play',`<section class="qz rz" id="qz">${qBg()}<div class="qh">${qTop(g)}</div><div class="rza"><small>${T2('الإجابة','The answer')}</small><h1>${esc(ansShow(q))}</h1><p>${ln}</p><div class="rmg" id="rmg" role="status">${none?esc(fun?noE(phr('dud')):''):''}</div></div><div class="rzb"><div class="rzi" id="cvb">${inf.join('')}</div>${up?tries:''}<ol class="brd" id="brd"></ol>${up?'':tries}${rwP('ans','rzq')}</div><div class="hand" id="hnd"></div></section>`,{bare:1,re:()=>{R.view=null;render()}});
@@ -2671,7 +2666,7 @@ const wicH=id=>FXI[id]?`<span class="wim">${(FXB[id]?[FXB[id]]:FXI[id].slice(0,3
 function itemH(x){const sa=selfAv()[0],nm=myN();let c;
   if(SKX==='cd')c=cardH(x.k,{c:'xmini',l:invL(x.k)||1});else if(SKX==='ch')c=avH(x.e,nm).replace('<img','<img loading="lazy"');else if(SKX==='fm')c=avH(sa,nm,x.id);else if(SKX==='jt'||JSK[SKX])c=`<img class="tbi ${SKX==='jb'?'bkr':''}" src="${JSK[SKX]?jsPic(x):tbPic(x)}" alt="" loading="lazy">`;
   else c=`<div class="bx">${SKX==='nf'?nmH(nm,x.id):SKX==='tt'?`<span class="xttl ${x.t}">${esc(x.id==='t_custom'&&MYCT?MYCT:itN(x))}</span>`:SKX==='bb'?`<span class="say${bbc(x.id)}">${T2('إجابتي!','My answer!')}</span>`:SKX==='em'?`<span class="e3s">${x.em.map(f=>ejI(f)).join('')}</span>`:wicH(x.id)}</div>`;if(SKX==='pk')c='';
-  const L=x.cd?invL(x.k):0,own=x.cd?L>0:owX(x);return `<button class="it ${x.t||'rare'} ${SKX==='pk'?'wide':''}" data-it="${x.id}">${c}${SKX==='tt'?'':`<span>${x.cd?cdN(x.k):esc(itN(x))}${SKX==='jt'?`<i>${tbNp(x.np)}</i>`:''}</span>`}${SKX==='pk'?`<div class="pks">${x.ph.map(y=>`<i>${esc(noE(y[LANG==='en'?1:0]))}</i>`).join('')}</div>`:''}<small class="${own?'own':''}">${own?x.cd?T2('مستوى ','Level ')+N2(L):inUse(x)?T2('مستخدَم','In use'):OWN[x.id]?T2('تملكه','Owned'):T2('مجاني','Free'):cnI+N2(x.cd?spPrice(x.k,1):x.p||0)}</small></button>`}
+  const L=x.cd?invL(x.k):0,own=x.cd?L>0:owX(x);return `<button class="it ${x.t||'rare'} ${SKX==='pk'?'wide':''}" data-it="${x.id}">${c}${SKX==='tt'?'':`<span>${x.cd?cdN(x.k):esc(itN(x))}${SKX==='jt'?`<i>${tbNp(x.np)}</i>`:''}</span>`}${x.cd?pwH(x.k,L||1):''}${SKX==='pk'?`<div class="pks">${x.ph.map(y=>`<i>${esc(noE(y[LANG==='en'?1:0]))}</i>`).join('')}</div>`:''}<small class="${own?'own':''}">${own?x.cd?T2('مستوى ','Level ')+N2(L):inUse(x)?T2('مستخدَم','In use'):OWN[x.id]?T2('تملكه','Owned'):T2('مجاني','Free'):cnI+N2(x.cd?spPrice(x.k,1):x.p||0)}</small></button>`}
 function storeScreen(tab){
   if(R.id)clearSubs();if(tab)SKX=SMAP[tab]||tab;if(FL.store===false)return nav('home',1);const sy=SCR==='store'?scrollY:-1;R.view=null;
   pg('store',`<div class="xshop"><div class="stage" id="sgx"></div><div class="tabs" id="tbx" role="tablist"></div><div class="xgrid" id="gdx"></div><div class="buy" id="byx"></div></div>`,{keep:sy>=0});
@@ -2689,7 +2684,7 @@ function shopDraw(full){
   const lv=x.cd?invL(x.k):0,own=x.cd?lv>0:owX(x),use=inUse(x),mu=SKX==='pk'||SKX==='em';let sub=SKX==='em'?T2('إيموجي للمافيا','Emoji for Mafia'):SKX==='pk'?T2('لصراع الإجابات، 5 جمل','For Answer Clash, 5 lines'):SKX==='jt'?rarT(x.t)+T2('، ',', ')+tbNp(x.np):JSK[SKX]&&!(x.p>0)?T2('مجاني للجميع','Free for everyone'):rarT(x.t),act,dis=false;
   if(x.cd){const n=Math.min(3,lv+1),us=T2(n===1?'استعمال واحد':n===2?'استعمالين':'3 استعمالات',n===1?'1 use':n+' uses');sub=lv?T2(`مستوى ${N2(lv)}، المتبقي ${N2(lv-(USD[x.k]||0))} استعمال`,`Level ${lv}, ${lv-(USD[x.k]||0)} uses left`):sub+T2('، ',', ')+us;act=lv>=3?(dis=true,T2('أعلى مستوى','Top level')):(lv?T2('تطوير ','Upgrade '):'')+cnI+N2(spPrice(x.k,lv+1))}
   else act=use?SKX==='ch'||SKX==='jt'||JSK[SKX]?(dis=true,T2('مستخدَم الآن','In use')):T2('إزالة','Remove'):own?mu?(dis=true,T2('تملكه وجاهز','Yours, ready to use')):T2('استخدام','Use it'):cnI+N2(x.p||0);
-  by.className='buy '+(x.t||'rare');by.innerHTML=`<div><b>${x.cd?cdN(x.k):esc(itN(x))}</b><span>${sub}</span>${own&&rtL().some(y=>y[0]===x.id)?rtW(x.id)?`<em class="rtw">${T2('طلب الإرجاع قيد المراجعة','Return request in review')}</em>`:`<button class="rtb" id="brt">${T2('إرجاع أو استبدال','Return or swap')}</button>`:''}</div>${SKX==='wf'||SKX==='em'?`<button class="cta alt" id="bty">${T2('تجربة','Try')}</button>`:x.id==='t_custom'&&OWN.t_custom?`<button class="cta alt" id="bct">${T2('تعديل','Edit')}</button>`:''}<button class="cta" id="bby" ${dis?'disabled':''}>${act}</button>`;
+  by.className='buy '+(x.t||'rare');by.innerHTML=`<div><b>${x.cd?cdN(x.k):esc(itN(x))}</b>${x.cd?pwH(x.k,lv||1,lv&&lv<3?lv+1:0):''}<span>${sub}</span>${own&&rtL().some(y=>y[0]===x.id)?rtW(x.id)?`<em class="rtw">${T2('طلب الإرجاع قيد المراجعة','Return request in review')}</em>`:`<button class="rtb" id="brt">${T2('إرجاع أو استبدال','Return or swap')}</button>`:''}</div>${SKX==='wf'||SKX==='em'?`<button class="cta alt" id="bty">${T2('تجربة','Try')}</button>`:x.id==='t_custom'&&OWN.t_custom?`<button class="cta alt" id="bct">${T2('تعديل','Edit')}</button>`:''}<button class="cta" id="bby" ${dis?'disabled':''}>${act}</button>`;
   const k3=$('#sgx .k3');if(k3)k3.onclick=()=>k3.classList.toggle('turn');
   if($('#bty'))$('#bty').onclick=()=>SKX==='wf'?winFx(x.id):x.em.forEach((f,i)=>setTimeout(()=>{const d=ovA('emf',ejI(f,'a','style="width:110px"')),X=innerWidth*(.28+i*.22)-55;d.animate([{transform:`translate(${X}px,${innerHeight}px) scale(.4)`},{transform:`translate(${X}px,${innerHeight*.3}px) scale(1.2)`,offset:.35},{transform:`translate(${X}px,${innerHeight*.3}px) scale(1.1)`,offset:.8,opacity:1},{transform:`translate(${X}px,${innerHeight*.2}px) scale(.8)`,opacity:0}],{duration:2200,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>d.remove()},i*260));
   if($('#bct'))$('#bct').onclick=ctSheet;$('#bby').dataset.s=shS(x);if($('#brt'))$('#brt').onclick=()=>rtNav(x.id);$('#bby').onclick=e=>shopBuy(x,e.currentTarget);
@@ -2738,6 +2733,12 @@ async function refundOld(){if(!UID||!isReg()||RFU===UID)return;const u=RFU=UID,U
   if(L.length&&!o.p_refund){left=Math.min(w.s||0,L.reduce((a,x)=>a+(x.p||0),0));up[U+'/own/p_refund']=true;if(left)up[U+'/w/e']=(w.e||0)+Math.min(20000,left)}if(!Object.keys(up).length)return;
   await update(ref(db),up);if(op)PROFILE=Object.assign({},PROFILE,{e:inits(PROFILE.name)});const all=left;for(left-=20000;left>0;left-=20000)await update(ref(db),{[U+'/w/e']:increment(Math.min(20000,left))});if(all){RFN=all;refundMsg()}else if(SCR==='home'||SCR==='me')PAGES[SCR]()}catch(e){RFU=null;console.error('refund',e)}}
 function refundMsg(){if(!RFN||!['home','store','me'].includes(SCR)||$('.whl-ov')||$('#sh.xon'))return;const n=RFN;RFN=0;PAGES[SCR]();sheet(`<h2>${T2('أعدنا لك عملاتك','Your coins are back')}</h2><div class="rfd">${cnI}<b>${N2(n)}</b></div><p class="xmu">${T2('ألغينا الصور والإطارات والأسماء القديمة، وأعدنا ثمنها إلى رصيدك. اختر ما يعجبك من المتجر الجديد.','We retired the old pictures, frames and names, and returned what you paid. Pick something new from the store.')}</p><button class="cta" data-nav="store">${T2('فتح المتجر','Open the store')}</button><button class="cta alt" data-shut>${T2('لاحقاً','Later')}</button>`)}
+// ===== تعويض الكروت اللي صارت مجانية: w/c بتنكتب مرة وحدة، والقاعدة بتحسب المبلغ نفسه من inv وusd (لازم يتغيّروا سوا) =====
+const RCP={gift:400,blur:400,carry:400,flip:800,more:1500};let RCU=null;
+const rcMs=n=>{try{if(n===undefined)return +localStorage.getItem('gg_rcn')||0;n?localStorage.setItem('gg_rcn',n):localStorage.removeItem('gg_rcn')}catch(e){return 0}};
+const rcSum=(v,d)=>Math.round(Object.keys(RCP).reduce((a,k)=>{const L=v[k]||0,u=d[k]||0;return L&&u<L?a+RCP[k]*[1,1.5,2.5][L-1]*(L-u)/L:a},0));
+async function refundCd(){const n=rcMs();if(n){if(!['home','store','me'].includes(SCR)||$('.whl-ov')||$('#sh.xon'))return;rcMs(0);sheet(`<h2>${T2('أعدنا لك ثمن كروتك','Your card money is back')}</h2><div class="rfd">${cnI}<b>${N2(n)}</b></div><p class="xmu">${T2('أصبحت بعض الكروت مجانية للجميع، فأعدنا إلى رصيدك ثمن الاستعمالات التي بقيت لك منها.','Some cards are now free for everyone, so we returned what you paid for the uses you had left.')}</p><button class="cta" data-nav="store">${T2('فتح المتجر','Open the store')}</button><button class="cta alt" data-shut>${T2('لاحقاً','Later')}</button>`);return}
+  if(!UID||!isReg()||RCU===UID)return;const u=RCU=UID,U='users/'+u;try{const [v,d,w]=(await Promise.all(['inv','usd','w'].map(k=>get(ref(db,U+'/'+k))))).map(s=>s.val()||{}),n=rcSum(v,d);if(UID!==u||w.c||!n)return;await set(ref(db,U+'/w/c'),n);rcMs(n);refundCd()}catch(e){console.error('refundCd',e)}}
 // ===== الأوسمة =====
 // كل مسار: [المفتاح، القسم، الأيقونة، الاسم، القيمة من الإحصائيات، المراحل [العدد، العملات، اسم الوسام]]
 // المفتاح أحرف صغيرة بس: العلامة own/p_zz{المفتاح}{حرف المرحلة} بتنكتب مرة وحدة، فالعملات ما بتنصرف مرتين
