@@ -194997,6 +194997,17 @@
     "1000",
     "10000"
    ]
+  },
+  "range": {
+   "answer": 1300000,
+   "from": 100,
+   "to": 100000000,
+   "scale": "log",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -196088,6 +196099,17 @@
     "1000000",
     "150000000"
    ]
+  },
+  "range": {
+   "answer": 384400,
+   "from": 10000,
+   "to": 100000000,
+   "scale": "log",
+   "unit": {
+    "ar": "كم",
+    "en": "km"
+   },
+   "approx": false
   }
  },
  {
@@ -218250,6 +218272,17 @@
     "1978",
     "1966"
    ]
+  },
+  "range": {
+   "answer": 1969,
+   "from": 1900,
+   "to": 2000,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -219306,6 +219339,17 @@
     "1467",
     "1462"
    ]
+  },
+  "range": {
+   "answer": 1453,
+   "from": 1400,
+   "to": 1700,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -269220,6 +269264,17 @@
     "632",
     "1000"
    ]
+  },
+  "range": {
+   "answer": 828,
+   "from": 200,
+   "to": 1000,
+   "scale": "linear",
+   "unit": {
+    "ar": "متر",
+    "en": "m"
+   },
+   "approx": false
   }
  },
  {
@@ -280849,6 +280904,17 @@
     "12",
     "15"
    ]
+  },
+  "range": {
+   "answer": 22,
+   "from": 1,
+   "to": 30,
+   "scale": "linear",
+   "unit": {
+    "ar": "شهراً",
+    "en": "months"
+   },
+   "approx": false
   }
  },
  {
@@ -307848,6 +307914,612 @@
     "Africa",
     "South America"
    ]
+  }
+ },
+ {
+  "id": "BDY-0148",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم خلية عصبية تقريباً في دماغ الإنسان؟",
+   "en": "About how many nerve cells are in the human brain?"
+  },
+  "answers": {
+   "ar": [
+    "86 مليار"
+   ],
+   "en": [
+    "86 billion"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "86 مليون",
+    "860 ألف",
+    "9 مليارات"
+   ],
+   "en": [
+    "86 million",
+    "860 thousand",
+    "9 billion"
+   ]
+  },
+  "range": {
+   "answer": 86000000000,
+   "from": 1000000,
+   "to": 1000000000000,
+   "scale": "log",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "BDY-0149",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم مرة تقريباً ينبض قلب الإنسان في اليوم الواحد؟",
+   "en": "About how many times does a human heart beat in one day?"
+  },
+  "answers": {
+   "ar": [
+    "100 ألف"
+   ],
+   "en": [
+    "100 thousand"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10 آلاف",
+    "مليون",
+    "5 آلاف"
+   ],
+   "en": [
+    "10 thousand",
+    "1 million",
+    "5 thousand"
+   ]
+  },
+  "range": {
+   "answer": 100000,
+   "from": 1000,
+   "to": 100000000,
+   "scale": "log",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "ANI-0288",
+  "category": "حيوانات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم نملة تقريباً تعيش على الأرض؟",
+   "en": "About how many ants live on Earth?"
+  },
+  "answers": {
+   "ar": [
+    "20 كوادريليون"
+   ],
+   "en": [
+    "20 quadrillion"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20 مليار",
+    "200 مليون",
+    "2 تريليون"
+   ],
+   "en": [
+    "20 billion",
+    "200 million",
+    "2 trillion"
+   ]
+  },
+  "range": {
+   "answer": 20000000000000000,
+   "from": 1000000000000,
+   "to": 1000000000000000000,
+   "scale": "log",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "MAP-0231",
+  "category": "خرائط العالم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم مساحة الدولة الملوّنة بالأحمر تقريباً؟",
+   "en": "About how big is the country colored red?"
+  },
+  "answers": {
+   "ar": [
+    "مليون كم²"
+   ],
+   "en": [
+    "1 million km²"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:aa-818",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100 ألف كم²",
+    "5 ملايين كم²",
+    "300 ألف كم²"
+   ],
+   "en": [
+    "100,000 km²",
+    "5 million km²",
+    "300,000 km²"
+   ]
+  },
+  "range": {
+   "answer": 1001450,
+   "from": 10000,
+   "to": 100000000,
+   "scale": "log",
+   "unit": {
+    "ar": "كم²",
+    "en": "km²"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "MAP-0232",
+  "category": "خرائط العالم",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كم مساحة الدولة الملوّنة بالأحمر تقريباً؟",
+   "en": "About how big is the country colored red?"
+  },
+  "answers": {
+   "ar": [
+    "89 ألف كم²"
+   ],
+   "en": [
+    "89,000 km²"
+   ]
+  },
+  "type": "emoji",
+  "image": "Q:aa-400",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9 آلاف كم²",
+    "500 ألف كم²",
+    "مليون كم²"
+   ],
+   "en": [
+    "9,000 km²",
+    "500,000 km²",
+    "1 million km²"
+   ]
+  },
+  "range": {
+   "answer": 89342,
+   "from": 1000,
+   "to": 10000000,
+   "scale": "log",
+   "unit": {
+    "ar": "كم²",
+    "en": "km²"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "FLG-0216",
+  "category": "أعلام الدول",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم عدد سكان هذه الدولة تقريباً؟",
+   "en": "About how many people live in this country?"
+  },
+  "answers": {
+   "ar": [
+    "123 مليون"
+   ],
+   "en": [
+    "123 million"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇯🇵",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30 مليون",
+    "400 مليون",
+    "8 ملايين"
+   ],
+   "en": [
+    "30 million",
+    "400 million",
+    "8 million"
+   ]
+  },
+  "range": {
+   "answer": 123000000,
+   "from": 100000,
+   "to": 1000000000,
+   "scale": "log",
+   "unit": {
+    "ar": "نسمة",
+    "en": "people"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "FLG-0217",
+  "category": "أعلام الدول",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم عدد سكان هذه الدولة تقريباً؟",
+   "en": "About how many people live in this country?"
+  },
+  "answers": {
+   "ar": [
+    "390 ألف"
+   ],
+   "en": [
+    "390 thousand"
+   ]
+  },
+  "type": "emoji",
+  "image": "🇮🇸",
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5 ملايين",
+    "20 مليون",
+    "30 ألف"
+   ],
+   "en": [
+    "5 million",
+    "20 million",
+    "30 thousand"
+   ]
+  },
+  "range": {
+   "answer": 390000,
+   "from": 10000,
+   "to": 100000000,
+   "scale": "log",
+   "unit": {
+    "ar": "نسمة",
+    "en": "people"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "LMK-0183",
+  "category": "معالم سياحية",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم متراً ارتفاع برج إيفل؟",
+   "en": "How many meters tall is the Eiffel Tower?"
+  },
+  "answers": {
+   "ar": [
+    "330"
+   ],
+   "en": [
+    "330"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "150",
+    "500",
+    "828"
+   ],
+   "en": [
+    "150",
+    "500",
+    "828"
+   ]
+  },
+  "range": {
+   "answer": 330,
+   "from": 100,
+   "to": 900,
+   "scale": "linear",
+   "unit": {
+    "ar": "متر",
+    "en": "m"
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "GEO-0424",
+  "category": "جغرافيا",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم متراً ارتفاع قمة جبل إيفرست؟",
+   "en": "How many meters high is Mount Everest?"
+  },
+  "answers": {
+   "ar": [
+    "8849",
+    "8848"
+   ],
+   "en": [
+    "8849",
+    "8848"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "6500",
+    "11200",
+    "5895"
+   ],
+   "en": [
+    "6500",
+    "11200",
+    "5895"
+   ]
+  },
+  "range": {
+   "answer": 8849,
+   "from": 6000,
+   "to": 16000,
+   "scale": "linear",
+   "unit": {
+    "ar": "متر",
+    "en": "m"
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "GEO-0425",
+  "category": "جغرافيا",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم متراً تقريباً عمق أعمق نقطة في المحيطات؟",
+   "en": "About how many meters deep is the deepest point in the ocean?"
+  },
+  "answers": {
+   "ar": [
+    "10,935 متر"
+   ],
+   "en": [
+    "10,935 m"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4,200 متر",
+    "7,500 متر",
+    "2,800 متر"
+   ],
+   "en": [
+    "4,200 m",
+    "7,500 m",
+    "2,800 m"
+   ]
+  },
+  "range": {
+   "answer": 10935,
+   "from": 2000,
+   "to": 14000,
+   "scale": "linear",
+   "unit": {
+    "ar": "متر",
+    "en": "m"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "INV-0134",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة سُجّلت براءة اختراع الهاتف باسم غراهام بيل؟",
+   "en": "In which year did Graham Bell get the telephone patent?"
+  },
+  "answers": {
+   "ar": [
+    "1876"
+   ],
+   "en": [
+    "1876"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1903",
+    "1920",
+    "1855"
+   ],
+   "en": [
+    "1903",
+    "1920",
+    "1855"
+   ]
+  },
+  "range": {
+   "answer": 1876,
+   "from": 1850,
+   "to": 1950,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "INV-0135",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم ثانية استمرت أول رحلة طيران للأخوين رايت؟",
+   "en": "How many seconds did the Wright brothers’ first flight last?"
+  },
+  "answers": {
+   "ar": [
+    "12"
+   ],
+   "en": [
+    "12"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "45",
+    "90",
+    "300"
+   ],
+   "en": [
+    "45",
+    "90",
+    "300"
+   ]
+  },
+  "range": {
+   "answer": 12,
+   "from": 1,
+   "to": 60,
+   "scale": "linear",
+   "unit": {
+    "ar": "ثانية",
+    "en": "seconds"
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "GEN-0583",
+  "category": "ثقافة عامة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم سيارة طولها 5 أمتار تصطف بلا فراغ على طريق طوله 1000 كم؟",
+   "en": "How many 5-meter cars fit end to end on a 1000 km road?"
+  },
+  "answers": {
+   "ar": [
+    "200000",
+    "200 ألف"
+   ],
+   "en": [
+    "200000",
+    "200 thousand"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20000",
+    "2000000",
+    "50000"
+   ],
+   "en": [
+    "20000",
+    "2000000",
+    "50000"
+   ]
+  },
+  "range": {
+   "answer": 200000,
+   "from": 10000,
+   "to": 100000000,
+   "scale": "log",
+   "unit": {
+    "ar": "سيارة",
+    "en": "cars"
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "GEN-0584",
+  "category": "ثقافة عامة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم كيلومتراً تقريباً يقطع الضوء في يوم واحد؟",
+   "en": "About how many kilometers does light travel in one day?"
+  },
+  "answers": {
+   "ar": [
+    "25.9 مليار كم"
+   ],
+   "en": [
+    "25.9 billion km"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "300 مليون كم",
+    "2 مليار كم",
+    "40 مليون كم"
+   ],
+   "en": [
+    "300 million km",
+    "2 billion km",
+    "40 million km"
+   ]
+  },
+  "range": {
+   "answer": 25900000000,
+   "from": 10000000,
+   "to": 100000000000,
+   "scale": "log",
+   "unit": {
+    "ar": "كم",
+    "en": "km"
+   },
+   "approx": true
   }
  }
 ]
