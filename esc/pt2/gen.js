@@ -5,7 +5,7 @@ export const LCOL=[['الأحمر','red'],['الأزرق','blue'],['الأخضر
 export const TRK=[['زعتر','Zaatar'],['جمل كبير','big camel'],['ماعز','goat'],['حصان','horse']],TR=7,TC=4; // 0 = زعتر
 export const MOT=[['جمل','camel'],['نجمة','star'],['نخلة','palm tree'],['شمس','sun'],['جرّة','jar'],['عصفور','bird'],['سمكة','fish'],['زهرة','flower']];
 export const HOLE=[['فوق على اليسار','top left'],['فوق بالنص','top middle'],['فوق على اليمين','top right'],['تحت على اليسار','bottom left'],['تحت بالنص','bottom middle'],['تحت على اليمين','bottom right']];
-export const PART=[['فم الجرّة','mouth'],['رقبة الجرّة','neck'],['بطن الجرّة','belly'],['قاعدة الجرّة','base']],WID=[2,1,5,3];
+export const PART=[['فم الجرّة','mouth'],['رقبة الجرّة','neck'],['بطن الجرّة','belly'],['قاعدة الجرّة','base']];
 export const PCOL=[['أحمر','red',[0]],['أصفر','yellow',[1]],['أزرق','blue',[2]],['برتقالي','orange',[0,1]],['أخضر','green',[1,2]],['بنفسجي','purple',[0,2]]];
 export const DOOR=[['الشمس','sun'],['النخلة','palm'],['السمكة','fish'],['الغزال','gazelle']];
 export const SR=6,SC=4;                                                                                 // حجارة البركة: 6 صفوف × 4
@@ -21,7 +21,7 @@ export function gen(r=Math.random){const M={};
   do M.path=walk(r,TR,TC);while(turns(M.path)<3);                                                       // أثر زعتر بكل صف
   M.trk=M.path.map((p,i)=>{const o=sh(r,[1,2,3]);return rg(TC).map(c=>c===p?0:o.pop())});
   const m=sh(r,rg(8));M.rug=m.slice(0,6);M.tray=sh(r,m);M.rs=sh(r,[0,1,2,3,...sh(r,rg(4)).slice(0,2)]);
-  do M.pot=rg(4).map(()=>ri(r,1,5));while(M.pot.some((w,i)=>i&&w===M.pot[i-1])||new Set(M.pot).size<3||M.pot.join()===WID.join());M.ps=sh(r,rg(4));
+  {const a=ri(r,2,4);M.pot=[a,ri(r,1,a-1),ri(r,4,5),ri(r,2,3)]}M.ps=sh(r,rg(4));
   do M.col=sh(r,rg(6)).slice(0,4);while(M.col.filter(c=>c>2).length<2);M.cs=sh(r,rg(4));
   do M.echo=rg(4).map(()=>ri(r,1,4));while(new Set(M.echo).size<3);M.zt=ri(r,0,3);M.es=sh(r,rg(4));
   do M.st=walk(r,SR,SC);while(turns(M.st)<3);M.ss=[...sh(r,rg(4)),...sh(r,rg(4)).slice(0,2)];
@@ -50,7 +50,7 @@ export function check(M){const E=[],perm=a=>new Set(a).size===4&&a.every(x=>x>=0
   e(M.lan.some(b=>b<1||b>6)||!perm(M.ls),'lamps');
   e(M.path.length!==TR||M.trk.some((row,i)=>row.length!==TC||row.filter(x=>x===0).length!==1||row[M.path[i]]!==0)||M.path.some((x,i)=>i&&Math.abs(x-M.path[i-1])>1),'tracks');
   e(new Set(M.rug).size!==6||new Set(M.tray).size!==8||rg(4).some(s=>!M.rs.includes(s)),'rug');
-  e(M.pot.some(w=>w<1||w>5)||M.pot.join()===WID.join()||!perm(M.ps),'pot');
+  e(M.pot.some(w=>w<1||w>5)||M.pot[1]>=M.pot[0]||M.pot[2]<4||!perm(M.ps),'pot');
   e(new Set(M.col).size!==4||M.col.filter(c=>c>2).length<2||!perm(M.cs),'paint');
   e(M.echo.some(n=>n<1||n>4)||heard(M).filter((n,i)=>n!==M.echo[i]).length!==1||!perm(M.es),'echo');
   e(M.st.length!==SR||M.st.some((x,i)=>x<0||x>=SC||i&&Math.abs(x-M.st[i-1])>1)||rg(4).some(s=>!M.ss.includes(s)),'stones');

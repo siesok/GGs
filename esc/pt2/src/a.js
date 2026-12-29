@@ -45,7 +45,7 @@ function swapImg(v,n,ms=1500){if(!v||v.src===n)return;v.src=n;const old=v.bg,m=d
 function mkWorld(v){const t=E('zt-t'),w=E('zt-w'),c=E('zt-c');c.append(v.l);w.append(c);t.append(w);t._c=c;return t}
 const wallsOf=()=>WALLS[U.room]||WALLS.a;
 function showWall(){const v=mkView(wallsOf()[U.wall]);stack.forEach(x=>x.def.close&&x.def.close(x));stack=[v];TN.replaceChildren(mkWorld(v));arrows();warm();if(v.def.enter)v.def.enter(v)}
-const arrows=()=>{root.classList.toggle('zm',zoomed());root.classList.toggle('ar',!EN())};
+const arrows=()=>{root.classList.toggle('zm',zoomed());root.classList.toggle('n1',wallsOf().length<2);root.classList.toggle('ar',!EN())};
 function warm(){const w=wallsOf(),n=w.length;[1,n-1].forEach(d=>{const x=w[(U.wall+d)%n];pre(typeof x.img==='function'?x.img():x.img)});setTimeout(()=>{const l=w[U.wall];l&&(l.pre||[]).forEach(pre)},500)}
 let tw=null;const TR=(d,p)=>`rotateY(${d*70*p}deg) translateZ(${-200*p}px)`;
 function turnPrep(dir){const n=wallsOf().length;if(n<2)return null;const i=(U.wall+dir+n)%n,v=mkView(wallsOf()[i]),t=mkWorld(v),o=TN.firstChild;t.style.transform=TR(dir,1);t.style.opacity=0;TN.append(t);if(v.def.upd)v.def.upd(v);if(v.def.frame)v.def.frame(v,0,performance.now()/1000);return{dir,i,v,t,o,p:0}}
@@ -98,7 +98,7 @@ function snd(){if(AC){if(AC.state!=='running'&&live())AC.resume().catch(()=>{});
   const m=AC.sampleRate*2|0;NB=AC.createBuffer(1,m,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<m;i++)d[i]=Math.random()*2-1;
   // أصوات مستمرة: نسيم وصراصير ليل
   const lp=(k,ty,f,Q,src)=>{const g=AC.createGain(),F=AC.createBiquadFilter();if(ty!=='x')F.type=ty;F.frequency.value=f;F.Q.value=Q;g.gain.value=0;let s;if(src){s=AC.createOscillator();s.type=src;s.frequency.value=f}else{s=AC.createBufferSource();s.buffer=NB;s.loop=true}(src?s:s.connect(F)&&F).connect(g);g.connect(DRY);if(!src){const r=AC.createGain();r.gain.value=.25;g.connect(r).connect(REV)}s.start();LP[k]={g:g.gain,f:src?s.frequency:F.frequency}};
-  lp('wind','bandpass',260,.7)}
+  lp('wind','bandpass',260,.7);lp('whl','bandpass',200,1.2)}
 const lset=(k,v,f,t=.08)=>{const l=LP[k];if(!l||!AC)return;l.g.setTargetAtTime(live()?v:0,AC.currentTime,t);if(f)l.f.setTargetAtTime(f,AC.currentTime,t)};
 const bus=(vol,wet=.3,pan=0)=>{const g=AC.createGain();g.gain.value=vol;let o=g;if(pan&&AC.createStereoPanner){const p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);o=p}o.connect(DRY);if(wet){const w=AC.createGain();w.gain.value=wet;o.connect(w).connect(REV)}return g};
 const ok=()=>AC&&AC.state==='running'&&live();
@@ -112,5 +112,7 @@ const SFX={tap:()=>{tn(520,.05,.05,{ty:'triangle',wet:.15});ns(.04,900,500,.06,{
  pick:()=>{ns(.08,1500,2600,.12,{q:.6,wet:.15});tn(420,.06,.06,{ty:'triangle'})},drop:()=>{ns(.09,700,300,.26,{q:.7,wet:.15});tn(196,.1,.14,{ty:'triangle',wet:.2})},roll:()=>{ns(1.2,400,1500,.2,{q:.6,a:.3,wet:.3});[0,.2,.4,.6,.8].forEach((t,i)=>tn(330+i*70,.12,.06,{at:t,ty:'triangle'}))},
  bell:()=>[0,.16,.34].forEach((t,i)=>bell(1480+i*60,.2,t)),steps:()=>[0,.34,.68,1.02].forEach((t,i)=>ns(.08,520,200,.3,{at:t,q:.8,pan:i%2?.25:-.25,wet:.3})),
  baa:()=>{[0,.045,.09,.135,.18,.225].forEach((t,i)=>tn([520-i*8,470-i*8],.05,.11,{at:t,ty:'sawtooth',h:.02,wet:.15}))},neigh:()=>{for(let i=0;i<9;i++)tn([980-i*62,880-i*62],.06,.08,{at:i*.06,ty:'sawtooth',wet:.2})},grunt:()=>{tn([150,96],.55,.24,{ty:'sawtooth',a:.05,wet:.25});tn([152,100],.5,.12,{ty:'square',a:.05})},
+ whl:()=>{ns(.16,260,150,.22,{q:1.4,wet:.2});tn(118,.1,.1,{ty:'triangle',wet:.2})},squish:n=>{ns(.1,520+n*90,260,.3,{q:2.4,wet:.12});tn(160+n*34,.09,.1,{ty:'triangle',wet:.15})},dip:()=>{ns(.13,900,340,.28,{q:2,wet:.15});tn([300,520],.1,.1,{wet:.2})},brush:()=>{ns(.32,1700,2600,.2,{q:.7,a:.05,wet:.15})},magic:()=>[523,659,784,1047,1319].forEach((f,i)=>bell(f,.11,i*.08)),rumble:()=>{ns(1.8,120,70,.6,{ty:'lowpass',a:.3,wet:.4});[0,.3,.6,.9,1.2].forEach(t=>tn([180,120],.18,.08,{at:t,ty:'triangle',wet:.4}))},
+ hoot:()=>{tn([360,330],.28,.2,{a:.05,wet:.6});tn([340,300],.6,.2,{at:.4,a:.08,wet:.6})},meow:()=>{tn([520,820],.22,.12,{ty:'triangle',a:.04});tn([820,430],.45,.12,{ty:'triangle',at:.22,wet:.4})},snuf:()=>[0,.13,.26,.5].forEach(t=>ns(.08,1400,900,.2,{at:t,q:1.6,wet:.3})),
  gig:()=>[0,.1,.2,.34].forEach((t,i)=>tn([540+i*50,720+i*40],.08,.11,{at:t,ty:'triangle',a:.012,wet:.3}))};
 function bell(f,v=.2,at=0){tn(f,1.1,v,{at,wet:.5});tn(f*2.76,.5,v*.4,{at,wet:.5});tn(f*5.4,.2,v*.2,{at,wet:.4})}
