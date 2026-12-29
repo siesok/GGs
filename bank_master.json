@@ -391764,5 +391764,11201 @@
    },
    "approx": false
   }
+ },
+ {
+  "id": "SPC-0154",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر أوروبا؟",
+   "en": "Which planet does the moon Europa orbit?"
+  },
+  "answers": {
+   "ar": [
+    "المشتري"
+   ],
+   "en": [
+    "Jupiter"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "أورانوس",
+    "نبتون"
+   ],
+   "en": [
+    "Mars",
+    "Uranus",
+    "Neptune"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0155",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر غانيميد؟",
+   "en": "Which planet does the moon Ganymede orbit?"
+  },
+  "answers": {
+   "ar": [
+    "المشتري"
+   ],
+   "en": [
+    "Jupiter"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "أورانوس",
+    "زحل"
+   ],
+   "en": [
+    "Mars",
+    "Uranus",
+    "Saturn"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0156",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر كاليستو؟",
+   "en": "Which planet does the moon Callisto orbit?"
+  },
+  "answers": {
+   "ar": [
+    "المشتري"
+   ],
+   "en": [
+    "Jupiter"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "أورانوس",
+    "زحل"
+   ],
+   "en": [
+    "Mars",
+    "Uranus",
+    "Saturn"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0157",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر إنسيلادوس؟",
+   "en": "Which planet does the moon Enceladus orbit?"
+  },
+  "answers": {
+   "ar": [
+    "زحل"
+   ],
+   "en": [
+    "Saturn"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أورانوس",
+    "المريخ",
+    "نبتون"
+   ],
+   "en": [
+    "Uranus",
+    "Mars",
+    "Neptune"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0158",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر ميماس؟",
+   "en": "Which planet does the moon Mimas orbit?"
+  },
+  "answers": {
+   "ar": [
+    "زحل"
+   ],
+   "en": [
+    "Saturn"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المريخ",
+    "أورانوس",
+    "المشتري"
+   ],
+   "en": [
+    "Mars",
+    "Uranus",
+    "Jupiter"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0159",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر ريا؟",
+   "en": "Which planet does the moon Rhea orbit?"
+  },
+  "answers": {
+   "ar": [
+    "زحل"
+   ],
+   "en": [
+    "Saturn"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشتري",
+    "أورانوس",
+    "المريخ"
+   ],
+   "en": [
+    "Jupiter",
+    "Uranus",
+    "Mars"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0160",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر يابيتوس؟",
+   "en": "Which planet does the moon Iapetus orbit?"
+  },
+  "answers": {
+   "ar": [
+    "زحل"
+   ],
+   "en": [
+    "Saturn"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نبتون",
+    "المشتري",
+    "أورانوس"
+   ],
+   "en": [
+    "Neptune",
+    "Jupiter",
+    "Uranus"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0161",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر تيتانيا؟",
+   "en": "Which planet does the moon Titania orbit?"
+  },
+  "answers": {
+   "ar": [
+    "أورانوس"
+   ],
+   "en": [
+    "Uranus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زحل",
+    "المشتري",
+    "نبتون"
+   ],
+   "en": [
+    "Saturn",
+    "Jupiter",
+    "Neptune"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0162",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر أوبيرون؟",
+   "en": "Which planet does the moon Oberon orbit?"
+  },
+  "answers": {
+   "ar": [
+    "أورانوس"
+   ],
+   "en": [
+    "Uranus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زحل",
+    "نبتون",
+    "المشتري"
+   ],
+   "en": [
+    "Saturn",
+    "Neptune",
+    "Jupiter"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0163",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر ميراندا؟",
+   "en": "Which planet does the moon Miranda orbit?"
+  },
+  "answers": {
+   "ar": [
+    "أورانوس"
+   ],
+   "en": [
+    "Uranus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشتري",
+    "نبتون",
+    "المريخ"
+   ],
+   "en": [
+    "Jupiter",
+    "Neptune",
+    "Mars"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0164",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر فوبوس؟",
+   "en": "Which planet does the moon Phobos orbit?"
+  },
+  "answers": {
+   "ar": [
+    "المريخ"
+   ],
+   "en": [
+    "Mars"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المشتري",
+    "زحل",
+    "أورانوس"
+   ],
+   "en": [
+    "Jupiter",
+    "Saturn",
+    "Uranus"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0165",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر ديموس؟",
+   "en": "Which planet does the moon Deimos orbit?"
+  },
+  "answers": {
+   "ar": [
+    "المريخ"
+   ],
+   "en": [
+    "Mars"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أورانوس",
+    "زحل",
+    "نبتون"
+   ],
+   "en": [
+    "Uranus",
+    "Saturn",
+    "Neptune"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0166",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "حول أي كوكب يدور القمر تريتون؟",
+   "en": "Which planet does the moon Triton orbit?"
+  },
+  "answers": {
+   "ar": [
+    "نبتون"
+   ],
+   "en": [
+    "Neptune"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زحل",
+    "أورانوس",
+    "المشتري"
+   ],
+   "en": [
+    "Saturn",
+    "Uranus",
+    "Jupiter"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0167",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد الشعرى اليمانية؟",
+   "en": "In which constellation is Sirius?"
+  },
+  "answers": {
+   "ar": [
+    "الكلب الأكبر"
+   ],
+   "en": [
+    "Canis Major"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجوزاء",
+    "العواء",
+    "الثور"
+   ],
+   "en": [
+    "Gemini",
+    "Boötes",
+    "Taurus"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0168",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد النسر الواقع؟",
+   "en": "In which constellation is Vega?"
+  },
+  "answers": {
+   "ar": [
+    "القيثارة",
+    "السلياق",
+    "الشلياق"
+   ],
+   "en": [
+    "Lyra"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العذراء",
+    "العواء",
+    "الثور"
+   ],
+   "en": [
+    "Virgo",
+    "Boötes",
+    "Taurus"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0169",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد النسر الطائر؟",
+   "en": "In which constellation is Altair?"
+  },
+  "answers": {
+   "ar": [
+    "العقاب"
+   ],
+   "en": [
+    "Aquila"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القيثارة",
+    "الكلب الأكبر",
+    "الثور"
+   ],
+   "en": [
+    "Lyra",
+    "Canis Major",
+    "Taurus"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0170",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد الدبران؟",
+   "en": "In which constellation is Aldebaran?"
+  },
+  "answers": {
+   "ar": [
+    "الثور"
+   ],
+   "en": [
+    "Taurus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجوزاء",
+    "القيثارة",
+    "العذراء"
+   ],
+   "en": [
+    "Gemini",
+    "Lyra",
+    "Virgo"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0171",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد السماك الأعزل؟",
+   "en": "In which constellation is Spica?"
+  },
+  "answers": {
+   "ar": [
+    "العذراء"
+   ],
+   "en": [
+    "Virgo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقاب",
+    "الثور",
+    "الكلب الأكبر"
+   ],
+   "en": [
+    "Aquila",
+    "Taurus",
+    "Canis Major"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0172",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد السماك الرامح؟",
+   "en": "In which constellation is Arcturus?"
+  },
+  "answers": {
+   "ar": [
+    "العواء",
+    "البقار"
+   ],
+   "en": [
+    "Boötes",
+    "Bootes"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكلب الأكبر",
+    "الجوزاء",
+    "القيثارة"
+   ],
+   "en": [
+    "Canis Major",
+    "Gemini",
+    "Lyra"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0173",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد نجم الشمال؟",
+   "en": "In which constellation is the North Star?"
+  },
+  "answers": {
+   "ar": [
+    "الدب الأصغر"
+   ],
+   "en": [
+    "Ursa Minor",
+    "Little Bear"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكلب الأكبر",
+    "العواء",
+    "العذراء"
+   ],
+   "en": [
+    "Canis Major",
+    "Boötes",
+    "Virgo"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0174",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي كوكبة نجوم نجد النجم بولوكس؟",
+   "en": "In which constellation is Pollux?"
+  },
+  "answers": {
+   "ar": [
+    "الجوزاء",
+    "التوأمان"
+   ],
+   "en": [
+    "Gemini"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكلب الأكبر",
+    "الثور",
+    "العقاب"
+   ],
+   "en": [
+    "Canis Major",
+    "Taurus",
+    "Aquila"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0175",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي عام أُطلق تلسكوب جيمس ويب؟",
+   "en": "In what year was the James Webb Telescope launched?"
+  },
+  "answers": {
+   "ar": [
+    "2021"
+   ],
+   "en": [
+    "2021"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2023",
+    "2018",
+    "2016"
+   ],
+   "en": [
+    "2023",
+    "2018",
+    "2016"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0176",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام هبطت العربة كيوريوسيتي على المريخ؟",
+   "en": "In what year did the Curiosity rover land on Mars?"
+  },
+  "answers": {
+   "ar": [
+    "2012"
+   ],
+   "en": [
+    "2012"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2017",
+    "2019",
+    "2021"
+   ],
+   "en": [
+    "2017",
+    "2019",
+    "2021"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0177",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي عام وصل مسبار الأمل الإماراتي إلى المريخ؟",
+   "en": "In what year did the UAE Hope probe reach Mars?"
+  },
+  "answers": {
+   "ar": [
+    "2021"
+   ],
+   "en": [
+    "2021"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2017",
+    "2009",
+    "2012"
+   ],
+   "en": [
+    "2017",
+    "2009",
+    "2012"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0178",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام أُطلق أول جزء من محطة الفضاء الدولية؟",
+   "en": "In what year was the first part of the International Space Station launched?"
+  },
+  "answers": {
+   "ar": [
+    "1998"
+   ],
+   "en": [
+    "1998"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2012",
+    "1996",
+    "2010"
+   ],
+   "en": [
+    "2012",
+    "1996",
+    "2010"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0179",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام مرّت المركبة نيو هورايزنز قرب بلوتو؟",
+   "en": "In what year did New Horizons fly past Pluto?"
+  },
+  "answers": {
+   "ar": [
+    "2015"
+   ],
+   "en": [
+    "2015"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2001",
+    "2017",
+    "2020"
+   ],
+   "en": [
+    "2001",
+    "2017",
+    "2020"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0180",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام هبطت المركبة الهندية تشاندرايان 3 على القمر؟",
+   "en": "In what year did India's Chandrayaan-3 land on the Moon?"
+  },
+  "answers": {
+   "ar": [
+    "2023"
+   ],
+   "en": [
+    "2023"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2014",
+    "2020",
+    "2016"
+   ],
+   "en": [
+    "2014",
+    "2020",
+    "2016"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0181",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام انفجر مكوك الفضاء تشالنجر؟",
+   "en": "In what year did the Challenger shuttle explode?"
+  },
+  "answers": {
+   "ar": [
+    "1986"
+   ],
+   "en": [
+    "1986"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1989",
+    "1981",
+    "1993"
+   ],
+   "en": [
+    "1989",
+    "1981",
+    "1993"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0182",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام تحطّم مكوك الفضاء كولومبيا عند عودته؟",
+   "en": "In what year did the Columbia shuttle break apart on return?"
+  },
+  "answers": {
+   "ar": [
+    "2003"
+   ],
+   "en": [
+    "2003"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1989",
+    "2005",
+    "1991"
+   ],
+   "en": [
+    "1989",
+    "2005",
+    "1991"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0183",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام مشى آخر إنسان على القمر في رحلة أبولو 17؟",
+   "en": "In what year did the last human walk on the Moon with Apollo 17?"
+  },
+  "answers": {
+   "ar": [
+    "1972"
+   ],
+   "en": [
+    "1972"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1960",
+    "1977",
+    "1970"
+   ],
+   "en": [
+    "1960",
+    "1977",
+    "1970"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0184",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام قامت مكوكات الفضاء الأمريكية بآخر رحلة لها؟",
+   "en": "In what year did the US space shuttles make their last flight?"
+  },
+  "answers": {
+   "ar": [
+    "2011"
+   ],
+   "en": [
+    "2011"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2015",
+    "2002",
+    "2004"
+   ],
+   "en": [
+    "2015",
+    "2002",
+    "2004"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0185",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي عام فقد بلوتو لقب كوكب وصار كوكباً قزماً؟",
+   "en": "In what year did Pluto become a dwarf planet?"
+  },
+  "answers": {
+   "ar": [
+    "2006"
+   ],
+   "en": [
+    "2006"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2011",
+    "2015",
+    "1992"
+   ],
+   "en": [
+    "2011",
+    "2015",
+    "1992"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0186",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام اكتُشف كوكب أورانوس؟",
+   "en": "In what year was the planet Uranus discovered?"
+  },
+  "answers": {
+   "ar": [
+    "1781"
+   ],
+   "en": [
+    "1781"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1783",
+    "1778",
+    "1785"
+   ],
+   "en": [
+    "1783",
+    "1778",
+    "1785"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0187",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام اكتُشف كوكب نبتون؟",
+   "en": "In what year was the planet Neptune discovered?"
+  },
+  "answers": {
+   "ar": [
+    "1846"
+   ],
+   "en": [
+    "1846"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1832",
+    "1855",
+    "1848"
+   ],
+   "en": [
+    "1832",
+    "1855",
+    "1848"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0188",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام اكتُشف بلوتو؟",
+   "en": "In what year was Pluto discovered?"
+  },
+  "answers": {
+   "ar": [
+    "1930"
+   ],
+   "en": [
+    "1930"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1923",
+    "1916",
+    "1933"
+   ],
+   "en": [
+    "1923",
+    "1916",
+    "1933"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0189",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "لأي دولة تتبع وكالة ناسا؟",
+   "en": "Which country runs NASA?"
+  },
+  "answers": {
+   "ar": [
+    "أمريكا",
+    "الولايات المتحدة",
+    "الولايات المتحدة الأمريكية",
+    "اميركا",
+    "يو اس ايه"
+   ],
+   "en": [
+    "USA",
+    "United States",
+    "America",
+    "US",
+    "United States of America"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روسيا",
+    "الصين",
+    "بريطانيا"
+   ],
+   "en": [
+    "Russia",
+    "China",
+    "United Kingdom"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0190",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "لأي دولة تتبع وكالة روسكوزموس؟",
+   "en": "Which country runs Roscosmos?"
+  },
+  "answers": {
+   "ar": [
+    "روسيا"
+   ],
+   "en": [
+    "Russia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "الصين",
+    "أوكرانيا"
+   ],
+   "en": [
+    "USA",
+    "China",
+    "Ukraine"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0191",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "لأي دولة تتبع وكالة إيسرو؟",
+   "en": "Which country runs ISRO?"
+  },
+  "answers": {
+   "ar": [
+    "الهند"
+   ],
+   "en": [
+    "India"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "اليابان",
+    "إيران"
+   ],
+   "en": [
+    "China",
+    "Japan",
+    "Iran"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0192",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "لأي دولة تتبع وكالة جاكسا؟",
+   "en": "Which country runs JAXA?"
+  },
+  "answers": {
+   "ar": [
+    "اليابان"
+   ],
+   "en": [
+    "Japan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "كوريا الجنوبية",
+    "الهند"
+   ],
+   "en": [
+    "China",
+    "South Korea",
+    "India"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0193",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "لأي دولة تتبع محطة الفضاء تيانغونغ؟",
+   "en": "Which country runs the Tiangong space station?"
+  },
+  "answers": {
+   "ar": [
+    "الصين"
+   ],
+   "en": [
+    "China"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "روسيا",
+    "الهند"
+   ],
+   "en": [
+    "Japan",
+    "Russia",
+    "India"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0194",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "لأي دولة تتبع العربة القمرية يوتو؟",
+   "en": "Which country runs the lunar rover Yutu?"
+  },
+  "answers": {
+   "ar": [
+    "الصين"
+   ],
+   "en": [
+    "China"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "الهند",
+    "أمريكا"
+   ],
+   "en": [
+    "Japan",
+    "India",
+    "USA"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0195",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أول رائد فضاء من سوريا؟",
+   "en": "Who was the first astronaut from Syria?"
+  },
+  "answers": {
+   "ar": [
+    "محمد فارس"
+   ],
+   "en": [
+    "Muhammed Faris"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيلين شارمان",
+    "راكيش شارما",
+    "مارك غارنو"
+   ],
+   "en": [
+    "Helen Sharman",
+    "Rakesh Sharma",
+    "Marc Garneau"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0196",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أول رائد فضاء من الصين؟",
+   "en": "Who was the first astronaut from China?"
+  },
+  "answers": {
+   "ar": [
+    "يانغ ليوي"
+   ],
+   "en": [
+    "Yang Liwei"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيلين شارمان",
+    "محمد فارس",
+    "مارك غارنو"
+   ],
+   "en": [
+    "Helen Sharman",
+    "Muhammed Faris",
+    "Marc Garneau"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0197",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أول رائد فضاء من الهند؟",
+   "en": "Who was the first astronaut from India?"
+  },
+  "answers": {
+   "ar": [
+    "راكيش شارما"
+   ],
+   "en": [
+    "Rakesh Sharma"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمد فارس",
+    "هيلين شارمان",
+    "مارك غارنو"
+   ],
+   "en": [
+    "Muhammed Faris",
+    "Helen Sharman",
+    "Marc Garneau"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0198",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أول رائد فضاء من بريطانيا؟",
+   "en": "Who was the first astronaut from Britain?"
+  },
+  "answers": {
+   "ar": [
+    "هيلين شارمان"
+   ],
+   "en": [
+    "Helen Sharman"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مارك غارنو",
+    "يانغ ليوي",
+    "محمد فارس"
+   ],
+   "en": [
+    "Marc Garneau",
+    "Yang Liwei",
+    "Muhammed Faris"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0199",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أول رائد فضاء من كندا؟",
+   "en": "Who was the first astronaut from Canada?"
+  },
+  "answers": {
+   "ar": [
+    "مارك غارنو"
+   ],
+   "en": [
+    "Marc Garneau"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هيلين شارمان",
+    "محمد فارس",
+    "يانغ ليوي"
+   ],
+   "en": [
+    "Helen Sharman",
+    "Muhammed Faris",
+    "Yang Liwei"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0200",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم المروحية الصغيرة التي طارت على المريخ؟",
+   "en": "What was the small helicopter that flew on Mars called?"
+  },
+  "answers": {
+   "ar": [
+    "إنجينويتي",
+    "انجنيوتي",
+    "الإبداع"
+   ],
+   "en": [
+    "Ingenuity"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سبوتنيك",
+    "باثفايندر",
+    "فايكنغ"
+   ],
+   "en": [
+    "Sputnik",
+    "Pathfinder",
+    "Viking"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0201",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بين أي كوكبين يقع حزام الكويكبات الرئيسي؟",
+   "en": "Between which two planets is the main asteroid belt?"
+  },
+  "answers": {
+   "ar": [
+    "المريخ والمشتري"
+   ],
+   "en": [
+    "Mars and Jupiter"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرض والمريخ",
+    "المشتري وزحل",
+    "زحل وأورانوس"
+   ],
+   "en": [
+    "Earth and Mars",
+    "Jupiter and Saturn",
+    "Saturn and Uranus"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0202",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الاسم الذي يُطلق على الحجر الفضائي بعد أن يصل إلى سطح الأرض؟",
+   "en": "What is a space rock called after it reaches the ground?"
+  },
+  "answers": {
+   "ar": [
+    "نيزك",
+    "النيزك"
+   ],
+   "en": [
+    "Meteorite"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مذنّب",
+    "كويكب",
+    "شهاب"
+   ],
+   "en": [
+    "Comet",
+    "Asteroid",
+    "Meteor"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0203",
+  "category": "الفضاء والفلك",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشيء اللامع الذي نتمنى أمنية عندما نراه يمر بسرعة في السماء ليلاً؟",
+   "en": "What bright streak do people make a wish on at night?"
+  },
+  "answers": {
+   "ar": [
+    "شهاب",
+    "الشهاب"
+   ],
+   "en": [
+    "Shooting star",
+    "Meteor"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قمر صناعي",
+    "كوكب",
+    "طائرة"
+   ],
+   "en": [
+    "Satellite",
+    "Planet",
+    "Plane"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0204",
+  "category": "الفضاء والفلك",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الجرم الذي يظهر له ذيل طويل عندما يقترب من الشمس؟",
+   "en": "What body grows a long tail near the Sun?"
+  },
+  "answers": {
+   "ar": [
+    "المذنب",
+    "مذنب"
+   ],
+   "en": [
+    "Comet"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكويكب",
+    "القمر",
+    "الثقب الأسود"
+   ],
+   "en": [
+    "Asteroid",
+    "Moon",
+    "Black hole"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0205",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الاسم الذي يُطلق على النجم الميت شديد الكثافة الذي يدور بسرعة ويرسل نبضات؟",
+   "en": "What dense dead star spins fast and sends pulses?"
+  },
+  "answers": {
+   "ar": [
+    "نجم نابض",
+    "النجم النابض",
+    "بولسار",
+    "النباض"
+   ],
+   "en": [
+    "Pulsar"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قزم أبيض",
+    "سديم",
+    "عملاق أحمر"
+   ],
+   "en": [
+    "White dwarf",
+    "Nebula",
+    "Red giant"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0206",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا ستصبح الشمس أولاً عندما ينفد وقودها من الهيدروجين؟",
+   "en": "What will the Sun first become when its hydrogen runs out?"
+  },
+  "answers": {
+   "ar": [
+    "عملاق أحمر",
+    "عملاقاً أحمر"
+   ],
+   "en": [
+    "Red giant"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثقب أسود",
+    "نجم نيوتروني",
+    "سوبرنوفا"
+   ],
+   "en": [
+    "Black hole",
+    "Neutron star",
+    "Supernova"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0207",
+  "category": "الفضاء والفلك",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كيف يتحرك رواد الفضاء داخل محطة الفضاء بسبب انعدام الوزن؟",
+   "en": "How do astronauts move inside the space station?"
+  },
+  "answers": {
+   "ar": [
+    "يطفون",
+    "يطيرون",
+    "يسبحون",
+    "العوم"
+   ],
+   "en": [
+    "Float",
+    "Floating"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يركضون",
+    "يقفزون بالحبل",
+    "يزحفون"
+   ],
+   "en": [
+    "Run",
+    "Skip rope",
+    "Crawl"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0208",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم الرحلة التي قال فيها الرواد «هيوستن، لدينا مشكلة»؟",
+   "en": "Which mission is known for «Houston, we have a problem»?"
+  },
+  "answers": {
+   "ar": [
+    "أبولو 13",
+    "ابولو 13",
+    "أبولو ثلاثة عشر"
+   ],
+   "en": [
+    "Apollo 13"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبولو 11",
+    "أبولو 17",
+    "جيميني 4"
+   ],
+   "en": [
+    "Apollo 11",
+    "Apollo 17",
+    "Gemini 4"
+   ]
+  }
+ },
+ {
+  "id": "SPC-0209",
+  "category": "الفضاء والفلك",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم الجهاز العربي القديم الذي استُخدم لمعرفة مواقع النجوم؟",
+   "en": "Which old instrument used by Arabs located the stars?"
+  },
+  "answers": {
+   "ar": [
+    "الأسطرلاب",
+    "اسطرلاب"
+   ],
+   "en": [
+    "Astrolabe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البوصلة",
+    "المنقلة",
+    "العدسة"
+   ],
+   "en": [
+    "Compass",
+    "Protractor",
+    "Lens"
+   ]
+  }
+ },
+ {
+  "id": "INV-0164",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع مانعة الصواعق؟",
+   "en": "Who invented the lightning rod?"
+  },
+  "answers": {
+   "ar": [
+    "بنجامين فرانكلين",
+    "فرانكلين"
+   ],
+   "en": [
+    "Benjamin Franklin",
+    "Franklin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تيم بيرنرز لي",
+    "ليفي ستراوس",
+    "جورج إيستمان"
+   ],
+   "en": [
+    "Tim Berners-Lee",
+    "Levi Strauss",
+    "George Eastman"
+   ]
+  }
+ },
+ {
+  "id": "INV-0165",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع القلم الجاف الحديث؟",
+   "en": "Who invented the modern ballpoint pen?"
+  },
+  "answers": {
+   "ar": [
+    "لاسلو بيرو",
+    "بيرو"
+   ],
+   "en": [
+    "László Bíró",
+    "Laszlo Biro",
+    "Biro"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جون لوغي بيرد",
+    "إسحاق سنجر",
+    "ليفي ستراوس"
+   ],
+   "en": [
+    "John Logie Baird",
+    "Isaac Singer",
+    "Levi Strauss"
+   ]
+  }
+ },
+ {
+  "id": "INV-0166",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع كاميرا كوداك للناس العاديين؟",
+   "en": "Who invented the Kodak camera?"
+  },
+  "answers": {
+   "ar": [
+    "جورج إيستمان",
+    "إيستمان"
+   ],
+   "en": [
+    "George Eastman",
+    "Eastman"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صامويل كولت",
+    "جوزيف براما",
+    "والتر هنت"
+   ],
+   "en": [
+    "Samuel Colt",
+    "Joseph Bramah",
+    "Walter Hunt"
+   ]
+  }
+ },
+ {
+  "id": "INV-0167",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع الدبوس المشبك (دبوس الأمان)؟",
+   "en": "Who invented the safety pin?"
+  },
+  "answers": {
+   "ar": [
+    "والتر هنت",
+    "هنت"
+   ],
+   "en": [
+    "Walter Hunt",
+    "Hunt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صامويل كولت",
+    "جيمس ديوار",
+    "أليساندرو فولتا"
+   ],
+   "en": [
+    "Samuel Colt",
+    "James Dewar",
+    "Alessandro Volta"
+   ]
+  }
+ },
+ {
+  "id": "INV-0168",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع الجينز بأزراره المعدنية مع جاكوب ديفيس؟",
+   "en": "Who invented riveted jeans with Jacob Davis?"
+  },
+  "answers": {
+   "ar": [
+    "ليفي ستراوس",
+    "ليفايس"
+   ],
+   "en": [
+    "Levi Strauss"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميخائيل كلاشنيكوف",
+    "تيم بيرنرز لي",
+    "جوزيف براما"
+   ],
+   "en": [
+    "Mikhail Kalashnikov",
+    "Tim Berners-Lee",
+    "Joseph Bramah"
+   ]
+  }
+ },
+ {
+  "id": "INV-0169",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع المسدس ذو الأسطوانة الدوارة المشهور؟",
+   "en": "Who invented the famous revolver?"
+  },
+  "answers": {
+   "ar": [
+    "صامويل كولت",
+    "كولت"
+   ],
+   "en": [
+    "Samuel Colt",
+    "Colt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج إيستمان",
+    "تيم بيرنرز لي",
+    "جيمس ديوار"
+   ],
+   "en": [
+    "George Eastman",
+    "Tim Berners-Lee",
+    "James Dewar"
+   ]
+  }
+ },
+ {
+  "id": "INV-0170",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع بندقية AK-47؟",
+   "en": "Who invented the AK-47 rifle?"
+  },
+  "answers": {
+   "ar": [
+    "ميخائيل كلاشنيكوف",
+    "كلاشنكوف"
+   ],
+   "en": [
+    "Mikhail Kalashnikov",
+    "Kalashnikov"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليو بايكلاند",
+    "ليفي ستراوس",
+    "لاسلو بيرو"
+   ],
+   "en": [
+    "Leo Baekeland",
+    "Levi Strauss",
+    "László Bíró"
+   ]
+  }
+ },
+ {
+  "id": "INV-0171",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع زجاجة الترمس الحافظة للحرارة؟",
+   "en": "Who invented the vacuum flask?"
+  },
+  "answers": {
+   "ar": [
+    "جيمس ديوار",
+    "ديوار"
+   ],
+   "en": [
+    "James Dewar",
+    "Dewar"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أليساندرو فولتا",
+    "رينيه لينيك",
+    "إسحاق سنجر"
+   ],
+   "en": [
+    "Alessandro Volta",
+    "René Laennec",
+    "Isaac Singer"
+   ]
+  }
+ },
+ {
+  "id": "INV-0172",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع السماعة الطبية؟",
+   "en": "Who invented the stethoscope?"
+  },
+  "answers": {
+   "ar": [
+    "رينيه لينيك",
+    "لينيك"
+   ],
+   "en": [
+    "René Laennec",
+    "Rene Laennec",
+    "Laennec"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "والتر هنت",
+    "جون لوغي بيرد",
+    "لاسلو بيرو"
+   ],
+   "en": [
+    "Walter Hunt",
+    "John Logie Baird",
+    "László Bíró"
+   ]
+  }
+ },
+ {
+  "id": "INV-0173",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع آلة الخياطة المنزلية المشهورة باسمه؟",
+   "en": "Who invented the famous home sewing machine?"
+  },
+  "answers": {
+   "ar": [
+    "إسحاق سنجر",
+    "سنجر"
+   ],
+   "en": [
+    "Isaac Singer",
+    "Singer"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جوزيف براما",
+    "ليفي ستراوس",
+    "أليساندرو فولتا"
+   ],
+   "en": [
+    "Joseph Bramah",
+    "Levi Strauss",
+    "Alessandro Volta"
+   ]
+  }
+ },
+ {
+  "id": "INV-0174",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع المكبس الهيدروليكي؟",
+   "en": "Who invented the hydraulic press?"
+  },
+  "answers": {
+   "ar": [
+    "جوزيف براما",
+    "براما"
+   ],
+   "en": [
+    "Joseph Bramah",
+    "Bramah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج إيستمان",
+    "صامويل كولت",
+    "ليفي ستراوس"
+   ],
+   "en": [
+    "George Eastman",
+    "Samuel Colt",
+    "Levi Strauss"
+   ]
+  }
+ },
+ {
+  "id": "INV-0175",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع أول بلاستيك صناعي بالكامل؟",
+   "en": "Who invented the first fully synthetic plastic?"
+  },
+  "answers": {
+   "ar": [
+    "ليو بايكلاند",
+    "بايكلاند"
+   ],
+   "en": [
+    "Leo Baekeland",
+    "Baekeland"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صامويل كولت",
+    "لاسلو بيرو",
+    "أليساندرو فولتا"
+   ],
+   "en": [
+    "Samuel Colt",
+    "László Bíró",
+    "Alessandro Volta"
+   ]
+  }
+ },
+ {
+  "id": "INV-0176",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من اخترع التلفاز الميكانيكي الأول؟",
+   "en": "Who invented the first mechanical television?"
+  },
+  "answers": {
+   "ar": [
+    "جون لوغي بيرد",
+    "بيرد"
+   ],
+   "en": [
+    "John Logie Baird",
+    "Baird"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رينيه لينيك",
+    "صامويل كولت",
+    "جيمس ديوار"
+   ],
+   "en": [
+    "René Laennec",
+    "Samuel Colt",
+    "James Dewar"
+   ]
+  }
+ },
+ {
+  "id": "INV-0177",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد جاء اختراع رمز QR المربع؟",
+   "en": "Which country gave the world the QR code?"
+  },
+  "answers": {
+   "ar": [
+    "اليابان"
+   ],
+   "en": [
+    "Japan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المجر",
+    "الصين",
+    "فنزويلا"
+   ],
+   "en": [
+    "Hungary",
+    "China",
+    "Venezuela"
+   ]
+  }
+ },
+ {
+  "id": "INV-0178",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد جاء اختراع مكعب روبيك؟",
+   "en": "Which country gave the world the twisting color cube?"
+  },
+  "answers": {
+   "ar": [
+    "المجر",
+    "هنغاريا"
+   ],
+   "en": [
+    "Hungary"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سلوفينيا",
+    "الصين",
+    "الجزائر"
+   ],
+   "en": [
+    "Slovenia",
+    "China",
+    "Algeria"
+   ]
+  }
+ },
+ {
+  "id": "INV-0179",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد جاء اختراع لعبة الليغو؟",
+   "en": "Which country gave the world LEGO?"
+  },
+  "answers": {
+   "ar": [
+    "الدنمارك"
+   ],
+   "en": [
+    "Denmark"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوزيلندا",
+    "ميانمار",
+    "إسبانيا"
+   ],
+   "en": [
+    "New Zealand",
+    "Myanmar",
+    "Spain"
+   ]
+  }
+ },
+ {
+  "id": "INV-0180",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد جاء اختراع تطبيق سكايب؟",
+   "en": "Which country gave the world Skype?"
+  },
+  "answers": {
+   "ar": [
+    "إستونيا"
+   ],
+   "en": [
+    "Estonia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السويد",
+    "ليبيا",
+    "إيران"
+   ],
+   "en": [
+    "Sweden",
+    "Libya",
+    "Iran"
+   ]
+  }
+ },
+ {
+  "id": "INV-0181",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي بلد جاء اختراع رياضة السكي الحديثة؟",
+   "en": "Which country gave the world modern skiing?"
+  },
+  "answers": {
+   "ar": [
+    "النرويج"
+   ],
+   "en": [
+    "Norway"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهند",
+    "السعودية",
+    "الصين"
+   ],
+   "en": [
+    "India",
+    "Saudi Arabia",
+    "China"
+   ]
+  }
+ },
+ {
+  "id": "INV-0182",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي عام أطلقت شركة أبل أول آيفون؟",
+   "en": "In what year did Apple release the first iPhone?"
+  },
+  "answers": {
+   "ar": [
+    "2007"
+   ],
+   "en": [
+    "2007"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2009",
+    "2003",
+    "2000"
+   ],
+   "en": [
+    "2009",
+    "2003",
+    "2000"
+   ]
+  }
+ },
+ {
+  "id": "INV-0183",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي عام انطلق فيسبوك؟",
+   "en": "In what year was Facebook launched?"
+  },
+  "answers": {
+   "ar": [
+    "2004"
+   ],
+   "en": [
+    "2004"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2000",
+    "2002",
+    "2001"
+   ],
+   "en": [
+    "2000",
+    "2002",
+    "2001"
+   ]
+  }
+ },
+ {
+  "id": "INV-0184",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام طار الأخوان رايت لأول مرة؟",
+   "en": "In what year did the Wright brothers first fly?"
+  },
+  "answers": {
+   "ar": [
+    "1903"
+   ],
+   "en": [
+    "1903"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1907",
+    "1901",
+    "1912"
+   ],
+   "en": [
+    "1907",
+    "1901",
+    "1912"
+   ]
+  }
+ },
+ {
+  "id": "INV-0185",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي عام ظهرت لعبة تتريس؟",
+   "en": "In what year was Tetris created?"
+  },
+  "answers": {
+   "ar": [
+    "1984"
+   ],
+   "en": [
+    "1984"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1987",
+    "1981",
+    "1970"
+   ],
+   "en": [
+    "1987",
+    "1981",
+    "1970"
+   ]
+  }
+ },
+ {
+  "id": "INV-0186",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الاختراع الذي نرفعه فوق رؤوسنا عندما ينزل المطر؟",
+   "en": "What invention do we hold over our heads in the rain?"
+  },
+  "answers": {
+   "ar": [
+    "المظلة",
+    "مظلة",
+    "شمسية",
+    "الشمسية"
+   ],
+   "en": [
+    "Umbrella"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخوذة",
+    "الحقيبة",
+    "المروحة"
+   ],
+   "en": [
+    "Helmet",
+    "Bag",
+    "Fan"
+   ]
+  }
+ },
+ {
+  "id": "INV-0187",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الاختراع الذي يأخذنا إلى الطابق العاشر بدون صعود الدرج؟",
+   "en": "What takes us to the tenth floor without stairs?"
+  },
+  "answers": {
+   "ar": [
+    "المصعد",
+    "مصعد",
+    "أصنصير"
+   ],
+   "en": [
+    "Elevator",
+    "Lift"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرافعة",
+    "السلم",
+    "الجسر"
+   ],
+   "en": [
+    "Crane",
+    "Ladder",
+    "Bridge"
+   ]
+  }
+ },
+ {
+  "id": "INV-0188",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الاختراع الذي نغلق به السترة بسحبه للأعلى؟",
+   "en": "What do we pull up to close a jacket?"
+  },
+  "answers": {
+   "ar": [
+    "السحّاب",
+    "سحاب",
+    "السوستة"
+   ],
+   "en": [
+    "Zipper",
+    "Zip"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدبوس",
+    "الخيط",
+    "الإبرة"
+   ],
+   "en": [
+    "Pin",
+    "Thread",
+    "Needle"
+   ]
+  }
+ },
+ {
+  "id": "INV-0189",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي مادة كان الخيط الذي يضيء في مصابيح إديسون الأولى؟",
+   "en": "What was the filament in Edison's early light bulbs made of?"
+  },
+  "answers": {
+   "ar": [
+    "الكربون",
+    "كربون",
+    "الفحم"
+   ],
+   "en": [
+    "Carbon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذهب",
+    "النحاس",
+    "الفضة"
+   ],
+   "en": [
+    "Gold",
+    "Copper",
+    "Silver"
+   ]
+  }
+ },
+ {
+  "id": "INV-0190",
+  "category": "اختراعات واكتشافات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم سفينة داروين التي زار بها جزر غالاباغوس؟",
+   "en": "What was the name of Darwin's ship to the Galápagos?"
+  },
+  "answers": {
+   "ar": [
+    "بيغل",
+    "البيغل",
+    "بيجل"
+   ],
+   "en": [
+    "Beagle",
+    "HMS Beagle"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تايتانيك",
+    "إنديفور",
+    "سانتا ماريا"
+   ],
+   "en": [
+    "Titanic",
+    "Endeavour",
+    "Santa Maria"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0214",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد دير تاكتسانغ (عش النمر)؟",
+   "en": "In which country do we find the Tiger's Nest monastery?"
+  },
+  "answers": {
+   "ar": [
+    "بوتان"
+   ],
+   "en": [
+    "Bhutan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "آيسلندا",
+    "كرواتيا"
+   ],
+   "en": [
+    "China",
+    "Iceland",
+    "Croatia"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0215",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد شلال إيغواسو من جهة مدينة فوز؟",
+   "en": "In which country do we find the Foz side of Iguazu Falls?"
+  },
+  "answers": {
+   "ar": [
+    "البرازيل"
+   ],
+   "en": [
+    "Brazil"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فنزويلا",
+    "نيوزيلندا",
+    "اليابان"
+   ],
+   "en": [
+    "Venezuela",
+    "New Zealand",
+    "Japan"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0216",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد طريق العمالقة الحجري في الشمال (جسر العملاق)؟",
+   "en": "In which country do we find the Giant's Causeway?"
+  },
+  "answers": {
+   "ar": [
+    "بريطانيا",
+    "المملكة المتحدة",
+    "إنجلترا",
+    "انكلترا",
+    "انجلترا"
+   ],
+   "en": [
+    "United Kingdom",
+    "UK",
+    "Britain",
+    "England",
+    "Great Britain"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "ألمانيا",
+    "الجزائر"
+   ],
+   "en": [
+    "Japan",
+    "Germany",
+    "Algeria"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0217",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد قصبة آيت بن حدو؟",
+   "en": "In which country do we find Ait Benhaddou?"
+  },
+  "answers": {
+   "ar": [
+    "المغرب"
+   ],
+   "en": [
+    "Morocco"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيوزيلندا",
+    "أوزبكستان",
+    "البرازيل"
+   ],
+   "en": [
+    "New Zealand",
+    "Uzbekistan",
+    "Brazil"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0218",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد بحيرة بليد وجزيرتها؟",
+   "en": "In which country do we find Lake Bled?"
+  },
+  "answers": {
+   "ar": [
+    "سلوفينيا"
+   ],
+   "en": [
+    "Slovenia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إيران",
+    "المجر",
+    "آيسلندا"
+   ],
+   "en": [
+    "Iran",
+    "Hungary",
+    "Iceland"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0219",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد بحيرات بليتفيتش؟",
+   "en": "In which country do we find the Plitvice Lakes?"
+  },
+  "answers": {
+   "ar": [
+    "كرواتيا"
+   ],
+   "en": [
+    "Croatia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بريطانيا",
+    "إيران",
+    "السويد"
+   ],
+   "en": [
+    "United Kingdom",
+    "Iran",
+    "Sweden"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0220",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد قلعة بران المرتبطة بدراكولا؟",
+   "en": "In which country do we find Bran Castle, linked to Dracula?"
+  },
+  "answers": {
+   "ar": [
+    "رومانيا"
+   ],
+   "en": [
+    "Romania"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ليبيا",
+    "ميانمار",
+    "بوتان"
+   ],
+   "en": [
+    "Libya",
+    "Myanmar",
+    "Bhutan"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0221",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد جسر السلسلة في بودابست؟",
+   "en": "In which country do we find the Chain Bridge of Budapest?"
+  },
+  "answers": {
+   "ar": [
+    "المجر",
+    "هنغاريا"
+   ],
+   "en": [
+    "Hungary"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصين",
+    "إسبانيا",
+    "السودان"
+   ],
+   "en": [
+    "China",
+    "Spain",
+    "Sudan"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0222",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد خليج ها لونغ؟",
+   "en": "In which country do we find Ha Long Bay?"
+  },
+  "answers": {
+   "ar": [
+    "فيتنام"
+   ],
+   "en": [
+    "Vietnam"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغرب",
+    "المجر",
+    "اليابان"
+   ],
+   "en": [
+    "Morocco",
+    "Hungary",
+    "Japan"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0223",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد سهل الملح الأبيض سالار دي أويوني؟",
+   "en": "In which country do we find the Salar de Uyuni salt flat?"
+  },
+  "answers": {
+   "ar": [
+    "بوليفيا"
+   ],
+   "en": [
+    "Bolivia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميانمار",
+    "المكسيك",
+    "تركيا"
+   ],
+   "en": [
+    "Myanmar",
+    "Mexico",
+    "Turkey"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0224",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد معبد شويداغون الذهبي؟",
+   "en": "In which country do we find the golden Shwedagon Pagoda?"
+  },
+  "answers": {
+   "ar": [
+    "ميانمار"
+   ],
+   "en": [
+    "Myanmar",
+    "Burma"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "بوليفيا",
+    "تركيا"
+   ],
+   "en": [
+    "USA",
+    "Bolivia",
+    "Turkey"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0225",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد قلعة سيغيريا فوق الصخرة؟",
+   "en": "In which country do we find the Sigiriya rock fortress?"
+  },
+  "answers": {
+   "ar": [
+    "سريلانكا"
+   ],
+   "en": [
+    "Sri Lanka"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "اليابان",
+    "كوريا الجنوبية"
+   ],
+   "en": [
+    "France",
+    "Japan",
+    "South Korea"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0226",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد باموكالي ذات الأحواض البيضاء؟",
+   "en": "In which country do we find the white terraces of Pamukkale?"
+  },
+  "answers": {
+   "ar": [
+    "تركيا"
+   ],
+   "en": [
+    "Turkey",
+    "Turkiye"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليابان",
+    "بريطانيا",
+    "سلوفينيا"
+   ],
+   "en": [
+    "Japan",
+    "United Kingdom",
+    "Slovenia"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0227",
+  "category": "معالم سياحية",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي دولة نجد كابادوكيا وبالوناتها؟",
+   "en": "In which country do we find Cappadocia and its balloons?"
+  },
+  "answers": {
+   "ar": [
+    "تركيا"
+   ],
+   "en": [
+    "Turkey",
+    "Turkiye"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السعودية",
+    "البرازيل",
+    "الصين"
+   ],
+   "en": [
+    "Saudi Arabia",
+    "Brazil",
+    "China"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0228",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد برسبوليس الأثرية؟",
+   "en": "In which country do we find Persepolis?"
+  },
+  "answers": {
+   "ar": [
+    "إيران"
+   ],
+   "en": [
+    "Iran"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "فيتنام",
+    "ليبيا"
+   ],
+   "en": [
+    "Algeria",
+    "Vietnam",
+    "Libya"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0229",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد ساحة ريجستان في سمرقند؟",
+   "en": "In which country do we find Registan Square in Samarkand?"
+  },
+  "answers": {
+   "ar": [
+    "أوزبكستان"
+   ],
+   "en": [
+    "Uzbekistan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إستونيا",
+    "الهند",
+    "اليمن"
+   ],
+   "en": [
+    "Estonia",
+    "India",
+    "Yemen"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0230",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة نجد نبع الفوّار الحار «غيسير»؟",
+   "en": "In which country do we find the hot spring Geysir?"
+  },
+  "answers": {
+   "ar": [
+    "آيسلندا",
+    "أيسلندا"
+   ],
+   "en": [
+    "Iceland"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بوتان",
+    "بريطانيا",
+    "المغرب"
+   ],
+   "en": [
+    "Bhutan",
+    "United Kingdom",
+    "Morocco"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0231",
+  "category": "معالم سياحية",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي مدينة نجد جسر البوابة الذهبية؟",
+   "en": "In which city do we find the Golden Gate Bridge?"
+  },
+  "answers": {
+   "ar": [
+    "سان فرانسيسكو"
+   ],
+   "en": [
+    "San Francisco"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القاهرة",
+    "لندن",
+    "روما"
+   ],
+   "en": [
+    "Cairo",
+    "London",
+    "Rome"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0232",
+  "category": "معالم سياحية",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي مدينة نجد تمثال المسيح الفادي؟",
+   "en": "In which city do we find Christ the Redeemer?"
+  },
+  "answers": {
+   "ar": [
+    "ريو دي جانيرو",
+    "ريو"
+   ],
+   "en": [
+    "Rio de Janeiro",
+    "Rio"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوالالمبور",
+    "القاهرة",
+    "عمّان"
+   ],
+   "en": [
+    "Kuala Lumpur",
+    "Cairo",
+    "Amman"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0233",
+  "category": "معالم سياحية",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي مدينة نجد برجا بتروناس؟",
+   "en": "In which city do we find the Petronas Towers?"
+  },
+  "answers": {
+   "ar": [
+    "كوالالمبور"
+   ],
+   "en": [
+    "Kuala Lumpur"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ريو دي جانيرو",
+    "باريس",
+    "عمّان"
+   ],
+   "en": [
+    "Rio de Janeiro",
+    "Paris",
+    "Amman"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0234",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد معرض أوفيزي؟",
+   "en": "In which city do we find the Uffizi Gallery?"
+  },
+  "answers": {
+   "ar": [
+    "فلورنسا"
+   ],
+   "en": [
+    "Florence"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سانت بطرسبرغ",
+    "الدار البيضاء",
+    "ريو دي جانيرو"
+   ],
+   "en": [
+    "Saint Petersburg",
+    "Casablanca",
+    "Rio de Janeiro"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0235",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد متحف ريكز؟",
+   "en": "In which city do we find the Rijksmuseum?"
+  },
+  "answers": {
+   "ar": [
+    "أمستردام"
+   ],
+   "en": [
+    "Amsterdam"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدار البيضاء",
+    "براغ",
+    "فيينا"
+   ],
+   "en": [
+    "Casablanca",
+    "Prague",
+    "Vienna"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0236",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد تمثال حورية البحر الصغيرة؟",
+   "en": "In which city do we find the Little Mermaid statue?"
+  },
+  "answers": {
+   "ar": [
+    "كوبنهاغن"
+   ],
+   "en": [
+    "Copenhagen"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "برلين",
+    "لندن",
+    "تونس"
+   ],
+   "en": [
+    "Berlin",
+    "London",
+    "Tunis"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0237",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد جسر كارل؟",
+   "en": "In which city do we find Charles Bridge?"
+  },
+  "answers": {
+   "ar": [
+    "براغ"
+   ],
+   "en": [
+    "Prague"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاس",
+    "الدار البيضاء",
+    "كوبنهاغن"
+   ],
+   "en": [
+    "Fez",
+    "Casablanca",
+    "Copenhagen"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0238",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد قصر شونبرون؟",
+   "en": "In which city do we find Schönbrunn Palace?"
+  },
+  "answers": {
+   "ar": [
+    "فيينا"
+   ],
+   "en": [
+    "Vienna"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "براغ",
+    "تونس",
+    "الدار البيضاء"
+   ],
+   "en": [
+    "Prague",
+    "Tunis",
+    "Casablanca"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0239",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد جامع القرويين؟",
+   "en": "In which city do we find Al-Qarawiyyin?"
+  },
+  "answers": {
+   "ar": [
+    "فاس"
+   ],
+   "en": [
+    "Fez"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوبنهاغن",
+    "تونس",
+    "فيينا"
+   ],
+   "en": [
+    "Copenhagen",
+    "Tunis",
+    "Vienna"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0240",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد مسجد الحسن الثاني؟",
+   "en": "In which city do we find the Hassan II Mosque?"
+  },
+  "answers": {
+   "ar": [
+    "الدار البيضاء",
+    "كازابلانكا"
+   ],
+   "en": [
+    "Casablanca"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوبنهاغن",
+    "فاس",
+    "تونس"
+   ],
+   "en": [
+    "Copenhagen",
+    "Fez",
+    "Tunis"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0241",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد المتحف البريطاني؟",
+   "en": "In which city do we find the British Museum?"
+  },
+  "answers": {
+   "ar": [
+    "لندن"
+   ],
+   "en": [
+    "London"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تورنتو",
+    "فيينا",
+    "أمستردام"
+   ],
+   "en": [
+    "Toronto",
+    "Vienna",
+    "Amsterdam"
+   ]
+  }
+ },
+ {
+  "id": "LMK-0242",
+  "category": "معالم سياحية",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة نجد ملعب ماراكانا؟",
+   "en": "In which city do we find the Maracanã Stadium?"
+  },
+  "answers": {
+   "ar": [
+    "ريو دي جانيرو",
+    "ريو"
+   ],
+   "en": [
+    "Rio de Janeiro",
+    "Rio"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونس",
+    "سانت بطرسبرغ",
+    "لندن"
+   ],
+   "en": [
+    "Tunis",
+    "Saint Petersburg",
+    "London"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0170",
+  "category": "حضارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حضارة قديمة كتبت بالخط المسماري أولاً؟",
+   "en": "Which ancient civilization first wrote in cuneiform?"
+  },
+  "answers": {
+   "ar": [
+    "السومرية",
+    "السومريون",
+    "سومر"
+   ],
+   "en": [
+    "Sumerian",
+    "Sumerians"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرومانية",
+    "البابلية",
+    "الإغريقية"
+   ],
+   "en": [
+    "Roman",
+    "Babylonian",
+    "Greek"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0171",
+  "category": "حضارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حضارة قديمة نحتت البتراء في الصخر؟",
+   "en": "Which ancient civilization carved Petra into rock?"
+  },
+  "answers": {
+   "ar": [
+    "الأنباط",
+    "النبطية",
+    "الانباط"
+   ],
+   "en": [
+    "Nabataean",
+    "Nabataeans"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرومانية",
+    "المصرية",
+    "السومرية"
+   ],
+   "en": [
+    "Roman",
+    "Egyptian",
+    "Sumerian"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0172",
+  "category": "حضارات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أي حضارة قديمة صنعت الصباغ الأرجواني ونشرت الأبجدية بالتجارة؟",
+   "en": "Which ancient civilization made purple dye and spread the alphabet by trade?"
+  },
+  "answers": {
+   "ar": [
+    "الفينيقية",
+    "الفينيقيون"
+   ],
+   "en": [
+    "Phoenician",
+    "Phoenicians"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأزتك",
+    "المايا",
+    "وادي السند"
+   ],
+   "en": [
+    "Aztec",
+    "Maya",
+    "Indus Valley"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0173",
+  "category": "حضارات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أي حضارة قديمة عاصمتها تينوتشتيتلان؟",
+   "en": "Which ancient civilization had Tenochtitlan as its capital?"
+  },
+  "answers": {
+   "ar": [
+    "الأزتك",
+    "ازتك"
+   ],
+   "en": [
+    "Aztec",
+    "Aztecs"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفينيقية",
+    "وادي السند",
+    "المينوية"
+   ],
+   "en": [
+    "Phoenician",
+    "Indus Valley",
+    "Minoan"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0174",
+  "category": "حضارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي حضارة قديمة بدأت الألعاب الأولمبية؟",
+   "en": "Which ancient civilization started the Olympic Games?"
+  },
+  "answers": {
+   "ar": [
+    "الإغريقية",
+    "اليونانية",
+    "الإغريق"
+   ],
+   "en": [
+    "Greek",
+    "Greeks"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المصرية",
+    "البابلية",
+    "السومرية"
+   ],
+   "en": [
+    "Egyptian",
+    "Babylonian",
+    "Sumerian"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0175",
+  "category": "حضارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الفرعون الصغير الذي وُجد قبره مليئاً بالذهب عام 1922؟",
+   "en": "Who was the young pharaoh whose golden tomb was found in 1922?"
+  },
+  "answers": {
+   "ar": [
+    "توت عنخ آمون",
+    "توت"
+   ],
+   "en": [
+    "Tutankhamun",
+    "King Tut"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حمورابي",
+    "زنوبيا",
+    "رمسيس الثاني"
+   ],
+   "en": [
+    "Hammurabi",
+    "Zenobia",
+    "Ramesses II"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0176",
+  "category": "حضارات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من القائد الأكادي الذي أسس أول إمبراطورية في العراق القديم؟",
+   "en": "Who was the Akkadian who founded the first empire in ancient Iraq?"
+  },
+  "answers": {
+   "ar": [
+    "سرجون الأكادي",
+    "سرجون"
+   ],
+   "en": [
+    "Sargon of Akkad",
+    "Sargon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خوفو",
+    "حتشبسوت",
+    "أغسطس"
+   ],
+   "en": [
+    "Khufu",
+    "Hatshepsut",
+    "Augustus"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0177",
+  "category": "حضارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الجسد المحفوظ الملفوف بالكتان عند المصريين القدماء؟",
+   "en": "What is the preserved body wrapped in linen in ancient Egypt?"
+  },
+  "answers": {
+   "ar": [
+    "مومياء",
+    "المومياء"
+   ],
+   "en": [
+    "Mummy"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مسلة",
+    "تمثال",
+    "تابوت"
+   ],
+   "en": [
+    "Obelisk",
+    "Statue",
+    "Coffin"
+   ]
+  }
+ },
+ {
+  "id": "CIV-0178",
+  "category": "حضارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المدينة اليونانية القديمة المشهورة بتدريب أولادها على القتال؟",
+   "en": "Which ancient Greek city trained its boys to fight?"
+  },
+  "answers": {
+   "ar": [
+    "إسبرطة",
+    "اسبرطة",
+    "سبارطة"
+   ],
+   "en": [
+    "Sparta"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أثينا",
+    "كورنث",
+    "طيبة"
+   ],
+   "en": [
+    "Athens",
+    "Corinth",
+    "Thebes"
+   ]
+  }
+ },
+ {
+  "id": "ART-0180",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من رسم لوحة «الموجة الكبيرة»؟",
+   "en": "Who painted «The Great Wave»?"
+  },
+  "answers": {
+   "ar": [
+    "هوكوساي"
+   ],
+   "en": [
+    "Hokusai"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رامبرانت",
+    "رافاييل",
+    "أوجين ديلاكروا"
+   ],
+   "en": [
+    "Rembrandt",
+    "Raphael",
+    "Eugène Delacroix"
+   ]
+  }
+ },
+ {
+  "id": "ART-0181",
+  "category": "فن وثقافة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من كتب «البؤساء»؟",
+   "en": "Who wrote «Les Misérables»?"
+  },
+  "answers": {
+   "ar": [
+    "فيكتور هوغو",
+    "هوغو"
+   ],
+   "en": [
+    "Victor Hugo",
+    "Hugo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شكسبير",
+    "أنطوان دو سانت إكزوبيري",
+    "دوستويفسكي"
+   ],
+   "en": [
+    "Shakespeare",
+    "Antoine de Saint-Exupéry",
+    "Dostoevsky"
+   ]
+  }
+ },
+ {
+  "id": "ART-0182",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «الحرب والسلم»؟",
+   "en": "Who wrote «War and Peace»?"
+  },
+  "answers": {
+   "ar": [
+    "تولستوي",
+    "ليو تولستوي"
+   ],
+   "en": [
+    "Tolstoy",
+    "Leo Tolstoy"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جبران خليل جبران",
+    "طه حسين",
+    "الطيب صالح"
+   ],
+   "en": [
+    "Khalil Gibran",
+    "Taha Hussein",
+    "Tayeb Salih"
+   ]
+  }
+ },
+ {
+  "id": "ART-0183",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «الجريمة والعقاب»؟",
+   "en": "Who wrote «Crime and Punishment»?"
+  },
+  "answers": {
+   "ar": [
+    "دوستويفسكي",
+    "ديستويفسكي"
+   ],
+   "en": [
+    "Dostoevsky",
+    "Fyodor Dostoevsky"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تشارلز ديكنز",
+    "شكسبير",
+    "غابرييل غارسيا ماركيز"
+   ],
+   "en": [
+    "Charles Dickens",
+    "Shakespeare",
+    "Gabriel García Márquez"
+   ]
+  }
+ },
+ {
+  "id": "ART-0184",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «الخيميائي»؟",
+   "en": "Who wrote «The Alchemist»?"
+  },
+  "answers": {
+   "ar": [
+    "باولو كويلو",
+    "كويلو"
+   ],
+   "en": [
+    "Paulo Coelho",
+    "Coelho"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج أورويل",
+    "شكسبير",
+    "غسان كنفاني"
+   ],
+   "en": [
+    "George Orwell",
+    "Shakespeare",
+    "Ghassan Kanafani"
+   ]
+  }
+ },
+ {
+  "id": "ART-0185",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «العجوز والبحر»؟",
+   "en": "Who wrote «The Old Man and the Sea»?"
+  },
+  "answers": {
+   "ar": [
+    "إرنست همنغواي",
+    "همنغواي"
+   ],
+   "en": [
+    "Ernest Hemingway",
+    "Hemingway"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دوستويفسكي",
+    "غابرييل غارسيا ماركيز",
+    "تولستوي"
+   ],
+   "en": [
+    "Dostoevsky",
+    "Gabriel García Márquez",
+    "Tolstoy"
+   ]
+  }
+ },
+ {
+  "id": "ART-0186",
+  "category": "فن وثقافة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من كتب «الأمير الصغير»؟",
+   "en": "Who wrote «The Little Prince»?"
+  },
+  "answers": {
+   "ar": [
+    "أنطوان دو سانت إكزوبيري",
+    "سانت إكزوبيري"
+   ],
+   "en": [
+    "Antoine de Saint-Exupéry",
+    "Saint-Exupery"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيكتور هوغو",
+    "شكسبير",
+    "تولستوي"
+   ],
+   "en": [
+    "Victor Hugo",
+    "Shakespeare",
+    "Tolstoy"
+   ]
+  }
+ },
+ {
+  "id": "ART-0187",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «أولاد حارتنا»؟",
+   "en": "Who wrote «Children of Gebelawi»?"
+  },
+  "answers": {
+   "ar": [
+    "نجيب محفوظ"
+   ],
+   "en": [
+    "Naguib Mahfouz"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج أورويل",
+    "باولو كويلو",
+    "إرنست همنغواي"
+   ],
+   "en": [
+    "George Orwell",
+    "Paulo Coelho",
+    "Ernest Hemingway"
+   ]
+  }
+ },
+ {
+  "id": "ART-0188",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «الأيام»؟",
+   "en": "Who wrote «The Days»?"
+  },
+  "answers": {
+   "ar": [
+    "طه حسين"
+   ],
+   "en": [
+    "Taha Hussein"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جورج أورويل",
+    "تولستوي",
+    "تشارلز ديكنز"
+   ],
+   "en": [
+    "George Orwell",
+    "Tolstoy",
+    "Charles Dickens"
+   ]
+  }
+ },
+ {
+  "id": "ART-0189",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من كتب «جريمة في قطار الشرق السريع»؟",
+   "en": "Who wrote «Murder on the Orient Express»?"
+  },
+  "answers": {
+   "ar": [
+    "أغاثا كريستي",
+    "كريستي"
+   ],
+   "en": [
+    "Agatha Christie",
+    "Christie"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شكسبير",
+    "غابرييل غارسيا ماركيز",
+    "غسان كنفاني"
+   ],
+   "en": [
+    "Shakespeare",
+    "Gabriel García Márquez",
+    "Ghassan Kanafani"
+   ]
+  }
+ },
+ {
+  "id": "ART-0190",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من ألّف موسيقى «بحيرة البجع»؟",
+   "en": "Who composed «Swan Lake»?"
+  },
+  "answers": {
+   "ar": [
+    "تشايكوفسكي"
+   ],
+   "en": [
+    "Tchaikovsky"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيتهوفن",
+    "موتسارت",
+    "فيفالدي"
+   ],
+   "en": [
+    "Beethoven",
+    "Mozart",
+    "Vivaldi"
+   ]
+  }
+ },
+ {
+  "id": "ART-0191",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من ألّف موسيقى «الفصول الأربعة»؟",
+   "en": "Who composed «The Four Seasons»?"
+  },
+  "answers": {
+   "ar": [
+    "فيفالدي",
+    "أنطونيو فيفالدي"
+   ],
+   "en": [
+    "Vivaldi",
+    "Antonio Vivaldi"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تشايكوفسكي",
+    "بيتهوفن",
+    "يوهان شتراوس"
+   ],
+   "en": [
+    "Tchaikovsky",
+    "Beethoven",
+    "Johann Strauss"
+   ]
+  }
+ },
+ {
+  "id": "ART-0192",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من ألّف موسيقى «سوناتا ضوء القمر»؟",
+   "en": "Who composed «Moonlight Sonata»?"
+  },
+  "answers": {
+   "ar": [
+    "بيتهوفن"
+   ],
+   "en": [
+    "Beethoven"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يوهان شتراوس",
+    "تشايكوفسكي",
+    "موتسارت"
+   ],
+   "en": [
+    "Johann Strauss",
+    "Tchaikovsky",
+    "Mozart"
+   ]
+  }
+ },
+ {
+  "id": "ART-0193",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من ألّف موسيقى «رقصة الدانوب الأزرق»؟",
+   "en": "Who composed «The Blue Danube»?"
+  },
+  "answers": {
+   "ar": [
+    "يوهان شتراوس",
+    "شتراوس"
+   ],
+   "en": [
+    "Johann Strauss",
+    "Strauss"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تشايكوفسكي",
+    "بيتهوفن",
+    "فيفالدي"
+   ],
+   "en": [
+    "Tchaikovsky",
+    "Beethoven",
+    "Vivaldi"
+   ]
+  }
+ },
+ {
+  "id": "ART-0194",
+  "category": "فن وثقافة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي بلد رقصة السامبا؟",
+   "en": "Which country is samba from?"
+  },
+  "answers": {
+   "ar": [
+    "البرازيل"
+   ],
+   "en": [
+    "Brazil"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونس",
+    "الأردن",
+    "أمريكا"
+   ],
+   "en": [
+    "Tunisia",
+    "Jordan",
+    "USA"
+   ]
+  }
+ },
+ {
+  "id": "ART-0195",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد موسيقى الراي؟",
+   "en": "Which country is raï music from?"
+  },
+  "answers": {
+   "ar": [
+    "الجزائر"
+   ],
+   "en": [
+    "Algeria"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إستونيا",
+    "اليابان",
+    "روسيا"
+   ],
+   "en": [
+    "Estonia",
+    "Japan",
+    "Russia"
+   ]
+  }
+ },
+ {
+  "id": "ART-0196",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد رقصة الهاكا؟",
+   "en": "Which country is the haka dance from?"
+  },
+  "answers": {
+   "ar": [
+    "نيوزيلندا"
+   ],
+   "en": [
+    "New Zealand"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اليمن",
+    "المجر",
+    "إيطاليا"
+   ],
+   "en": [
+    "Yemen",
+    "Hungary",
+    "Italy"
+   ]
+  }
+ },
+ {
+  "id": "ART-0197",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد فن طي الورق أوريغامي بصورته المشهورة؟",
+   "en": "Which country is origami from?"
+  },
+  "answers": {
+   "ar": [
+    "اليابان"
+   ],
+   "en": [
+    "Japan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فيتنام",
+    "أستراليا",
+    "سريلانكا"
+   ],
+   "en": [
+    "Vietnam",
+    "Australia",
+    "Sri Lanka"
+   ]
+  }
+ },
+ {
+  "id": "ART-0198",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد رقصة الهولا؟",
+   "en": "Which country is hula from?"
+  },
+  "answers": {
+   "ar": [
+    "أمريكا",
+    "الولايات المتحدة",
+    "الولايات المتحدة الأمريكية",
+    "اميركا",
+    "يو اس ايه"
+   ],
+   "en": [
+    "USA",
+    "United States",
+    "America",
+    "US",
+    "United States of America"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المغرب",
+    "إندونيسيا",
+    "السويد"
+   ],
+   "en": [
+    "Morocco",
+    "Indonesia",
+    "Sweden"
+   ]
+  }
+ },
+ {
+  "id": "ART-0199",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد موسيقى الريغي؟",
+   "en": "Which country is reggae from?"
+  },
+  "answers": {
+   "ar": [
+    "جامايكا"
+   ],
+   "en": [
+    "Jamaica"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تشيلي",
+    "إيطاليا",
+    "اليابان"
+   ],
+   "en": [
+    "Chile",
+    "Italy",
+    "Japan"
+   ]
+  }
+ },
+ {
+  "id": "ART-0200",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد فن الشعر القصير هايكو؟",
+   "en": "Which country is haiku from?"
+  },
+  "answers": {
+   "ar": [
+    "اليابان"
+   ],
+   "en": [
+    "Japan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "المغرب",
+    "إسبانيا"
+   ],
+   "en": [
+    "USA",
+    "Morocco",
+    "Spain"
+   ]
+  }
+ },
+ {
+  "id": "ART-0201",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد رقصة الفالس المشهورة في فيينا؟",
+   "en": "Which country is the Viennese waltz from?"
+  },
+  "answers": {
+   "ar": [
+    "النمسا"
+   ],
+   "en": [
+    "Austria"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كوريا الجنوبية",
+    "السودان",
+    "إثيوبيا"
+   ],
+   "en": [
+    "South Korea",
+    "Sudan",
+    "Ethiopia"
+   ]
+  }
+ },
+ {
+  "id": "ART-0202",
+  "category": "فن وثقافة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الآلة الموسيقية العربية التي تُعزف بالريشة ولها ظهر مستدير وبدون فواصل على الرقبة؟",
+   "en": "Which fretless Arab instrument with a round back is played with a plectrum?"
+  },
+  "answers": {
+   "ar": [
+    "العود",
+    "عود"
+   ],
+   "en": [
+    "Oud"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الناي",
+    "الطبلة",
+    "الربابة"
+   ],
+   "en": [
+    "Ney",
+    "Tabla",
+    "Rababa"
+   ]
+  }
+ },
+ {
+  "id": "ART-0203",
+  "category": "فن وثقافة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الآلة التي نعزفها بالنفخ وهي مصنوعة من القصب؟",
+   "en": "Which blown instrument is made from reed?"
+  },
+  "answers": {
+   "ar": [
+    "الناي",
+    "ناي"
+   ],
+   "en": [
+    "Ney",
+    "Reed flute"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القانون",
+    "الكمان",
+    "الدف"
+   ],
+   "en": [
+    "Qanun",
+    "Violin",
+    "Daf"
+   ]
+  }
+ },
+ {
+  "id": "ART-0204",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من نحت تمثال «المفكر»؟",
+   "en": "Who sculpted «The Thinker»?"
+  },
+  "answers": {
+   "ar": [
+    "أوغست رودان",
+    "رودان"
+   ],
+   "en": [
+    "Auguste Rodin",
+    "Rodin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مايكل أنجلو",
+    "بيكاسو",
+    "غاودي"
+   ],
+   "en": [
+    "Michelangelo",
+    "Picasso",
+    "Gaudí"
+   ]
+  }
+ },
+ {
+  "id": "ART-0205",
+  "category": "فن وثقافة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من المعمارية العراقية التي لُقّبت بملكة المنحنيات؟",
+   "en": "Which Iraqi architect was called the Queen of the Curve?"
+  },
+  "answers": {
+   "ar": [
+    "زها حديد"
+   ],
+   "en": [
+    "Zaha Hadid"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نازك الملائكة",
+    "فيروز",
+    "غادة السمان"
+   ],
+   "en": [
+    "Nazik al-Malaika",
+    "Fairuz",
+    "Ghada Samman"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0177",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي يصنع العصارة الصفراء؟",
+   "en": "Which body part makes bile?"
+  },
+  "answers": {
+   "ar": [
+    "الكبد"
+   ],
+   "en": [
+    "Liver"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البنكرياس",
+    "المثانة",
+    "الحجاب الحاجز"
+   ],
+   "en": [
+    "Pancreas",
+    "Bladder",
+    "Diaphragm"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0178",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي يتجمع فيه البول قبل خروجه؟",
+   "en": "Which body part stores urine?"
+  },
+  "answers": {
+   "ar": [
+    "المثانة",
+    "مثانة"
+   ],
+   "en": [
+    "Bladder"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحجاب الحاجز",
+    "الكلية",
+    "البنكرياس"
+   ],
+   "en": [
+    "Diaphragm",
+    "Kidney",
+    "Pancreas"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0179",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي يحفظ توازن الجسم داخل الرأس خلف الدماغ الكبير؟",
+   "en": "Which body part keeps balance at the back of the brain?"
+  },
+  "answers": {
+   "ar": [
+    "المخيخ"
+   ],
+   "en": [
+    "Cerebellum"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القزحية",
+    "نخاع العظم",
+    "المرارة"
+   ],
+   "en": [
+    "Iris",
+    "Bone marrow",
+    "Gallbladder"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0180",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي يُمتص فيه أغلب الغذاء؟",
+   "en": "Which body part absorbs most nutrients?"
+  },
+  "answers": {
+   "ar": [
+    "الأمعاء الدقيقة",
+    "المعي الدقيق"
+   ],
+   "en": [
+    "Small intestine"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القزحية",
+    "المرارة",
+    "الأحبال الصوتية"
+   ],
+   "en": [
+    "Iris",
+    "Gallbladder",
+    "Vocal cords"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0181",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي يهتز فينتج الصوت في الحنجرة؟",
+   "en": "Which body part vibrates to make the voice?"
+  },
+  "answers": {
+   "ar": [
+    "الأحبال الصوتية",
+    "الحبال الصوتية"
+   ],
+   "en": [
+    "Vocal cords"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القزحية",
+    "الشبكية",
+    "لسان المزمار"
+   ],
+   "en": [
+    "Iris",
+    "Retina",
+    "Epiglottis"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0182",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي تتكون عليه الصورة في مؤخرة العين؟",
+   "en": "Which body part forms the image at the back of the eye?"
+  },
+  "answers": {
+   "ar": [
+    "الشبكية",
+    "شبكية"
+   ],
+   "en": [
+    "Retina"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأمعاء الدقيقة",
+    "الأحبال الصوتية",
+    "نخاع العظم"
+   ],
+   "en": [
+    "Small intestine",
+    "Vocal cords",
+    "Bone marrow"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0183",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العضو أو الجزء الذي يغطي رأس الحنجرة عند البلع ليمنع دخول الطعام إلى الرئة؟",
+   "en": "Which body part covers the windpipe when we swallow?"
+  },
+  "answers": {
+   "ar": [
+    "لسان المزمار"
+   ],
+   "en": [
+    "Epiglottis"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نخاع العظم",
+    "المخيخ",
+    "القزحية"
+   ],
+   "en": [
+    "Bone marrow",
+    "Cerebellum",
+    "Iris"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0184",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أين يقع عظم الجمجمة في الجسم؟",
+   "en": "Where in the body is the skull bone?"
+  },
+  "answers": {
+   "ar": [
+    "الرأس",
+    "راس"
+   ],
+   "en": [
+    "Head"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرجل",
+    "الركبة",
+    "الكتف"
+   ],
+   "en": [
+    "Thigh",
+    "Knee",
+    "Shoulder"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0185",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أين يقع عظم الفخذ (فيمور)، وهو الأطول في الجسم؟",
+   "en": "Where in the body is the femur, the longest bone?"
+  },
+  "answers": {
+   "ar": [
+    "الرجل",
+    "الساق العليا",
+    "أعلى الرجل"
+   ],
+   "en": [
+    "Thigh",
+    "Leg"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتف",
+    "الأذن",
+    "الركبة"
+   ],
+   "en": [
+    "Shoulder",
+    "Ear",
+    "Knee"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0186",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أين يقع عظم الركاب، وهو الأصغر في الجسم؟",
+   "en": "Where in the body is the stapes, the smallest bone?"
+  },
+  "answers": {
+   "ar": [
+    "الأذن",
+    "الاذن الوسطى",
+    "الأذن الوسطى"
+   ],
+   "en": [
+    "Ear",
+    "Middle ear"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أسفل الظهر",
+    "الرجل",
+    "الكتف"
+   ],
+   "en": [
+    "Bottom of the spine",
+    "Thigh",
+    "Shoulder"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0187",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أين يقع عظم الترقوة في الجسم؟",
+   "en": "Where in the body is the collar bone?"
+  },
+  "answers": {
+   "ar": [
+    "الكتف",
+    "بين الكتف والصدر",
+    "أعلى الصدر"
+   ],
+   "en": [
+    "Shoulder",
+    "Upper chest"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الركبة",
+    "الأذن",
+    "أسفل الظهر"
+   ],
+   "en": [
+    "Knee",
+    "Ear",
+    "Bottom of the spine"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0188",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أين يقع عظم الرضفة في الجسم؟",
+   "en": "Where in the body is the patella bone?"
+  },
+  "answers": {
+   "ar": [
+    "الركبة",
+    "ركبة"
+   ],
+   "en": [
+    "Knee"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتف",
+    "الرجل",
+    "أسفل الظهر"
+   ],
+   "en": [
+    "Shoulder",
+    "Thigh",
+    "Bottom of the spine"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0189",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أين يقع عظم العصعص في الجسم؟",
+   "en": "Where in the body is the coccyx bone?"
+  },
+  "answers": {
+   "ar": [
+    "أسفل الظهر",
+    "نهاية العمود الفقري",
+    "آخر الظهر"
+   ],
+   "en": [
+    "Bottom of the spine",
+    "Lower back"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الركبة",
+    "الكتف",
+    "الأذن"
+   ],
+   "en": [
+    "Knee",
+    "Shoulder",
+    "Ear"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0190",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما البروتين الذي يحمل الأكسجين في الدم؟",
+   "en": "Which protein carries oxygen in blood?"
+  },
+  "answers": {
+   "ar": [
+    "الهيموغلوبين",
+    "هيموجلوبين",
+    "خضاب الدم"
+   ],
+   "en": [
+    "Hemoglobin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكولاجين",
+    "الكيراتين",
+    "الألبومين"
+   ],
+   "en": [
+    "Collagen",
+    "Keratin",
+    "Albumin"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0191",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم حجرة في قلب الإنسان؟",
+   "en": "How many chambers does the human heart have?"
+  },
+  "answers": {
+   "ar": [
+    "4"
+   ],
+   "en": [
+    "4",
+    "Four"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "2",
+    "3",
+    "6"
+   ],
+   "en": [
+    "2",
+    "3",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0192",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم ضلعاً في جسم الإنسان عادةً؟",
+   "en": "How many ribs does a person usually have?"
+  },
+  "answers": {
+   "ar": [
+    "24"
+   ],
+   "en": [
+    "24"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "12",
+    "20",
+    "30"
+   ],
+   "en": [
+    "12",
+    "20",
+    "30"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0193",
+  "category": "جسم الإنسان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم سناً لبنياً يظهر للطفل؟",
+   "en": "How many baby teeth does a child get?"
+  },
+  "answers": {
+   "ar": [
+    "20"
+   ],
+   "en": [
+    "20"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "16",
+    "24",
+    "28"
+   ],
+   "en": [
+    "16",
+    "24",
+    "28"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0194",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما أقوى عظم في الوجه، وهو الوحيد فيه الذي يتحرك؟",
+   "en": "What is the strongest face bone, the only one that moves?"
+  },
+  "answers": {
+   "ar": [
+    "الفك السفلي",
+    "الفك"
+   ],
+   "en": [
+    "Jaw",
+    "Mandible",
+    "Lower jaw"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عظم الأنف",
+    "عظم الخد",
+    "الجبهة"
+   ],
+   "en": [
+    "Nose bone",
+    "Cheekbone",
+    "Forehead"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0195",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما أصغر وحدة حية في جسم الإنسان؟",
+   "en": "What is the smallest living unit in the body?"
+  },
+  "answers": {
+   "ar": [
+    "الخلية",
+    "خلية"
+   ],
+   "en": [
+    "Cell"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذرة",
+    "النسيج",
+    "العظمة"
+   ],
+   "en": [
+    "Atom",
+    "Tissue",
+    "Bone"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0196",
+  "category": "جسم الإنسان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الذي ينزل من العينين عندما نبكي؟",
+   "en": "What comes out of our eyes when we cry?"
+  },
+  "answers": {
+   "ar": [
+    "الدموع",
+    "دموع",
+    "دمع"
+   ],
+   "en": [
+    "Tears"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العرق",
+    "الدم",
+    "اللعاب"
+   ],
+   "en": [
+    "Sweat",
+    "Blood",
+    "Saliva"
+   ]
+  }
+ },
+ {
+  "id": "BDY-0197",
+  "category": "جسم الإنسان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما فصيلة الدم التي يستطيع أصحابها إعطاء الدم للجميع؟",
+   "en": "Which blood type can donate to everyone?"
+  },
+  "answers": {
+   "ar": [
+    "O سالب",
+    "O-",
+    "أو سالب"
+   ],
+   "en": [
+    "O negative",
+    "O-"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "AB موجب",
+    "A موجب",
+    "B سالب"
+   ],
+   "en": [
+    "AB positive",
+    "A positive",
+    "B negative"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0194",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الوحدة التي نقيس بها شدة الإضاءة؟",
+   "en": "Which unit measures luminous intensity?"
+  },
+  "answers": {
+   "ar": [
+    "كانديلا",
+    "الشمعة",
+    "القنديلة"
+   ],
+   "en": [
+    "Candela"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاراد",
+    "كولوم",
+    "تسلا"
+   ],
+   "en": [
+    "Farad",
+    "Coulomb",
+    "Tesla"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0195",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الوحدة التي نقيس بها السعة الكهربائية للمكثف؟",
+   "en": "Which unit measures capacitance?"
+  },
+  "answers": {
+   "ar": [
+    "فاراد",
+    "الفاراد"
+   ],
+   "en": [
+    "Farad"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كولوم",
+    "تسلا",
+    "كانديلا"
+   ],
+   "en": [
+    "Coulomb",
+    "Tesla",
+    "Candela"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0196",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الوحدة التي نقيس بها النشاط الإشعاعي؟",
+   "en": "Which unit measures radioactivity?"
+  },
+  "answers": {
+   "ar": [
+    "بيكريل",
+    "البيكريل"
+   ],
+   "en": [
+    "Becquerel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باسكال",
+    "كولوم",
+    "تسلا"
+   ],
+   "en": [
+    "Pascal",
+    "Coulomb",
+    "Tesla"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0197",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الوحدة التي نقيس بها شدة المجال المغناطيسي؟",
+   "en": "Which unit measures magnetic field strength?"
+  },
+  "answers": {
+   "ar": [
+    "تسلا",
+    "التسلا"
+   ],
+   "en": [
+    "Tesla"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فاراد",
+    "كانديلا",
+    "كلفن"
+   ],
+   "en": [
+    "Farad",
+    "Candela",
+    "Kelvin"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0198",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الوحدة التي نقيس بها الحرارة المطلقة؟",
+   "en": "Which unit measures absolute temperature?"
+  },
+  "answers": {
+   "ar": [
+    "كلفن",
+    "الكلفن"
+   ],
+   "en": [
+    "Kelvin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بيكريل",
+    "كانديلا",
+    "فاراد"
+   ],
+   "en": [
+    "Becquerel",
+    "Candela",
+    "Farad"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0199",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الجهاز الذي يقيس كثافة السوائل؟",
+   "en": "Which device measures liquid density?"
+  },
+  "answers": {
+   "ar": [
+    "الهيدرومتر",
+    "هيدروميتر"
+   ],
+   "en": [
+    "Hydrometer"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عداد غايغر",
+    "الأنيمومتر",
+    "الهيغرومتر"
+   ],
+   "en": [
+    "Geiger counter",
+    "Anemometer",
+    "Hygrometer"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0200",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الجهاز الذي يقيس الرطوبة؟",
+   "en": "Which device measures humidity?"
+  },
+  "answers": {
+   "ar": [
+    "الهيغرومتر",
+    "هيجرومتر",
+    "مقياس الرطوبة"
+   ],
+   "en": [
+    "Hygrometer"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأميتر",
+    "عداد غايغر",
+    "السيسموغراف"
+   ],
+   "en": [
+    "Ammeter",
+    "Geiger counter",
+    "Seismograph"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0201",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الجهاز الذي يقيس الإشعاع النووي؟",
+   "en": "Which device measures nuclear radiation?"
+  },
+  "answers": {
+   "ar": [
+    "عداد غايغر",
+    "غايغر",
+    "عداد جيجر"
+   ],
+   "en": [
+    "Geiger counter"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأميتر",
+    "الأنيمومتر",
+    "الهيغرومتر"
+   ],
+   "en": [
+    "Ammeter",
+    "Anemometer",
+    "Hygrometer"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0202",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الظاهرة التي تجعلنا نرى ماءً وهمياً على الطريق في الحر؟",
+   "en": "What makes us see fake water on a hot road?"
+  },
+  "answers": {
+   "ar": [
+    "السراب",
+    "سراب"
+   ],
+   "en": [
+    "Mirage"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشفق",
+    "الصدى",
+    "الكسوف"
+   ],
+   "en": [
+    "Aurora",
+    "Echo",
+    "Eclipse"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0203",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم درجة تساوي نقطة تجمد الماء على مقياس فهرنهايت؟",
+   "en": "At what Fahrenheit temperature does water freeze?"
+  },
+  "answers": {
+   "ar": [
+    "32"
+   ],
+   "en": [
+    "32"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "0",
+    "12",
+    "100"
+   ],
+   "en": [
+    "0",
+    "12",
+    "100"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0204",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي قطبي المغناطيس؟",
+   "en": "What are the two ends of a magnet called?"
+  },
+  "answers": {
+   "ar": [
+    "شمالي وجنوبي",
+    "الشمال والجنوب",
+    "القطب الشمالي والجنوبي"
+   ],
+   "en": [
+    "North and south"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موجب وسالب",
+    "شرقي وغربي",
+    "داخلي وخارجي"
+   ],
+   "en": [
+    "Positive and negative",
+    "East and west",
+    "Inner and outer"
+   ]
+  }
+ },
+ {
+  "id": "PHY-0205",
+  "category": "فيزياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من العالمة التي نالت نوبل في الفيزياء والكيمياء؟",
+   "en": "Who won Nobel Prizes in both physics and chemistry?"
+  },
+  "answers": {
+   "ar": [
+    "ماري كوري",
+    "كوري"
+   ],
+   "en": [
+    "Marie Curie",
+    "Curie"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "روزاليند فرانكلين",
+    "ليز مايتنر",
+    "آدا لوفليس"
+   ],
+   "en": [
+    "Rosalind Franklin",
+    "Lise Meitner",
+    "Ada Lovelace"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0157",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما لون حجر الفيروز المشهور؟",
+   "en": "What is the famous color of turquoise?"
+  },
+  "answers": {
+   "ar": [
+    "الأزرق المخضر",
+    "التركواز",
+    "فيروزي",
+    "ازرق"
+   ],
+   "en": [
+    "Blue-green",
+    "Turquoise blue",
+    "Blue"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأحمر",
+    "البنفسجي",
+    "الأسود"
+   ],
+   "en": [
+    "Red",
+    "Purple",
+    "Black"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0158",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما لون حجر اللازورد المشهور؟",
+   "en": "What is the famous color of lapis lazuli?"
+  },
+  "answers": {
+   "ar": [
+    "الأزرق",
+    "ازرق"
+   ],
+   "en": [
+    "Blue"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأحمر",
+    "البنفسجي",
+    "الأخضر"
+   ],
+   "en": [
+    "Red",
+    "Purple",
+    "Green"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0159",
+  "category": "صخور ومعادن",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما لون حجر الملكيت المشهور؟",
+   "en": "What is the famous color of malachite?"
+  },
+  "answers": {
+   "ar": [
+    "الأخضر",
+    "اخضر"
+   ],
+   "en": [
+    "Green"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأزرق",
+    "الأحمر",
+    "البنفسجي"
+   ],
+   "en": [
+    "Blue",
+    "Red",
+    "Purple"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0160",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما لون حجر العقيق اليماني المشهور؟",
+   "en": "What is the famous color of Yemeni agate?"
+  },
+  "answers": {
+   "ar": [
+    "الأحمر",
+    "احمر",
+    "بني محمر"
+   ],
+   "en": [
+    "Red",
+    "Reddish brown"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأزرق",
+    "البنفسجي",
+    "الأزرق المخضر"
+   ],
+   "en": [
+    "Blue",
+    "Purple",
+    "Blue-green"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0161",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أي مجموعة من مجموعات الصخور الرئيسية ينتمي الغرانيت؟",
+   "en": "Which main rock group does granite belong to?"
+  },
+  "answers": {
+   "ar": [
+    "ناري",
+    "نارية",
+    "الصخور النارية"
+   ],
+   "en": [
+    "Igneous"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رسوبي",
+    "متحول",
+    "فضائي"
+   ],
+   "en": [
+    "Sedimentary",
+    "Metamorphic",
+    "Space rock"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0162",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أي مجموعة من مجموعات الصخور الرئيسية ينتمي الرخام؟",
+   "en": "Which main rock group does marble belong to?"
+  },
+  "answers": {
+   "ar": [
+    "متحول",
+    "متحولة",
+    "الصخور المتحولة"
+   ],
+   "en": [
+    "Metamorphic"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناري",
+    "رسوبي",
+    "فضائي"
+   ],
+   "en": [
+    "Igneous",
+    "Sedimentary",
+    "Space rock"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0163",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أي مجموعة من مجموعات الصخور الرئيسية ينتمي الحجر الجيري؟",
+   "en": "Which main rock group does limestone belong to?"
+  },
+  "answers": {
+   "ar": [
+    "رسوبي",
+    "رسوبية",
+    "الصخور الرسوبية"
+   ],
+   "en": [
+    "Sedimentary"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ناري",
+    "متحول",
+    "فضائي"
+   ],
+   "en": [
+    "Igneous",
+    "Metamorphic",
+    "Space rock"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0164",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المعدن الذي نضعه على الطعام ليصير مالحاً؟",
+   "en": "Which mineral or metal do we sprinkle on food for taste?"
+  },
+  "answers": {
+   "ar": [
+    "ملح الطعام",
+    "الملح",
+    "الهاليت"
+   ],
+   "en": [
+    "Salt",
+    "Halite"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البيريت",
+    "الغرافيت",
+    "الجص"
+   ],
+   "en": [
+    "Pyrite",
+    "Graphite",
+    "Gypsum"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0165",
+  "category": "صخور ومعادن",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المعدن الذي هو أطرى المعادن وتُصنع منه بودرة الأطفال قديماً؟",
+   "en": "Which mineral or metal is the softest and was used in baby powder?"
+  },
+  "answers": {
+   "ar": [
+    "التلك",
+    "تلك"
+   ],
+   "en": [
+    "Talc"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجص",
+    "الهيماتيت",
+    "البوكسيت"
+   ],
+   "en": [
+    "Gypsum",
+    "Hematite",
+    "Bauxite"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0166",
+  "category": "صخور ومعادن",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المعدن الذي يشبه الذهب ويسمى ذهب المجانين؟",
+   "en": "Which mineral or metal is called fool's gold?"
+  },
+  "answers": {
+   "ar": [
+    "البيريت",
+    "بايرايت"
+   ],
+   "en": [
+    "Pyrite"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملح الطعام",
+    "الغرافيت",
+    "البوكسيت"
+   ],
+   "en": [
+    "Salt",
+    "Graphite",
+    "Bauxite"
+   ]
+  }
+ },
+ {
+  "id": "RCK-0167",
+  "category": "صخور ومعادن",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المعدن الذي ينجذب إلى المغناطيس وهو نفسه مغناطيس طبيعي؟",
+   "en": "Which mineral or metal is a natural magnet?"
+  },
+  "answers": {
+   "ar": [
+    "المغنيتيت",
+    "ماغنيتايت"
+   ],
+   "en": [
+    "Magnetite"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهيماتيت",
+    "التلك",
+    "البوكسيت"
+   ],
+   "en": [
+    "Hematite",
+    "Talc",
+    "Bauxite"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0143",
+  "category": "القانون",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من الذي يحكم في المحكمة؟",
+   "en": "Who decides cases in court?"
+  },
+  "answers": {
+   "ar": [
+    "القاضي",
+    "قاضي"
+   ],
+   "en": [
+    "Judge"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المحامي",
+    "الشاهد",
+    "الشرطي"
+   ],
+   "en": [
+    "Lawyer",
+    "Witness",
+    "Policeman"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0144",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الشخص الذي رأى الحادث وتحدّث عنه أمام القاضي؟",
+   "en": "Who tells the judge what they saw?"
+  },
+  "answers": {
+   "ar": [
+    "الشاهد",
+    "شاهد"
+   ],
+   "en": [
+    "Witness"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المتهم",
+    "المحامي",
+    "الخبير"
+   ],
+   "en": [
+    "Accused",
+    "Lawyer",
+    "Expert"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0145",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم الورقة التي تسمح لشخص بالتصرف نيابة عنك؟",
+   "en": "Which paper lets someone act for you?"
+  },
+  "answers": {
+   "ar": [
+    "الوكالة",
+    "توكيل",
+    "التوكيل"
+   ],
+   "en": [
+    "Power of attorney"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكفالة",
+    "الفاتورة",
+    "الوصية"
+   ],
+   "en": [
+    "Bail",
+    "Invoice",
+    "Will"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0146",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الورقة التي يكتبها الشخص لتوزيع أمواله بعد موته؟",
+   "en": "Which paper says who gets a person's money after death?"
+  },
+  "answers": {
+   "ar": [
+    "الوصية",
+    "وصية"
+   ],
+   "en": [
+    "Will"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقد",
+    "الكفالة",
+    "الشيك"
+   ],
+   "en": [
+    "Contract",
+    "Bail",
+    "Check"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0147",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الاتفاق المكتوب الملزم بين طرفين؟",
+   "en": "What is a binding written agreement?"
+  },
+  "answers": {
+   "ar": [
+    "العقد",
+    "عقد"
+   ],
+   "en": [
+    "Contract"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الوصية",
+    "الإشاعة",
+    "الفاتورة"
+   ],
+   "en": [
+    "Will",
+    "Rumor",
+    "Invoice"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0148",
+  "category": "القانون",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما البلد الذي ليس له دستور مكتوب في وثيقة واحدة؟",
+   "en": "Which country has no single written constitution?"
+  },
+  "answers": {
+   "ar": [
+    "بريطانيا",
+    "المملكة المتحدة",
+    "إنجلترا",
+    "انكلترا",
+    "انجلترا"
+   ],
+   "en": [
+    "United Kingdom",
+    "UK",
+    "Britain"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرنسا",
+    "أمريكا",
+    "الهند"
+   ],
+   "en": [
+    "France",
+    "USA",
+    "India"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0149",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي المبلغ الذي ندفعه عند مخالفة السير؟",
+   "en": "What do we pay after breaking a traffic rule?"
+  },
+  "answers": {
+   "ar": [
+    "غرامة",
+    "الغرامة"
+   ],
+   "en": [
+    "Fine"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ضريبة",
+    "راتب",
+    "رسوم الجامعة"
+   ],
+   "en": [
+    "Tax",
+    "Salary",
+    "Tuition"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0150",
+  "category": "القانون",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا تسمى الوثيقة التي تحمي اختراعك من التقليد؟",
+   "en": "Which document protects your invention?"
+  },
+  "answers": {
+   "ar": [
+    "براءة اختراع",
+    "براءة الاختراع"
+   ],
+   "en": [
+    "Patent"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شهادة ميلاد",
+    "رخصة قيادة",
+    "عقد إيجار"
+   ],
+   "en": [
+    "Birth certificate",
+    "Driving license",
+    "Lease"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0151",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي المال الذي يُعطى لموظف بشكل ممنوع ليخدمك؟",
+   "en": "What is money given illegally to an official for a favor?"
+  },
+  "answers": {
+   "ar": [
+    "الرشوة",
+    "رشوة"
+   ],
+   "en": [
+    "Bribe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكافأة",
+    "الكفالة",
+    "الضريبة"
+   ],
+   "en": [
+    "Bonus",
+    "Bail",
+    "Tax"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0152",
+  "category": "القانون",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الوثيقة التي نحتاجها لقيادة السيارة قانونياً؟",
+   "en": "Which document do we need to drive legally?"
+  },
+  "answers": {
+   "ar": [
+    "رخصة القيادة",
+    "الرخصة",
+    "رخصة سواقة"
+   ],
+   "en": [
+    "Driving license",
+    "Driver's license"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جواز السفر",
+    "بطاقة المكتبة",
+    "دفتر العائلة"
+   ],
+   "en": [
+    "Passport",
+    "Library card",
+    "Family book"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0153",
+  "category": "القانون",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم عدد الأعضاء الدائمين في مجلس الأمن؟",
+   "en": "How many permanent members does the UN Security Council have?"
+  },
+  "answers": {
+   "ar": [
+    "5"
+   ],
+   "en": [
+    "5",
+    "Five"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "15",
+    "7"
+   ],
+   "en": [
+    "10",
+    "15",
+    "7"
+   ]
+  }
+ },
+ {
+  "id": "LAW-0154",
+  "category": "القانون",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي الحصانة التي تحمي السفراء من الاعتقال؟",
+   "en": "What kind of immunity do ambassadors have?"
+  },
+  "answers": {
+   "ar": [
+    "الدبلوماسية",
+    "دبلوماسية"
+   ],
+   "en": [
+    "Diplomatic"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرياضية",
+    "الطبية",
+    "العسكرية"
+   ],
+   "en": [
+    "Sporting",
+    "Medical",
+    "Military"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0150",
+  "category": "طب وأسنان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم سناً للإنسان البالغ مع أضراس العقل؟",
+   "en": "How many teeth does an adult have with wisdom teeth?"
+  },
+  "answers": {
+   "ar": [
+    "32"
+   ],
+   "en": [
+    "32"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "28",
+    "30",
+    "36"
+   ],
+   "en": [
+    "28",
+    "30",
+    "36"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0151",
+  "category": "طب وأسنان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الحفرة السوداء التي يسببها السكر في السن؟",
+   "en": "What is a hole in a tooth caused by sugar called?"
+  },
+  "answers": {
+   "ar": [
+    "التسوس",
+    "تسوس",
+    "سوسة"
+   ],
+   "en": [
+    "Cavity",
+    "Decay"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجير",
+    "اللثة",
+    "التقويم"
+   ],
+   "en": [
+    "Tartar",
+    "Gum",
+    "Braces"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0152",
+  "category": "طب وأسنان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الطبقة البيضاء الصلبة التي تغطي السن؟",
+   "en": "What hard white layer covers a tooth?"
+  },
+  "answers": {
+   "ar": [
+    "المينا",
+    "مينا الأسنان"
+   ],
+   "en": [
+    "Enamel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العاج",
+    "اللب",
+    "اللثة"
+   ],
+   "en": [
+    "Dentin",
+    "Pulp",
+    "Gum"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0153",
+  "category": "طب وأسنان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الأسلاك التي تُركّب لترتيب الأسنان؟",
+   "en": "What wires are fitted to straighten teeth?"
+  },
+  "answers": {
+   "ar": [
+    "التقويم",
+    "تقويم الأسنان",
+    "تقويم"
+   ],
+   "en": [
+    "Braces"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحشوة",
+    "الجسر",
+    "الطقم"
+   ],
+   "en": [
+    "Filling",
+    "Bridge",
+    "Denture"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0154",
+  "category": "طب وأسنان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الأسنان الأربعة الحادة التي نمزق بها اللحم؟",
+   "en": "Which four pointed teeth tear meat?"
+  },
+  "answers": {
+   "ar": [
+    "الأنياب",
+    "ناب",
+    "انياب"
+   ],
+   "en": [
+    "Canines"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القواطع",
+    "الأضراس",
+    "اللبنية"
+   ],
+   "en": [
+    "Incisors",
+    "Molars",
+    "Milk teeth"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0155",
+  "category": "طب وأسنان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الأسنان الأمامية التي نقضم بها التفاحة؟",
+   "en": "Which front teeth bite an apple?"
+  },
+  "answers": {
+   "ar": [
+    "القواطع",
+    "قواطع"
+   ],
+   "en": [
+    "Incisors"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنياب",
+    "الأضراس",
+    "ضرس العقل"
+   ],
+   "en": [
+    "Canines",
+    "Molars",
+    "Wisdom tooth"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0156",
+  "category": "طب وأسنان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المادة التي تُضاف لمعجون الأسنان لتقوية الأسنان؟",
+   "en": "What is added to toothpaste to strengthen teeth?"
+  },
+  "answers": {
+   "ar": [
+    "الفلورايد",
+    "فلورايد",
+    "الفلور"
+   ],
+   "en": [
+    "Fluoride"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السكر",
+    "النشا",
+    "الكافيين"
+   ],
+   "en": [
+    "Sugar",
+    "Starch",
+    "Caffeine"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0157",
+  "category": "طب وأسنان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المرض الذي يصيب عظام الأطفال بسبب نقص فيتامين د؟",
+   "en": "Which children's bone disease comes from lack of vitamin D?"
+  },
+  "answers": {
+   "ar": [
+    "الكساح",
+    "كساح"
+   ],
+   "en": [
+    "Rickets"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإسقربوط",
+    "الربو",
+    "الجدري"
+   ],
+   "en": [
+    "Scurvy",
+    "Asthma",
+    "Smallpox"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0158",
+  "category": "طب وأسنان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المرض الذي قضى عليه العالم باللقاح عام 1980؟",
+   "en": "Which disease did vaccines wipe out by 1980?"
+  },
+  "answers": {
+   "ar": [
+    "الجدري",
+    "جدري"
+   ],
+   "en": [
+    "Smallpox"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شلل الأطفال",
+    "الحصبة",
+    "السل"
+   ],
+   "en": [
+    "Polio",
+    "Measles",
+    "Tuberculosis"
+   ]
+  }
+ },
+ {
+  "id": "DEN-0159",
+  "category": "طب وأسنان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المرض الذي يجعل التنفس صعباً ويستعمل صاحبه البخاخ؟",
+   "en": "Which illness makes breathing hard and needs an inhaler?"
+  },
+  "answers": {
+   "ar": [
+    "الربو",
+    "ربو",
+    "الأزمة"
+   ],
+   "en": [
+    "Asthma"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السكري",
+    "الحصبة",
+    "الشقيقة"
+   ],
+   "en": [
+    "Diabetes",
+    "Measles",
+    "Migraine"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0136",
+  "category": "الكهرباء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الذي نضغطه على الحائط لنشعل الضوء؟",
+   "en": "What do we press on the wall to turn on the light?"
+  },
+  "answers": {
+   "ar": [
+    "المفتاح",
+    "مفتاح الكهرباء",
+    "كبسة الضو",
+    "الزر"
+   ],
+   "en": [
+    "Switch",
+    "Light switch"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجرس",
+    "المقبض",
+    "الصنبور"
+   ],
+   "en": [
+    "Bell",
+    "Handle",
+    "Tap"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0137",
+  "category": "الكهرباء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الذي نضعه في جهاز التحكم عن بعد ليعمل؟",
+   "en": "What do we put in a remote control to make it work?"
+  },
+  "answers": {
+   "ar": [
+    "البطارية",
+    "بطاريات",
+    "بطارية"
+   ],
+   "en": [
+    "Battery",
+    "Batteries"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الماء",
+    "الزيت",
+    "المسمار"
+   ],
+   "en": [
+    "Water",
+    "Oil",
+    "Nail"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0138",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي المادة التي تمنع مرور الكهرباء كالمطاط؟",
+   "en": "What is a material like rubber that blocks electricity?"
+  },
+  "answers": {
+   "ar": [
+    "عازل",
+    "العازل",
+    "عازلة"
+   ],
+   "en": [
+    "Insulator"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موصل",
+    "محوّل",
+    "مولد"
+   ],
+   "en": [
+    "Conductor",
+    "Transformer",
+    "Generator"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0139",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أي معدن هو أفضل موصل للكهرباء؟",
+   "en": "Which metal conducts electricity best?"
+  },
+  "answers": {
+   "ar": [
+    "الفضة",
+    "فضة"
+   ],
+   "en": [
+    "Silver"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحديد",
+    "الرصاص",
+    "الألمنيوم"
+   ],
+   "en": [
+    "Iron",
+    "Lead",
+    "Aluminum"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0140",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الجهاز الذي يعطي كهرباء للبيت عند انقطاعها ويعمل بالوقود؟",
+   "en": "What fuel-run machine gives power in an outage?"
+  },
+  "answers": {
+   "ar": [
+    "المولّد",
+    "المولد",
+    "مولد كهرباء",
+    "ماتور"
+   ],
+   "en": [
+    "Generator"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكيف",
+    "الغسالة",
+    "المضخة"
+   ],
+   "en": [
+    "Air conditioner",
+    "Washer",
+    "Pump"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0141",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي نوع من التوصيل ينطفئ كل الضوء إذا احترقت لمبة واحدة؟",
+   "en": "In which kind of circuit do all bulbs go out if one burns?"
+  },
+  "answers": {
+   "ar": [
+    "التوالي",
+    "توالي",
+    "على التوالي"
+   ],
+   "en": [
+    "Series"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوازي",
+    "المؤرض",
+    "اللاسلكي"
+   ],
+   "en": [
+    "Parallel",
+    "Grounded",
+    "Wireless"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0142",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كيف تُوصل مقابس البيت مع بعضها: على التوالي أم ماذا؟",
+   "en": "How are home sockets connected?"
+  },
+  "answers": {
+   "ar": [
+    "التوازي",
+    "توازي",
+    "على التوازي"
+   ],
+   "en": [
+    "Parallel",
+    "In parallel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التسلسل",
+    "العكس",
+    "التقاطع"
+   ],
+   "en": [
+    "In series",
+    "Reversed",
+    "Crossed"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0143",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الشرارة الكهربائية الضخمة بين الغيوم؟",
+   "en": "What is the giant spark between clouds?"
+  },
+  "answers": {
+   "ar": [
+    "البرق",
+    "برق"
+   ],
+   "en": [
+    "Lightning"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرعد",
+    "الشهب",
+    "الشفق"
+   ],
+   "en": [
+    "Thunder",
+    "Meteors",
+    "Aurora"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0144",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما القطعة التي تخزن شحنة كهربائية ثم تفرغها بسرعة؟",
+   "en": "Which part stores charge and releases it quickly?"
+  },
+  "answers": {
+   "ar": [
+    "المكثف",
+    "مكثف",
+    "كاباستر"
+   ],
+   "en": [
+    "Capacitor"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدايود",
+    "المقاومة",
+    "المفتاح"
+   ],
+   "en": [
+    "Diode",
+    "Resistor",
+    "Switch"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0145",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي عنصر تُصنع أغلب رقائق الإلكترونيات؟",
+   "en": "Which element are most electronic chips made of?"
+  },
+  "answers": {
+   "ar": [
+    "السيليكون",
+    "سيليكون",
+    "السليكون"
+   ],
+   "en": [
+    "Silicon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحديد",
+    "الكبريت",
+    "الزئبق"
+   ],
+   "en": [
+    "Iron",
+    "Sulfur",
+    "Mercury"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0146",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا تعني الأحرف LED: صمام ثنائي باعث لـ ماذا؟",
+   "en": "LED stands for «... emitting diode». What is the first word?"
+  },
+  "answers": {
+   "ar": [
+    "الضوء",
+    "ضوء"
+   ],
+   "en": [
+    "Light"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصوت",
+    "الحرارة",
+    "الهواء"
+   ],
+   "en": [
+    "Sound",
+    "Heat",
+    "Air"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0135",
+  "category": "هندسة",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من الذي يرسم مخططات البيوت قبل بنائها؟",
+   "en": "Who draws house plans before building?"
+  },
+  "answers": {
+   "ar": [
+    "المهندس المعماري",
+    "المهندس",
+    "معماري"
+   ],
+   "en": [
+    "Architect",
+    "Engineer"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النجار",
+    "الحداد",
+    "البستاني"
+   ],
+   "en": [
+    "Carpenter",
+    "Blacksmith",
+    "Gardener"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0136",
+  "category": "هندسة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الذي يوضع داخل الخرسانة ليقويها ضد الشد؟",
+   "en": "What is placed inside concrete to resist tension?"
+  },
+  "answers": {
+   "ar": [
+    "حديد التسليح",
+    "الحديد",
+    "التسليح",
+    "أسياخ الحديد"
+   ],
+   "en": [
+    "Steel bars",
+    "Rebar",
+    "Steel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخشب",
+    "الزجاج",
+    "القطن"
+   ],
+   "en": [
+    "Wood",
+    "Glass",
+    "Cotton"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0137",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الأداة التي يفحص بها البنّاء استواء الأرضية بفقاعة صغيرة؟",
+   "en": "Which tool checks a floor is flat with a bubble?"
+  },
+  "answers": {
+   "ar": [
+    "ميزان الماء",
+    "ميزان ماء",
+    "ميزان البناء",
+    "الشاقول المائي"
+   ],
+   "en": [
+    "Spirit level",
+    "Level"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المتر",
+    "المنقلة",
+    "الفرجار"
+   ],
+   "en": [
+    "Tape measure",
+    "Protractor",
+    "Compass"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0138",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الأداة التي تُستخدم لمعرفة أن الحائط عمودي، وهي خيط وفي آخره ثقل؟",
+   "en": "Which string with a weight checks a wall is vertical?"
+  },
+  "answers": {
+   "ar": [
+    "الشاقول",
+    "شاقول",
+    "خيط الشاقول"
+   ],
+   "en": [
+    "Plumb line",
+    "Plumb bob"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المنشار",
+    "الفرجار",
+    "المسطرة"
+   ],
+   "en": [
+    "Saw",
+    "Compass",
+    "Ruler"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0139",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما نوع الجسر الذي يحمله حبلان ضخمان بين برجين مثل البوابة الذهبية؟",
+   "en": "What type of bridge is the Golden Gate?"
+  },
+  "answers": {
+   "ar": [
+    "جسر معلق",
+    "معلق",
+    "المعلق"
+   ],
+   "en": [
+    "Suspension bridge",
+    "Suspension"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جسر قوسي",
+    "جسر عائم",
+    "جسر متحرك"
+   ],
+   "en": [
+    "Arch bridge",
+    "Floating bridge",
+    "Drawbridge"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0140",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الشكل الهندسي الأقوى الذي تُبنى منه هياكل الجسور والرافعات؟",
+   "en": "Which shape gives trusses their strength?"
+  },
+  "answers": {
+   "ar": [
+    "المثلث",
+    "مثلث"
+   ],
+   "en": [
+    "Triangle"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المربع",
+    "الدائرة",
+    "الخماسي"
+   ],
+   "en": [
+    "Square",
+    "Circle",
+    "Pentagon"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0141",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما النفق الذي يصل بريطانيا بفرنسا تحت البحر؟",
+   "en": "Which undersea link joins Britain and France?"
+  },
+  "answers": {
+   "ar": [
+    "نفق المانش",
+    "المانش",
+    "نفق القناة"
+   ],
+   "en": [
+    "Channel Tunnel",
+    "Eurotunnel",
+    "Chunnel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نفق غوتهارد",
+    "نفق سيكان",
+    "نفق مرمراي"
+   ],
+   "en": [
+    "Gotthard",
+    "Seikan",
+    "Marmaray"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0142",
+  "category": "هندسة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما فرع الهندسة الذي يهتم بالطرق والجسور والمباني؟",
+   "en": "Which engineering branch deals with roads, bridges and buildings?"
+  },
+  "answers": {
+   "ar": [
+    "الهندسة المدنية",
+    "المدنية",
+    "مدني"
+   ],
+   "en": [
+    "Civil engineering",
+    "Civil"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهندسة الطبية",
+    "هندسة البرمجيات",
+    "الهندسة الوراثية"
+   ],
+   "en": [
+    "Biomedical",
+    "Software",
+    "Genetic"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0143",
+  "category": "هندسة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما فرع الهندسة الذي يهتم بالمحركات والآلات؟",
+   "en": "Which engineering branch deals with engines and machines?"
+  },
+  "answers": {
+   "ar": [
+    "الهندسة الميكانيكية",
+    "الميكانيكية",
+    "ميكانيك"
+   ],
+   "en": [
+    "Mechanical engineering",
+    "Mechanical"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهندسة المدنية",
+    "الهندسة الزراعية",
+    "الهندسة المعمارية"
+   ],
+   "en": [
+    "Civil",
+    "Agricultural",
+    "Architecture"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0144",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم غراماً يزن لتر الماء النقي تقريباً؟",
+   "en": "About how many grams does a liter of pure water weigh?"
+  },
+  "answers": {
+   "ar": [
+    "1000",
+    "ألف",
+    "كيلوغرام"
+   ],
+   "en": [
+    "1000",
+    "One thousand",
+    "1 kg"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "100",
+    "500",
+    "1500"
+   ],
+   "en": [
+    "100",
+    "500",
+    "1500"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0134",
+  "category": "التمريض",
+  "difficulty": "easy",
+  "question": {
+   "ar": "بماذا يغسل الممرض يديه قبل لمس المريض؟",
+   "en": "What does a nurse wash hands with before touching a patient?"
+  },
+  "answers": {
+   "ar": [
+    "الماء والصابون",
+    "صابون",
+    "الصابون"
+   ],
+   "en": [
+    "Soap and water",
+    "Soap"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العصير",
+    "الزيت",
+    "الرمل"
+   ],
+   "en": [
+    "Juice",
+    "Oil",
+    "Sand"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0135",
+  "category": "التمريض",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الوضعية التي نضع فيها مغمى عليه يتنفس بشكل طبيعي؟",
+   "en": "In what position do we place an unconscious person who is breathing?"
+  },
+  "answers": {
+   "ar": [
+    "على جنبه",
+    "الجانبية",
+    "وضعية الإفاقة",
+    "على الجنب"
+   ],
+   "en": [
+    "On the side",
+    "Recovery position"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "على بطنه",
+    "واقفاً",
+    "جالساً على كرسي"
+   ],
+   "en": [
+    "On the belly",
+    "Standing",
+    "Sitting on a chair"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0136",
+  "category": "التمريض",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم ضغطة على الصدر في الدقيقة على الأقل في الإنعاش القلبي للبالغ؟",
+   "en": "At least how many chest compressions a minute in adult CPR?"
+  },
+  "answers": {
+   "ar": [
+    "100"
+   ],
+   "en": [
+    "100"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "30",
+    "60",
+    "200"
+   ],
+   "en": [
+    "30",
+    "60",
+    "200"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0137",
+  "category": "التمريض",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نفعل أولاً لحرق بسيط في اليد؟",
+   "en": "What do we do first for a minor hand burn?"
+  },
+  "answers": {
+   "ar": [
+    "نضعه تحت ماء بارد",
+    "ماء بارد",
+    "الماء البارد",
+    "نبرده بالماء"
+   ],
+   "en": [
+    "Cool running water",
+    "Cool water",
+    "Water"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نضع معجون أسنان",
+    "نضع زيتاً",
+    "نغطيه بالطين"
+   ],
+   "en": [
+    "Toothpaste",
+    "Oil",
+    "Mud"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0138",
+  "category": "التمريض",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أين نضغط لوقف نزيف جرح في الذراع؟",
+   "en": "Where do we press to stop an arm wound bleeding?"
+  },
+  "answers": {
+   "ar": [
+    "على الجرح مباشرة",
+    "على الجرح",
+    "فوق الجرح"
+   ],
+   "en": [
+    "On the wound",
+    "Directly on the wound"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "على الركبة",
+    "على الرأس",
+    "على الظهر"
+   ],
+   "en": [
+    "On the knee",
+    "On the head",
+    "On the back"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0139",
+  "category": "التمريض",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العلامة التي تدل على الجلطة الدماغية: ارتخاء مفاجئ في جهة من ماذا؟",
+   "en": "Sudden drooping of what is a sign of a stroke?"
+  },
+  "answers": {
+   "ar": [
+    "الوجه",
+    "وجه"
+   ],
+   "en": [
+    "Face"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القدمين",
+    "الشعر",
+    "الظفر"
+   ],
+   "en": [
+    "Both feet",
+    "Hair",
+    "Nail"
+   ]
+  }
+ },
+ {
+  "id": "NUR-0140",
+  "category": "التمريض",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الجهاز الذي يعطي صدمة كهربائية لإعادة نبض القلب؟",
+   "en": "Which device shocks the heart back into rhythm?"
+  },
+  "answers": {
+   "ar": [
+    "جهاز الصدمات",
+    "الصادم الكهربائي",
+    "مزيل الرجفان",
+    "الصدمات الكهربائية"
+   ],
+   "en": [
+    "Defibrillator",
+    "AED"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جهاز التنفس",
+    "ميزان الحرارة",
+    "السماعة"
+   ],
+   "en": [
+    "Ventilator",
+    "Thermometer",
+    "Stethoscope"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0201",
+  "category": "ألغاز",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أنا أبيض وأسود وأركض على الملعب ولا أتعب، يركلني الجميع، من أنا؟",
+   "en": "I am kicked by everyone on the field. What am I?"
+  },
+  "answers": {
+   "ar": [
+    "الكرة",
+    "كرة",
+    "كرة القدم"
+   ],
+   "en": [
+    "Ball",
+    "Football"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحكم",
+    "الحذاء",
+    "المرمى"
+   ],
+   "en": [
+    "Referee",
+    "Shoe",
+    "Goal"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0202",
+  "category": "ألغاز",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أنا في البيت أفتح وأغلق ولا أتحرك من مكاني، من أنا؟",
+   "en": "I open and close but stay in place. What am I?"
+  },
+  "answers": {
+   "ar": [
+    "الباب",
+    "باب"
+   ],
+   "en": [
+    "Door"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السجادة",
+    "الكنبة",
+    "الصورة"
+   ],
+   "en": [
+    "Carpet",
+    "Sofa",
+    "Picture"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0203",
+  "category": "ألغاز",
+  "difficulty": "easy",
+  "question": {
+   "ar": "تراني في الماء ولا أبتل، وأقلّد كل ما تفعل، من أنا؟",
+   "en": "You see me in water but I never get wet, and I copy you. What am I?"
+  },
+  "answers": {
+   "ar": [
+    "الانعكاس",
+    "انعكاسك",
+    "صورتك",
+    "انعكاس"
+   ],
+   "en": [
+    "Reflection"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السمكة",
+    "السفينة",
+    "الموجة"
+   ],
+   "en": [
+    "Fish",
+    "Ship",
+    "Wave"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0204",
+  "category": "ألغاز",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أدور وأدور في السقف لأبرّدكم، من أنا؟",
+   "en": "I spin on the ceiling to cool you. What am I?"
+  },
+  "answers": {
+   "ar": [
+    "المروحة",
+    "مروحة"
+   ],
+   "en": [
+    "Fan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المصباح",
+    "الساعة",
+    "المدفأة"
+   ],
+   "en": [
+    "Lamp",
+    "Clock",
+    "Heater"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0205",
+  "category": "ألغاز",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أشرب الماء من قدمي وأوراقي في الأعلى، من أنا؟",
+   "en": "I drink through my feet and my leaves are up high. What am I?"
+  },
+  "answers": {
+   "ar": [
+    "الشجرة",
+    "شجرة",
+    "النبتة"
+   ],
+   "en": [
+    "Tree",
+    "Plant"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجمل",
+    "السمكة",
+    "الزرافة"
+   ],
+   "en": [
+    "Camel",
+    "Fish",
+    "Giraffe"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0206",
+  "category": "ألغاز",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشيء الذي إذا قلت اسمه انكسر؟",
+   "en": "What breaks when you say its name?"
+  },
+  "answers": {
+   "ar": [
+    "الصمت",
+    "صمت",
+    "السكوت"
+   ],
+   "en": [
+    "Silence"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الزجاج",
+    "الكوب",
+    "البيضة"
+   ],
+   "en": [
+    "Glass",
+    "Cup",
+    "Egg"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0207",
+  "category": "ألغاز",
+  "difficulty": "medium",
+  "question": {
+   "ar": "له رقبة وذراعان وليس له يدان، تلبسه كل يوم، ما هو؟",
+   "en": "It has a neck and two sleeves but no hands. What is it?"
+  },
+  "answers": {
+   "ar": [
+    "القميص",
+    "قميص",
+    "البلوزة"
+   ],
+   "en": [
+    "Shirt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القفاز",
+    "القبعة",
+    "الحذاء"
+   ],
+   "en": [
+    "Glove",
+    "Hat",
+    "Shoe"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0208",
+  "category": "ألغاز",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أبي وأمي لهما ولد ليس أخي ولا أختي، من هو؟",
+   "en": "My parents have a child who is not my brother or sister. Who?"
+  },
+  "answers": {
+   "ar": [
+    "أنا",
+    "انا"
+   ],
+   "en": [
+    "Me",
+    "Myself",
+    "I"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن عمي",
+    "جدي",
+    "خالي"
+   ],
+   "en": [
+    "My cousin",
+    "My grandfather",
+    "My uncle"
+   ]
+  }
+ },
+ {
+  "id": "RDL-0209",
+  "category": "ألغاز",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أمام البطة بطتان، وخلف البطة بطتان، فكم بطة على الأقل؟",
+   "en": "Two ducks in front of a duck and two behind a duck. At least how many ducks?"
+  },
+  "answers": {
+   "ar": [
+    "3"
+   ],
+   "en": [
+    "3",
+    "Three"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "4",
+    "6"
+   ],
+   "en": [
+    "5",
+    "4",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0213",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي بلد عربي اشتهر طبق المسقوف؟",
+   "en": "Which Arab country is famous for masgouf fish?"
+  },
+  "answers": {
+   "ar": [
+    "العراق"
+   ],
+   "en": [
+    "Iraq"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تونس",
+    "لبنان",
+    "اليمن"
+   ],
+   "en": [
+    "Tunisia",
+    "Lebanon",
+    "Yemen"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0214",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي بلد عربي اشتهر طبق الكسكسي بالسمك؟",
+   "en": "Which Arab country is famous for fish couscous?"
+  },
+  "answers": {
+   "ar": [
+    "تونس"
+   ],
+   "en": [
+    "Tunisia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزائر",
+    "المغرب",
+    "قطر"
+   ],
+   "en": [
+    "Algeria",
+    "Morocco",
+    "Qatar"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0215",
+  "category": "أكل عربي",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد عربي اشتهر طبق الطاجين بالبرقوق؟",
+   "en": "Which Arab country is famous for tagine with prunes?"
+  },
+  "answers": {
+   "ar": [
+    "المغرب"
+   ],
+   "en": [
+    "Morocco"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قطر",
+    "مصر",
+    "تونس"
+   ],
+   "en": [
+    "Qatar",
+    "Egypt",
+    "Tunisia"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0216",
+  "category": "أكل عربي",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد عربي اشتهر طبق الشخشوخة؟",
+   "en": "Which Arab country is famous for chakhchoukha?"
+  },
+  "answers": {
+   "ar": [
+    "الجزائر"
+   ],
+   "en": [
+    "Algeria"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العراق",
+    "تونس",
+    "مصر"
+   ],
+   "en": [
+    "Iraq",
+    "Tunisia",
+    "Egypt"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0217",
+  "category": "أكل عربي",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد عربي اشتهر طبق العصيدة بملاح التقلية؟",
+   "en": "Which Arab country is famous for asida with mullah?"
+  },
+  "answers": {
+   "ar": [
+    "السودان"
+   ],
+   "en": [
+    "Sudan"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مصر",
+    "الجزائر",
+    "لبنان"
+   ],
+   "en": [
+    "Egypt",
+    "Algeria",
+    "Lebanon"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0218",
+  "category": "أكل عربي",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما المكوّن الأساسي في الحمّص والفلافل؟",
+   "en": "What is the main ingredient in hummus and falafel?"
+  },
+  "answers": {
+   "ar": [
+    "الحمص الحب",
+    "حمص",
+    "الحمص",
+    "البقوليات"
+   ],
+   "en": [
+    "Chickpeas",
+    "Chickpea"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرز",
+    "العدس",
+    "البطاطا"
+   ],
+   "en": [
+    "Rice",
+    "Lentils",
+    "Potato"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0219",
+  "category": "أكل عربي",
+  "difficulty": "easy",
+  "question": {
+   "ar": "بأي نوع من الأوراق نلف الأرز لنعمل الدوالي؟",
+   "en": "Which leaves wrap rice to make dawali?"
+  },
+  "answers": {
+   "ar": [
+    "ورق العنب",
+    "العنب",
+    "ورق عنب"
+   ],
+   "en": [
+    "Grape leaves",
+    "Vine leaves"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ورق الزيتون",
+    "ورق النعنع",
+    "ورق التين"
+   ],
+   "en": [
+    "Olive leaves",
+    "Mint leaves",
+    "Fig leaves"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0220",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المادة البيضاء المجففة التي يُطبخ بها المنسف؟",
+   "en": "Which dried white ingredient is mansaf cooked with?"
+  },
+  "answers": {
+   "ar": [
+    "الجميد",
+    "جميد",
+    "اللبن الجميد"
+   ],
+   "en": [
+    "Jameed"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطحين",
+    "الطحينة",
+    "النشا"
+   ],
+   "en": [
+    "Flour",
+    "Tahini",
+    "Starch"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0221",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحلوى النابلسية المشهورة بالجبنة والقطر؟",
+   "en": "Which famous Nablus dessert has cheese and syrup?"
+  },
+  "answers": {
+   "ar": [
+    "الكنافة",
+    "كنافة",
+    "كنافة نابلسية"
+   ],
+   "en": [
+    "Kunafa",
+    "Knafeh"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البقلاوة",
+    "المعمول",
+    "القطايف"
+   ],
+   "en": [
+    "Baklava",
+    "Maamoul",
+    "Qatayef"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0222",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما التوابل الصفراء الغالية التي تُجمع من زهرة؟",
+   "en": "Which expensive spice is collected from a flower?"
+  },
+  "answers": {
+   "ar": [
+    "الزعفران",
+    "زعفران"
+   ],
+   "en": [
+    "Saffron"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكركم",
+    "الكمون",
+    "الفلفل"
+   ],
+   "en": [
+    "Turmeric",
+    "Cumin",
+    "Pepper"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0223",
+  "category": "أكل عربي",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الخضار الأساسية في طبق الملوخية؟",
+   "en": "What is the main plant part in molokhia?"
+  },
+  "answers": {
+   "ar": [
+    "الأوراق",
+    "أوراق خضراء",
+    "ورق"
+   ],
+   "en": [
+    "Leaves"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البذور",
+    "الجذور",
+    "الأزهار"
+   ],
+   "en": [
+    "Seeds",
+    "Roots",
+    "Flowers"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0224",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما نوع اللحم الذي تُصنع منه الشاورما السورية البيضاء؟",
+   "en": "Which meat is used in white shawarma?"
+  },
+  "answers": {
+   "ar": [
+    "الدجاج",
+    "دجاج",
+    "الجاج"
+   ],
+   "en": [
+    "Chicken"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السمك",
+    "الجمل",
+    "الأرنب"
+   ],
+   "en": [
+    "Fish",
+    "Camel",
+    "Rabbit"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0225",
+  "category": "أكل عربي",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشراب الأسود المر الذي يقدّمه العرب للضيف بالفنجان؟",
+   "en": "Which bitter drink do Arabs serve guests in a small cup?"
+  },
+  "answers": {
+   "ar": [
+    "القهوة",
+    "القهوة السادة",
+    "القهوة العربية"
+   ],
+   "en": [
+    "Coffee",
+    "Arabic coffee"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العصير",
+    "الحليب",
+    "الليموناضة"
+   ],
+   "en": [
+    "Juice",
+    "Milk",
+    "Lemonade"
+   ]
+  }
+ },
+ {
+  "id": "FOD-0226",
+  "category": "أكل عربي",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الخلطة التي نأكلها مع الزيت على الفطور وفيها سمسم وسماق؟",
+   "en": "Which mix with sesame and sumac do we eat with oil?"
+  },
+  "answers": {
+   "ar": [
+    "الزعتر",
+    "زعتر"
+   ],
+   "en": [
+    "Za'atar",
+    "Zaatar"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكمون",
+    "الكاري",
+    "البهارات السبعة"
+   ],
+   "en": [
+    "Cumin",
+    "Curry",
+    "Seven spices"
+   ]
+  }
+ },
+ {
+  "id": "APP-0170",
+  "category": "التطبيقات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما التطبيق الأخضر المشهور للرسائل والمكالمات؟",
+   "en": "Which green app is famous for messages and calls?"
+  },
+  "answers": {
+   "ar": [
+    "واتساب",
+    "واتس اب",
+    "الواتس",
+    "واتس"
+   ],
+   "en": [
+    "WhatsApp"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إنستغرام",
+    "يوتيوب",
+    "نتفليكس"
+   ],
+   "en": [
+    "Instagram",
+    "YouTube",
+    "Netflix"
+   ]
+  }
+ },
+ {
+  "id": "APP-0171",
+  "category": "التطبيقات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الموقع المشهور للفيديوهات وشعاره مثلث تشغيل أحمر؟",
+   "en": "Which video site has a red play button?"
+  },
+  "answers": {
+   "ar": [
+    "يوتيوب",
+    "اليوتيوب"
+   ],
+   "en": [
+    "YouTube"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جيميل",
+    "سبوتيفاي",
+    "أمازون"
+   ],
+   "en": [
+    "Gmail",
+    "Spotify",
+    "Amazon"
+   ]
+  }
+ },
+ {
+  "id": "APP-0172",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشركة التي تملك إنستغرام وواتساب؟",
+   "en": "Which company owns Instagram and WhatsApp?"
+  },
+  "answers": {
+   "ar": [
+    "ميتا",
+    "فيسبوك"
+   ],
+   "en": [
+    "Meta",
+    "Facebook"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوغل",
+    "أبل",
+    "مايكروسوفت"
+   ],
+   "en": [
+    "Google",
+    "Apple",
+    "Microsoft"
+   ]
+  }
+ },
+ {
+  "id": "APP-0173",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشركة التي تملك لينكد إن؟",
+   "en": "Which company owns LinkedIn?"
+  },
+  "answers": {
+   "ar": [
+    "مايكروسوفت",
+    "ميكروسوفت"
+   ],
+   "en": [
+    "Microsoft"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "غوغل",
+    "ميتا",
+    "أوراكل"
+   ],
+   "en": [
+    "Google",
+    "Meta",
+    "Oracle"
+   ]
+  }
+ },
+ {
+  "id": "APP-0174",
+  "category": "التطبيقات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد الشركة صاحبة تيك توك؟",
+   "en": "Which country is TikTok's parent company from?"
+  },
+  "answers": {
+   "ar": [
+    "الصين"
+   ],
+   "en": [
+    "China"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "كوريا الجنوبية",
+    "الهند"
+   ],
+   "en": [
+    "USA",
+    "South Korea",
+    "India"
+   ]
+  }
+ },
+ {
+  "id": "APP-0175",
+  "category": "التطبيقات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد تطبيق سبوتيفاي؟",
+   "en": "Which country is Spotify from?"
+  },
+  "answers": {
+   "ar": [
+    "السويد"
+   ],
+   "en": [
+    "Sweden"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمريكا",
+    "ألمانيا",
+    "فرنسا"
+   ],
+   "en": [
+    "USA",
+    "Germany",
+    "France"
+   ]
+  }
+ },
+ {
+  "id": "APP-0176",
+  "category": "التطبيقات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة تأسس تطبيق كريم للمواصلات؟",
+   "en": "In which city was the ride app Careem founded?"
+  },
+  "answers": {
+   "ar": [
+    "دبي"
+   ],
+   "en": [
+    "Dubai"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرياض",
+    "عمّان",
+    "القاهرة"
+   ],
+   "en": [
+    "Riyadh",
+    "Amman",
+    "Cairo"
+   ]
+  }
+ },
+ {
+  "id": "APP-0177",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما التطبيق الذي كان اسمه تويتر، فما اسمه الجديد؟",
+   "en": "What is Twitter's new name?"
+  },
+  "answers": {
+   "ar": [
+    "إكس",
+    "اكس",
+    "X"
+   ],
+   "en": [
+    "X"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثريدز",
+    "بلو",
+    "ميتا"
+   ],
+   "en": [
+    "Threads",
+    "Blue",
+    "Meta"
+   ]
+  }
+ },
+ {
+  "id": "APP-0178",
+  "category": "التطبيقات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما لغة البرمجة التي اسمها اسم نوع من الأفاعي؟",
+   "en": "Which programming language shares its name with a snake?"
+  },
+  "answers": {
+   "ar": [
+    "بايثون",
+    "البايثون"
+   ],
+   "en": [
+    "Python"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جافا",
+    "روبي",
+    "سويفت"
+   ],
+   "en": [
+    "Java",
+    "Ruby",
+    "Swift"
+   ]
+  }
+ },
+ {
+  "id": "APP-0179",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما نظام تشغيل هواتف سامسونغ؟",
+   "en": "Which operating system do Samsung phones use?"
+  },
+  "answers": {
+   "ar": [
+    "أندرويد",
+    "اندرويد"
+   ],
+   "en": [
+    "Android"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ويندوز",
+    "آي أو إس",
+    "لينكس"
+   ],
+   "en": [
+    "Windows",
+    "iOS",
+    "Linux"
+   ]
+  }
+ },
+ {
+  "id": "APP-0180",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما نظام تشغيل هواتف آيفون؟",
+   "en": "Which operating system do iPhones use?"
+  },
+  "answers": {
+   "ar": [
+    "آي أو إس",
+    "ios",
+    "اي او اس"
+   ],
+   "en": [
+    "iOS"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أندرويد",
+    "ويندوز",
+    "هارموني"
+   ],
+   "en": [
+    "Android",
+    "Windows",
+    "Harmony"
+   ]
+  }
+ },
+ {
+  "id": "APP-0181",
+  "category": "التطبيقات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا نستخدم لدخول حسابنا مع اسم المستخدم؟",
+   "en": "What do we enter with a username to log in?"
+  },
+  "answers": {
+   "ar": [
+    "كلمة السر",
+    "كلمة المرور",
+    "الباسورد",
+    "باسورد"
+   ],
+   "en": [
+    "Password"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رقم الحذاء",
+    "لون الشاشة",
+    "عنوان البيت"
+   ],
+   "en": [
+    "Shoe size",
+    "Screen color",
+    "Home address"
+   ]
+  }
+ },
+ {
+  "id": "APP-0182",
+  "category": "التطبيقات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا يعني اختصار PDF: صيغة المستند ماذا؟",
+   "en": "What does the P in PDF stand for?"
+  },
+  "answers": {
+   "ar": [
+    "المحمول",
+    "المحمولة",
+    "المنقول"
+   ],
+   "en": [
+    "Portable"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المطبوع",
+    "المحمي",
+    "المخفي"
+   ],
+   "en": [
+    "Printed",
+    "Protected",
+    "Private"
+   ]
+  }
+ },
+ {
+  "id": "APP-0183",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الاختصار الذي نضغطه على الكمبيوتر لنسخ نص؟",
+   "en": "Which shortcut copies text on a PC?"
+  },
+  "answers": {
+   "ar": [
+    "Ctrl+C",
+    "كنترول سي",
+    "ctrl c"
+   ],
+   "en": [
+    "Ctrl+C",
+    "Ctrl C"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "Ctrl+V",
+    "Ctrl+Z",
+    "Ctrl+P"
+   ],
+   "en": [
+    "Ctrl+V",
+    "Ctrl+Z",
+    "Ctrl+P"
+   ]
+  }
+ },
+ {
+  "id": "APP-0184",
+  "category": "التطبيقات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الاختصار الذي نضغطه على الكمبيوتر للتراجع عن آخر خطوة؟",
+   "en": "Which shortcut undoes the last step on a PC?"
+  },
+  "answers": {
+   "ar": [
+    "Ctrl+Z",
+    "كنترول زد",
+    "ctrl z"
+   ],
+   "en": [
+    "Ctrl+Z",
+    "Ctrl Z"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "Ctrl+C",
+    "Ctrl+S",
+    "Ctrl+A"
+   ],
+   "en": [
+    "Ctrl+C",
+    "Ctrl+S",
+    "Ctrl+A"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0324",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي بلد اليوم وقعت معركة ملاذكرد؟",
+   "en": "In which present-day country was the Battle of Manzikert?"
+  },
+  "answers": {
+   "ar": [
+    "تركيا"
+   ],
+   "en": [
+    "Turkey"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مصر",
+    "بلجيكا",
+    "المغرب"
+   ],
+   "en": [
+    "Egypt",
+    "Belgium",
+    "Morocco"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0325",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أسّس مدينة القيروان؟",
+   "en": "Who founded the city of Kairouan?"
+  },
+  "answers": {
+   "ar": [
+    "عقبة بن نافع"
+   ],
+   "en": [
+    "Uqba ibn Nafi"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الرحمن الداخل",
+    "عمرو بن العاص",
+    "صلاح الدين الأيوبي"
+   ],
+   "en": [
+    "Abd al-Rahman I",
+    "Amr ibn al-As",
+    "Saladin"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0326",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أسّس مدينة الفسطاط؟",
+   "en": "Who founded the city of Fustat?"
+  },
+  "answers": {
+   "ar": [
+    "عمرو بن العاص"
+   ],
+   "en": [
+    "Amr ibn al-As"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو العباس السفاح",
+    "عقبة بن نافع",
+    "مصطفى كمال أتاتورك"
+   ],
+   "en": [
+    "Abu al-Abbas al-Saffah",
+    "Uqba ibn Nafi",
+    "Atatürk"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0327",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أسّس الدولة الأيوبية؟",
+   "en": "Who founded the Ayyubid state?"
+  },
+  "answers": {
+   "ar": [
+    "صلاح الدين الأيوبي",
+    "صلاح الدين"
+   ],
+   "en": [
+    "Saladin",
+    "Salah ad-Din"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الرحمن الداخل",
+    "الملك عبد العزيز",
+    "جنكيز خان"
+   ],
+   "en": [
+    "Abd al-Rahman I",
+    "King Abdulaziz",
+    "Genghis Khan"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0328",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أسّس تركيا الحديثة؟",
+   "en": "Who founded modern Turkey?"
+  },
+  "answers": {
+   "ar": [
+    "مصطفى كمال أتاتورك",
+    "أتاتورك"
+   ],
+   "en": [
+    "Atatürk",
+    "Ataturk",
+    "Mustafa Kemal Atatürk"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عقبة بن نافع",
+    "أبو جعفر المنصور",
+    "عمرو بن العاص"
+   ],
+   "en": [
+    "Uqba ibn Nafi",
+    "Al-Mansur",
+    "Amr ibn al-As"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0329",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أسّس الدولة السعودية الثالثة؟",
+   "en": "Who founded the third Saudi state?"
+  },
+  "answers": {
+   "ar": [
+    "الملك عبد العزيز",
+    "عبد العزيز آل سعود",
+    "ابن سعود"
+   ],
+   "en": [
+    "King Abdulaziz",
+    "Ibn Saud"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبو جعفر المنصور",
+    "جنكيز خان",
+    "عمرو بن العاص"
+   ],
+   "en": [
+    "Al-Mansur",
+    "Genghis Khan",
+    "Amr ibn al-As"
+   ]
+  }
+ },
+ {
+  "id": "CAR-0219",
+  "category": "أنواع السيارات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد شركة السيارات كوينيغسيغ؟",
+   "en": "Which country is the car maker Koenigsegg from?"
+  },
+  "answers": {
+   "ar": [
+    "السويد"
+   ],
+   "en": [
+    "Sweden"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المجر",
+    "اليابان",
+    "بريطانيا"
+   ],
+   "en": [
+    "Hungary",
+    "Japan",
+    "United Kingdom"
+   ]
+  }
+ },
+ {
+  "id": "CAR-0220",
+  "category": "أنواع السيارات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي بلد شركة السيارات جاغوار؟",
+   "en": "Which country is the car maker Jaguar from?"
+  },
+  "answers": {
+   "ar": [
+    "بريطانيا",
+    "المملكة المتحدة",
+    "إنجلترا",
+    "انكلترا",
+    "انجلترا"
+   ],
+   "en": [
+    "United Kingdom",
+    "UK",
+    "Britain",
+    "England",
+    "Great Britain"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المكسيك",
+    "أمريكا",
+    "اليابان"
+   ],
+   "en": [
+    "Mexico",
+    "USA",
+    "Japan"
+   ]
+  }
+ },
+ {
+  "id": "CAR-0221",
+  "category": "أنواع السيارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الذي ينتفخ أمام السائق عند الحادث لحمايته؟",
+   "en": "What inflates to protect the driver in a crash?"
+  },
+  "answers": {
+   "ar": [
+    "الوسادة الهوائية",
+    "الايرباق",
+    "إيرباغ",
+    "كيس الهواء"
+   ],
+   "en": [
+    "Airbag"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإطار",
+    "المقعد",
+    "البالون"
+   ],
+   "en": [
+    "Tire",
+    "Seat",
+    "Balloon"
+   ]
+  }
+ },
+ {
+  "id": "CAR-0222",
+  "category": "أنواع السيارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الدوّاسة التي ليست موجودة في السيارة الأوتوماتيك؟",
+   "en": "Which pedal is missing in an automatic car?"
+  },
+  "answers": {
+   "ar": [
+    "الكلتش",
+    "القابض",
+    "كلتش"
+   ],
+   "en": [
+    "Clutch"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الفرامل",
+    "البنزين",
+    "المقود"
+   ],
+   "en": [
+    "Brake",
+    "Gas",
+    "Steering wheel"
+   ]
+  }
+ },
+ {
+  "id": "CAR-0223",
+  "category": "أنواع السيارات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أين تحصل السيارة الكهربائية على طاقتها؟",
+   "en": "Where does an electric car get its energy?"
+  },
+  "answers": {
+   "ar": [
+    "البطارية",
+    "بطارية",
+    "الكهرباء من البطارية"
+   ],
+   "en": [
+    "Battery"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البنزين",
+    "الديزل",
+    "الغاز"
+   ],
+   "en": [
+    "Petrol",
+    "Diesel",
+    "Gas"
+   ]
+  }
+ },
+ {
+  "id": "MET-0138",
+  "category": "أنواع اللحوم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي قطعة اللحم المشوية على العظم من ضلع الخروف؟",
+   "en": "What do we call grilled lamb rib on the bone?"
+  },
+  "answers": {
+   "ar": [
+    "ريش",
+    "الريش",
+    "ريشة"
+   ],
+   "en": [
+    "Lamb chop",
+    "Chop"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كفتة",
+    "شاورما",
+    "نقانق"
+   ],
+   "en": [
+    "Kofta",
+    "Shawarma",
+    "Sausage"
+   ]
+  }
+ },
+ {
+  "id": "MET-0139",
+  "category": "أنواع اللحوم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اللحم الذي يُستعمل في ساندويش الهمبرغر الأصلي؟",
+   "en": "Which meat is in the original hamburger?"
+  },
+  "answers": {
+   "ar": [
+    "البقر",
+    "لحم البقر",
+    "بقر"
+   ],
+   "en": [
+    "Beef"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدجاج",
+    "السمك",
+    "الديك الرومي"
+   ],
+   "en": [
+    "Chicken",
+    "Fish",
+    "Turkey"
+   ]
+  }
+ },
+ {
+  "id": "MET-0140",
+  "category": "أنواع اللحوم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي لحم البقر الياباني الشهير بالدهن الرخامي؟",
+   "en": "What is the famous marbled Japanese beef?"
+  },
+  "answers": {
+   "ar": [
+    "واغيو",
+    "الواغيو",
+    "كوبي",
+    "واجيو"
+   ],
+   "en": [
+    "Wagyu",
+    "Kobe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سوشي",
+    "تيرياكي",
+    "أنغوس"
+   ],
+   "en": [
+    "Sushi",
+    "Teriyaki",
+    "Angus"
+   ]
+  }
+ },
+ {
+  "id": "MET-0141",
+  "category": "أنواع اللحوم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي درجة شواء الستيك وهو وردي في الوسط؟",
+   "en": "What do we call a steak pink in the middle?"
+  },
+  "answers": {
+   "ar": [
+    "متوسط",
+    "ميديوم",
+    "نصف استواء"
+   ],
+   "en": [
+    "Medium"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نيء",
+    "مطهو جيداً",
+    "محروق"
+   ],
+   "en": [
+    "Raw",
+    "Well done",
+    "Burnt"
+   ]
+  }
+ },
+ {
+  "id": "MET-0142",
+  "category": "أنواع اللحوم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم اللحم المقدد المغطى بالحلبة والثوم؟",
+   "en": "What cured meat is coated in fenugreek and garlic?"
+  },
+  "answers": {
+   "ar": [
+    "البسطرمة",
+    "بسطرمة",
+    "البسطرما"
+   ],
+   "en": [
+    "Pastirma",
+    "Basturma"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السجق",
+    "المرتديلا",
+    "القديد"
+   ],
+   "en": [
+    "Sujuk",
+    "Mortadella",
+    "Jerky"
+   ]
+  }
+ },
+ {
+  "id": "MET-0143",
+  "category": "أنواع اللحوم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما العضو الذي يُعد من المعلاق ونأكله مقلياً بالبصل، وهو غني بالحديد؟",
+   "en": "Which iron-rich organ do we fry with onions?"
+  },
+  "answers": {
+   "ar": [
+    "الكبدة",
+    "الكبد",
+    "كبدة"
+   ],
+   "en": [
+    "Liver"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرئة",
+    "اللسان",
+    "الكرش"
+   ],
+   "en": [
+    "Lung",
+    "Tongue",
+    "Tripe"
+   ]
+  }
+ },
+ {
+  "id": "MET-0144",
+  "category": "أنواع اللحوم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بأي مكوّن أساسي يُتبّل الشيش طاووق ليصير طرياً؟",
+   "en": "What dairy item tenderizes shish tawook?"
+  },
+  "answers": {
+   "ar": [
+    "اللبن",
+    "الزبادي",
+    "لبن"
+   ],
+   "en": [
+    "Yogurt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجبنة",
+    "الزبدة",
+    "القشطة"
+   ],
+   "en": [
+    "Cheese",
+    "Butter",
+    "Cream"
+   ]
+  }
+ },
+ {
+  "id": "MET-0145",
+  "category": "أنواع اللحوم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما العظم المليء بالنخاع الذي يُستعمل في طبق أوسو بوكو الإيطالي؟",
+   "en": "Which cut is Italian osso buco made of?"
+  },
+  "answers": {
+   "ar": [
+    "الموزة",
+    "موزات العجل",
+    "الساق",
+    "موزات"
+   ],
+   "en": [
+    "Shank",
+    "Veal shank"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الضلع",
+    "الرقبة",
+    "الذيل"
+   ],
+   "en": [
+    "Rib",
+    "Neck",
+    "Tail"
+   ]
+  }
+ },
+ {
+  "id": "ABH-0154",
+  "category": "أبناء وبيوت الحيوان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم صوت الثعلب؟",
+   "en": "What is the sound of a fox called?"
+  },
+  "answers": {
+   "ar": [
+    "الضباح",
+    "ضباح"
+   ],
+   "en": [
+    "Yelp"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثغاء",
+    "النعيق",
+    "الطنين"
+   ],
+   "en": [
+    "Bleat",
+    "Caw",
+    "Buzz"
+   ]
+  }
+ },
+ {
+  "id": "ABH-0155",
+  "category": "أبناء وبيوت الحيوان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم صوت الفيل؟",
+   "en": "What is the sound of an elephant called?"
+  },
+  "answers": {
+   "ar": [
+    "النهيم",
+    "نهيم"
+   ],
+   "en": [
+    "Trumpet"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرغاء",
+    "النعيق",
+    "الطنين"
+   ],
+   "en": [
+    "Grunt",
+    "Caw",
+    "Buzz"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0330",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم السفينة التي حملت المهاجرين الإنجليز إلى أمريكا عام 1620؟",
+   "en": "Which ship took English settlers to America in 1620?"
+  },
+  "answers": {
+   "ar": [
+    "ماي فلاور",
+    "مايفلاور"
+   ],
+   "en": [
+    "Mayflower"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تايتانيك",
+    "بيغل",
+    "فيكتوريا"
+   ],
+   "en": [
+    "Titanic",
+    "Beagle",
+    "Victoria"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0331",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما السجن الفرنسي الذي بدأ بسقوطه الثوار ثورتهم؟",
+   "en": "Which French prison fell at the start of the Revolution?"
+  },
+  "answers": {
+   "ar": [
+    "الباستيل",
+    "باستيل"
+   ],
+   "en": [
+    "Bastille"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرساي",
+    "اللوفر",
+    "ألكاتراز"
+   ],
+   "en": [
+    "Versailles",
+    "Louvre",
+    "Alcatraz"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0332",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي جزيرة مات نابليون منفياً؟",
+   "en": "On which island did Napoleon die in exile?"
+  },
+  "answers": {
+   "ar": [
+    "سانت هيلانة",
+    "سانت هيلينا",
+    "القديسة هيلانة"
+   ],
+   "en": [
+    "Saint Helena",
+    "St Helena"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "كورسيكا",
+    "إلبا",
+    "صقلية"
+   ],
+   "en": [
+    "Corsica",
+    "Elba",
+    "Sicily"
+   ]
+  }
+ },
+ {
+  "id": "HIS-0333",
+  "category": "تاريخ",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم خط الدفاع القديم الذي بناه الصينيون ضد الغزاة؟",
+   "en": "What did the Chinese build to stop invaders?"
+  },
+  "answers": {
+   "ar": [
+    "سور الصين العظيم",
+    "السور العظيم",
+    "سور الصين"
+   ],
+   "en": [
+    "Great Wall",
+    "Great Wall of China"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خط ماجينو",
+    "سور برلين",
+    "سور هادريان"
+   ],
+   "en": [
+    "Maginot Line",
+    "Berlin Wall",
+    "Hadrian's Wall"
+   ]
+  }
+ },
+ {
+  "id": "FIG-0287",
+  "category": "أعلام وشخصيات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الزعيم الهندي الذي قاوم بريطانيا بالسلم وكان يغزل ثيابه؟",
+   "en": "Who resisted Britain peacefully and spun his own clothes?"
+  },
+  "answers": {
+   "ar": [
+    "غاندي",
+    "المهاتما غاندي",
+    "مهاتما غاندي"
+   ],
+   "en": [
+    "Gandhi",
+    "Mahatma Gandhi"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نهرو",
+    "مانديلا",
+    "طاغور"
+   ],
+   "en": [
+    "Nehru",
+    "Mandela",
+    "Tagore"
+   ]
+  }
+ },
+ {
+  "id": "FIG-0288",
+  "category": "أعلام وشخصيات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من الكاتبة الصمّاء العمياء التي تعلّمت الكلام والكتابة؟",
+   "en": "Who was deaf and blind yet became an author?"
+  },
+  "answers": {
+   "ar": [
+    "هيلين كيلر"
+   ],
+   "en": [
+    "Helen Keller"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أغاثا كريستي",
+    "ماري كوري",
+    "جين أوستن"
+   ],
+   "en": [
+    "Agatha Christie",
+    "Marie Curie",
+    "Jane Austen"
+   ]
+  }
+ },
+ {
+  "id": "FIG-0289",
+  "category": "أعلام وشخصيات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من العالم الذي درس الجاذبية والثقوب السوداء من كرسي متحرك؟",
+   "en": "Who studied black holes from a wheelchair?"
+  },
+  "answers": {
+   "ar": [
+    "ستيفن هوكينغ",
+    "هوكينغ",
+    "هوكينج"
+   ],
+   "en": [
+    "Stephen Hawking",
+    "Hawking"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ألبرت أينشتاين",
+    "إسحاق نيوتن",
+    "كارل ساغان"
+   ],
+   "en": [
+    "Albert Einstein",
+    "Isaac Newton",
+    "Carl Sagan"
+   ]
+  }
+ },
+ {
+  "id": "FIG-0290",
+  "category": "أعلام وشخصيات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من العالمة التي عاشت مع الشمبانزي في تنزانيا؟",
+   "en": "Who lived among chimpanzees in Tanzania?"
+  },
+  "answers": {
+   "ar": [
+    "جين غودال",
+    "غودال",
+    "جودال"
+   ],
+   "en": [
+    "Jane Goodall",
+    "Goodall"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماري كوري",
+    "روزاليند فرانكلين",
+    "ديان فوسي"
+   ],
+   "en": [
+    "Marie Curie",
+    "Rosalind Franklin",
+    "Dian Fossey"
+   ]
+  }
+ },
+ {
+  "id": "FIG-0291",
+  "category": "أعلام وشخصيات",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من الجراح الأندلسي الذي اخترع أدوات جراحية كثيرة؟",
+   "en": "Who was the Andalusian surgeon who invented many tools?"
+  },
+  "answers": {
+   "ar": [
+    "الزهراوي",
+    "أبو القاسم الزهراوي"
+   ],
+   "en": [
+    "Al-Zahrawi",
+    "Abulcasis"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابن رشد",
+    "ابن خلدون",
+    "ابن زيدون"
+   ],
+   "en": [
+    "Ibn Rushd",
+    "Ibn Khaldun",
+    "Ibn Zaydun"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0147",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "بأي وحدة تُحسب فاتورة الكهرباء: كيلوواط ماذا؟",
+   "en": "Electricity bills count kilowatt-...?"
+  },
+  "answers": {
+   "ar": [
+    "ساعة",
+    "الساعة"
+   ],
+   "en": [
+    "Hour",
+    "Hours"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "متر",
+    "لتر",
+    "دقيقة"
+   ],
+   "en": [
+    "Meter",
+    "Liter",
+    "Minute"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0148",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحيوان المائي الذي يصعق فريسته بالكهرباء؟",
+   "en": "Which water animal shocks its prey?"
+  },
+  "answers": {
+   "ar": [
+    "الأنقليس",
+    "الأنقليس الرعاد",
+    "ثعبان البحر الرعاد",
+    "ثعبان الماء الكهربائي"
+   ],
+   "en": [
+    "Electric eel",
+    "Eel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القرش",
+    "الأخطبوط",
+    "قنديل البحر"
+   ],
+   "en": [
+    "Shark",
+    "Octopus",
+    "Jellyfish"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0149",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشيء الذي إذا كان على أيدينا صار لمس المقبس خطيراً جداً؟",
+   "en": "What on our hands makes touching a socket most dangerous?"
+  },
+  "answers": {
+   "ar": [
+    "الماء",
+    "اليد المبللة",
+    "يد مبلولة",
+    "البلل"
+   ],
+   "en": [
+    "Water",
+    "Wet hands"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتاب",
+    "القفاز المطاطي",
+    "الخشب الجاف"
+   ],
+   "en": [
+    "Book",
+    "Rubber glove",
+    "Dry wood"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0150",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما لون السلك المؤرض عادةً، أصفر مع أي لون؟",
+   "en": "The earth wire is usually yellow with which other color?"
+  },
+  "answers": {
+   "ar": [
+    "الأخضر",
+    "اخضر"
+   ],
+   "en": [
+    "Green"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأحمر",
+    "الأزرق",
+    "الأسود"
+   ],
+   "en": [
+    "Red",
+    "Blue",
+    "Black"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0151",
+  "category": "الكهرباء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أي من مصادر الكهرباء يستعمل اليورانيوم وقوداً؟",
+   "en": "Which kind of power plant uses uranium?"
+  },
+  "answers": {
+   "ar": [
+    "النووية",
+    "نووي",
+    "محطة نووية",
+    "الطاقة النووية"
+   ],
+   "en": [
+    "Nuclear"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشمسية",
+    "الكهرومائية",
+    "طاقة الرياح"
+   ],
+   "en": [
+    "Solar",
+    "Hydroelectric",
+    "Wind"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0152",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا يدير التوربينات في محطات السدود؟",
+   "en": "What turns turbines at dams?"
+  },
+  "answers": {
+   "ar": [
+    "الماء",
+    "المياه",
+    "ماء"
+   ],
+   "en": [
+    "Water"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهواء",
+    "الرمل",
+    "الفحم"
+   ],
+   "en": [
+    "Air",
+    "Sand",
+    "Coal"
+   ]
+  }
+ },
+ {
+  "id": "ELC-0153",
+  "category": "الكهرباء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كيف نشحن الهاتف بدون سلك على قاعدة مسطحة؟",
+   "en": "How do we charge a phone on a flat pad?"
+  },
+  "answers": {
+   "ar": [
+    "الشحن اللاسلكي",
+    "لاسلكي",
+    "لاسلكياً"
+   ],
+   "en": [
+    "Wireless charging",
+    "Wirelessly"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشحن الشمسي",
+    "البلوتوث",
+    "الواي فاي"
+   ],
+   "en": [
+    "Solar charging",
+    "Bluetooth",
+    "Wi-Fi"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0145",
+  "category": "هندسة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الآلة التي تسوّي الأسفلت بأسطوانة ثقيلة؟",
+   "en": "Which machine flattens asphalt with a heavy drum?"
+  },
+  "answers": {
+   "ar": [
+    "المدحلة",
+    "مدحلة",
+    "المحدلة"
+   ],
+   "en": [
+    "Road roller",
+    "Roller"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرافعة",
+    "الحفارة",
+    "الجرار"
+   ],
+   "en": [
+    "Crane",
+    "Excavator",
+    "Tractor"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0146",
+  "category": "هندسة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الذي نبنيه داخل الجبل لتمر السيارات؟",
+   "en": "What do we dig through a mountain for cars?"
+  },
+  "answers": {
+   "ar": [
+    "نفق",
+    "النفق"
+   ],
+   "en": [
+    "Tunnel"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جسر",
+    "سد",
+    "برج"
+   ],
+   "en": [
+    "Bridge",
+    "Dam",
+    "Tower"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0147",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما نوع المفك الذي رأسه على شكل نجمة أو زائد؟",
+   "en": "What screwdriver has a cross-shaped tip?"
+  },
+  "answers": {
+   "ar": [
+    "فيليبس",
+    "فيلبس",
+    "صليبي",
+    "مصلب"
+   ],
+   "en": [
+    "Phillips"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مسطح",
+    "سداسي",
+    "مثلث"
+   ],
+   "en": [
+    "Flathead",
+    "Hex",
+    "Triangle"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0148",
+  "category": "هندسة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الجهاز ذو الأرجل الثلاث الذي ينظر فيه المسّاح لقياس الأرض؟",
+   "en": "Which device on three legs do surveyors look through?"
+  },
+  "answers": {
+   "ar": [
+    "الثيودوليت",
+    "ثيودوليت",
+    "جهاز المساحة",
+    "محطة الرصد",
+    "التوتال ستيشن"
+   ],
+   "en": [
+    "Theodolite",
+    "Total station"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الميكروسكوب",
+    "التلسكوب",
+    "البارومتر"
+   ],
+   "en": [
+    "Microscope",
+    "Telescope",
+    "Barometer"
+   ]
+  }
+ },
+ {
+  "id": "ENG-0149",
+  "category": "هندسة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي مدينة تركية جسر يصل آسيا بأوروبا فوق البوسفور؟",
+   "en": "In which Turkish city does a bridge link Asia and Europe?"
+  },
+  "answers": {
+   "ar": [
+    "إسطنبول",
+    "اسطنبول"
+   ],
+   "en": [
+    "Istanbul"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنقرة",
+    "إزمير",
+    "أنطاليا"
+   ],
+   "en": [
+    "Ankara",
+    "Izmir",
+    "Antalya"
+   ]
+  }
+ },
+ {
+  "id": "SCI-0299",
+  "category": "علوم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي العالم الذي يدرس بقايا الديناصورات؟",
+   "en": "Who studies dinosaur remains?"
+  },
+  "answers": {
+   "ar": [
+    "عالم الأحافير",
+    "عالم المتحجرات",
+    "عالم حفريات"
+   ],
+   "en": [
+    "Paleontologist"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عالم فلك",
+    "عالم أرصاد",
+    "كيميائي"
+   ],
+   "en": [
+    "Astronomer",
+    "Meteorologist",
+    "Chemist"
+   ]
+  }
+ },
+ {
+  "id": "SCI-0300",
+  "category": "علوم",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الذي تخرجه النباتات في النهار ونتنفسه نحن؟",
+   "en": "What do plants release by day that we breathe?"
+  },
+  "answers": {
+   "ar": [
+    "الأكسجين",
+    "الاكسجين",
+    "أكسجين"
+   ],
+   "en": [
+    "Oxygen"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النيتروجين",
+    "الهيليوم",
+    "الدخان"
+   ],
+   "en": [
+    "Nitrogen",
+    "Helium",
+    "Smoke"
+   ]
+  }
+ },
+ {
+  "id": "SCI-0301",
+  "category": "علوم",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما أصغر نوع من الجراثيم: البكتيريا أم الفطريات أم غيرها؟",
+   "en": "Which germs are the smallest?"
+  },
+  "answers": {
+   "ar": [
+    "الفيروسات",
+    "الفيروس",
+    "فيروس"
+   ],
+   "en": [
+    "Viruses",
+    "Virus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطفيليات",
+    "الديدان",
+    "الطحالب"
+   ],
+   "en": [
+    "Parasites",
+    "Worms",
+    "Algae"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0279",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم صديق باباي ذي اللحية الذي ينافسه على أوليف؟",
+   "en": "Who is Popeye's bearded rival?"
+  },
+  "answers": {
+   "ar": [
+    "بلوتو",
+    "بروتس"
+   ],
+   "en": [
+    "Bluto",
+    "Brutus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بافالو",
+    "غارفيلد",
+    "توم"
+   ],
+   "en": [
+    "Buffalo",
+    "Garfield",
+    "Tom"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0280",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا يأكل باباي ليصير قوياً؟",
+   "en": "What does Popeye eat to get strong?"
+  },
+  "answers": {
+   "ar": [
+    "السبانخ",
+    "سبانخ"
+   ],
+   "en": [
+    "Spinach"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجزر",
+    "الموز",
+    "البيض"
+   ],
+   "en": [
+    "Carrots",
+    "Bananas",
+    "Eggs"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0281",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم الفأر الذي يهرب دائماً من القط توم؟",
+   "en": "Which mouse always escapes Tom?"
+  },
+  "answers": {
+   "ar": [
+    "جيري"
+   ],
+   "en": [
+    "Jerry"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ميكي",
+    "سبايك",
+    "ستيوارت"
+   ],
+   "en": [
+    "Mickey",
+    "Spike",
+    "Stuart"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0282",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم الثلج الذي يغني ويحب الصيف في فيلم فروزن؟",
+   "en": "Which snowman in Frozen loves summer?"
+  },
+  "answers": {
+   "ar": [
+    "أولاف",
+    "اولاف"
+   ],
+   "en": [
+    "Olaf"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سفين",
+    "كريستوف",
+    "هانز"
+   ],
+   "en": [
+    "Sven",
+    "Kristoff",
+    "Hans"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0283",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم لعبة راعي البقر في «حكاية لعبة»؟",
+   "en": "What is the cowboy toy in Toy Story called?"
+  },
+  "answers": {
+   "ar": [
+    "وودي",
+    "ودي"
+   ],
+   "en": [
+    "Woody"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باز",
+    "ريكس",
+    "هام"
+   ],
+   "en": [
+    "Buzz",
+    "Rex",
+    "Hamm"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0284",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أين يعيش سبونج بوب؟",
+   "en": "What fruit does SpongeBob live in?"
+  },
+  "answers": {
+   "ar": [
+    "أناناسة",
+    "الأناناس",
+    "أناناس تحت البحر",
+    "اناناس"
+   ],
+   "en": [
+    "Pineapple"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بطيخة",
+    "جوزة هند",
+    "يقطينة"
+   ],
+   "en": [
+    "Watermelon",
+    "Coconut",
+    "Pumpkin"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0285",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم سمكة المهرج التي يبحث عنها والدها؟",
+   "en": "Which clownfish does his dad search for?"
+  },
+  "answers": {
+   "ar": [
+    "نيمو"
+   ],
+   "en": [
+    "Nemo"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "دوري",
+    "بروس",
+    "غيل"
+   ],
+   "en": [
+    "Dory",
+    "Bruce",
+    "Gill"
+   ]
+  }
+ },
+ {
+  "id": "MOV-0286",
+  "category": "أفلام ومسلسلات",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المهنة التي يعمل بها الفأر ريمي في «راتاتوي»؟",
+   "en": "What job does the rat Remy do in Ratatouille?"
+  },
+  "answers": {
+   "ar": [
+    "طباخ",
+    "طاهي",
+    "شيف",
+    "الطبخ"
+   ],
+   "en": [
+    "Chef",
+    "Cook"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سائق",
+    "معلم",
+    "طبيب"
+   ],
+   "en": [
+    "Driver",
+    "Teacher",
+    "Doctor"
+   ]
+  }
+ },
+ {
+  "id": "SPO-0290",
+  "category": "رياضة",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم حلقة في شعار الألعاب الأولمبية؟",
+   "en": "How many rings are in the Olympic logo?"
+  },
+  "answers": {
+   "ar": [
+    "5"
+   ],
+   "en": [
+    "5",
+    "Five"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "7"
+   ],
+   "en": [
+    "4",
+    "6",
+    "7"
+   ]
+  }
+ },
+ {
+  "id": "SPO-0291",
+  "category": "رياضة",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي رياضة تُحسب النقاط 15 ثم 30 ثم 40؟",
+   "en": "Which sport scores 15, 30, 40?"
+  },
+  "answers": {
+   "ar": [
+    "التنس",
+    "تنس",
+    "كرة المضرب",
+    "التنس الأرضي"
+   ],
+   "en": [
+    "Tennis"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الاسكواش",
+    "كرة السلة",
+    "الغولف"
+   ],
+   "en": [
+    "Squash",
+    "Basketball",
+    "Golf"
+   ]
+  }
  }
 ]
