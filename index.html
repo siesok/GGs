@@ -906,7 +906,7 @@ function showCev(){
 }
 // بنك الأسئلة: bank/i.json فهرس صغير، وملف لكل مجال bank/{بادئة}.json بينزل لما يلزم. LIB[مجال] بيضل فاضي لحد ما ينزل (BKL)
 let LIB={},BANK_OK=false,BANKMETA={},BKI={},BKX={},BKL=new Set(),BKC={};
-const BKV='49038b2e';
+const BKV='e3936f11';
 const bkGet=async(u,i)=>{const r=await fetch('bank/'+u,{cache:i?'reload':'force-cache'});if(!r.ok)throw new Error('bank '+r.status);return r.json()};
 async function loadBank(i){
   const d=await bkGet('i.json?v='+BKV,i);if(!d||!d.c||!Object.keys(d.c).length)throw new Error('bank format');
