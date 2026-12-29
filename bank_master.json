@@ -48242,6 +48242,17 @@
     "1000",
     "850"
    ]
+  },
+  "range": {
+   "answer": 950,
+   "from": 100,
+   "to": 1200,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -48924,6 +48935,17 @@
     "27",
     "30"
    ]
+  },
+  "range": {
+   "answer": 25,
+   "from": 5,
+   "to": 50,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -138670,6 +138692,17 @@
     "656",
     "700"
    ]
+  },
+  "range": {
+   "answer": 658,
+   "from": 500,
+   "to": 750,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -138808,6 +138841,17 @@
     "10",
     "1"
    ]
+  },
+  "range": {
+   "answer": 17,
+   "from": 1,
+   "to": 30,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -138876,6 +138920,17 @@
     "17",
     "27"
    ]
+  },
+  "range": {
+   "answer": 20,
+   "from": 1,
+   "to": 30,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -138908,6 +138963,17 @@
     "187",
     "255"
    ]
+  },
+  "range": {
+   "answer": 185,
+   "from": 1,
+   "to": 286,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -138940,6 +139006,17 @@
     "190",
     "255"
    ]
+  },
+  "range": {
+   "answer": 183,
+   "from": 1,
+   "to": 286,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
   }
  },
  {
@@ -361935,6 +362012,6895 @@
    "unit": {
     "ar": "درجة مئوية",
     "en": "°C"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "RAM-0102",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «تسحروا فإن في السحور ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "بركة"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صحة",
+    "قوة",
+    "أجرا"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0103",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «لا يزال الناس بخير ما عجلوا ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "الفطر",
+    "الإفطار"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السحور",
+    "الصلاة",
+    "الزكاة"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0104",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «للصائم فرحتان فرحة عند ... وفرحة عند لقاء ربه»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "فطره",
+    "الفطر",
+    "إفطاره"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سحوره",
+    "صلاته",
+    "نومه"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0105",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «ولخلوف فم الصائم أطيب عند الله من ريح ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "المسك",
+    "مسك"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الورد",
+    "العود",
+    "الياسمين"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0106",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «من صام رمضان إيمانا ... غفر له ما تقدم من ذنبه»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "واحتسابا",
+    "احتسابا"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "وصبرا",
+    "وشكرا",
+    "وحبا"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0107",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «من قام ليلة القدر إيمانا واحتسابا غفر له ما تقدم من ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "ذنبه"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عمره",
+    "عمله",
+    "أيامه"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0108",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «الصيام ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "جنة"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبادة",
+    "راحة",
+    "زكاة"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0109",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «ذهب الظمأ وابتلت ... وثبت الأجر»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "العروق"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشفاه",
+    "العيون",
+    "القلوب"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0110",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «عمرة في رمضان تعدل ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "حجة"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صدقة",
+    "جهادا",
+    "صلاة"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0111",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أكمل الحديث: «رب صائم ليس له من صيامه إلا ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "الجوع"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التعب",
+    "الأجر",
+    "النوم"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0112",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «إذا جاء رمضان فتحت أبواب الجنة وغلقت أبواب ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "النار",
+    "جهنم"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السماء",
+    "المساجد",
+    "البيوت"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0113",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «من صام رمضان ثم أتبعه ستا من شوال كان كصيام ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "الدهر"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشهر",
+    "رجب",
+    "داود"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0114",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «كل عمل ابن آدم له إلا ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "الصوم",
+    "الصيام"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الصلاة",
+    "الصدقة",
+    "الحج"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "RAM-0115",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أكمل الحديث: «من لم يدع قول الزور والعمل به فليس لله حاجة في أن يدع طعامه ...»",
+   "en": null
+  },
+  "answers": {
+   "ar": [
+    "وشرابه",
+    "شرابه"
+   ],
+   "en": null
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ونومه",
+    "وماله",
+    "وصلاته"
+   ],
+   "en": null
+  }
+ },
+ {
+  "id": "PRO-0101",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من أي شيء خلق الله آدم عليه السلام؟",
+   "en": "From what did Allah create Adam?"
+  },
+  "answers": {
+   "ar": [
+    "الطين",
+    "التراب",
+    "طين",
+    "تراب",
+    "الصلصال"
+   ],
+   "en": [
+    "Clay",
+    "Dust",
+    "Earth"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النور",
+    "النار",
+    "الماء"
+   ],
+   "en": [
+    "Light",
+    "Fire",
+    "Water"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0102",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أين عاش آدم وحواء قبل نزولهما إلى الأرض؟",
+   "en": "Where did Adam and Eve live before coming down to Earth?"
+  },
+  "answers": {
+   "ar": [
+    "الجنة",
+    "في الجنة"
+   ],
+   "en": [
+    "Paradise",
+    "In Paradise",
+    "Heaven"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القمر",
+    "مكة",
+    "البحر"
+   ],
+   "en": [
+    "The moon",
+    "Makkah",
+    "The sea"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0103",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من الذي رفض السجود لآدم؟",
+   "en": "Who refused to bow down to Adam?"
+  },
+  "answers": {
+   "ar": [
+    "إبليس",
+    "ابليس",
+    "الشيطان"
+   ],
+   "en": [
+    "Iblis",
+    "Satan",
+    "The devil"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرعون",
+    "النمرود",
+    "هامان"
+   ],
+   "en": [
+    "Pharaoh",
+    "Nimrod",
+    "Haman"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0104",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من أي شيء خُلق إبليس؟",
+   "en": "From what was Iblis created?"
+  },
+  "answers": {
+   "ar": [
+    "النار",
+    "نار",
+    "من نار"
+   ],
+   "en": [
+    "Fire"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النور",
+    "الطين",
+    "الريح"
+   ],
+   "en": [
+    "Light",
+    "Clay",
+    "Wind"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0105",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من الذين سجدوا لآدم بأمر الله؟",
+   "en": "Who bowed down to Adam by Allah's command?"
+  },
+  "answers": {
+   "ar": [
+    "الملائكة",
+    "ملائكة"
+   ],
+   "en": [
+    "The angels",
+    "Angels"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجن",
+    "الطيور",
+    "الجبال"
+   ],
+   "en": [
+    "The jinn",
+    "The birds",
+    "The mountains"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0106",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا علّم الله آدم عليه السلام حتى أخبر به الملائكة؟",
+   "en": "What did Allah teach Adam that he told to the angels?"
+  },
+  "answers": {
+   "ar": [
+    "الأسماء",
+    "الاسماء",
+    "الأسماء كلها",
+    "أسماء الأشياء"
+   ],
+   "en": [
+    "The names",
+    "Names",
+    "The names of all things"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكتابة",
+    "الطيران",
+    "الزراعة"
+   ],
+   "en": [
+    "Writing",
+    "Flying",
+    "Farming"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0107",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الطائر الذي علّم قابيل كيف يدفن أخاه؟",
+   "en": "Which bird showed Cain how to bury his brother?"
+  },
+  "answers": {
+   "ar": [
+    "الغراب",
+    "غراب"
+   ],
+   "en": [
+    "The crow",
+    "Crow",
+    "Raven"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الهدهد",
+    "الحمامة",
+    "النسر"
+   ],
+   "en": [
+    "Hoopoe",
+    "Dove",
+    "Eagle"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0108",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "بأي شيء أهلك الله قوم نوح؟",
+   "en": "How did Allah destroy the people of Noah?"
+  },
+  "answers": {
+   "ar": [
+    "الطوفان",
+    "طوفان",
+    "الغرق",
+    "الماء"
+   ],
+   "en": [
+    "The flood",
+    "Flood",
+    "Drowning"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الريح",
+    "الزلزال",
+    "النار"
+   ],
+   "en": [
+    "Wind",
+    "Earthquake",
+    "Fire"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0109",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم حيواناً حمل نوح في السفينة من كل نوع؟",
+   "en": "How many of each kind of animal did Noah carry in the ark?"
+  },
+  "answers": {
+   "ar": [
+    "2"
+   ],
+   "en": [
+    "2"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "0",
+    "4",
+    "1"
+   ],
+   "en": [
+    "0",
+    "4",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0110",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "إلى أين أراد ابن نوح أن يلجأ من الطوفان؟",
+   "en": "Where did Noah's son want to escape from the flood?"
+  },
+  "answers": {
+   "ar": [
+    "الجبل",
+    "جبل",
+    "إلى جبل"
+   ],
+   "en": [
+    "A mountain",
+    "Mountain"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكهف",
+    "النخلة",
+    "القصر"
+   ],
+   "en": [
+    "A cave",
+    "A palm tree",
+    "A palace"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0111",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بأي شيء أهلك الله قوم عاد؟",
+   "en": "How did Allah destroy the people of Aad?"
+  },
+  "answers": {
+   "ar": [
+    "الريح",
+    "ريح",
+    "الريح الشديدة",
+    "ريح صرصر"
+   ],
+   "en": [
+    "Wind",
+    "A strong wind"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطوفان",
+    "الغرق",
+    "الجراد"
+   ],
+   "en": [
+    "Flood",
+    "Drowning",
+    "Locusts"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0112",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم ليلة استمرت الريح على قوم عاد كما في سورة الحاقة؟",
+   "en": "For how many nights did the wind blow on the people of Aad?"
+  },
+  "answers": {
+   "ar": [
+    "7"
+   ],
+   "en": [
+    "7"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "5",
+    "10"
+   ],
+   "en": [
+    "8",
+    "5",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0113",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بأي شيء أهلك الله قوم ثمود؟",
+   "en": "How did Allah destroy the people of Thamud?"
+  },
+  "answers": {
+   "ar": [
+    "الصيحة",
+    "صيحة",
+    "الصاعقة",
+    "الرجفة"
+   ],
+   "en": [
+    "The mighty blast",
+    "A blast",
+    "The shout"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطوفان",
+    "الجراد",
+    "الغرق"
+   ],
+   "en": [
+    "Flood",
+    "Locusts",
+    "Drowning"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0114",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أين نحت قوم ثمود بيوتهم؟",
+   "en": "Where did the people of Thamud carve their homes?"
+  },
+  "answers": {
+   "ar": [
+    "الجبال",
+    "في الجبال",
+    "الصخور",
+    "الصخر"
+   ],
+   "en": [
+    "In the mountains",
+    "Mountains",
+    "Rocks"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجليد",
+    "الأشجار",
+    "الرمال"
+   ],
+   "en": [
+    "In ice",
+    "In trees",
+    "In sand"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0115",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي منطقة سعودية توجد مدائن صالح؟",
+   "en": "In which Saudi area is Mada'in Salih?"
+  },
+  "answers": {
+   "ar": [
+    "العلا",
+    "العُلا"
+   ],
+   "en": [
+    "AlUla",
+    "Al-Ula"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نجران",
+    "الطائف",
+    "أبها"
+   ],
+   "en": [
+    "Najran",
+    "Taif",
+    "Abha"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0116",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا فعل قوم ثمود بناقة صالح فنزل عليهم العذاب؟",
+   "en": "What did the people of Thamud do to Salih's camel?"
+  },
+  "answers": {
+   "ar": [
+    "عقروها",
+    "ذبحوها",
+    "قتلوها"
+   ],
+   "en": [
+    "Killed it",
+    "They killed it",
+    "Slaughtered it"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باعوها",
+    "سرقوها",
+    "ربطوها"
+   ],
+   "en": [
+    "Sold it",
+    "Stole it",
+    "Tied it up"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0117",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بأي أداة كسر إبراهيم الأصنام على المشهور؟",
+   "en": "With which tool did Abraham break the idols, by the well-known account?"
+  },
+  "answers": {
+   "ar": [
+    "الفأس",
+    "فأس",
+    "فاس"
+   ],
+   "en": [
+    "An axe",
+    "Axe"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السيف",
+    "الرمح",
+    "المنجل"
+   ],
+   "en": [
+    "A sword",
+    "A spear",
+    "A sickle"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0118",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي صنم ترك إبراهيم بدون أن يكسره؟",
+   "en": "Which idol did Abraham leave unbroken?"
+  },
+  "answers": {
+   "ar": [
+    "أكبرها",
+    "كبيرهم",
+    "الكبير",
+    "الأكبر",
+    "كبير الأصنام"
+   ],
+   "en": [
+    "The biggest",
+    "The largest one",
+    "The big one"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أصغرها",
+    "أجملها",
+    "أقدمها"
+   ],
+   "en": [
+    "The smallest",
+    "The prettiest",
+    "The oldest"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0119",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من كان ضيوف إبراهيم الذين لم يأكلوا من طعامه؟",
+   "en": "Who were Abraham's guests who did not eat his food?"
+  },
+  "answers": {
+   "ar": [
+    "الملائكة",
+    "ملائكة"
+   ],
+   "en": [
+    "Angels",
+    "The angels"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجن",
+    "أهل مدين",
+    "جنود النمرود"
+   ],
+   "en": [
+    "Jinn",
+    "People of Madyan",
+    "Nimrod's soldiers"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0120",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا قدّم إبراهيم عليه السلام طعاماً لضيوفه؟",
+   "en": "What did Abraham serve his guests?"
+  },
+  "answers": {
+   "ar": [
+    "عجل",
+    "عجل حنيذ",
+    "عجل سمين",
+    "عجل مشوي"
+   ],
+   "en": [
+    "A calf",
+    "Roasted calf",
+    "Calf"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السمك",
+    "التمر",
+    "الخبز"
+   ],
+   "en": [
+    "Fish",
+    "Dates",
+    "Bread"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0121",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم طيراً أُمر إبراهيم أن يأخذ ليرى كيف يحيي الله الموتى؟",
+   "en": "How many birds was Abraham told to take to see how Allah gives life?"
+  },
+  "answers": {
+   "ar": [
+    "4"
+   ],
+   "en": [
+    "4"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "8",
+    "6"
+   ],
+   "en": [
+    "3",
+    "8",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0122",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي وادٍ ترك إبراهيم زوجته هاجر وابنها إسماعيل؟",
+   "en": "In which valley did Abraham leave Hagar and Ishmael?"
+  },
+  "answers": {
+   "ar": [
+    "مكة",
+    "وادي مكة",
+    "بكة"
+   ],
+   "en": [
+    "Makkah",
+    "Mecca"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سيناء",
+    "الأردن",
+    "الأحقاف"
+   ],
+   "en": [
+    "Sinai",
+    "Jordan",
+    "Al-Ahqaf"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0123",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "بأي حيوان فدى الله إسماعيل من الذبح؟",
+   "en": "With which animal did Allah ransom Ishmael?"
+  },
+  "answers": {
+   "ar": [
+    "كبش",
+    "الكبش",
+    "خروف"
+   ],
+   "en": [
+    "A ram",
+    "Ram",
+    "Sheep"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جمل",
+    "بقرة",
+    "حصان"
+   ],
+   "en": [
+    "Camel",
+    "Cow",
+    "Horse"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0124",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما قرابة لوط من إبراهيم عليهما السلام على المشهور؟",
+   "en": "How was Lot related to Abraham, by the well-known view?"
+  },
+  "answers": {
+   "ar": [
+    "ابن أخيه",
+    "ابن اخيه",
+    "ابن أخي إبراهيم"
+   ],
+   "en": [
+    "His nephew",
+    "Nephew"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابنه",
+    "أبوه",
+    "عمه"
+   ],
+   "en": [
+    "His son",
+    "His father",
+    "His uncle"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0125",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "قرب أي بحر كانت قرى قوم لوط على المشهور؟",
+   "en": "Near which sea were the towns of Lot's people, by the well-known view?"
+  },
+  "answers": {
+   "ar": [
+    "البحر الميت",
+    "بحر لوط"
+   ],
+   "en": [
+    "The Dead Sea",
+    "Dead Sea"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحر الأحمر",
+    "البحر المتوسط",
+    "بحر العرب"
+   ],
+   "en": [
+    "The Red Sea",
+    "The Mediterranean",
+    "The Arabian Sea"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0126",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الذي هلك من أهل بيت لوط مع قومه؟",
+   "en": "Which member of Lot's household perished with his people?"
+  },
+  "answers": {
+   "ar": [
+    "زوجته",
+    "امرأته",
+    "زوجة لوط"
+   ],
+   "en": [
+    "His wife",
+    "Lot's wife"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ابنته",
+    "أخوه",
+    "أبوه"
+   ],
+   "en": [
+    "His daughter",
+    "His brother",
+    "His father"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0127",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا كان ينقص أهل مدين قوم شعيب عند البيع؟",
+   "en": "What did the people of Madyan cheat in when selling?"
+  },
+  "answers": {
+   "ar": [
+    "الكيل والميزان",
+    "الميزان",
+    "المكيال والميزان",
+    "الكيل",
+    "الوزن"
+   ],
+   "en": [
+    "Weights and measures",
+    "Measure and weight",
+    "The scales"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الثياب",
+    "الماء",
+    "الخيل"
+   ],
+   "en": [
+    "Clothes",
+    "Water",
+    "Horses"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0128",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من النبي الملقب بـ«خطيب الأنبياء» لفصاحته؟",
+   "en": "Which prophet is called \"the orator of the prophets\"?"
+  },
+  "answers": {
+   "ar": [
+    "شعيب",
+    "شعيب عليه السلام",
+    "سيدنا شعيب"
+   ],
+   "en": [
+    "Shu'ayb",
+    "Shuaib"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هود",
+    "إدريس",
+    "إلياس"
+   ],
+   "en": [
+    "Hud",
+    "Idris",
+    "Elijah"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0129",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "قرب أي مدينة أردنية يوجد مقام النبي شعيب؟",
+   "en": "Near which Jordanian city is the shrine of Prophet Shu'ayb?"
+  },
+  "answers": {
+   "ar": [
+    "السلط"
+   ],
+   "en": [
+    "Salt",
+    "As-Salt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العقبة",
+    "المفرق",
+    "جرش"
+   ],
+   "en": [
+    "Aqaba",
+    "Mafraq",
+    "Jerash"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0130",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "قرب أي موقع أثري أردني يوجد مقام النبي هارون؟",
+   "en": "Near which Jordanian ancient site is the shrine of Prophet Aaron?"
+  },
+  "answers": {
+   "ar": [
+    "البتراء",
+    "البترا"
+   ],
+   "en": [
+    "Petra"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "جرش",
+    "أم قيس",
+    "قلعة عجلون"
+   ],
+   "en": [
+    "Jerash",
+    "Umm Qais",
+    "Ajloun Castle"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0131",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أي نبي يرتبط اسمه بجبل نيبو قرب مادبا؟",
+   "en": "Which prophet is linked to Mount Nebo near Madaba?"
+  },
+  "answers": {
+   "ar": [
+    "موسى",
+    "موسى عليه السلام",
+    "سيدنا موسى"
+   ],
+   "en": [
+    "Moses",
+    "Musa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان",
+    "يحيى",
+    "نوح"
+   ],
+   "en": [
+    "Solomon",
+    "John",
+    "Noah"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0132",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي كان اسمه الآخر «إسرائيل»؟",
+   "en": "Which prophet was also called \"Israel\"?"
+  },
+  "answers": {
+   "ar": [
+    "يعقوب",
+    "سيدنا يعقوب",
+    "يعقوب عليه السلام"
+   ],
+   "en": [
+    "Jacob",
+    "Yaqub"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسحاق",
+    "يوسف",
+    "موسى"
+   ],
+   "en": [
+    "Isaac",
+    "Joseph",
+    "Moses"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0133",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا فقد يعقوب من شدة حزنه على يوسف؟",
+   "en": "What did Jacob lose from his grief over Joseph?"
+  },
+  "answers": {
+   "ar": [
+    "بصره",
+    "البصر",
+    "نظره",
+    "عينيه"
+   ],
+   "en": [
+    "His sight",
+    "Sight",
+    "His eyesight"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سمعه",
+    "ماله",
+    "صوته"
+   ],
+   "en": [
+    "His hearing",
+    "His wealth",
+    "His voice"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0134",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشيء الذي أُلقي على وجه يعقوب فعاد بصره؟",
+   "en": "What was put on Jacob's face so he could see again?"
+  },
+  "answers": {
+   "ar": [
+    "قميص يوسف",
+    "القميص",
+    "قميص"
+   ],
+   "en": [
+    "Joseph's shirt",
+    "The shirt",
+    "Shirt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ماء زمزم",
+    "عمامة يوسف",
+    "ورق الزيتون"
+   ],
+   "en": [
+    "Zamzam water",
+    "Joseph's turban",
+    "Olive leaves"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0135",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من شقيق يوسف الذي أبقاه عنده في مصر؟",
+   "en": "Who was Joseph's full brother whom he kept in Egypt?"
+  },
+  "answers": {
+   "ar": [
+    "بنيامين"
+   ],
+   "en": [
+    "Benjamin"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يهوذا",
+    "لاوي",
+    "هارون"
+   ],
+   "en": [
+    "Judah",
+    "Levi",
+    "Aaron"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0136",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم كوكباً رأى يوسف في رؤياه؟",
+   "en": "How many stars did Joseph see in his dream?"
+  },
+  "answers": {
+   "ar": [
+    "11"
+   ],
+   "en": [
+    "11"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "14",
+    "10",
+    "13"
+   ],
+   "en": [
+    "14",
+    "10",
+    "13"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0137",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الذي اشترى يوسف في مصر؟",
+   "en": "Who bought Joseph in Egypt?"
+  },
+  "answers": {
+   "ar": [
+    "عزيز مصر",
+    "العزيز"
+   ],
+   "en": [
+    "The Aziz",
+    "Al-Aziz",
+    "Minister of Egypt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "فرعون",
+    "هامان",
+    "قارون"
+   ],
+   "en": [
+    "Pharaoh",
+    "Haman",
+    "Qarun"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0138",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الذين أخرجوا يوسف من البئر؟",
+   "en": "Who took Joseph out of the well?"
+  },
+  "answers": {
+   "ar": [
+    "قافلة",
+    "القافلة",
+    "المسافرون",
+    "السيارة",
+    "التجار"
+   ],
+   "en": [
+    "A caravan",
+    "Travellers",
+    "Merchants"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إخوته",
+    "جنود الملك",
+    "الصيادون"
+   ],
+   "en": [
+    "His brothers",
+    "The king's soldiers",
+    "Fishermen"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0139",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أي حيوان قال إخوة يوسف إنه أكله؟",
+   "en": "Which animal did Joseph's brothers say had eaten him?"
+  },
+  "answers": {
+   "ar": [
+    "الذئب",
+    "ذئب",
+    "الذيب"
+   ],
+   "en": [
+    "The wolf",
+    "Wolf"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأسد",
+    "الدب",
+    "النمر"
+   ],
+   "en": [
+    "Lion",
+    "Bear",
+    "Tiger"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0140",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا لطّخ إخوة يوسف بدم كاذب؟",
+   "en": "What did Joseph's brothers stain with false blood?"
+  },
+  "answers": {
+   "ar": [
+    "قميصه",
+    "قميص يوسف",
+    "القميص"
+   ],
+   "en": [
+    "His shirt",
+    "Joseph's shirt",
+    "Shirt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حذاءه",
+    "عصاه",
+    "حقيبته"
+   ],
+   "en": [
+    "His shoe",
+    "His stick",
+    "His bag"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0141",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم بقرة سمينة رأى ملك مصر في رؤياه؟",
+   "en": "How many fat cows did the king of Egypt see in his dream?"
+  },
+  "answers": {
+   "ar": [
+    "7"
+   ],
+   "en": [
+    "7"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "8",
+    "5"
+   ],
+   "en": [
+    "10",
+    "8",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0142",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم رجلاً دخل السجن مع يوسف؟",
+   "en": "How many men entered prison with Joseph?"
+  },
+  "answers": {
+   "ar": [
+    "2"
+   ],
+   "en": [
+    "2"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "1",
+    "3"
+   ],
+   "en": [
+    "5",
+    "1",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0143",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشيء الذي وُضع في رحل أخي يوسف ليبقيه عنده؟",
+   "en": "What was hidden in the bag of Joseph's brother to keep him?"
+  },
+  "answers": {
+   "ar": [
+    "صواع الملك",
+    "الصواع",
+    "السقاية",
+    "كأس الملك",
+    "مكيال الملك"
+   ],
+   "en": [
+    "The king's cup",
+    "The cup",
+    "King's measuring cup"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خاتم الملك",
+    "سيف الملك",
+    "تاج الملك"
+   ],
+   "en": [
+    "The king's ring",
+    "The king's sword",
+    "The king's crown"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0144",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أين كان يوسف مسؤولاً عندما صار ذا مكانة في مصر؟",
+   "en": "What was Joseph put in charge of in Egypt?"
+  },
+  "answers": {
+   "ar": [
+    "خزائن الأرض",
+    "الخزائن",
+    "خزائن مصر",
+    "المخازن"
+   ],
+   "en": [
+    "The storehouses",
+    "Storehouses",
+    "The treasuries"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجيش",
+    "السجن",
+    "السفن"
+   ],
+   "en": [
+    "The army",
+    "The prison",
+    "The ships"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0145",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الملقب بـ«ذي النون»؟",
+   "en": "Which prophet is called \"Dhun-Nun\"?"
+  },
+  "answers": {
+   "ar": [
+    "يونس",
+    "يونس عليه السلام",
+    "سيدنا يونس"
+   ],
+   "en": [
+    "Jonah",
+    "Yunus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أيوب",
+    "نوح",
+    "إلياس"
+   ],
+   "en": [
+    "Job",
+    "Noah",
+    "Elijah"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0146",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشجرة التي أنبتها الله على يونس بعد خروجه من بطن الحوت؟",
+   "en": "Which plant did Allah grow over Jonah after the whale?"
+  },
+  "answers": {
+   "ar": [
+    "اليقطين",
+    "يقطين",
+    "القرع",
+    "شجرة اليقطين"
+   ],
+   "en": [
+    "Gourd",
+    "Pumpkin",
+    "Gourd plant"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النخلة",
+    "التين",
+    "الزيتون"
+   ],
+   "en": [
+    "Palm",
+    "Fig",
+    "Olive"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0147",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "إلى أهل أي مدينة عراقية قديمة أُرسل يونس؟",
+   "en": "To which ancient city in Iraq was Jonah sent?"
+  },
+  "answers": {
+   "ar": [
+    "نينوى"
+   ],
+   "en": [
+    "Nineveh"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بابل",
+    "أور",
+    "سامراء"
+   ],
+   "en": [
+    "Babylon",
+    "Ur",
+    "Samarra"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0148",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم ألفاً على الأقل كان قوم يونس كما ذكر القرآن؟",
+   "en": "At least how many thousand were Jonah's people, according to the Quran?"
+  },
+  "answers": {
+   "ar": [
+    "100",
+    "مئة ألف",
+    "100 ألف",
+    "مائة ألف"
+   ],
+   "en": [
+    "100",
+    "100,000",
+    "100000"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "40",
+    "70"
+   ],
+   "en": [
+    "10",
+    "40",
+    "70"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0149",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من التي طلبت من فرعون ألا يقتل موسى الرضيع؟",
+   "en": "Who asked Pharaoh not to kill baby Moses?"
+  },
+  "answers": {
+   "ar": [
+    "آسية",
+    "زوجة فرعون",
+    "امرأة فرعون",
+    "اسية",
+    "آسيا"
+   ],
+   "en": [
+    "Asiya",
+    "Pharaoh's wife",
+    "Asiyah",
+    "Asia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بلقيس",
+    "سارة",
+    "مريم"
+   ],
+   "en": [
+    "Bilqis",
+    "Sarah",
+    "Mary"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0150",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من التي كانت تتبع موسى لترى أين يذهب به النهر؟",
+   "en": "Who followed Moses to see where the river took him?"
+  },
+  "answers": {
+   "ar": [
+    "أخته",
+    "اخت موسى",
+    "أخت موسى",
+    "مريم"
+   ],
+   "en": [
+    "His sister",
+    "Moses' sister",
+    "Sister"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أمه",
+    "زوجته",
+    "جدته"
+   ],
+   "en": [
+    "His mother",
+    "His wife",
+    "His grandmother"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0151",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم آية بيّنة آتاها الله موسى عليه السلام؟",
+   "en": "How many clear signs did Allah give Moses?"
+  },
+  "answers": {
+   "ar": [
+    "9"
+   ],
+   "en": [
+    "9"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "8",
+    "7"
+   ],
+   "en": [
+    "10",
+    "8",
+    "7"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0152",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا كان لون يد موسى عندما يخرجها من جيبه معجزةً؟",
+   "en": "What colour did Moses' hand turn as a miracle?"
+  },
+  "answers": {
+   "ar": [
+    "بيضاء",
+    "أبيض",
+    "ابيض",
+    "البياض"
+   ],
+   "en": [
+    "White"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خضراء",
+    "سوداء",
+    "حمراء"
+   ],
+   "en": [
+    "Green",
+    "Black",
+    "Red"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0153",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم ليلة واعد الله موسى عند الطور؟",
+   "en": "For how many nights did Allah appoint Moses at the mount?"
+  },
+  "answers": {
+   "ar": [
+    "40"
+   ],
+   "en": [
+    "40"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "55",
+    "30",
+    "45"
+   ],
+   "en": [
+    "55",
+    "30",
+    "45"
+   ]
+  },
+  "range": {
+   "answer": 40,
+   "from": 10,
+   "to": 90,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "PRO-0154",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الذي صنع العجل لبني إسرائيل ليعبدوه؟",
+   "en": "Who made the calf for the Children of Israel to worship?"
+  },
+  "answers": {
+   "ar": [
+    "السامري"
+   ],
+   "en": [
+    "As-Samiri",
+    "Samiri"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قارون",
+    "هامان",
+    "جالوت"
+   ],
+   "en": [
+    "Qarun",
+    "Haman",
+    "Goliath"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0155",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من ماذا صُنع عجل بني إسرائيل؟",
+   "en": "From what was the calf of the Children of Israel made?"
+  },
+  "answers": {
+   "ar": [
+    "الذهب",
+    "ذهب",
+    "الحلي",
+    "الحلي الذهبية"
+   ],
+   "en": [
+    "Gold",
+    "Golden jewellery"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخشب",
+    "الطين",
+    "الحجر"
+   ],
+   "en": [
+    "Wood",
+    "Clay",
+    "Stone"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0156",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم عيناً انفجرت عندما ضرب موسى الحجر بعصاه؟",
+   "en": "How many springs gushed out when Moses struck the rock?"
+  },
+  "answers": {
+   "ar": [
+    "12"
+   ],
+   "en": [
+    "12"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "15",
+    "14",
+    "24"
+   ],
+   "en": [
+    "15",
+    "14",
+    "24"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0157",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم سنة تاه بنو إسرائيل في الأرض؟",
+   "en": "How many years did the Children of Israel wander in the land?"
+  },
+  "answers": {
+   "ar": [
+    "40"
+   ],
+   "en": [
+    "40"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "50",
+    "45",
+    "80"
+   ],
+   "en": [
+    "50",
+    "45",
+    "80"
+   ]
+  },
+  "range": {
+   "answer": 40,
+   "from": 10,
+   "to": 100,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "PRO-0158",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحشرة الطائرة التي أُرسلت على قوم فرعون وأكلت زرعهم؟",
+   "en": "Which flying insect was sent on Pharaoh's people and ate their crops?"
+  },
+  "answers": {
+   "ar": [
+    "الجراد",
+    "جراد",
+    "الجرادة"
+   ],
+   "en": [
+    "Locusts",
+    "Locust"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النحل",
+    "الذباب",
+    "الفراش"
+   ],
+   "en": [
+    "Bees",
+    "Flies",
+    "Moths"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0159",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من وزير فرعون الذي أمره أن يبني له صرحاً؟",
+   "en": "Which minister did Pharaoh order to build him a tower?"
+  },
+  "answers": {
+   "ar": [
+    "هامان"
+   ],
+   "en": [
+    "Haman"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "قارون",
+    "السامري",
+    "جالوت"
+   ],
+   "en": [
+    "Qarun",
+    "As-Samiri",
+    "Goliath"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0160",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من الرجل الغني من قوم موسى الذي كانت مفاتيح كنوزه ثقيلة؟",
+   "en": "Who was the rich man of Moses' people whose treasure keys were heavy?"
+  },
+  "answers": {
+   "ar": [
+    "قارون"
+   ],
+   "en": [
+    "Qarun",
+    "Korah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هامان",
+    "جالوت",
+    "النمرود"
+   ],
+   "en": [
+    "Haman",
+    "Goliath",
+    "Nimrod"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0161",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كيف عاقب الله قارون؟",
+   "en": "How did Allah punish Qarun?"
+  },
+  "answers": {
+   "ar": [
+    "خسف به الأرض",
+    "خسف الأرض",
+    "الخسف",
+    "ابتلعته الأرض"
+   ],
+   "en": [
+    "The earth swallowed him",
+    "Swallowed by the earth"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الغرق",
+    "الريح",
+    "الصيحة"
+   ],
+   "en": [
+    "Drowning",
+    "Wind",
+    "The blast"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0162",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "كيف مات فرعون؟",
+   "en": "How did Pharaoh die?"
+  },
+  "answers": {
+   "ar": [
+    "الغرق",
+    "غرقاً",
+    "غرق",
+    "غرقا"
+   ],
+   "en": [
+    "He drowned",
+    "Drowning",
+    "By drowning"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحرق",
+    "المرض",
+    "السقوط من برج"
+   ],
+   "en": [
+    "Burning",
+    "Illness",
+    "Falling from a tower"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0163",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم الوادي المقدس الذي كلّم الله فيه موسى؟",
+   "en": "What is the sacred valley where Allah spoke to Moses?"
+  },
+  "answers": {
+   "ar": [
+    "طوى",
+    "وادي طوى"
+   ],
+   "en": [
+    "Tuwa",
+    "Valley of Tuwa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "بدر",
+    "محسّر",
+    "عرنة"
+   ],
+   "en": [
+    "Badr",
+    "Muhassir",
+    "Uranah"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0164",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا فعل الخضر بالسفينة التي ركبها مع موسى؟",
+   "en": "What did Al-Khidr do to the ship he rode with Moses?"
+  },
+  "answers": {
+   "ar": [
+    "خرقها",
+    "ثقبها",
+    "خرق السفينة"
+   ],
+   "en": [
+    "Made a hole in it",
+    "Damaged it",
+    "Put a hole in it"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "باعها",
+    "أحرقها",
+    "أصلحها"
+   ],
+   "en": [
+    "Sold it",
+    "Burned it",
+    "Fixed it"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0165",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطعام الذي نسيه فتى موسى عند الصخرة؟",
+   "en": "What food did Moses' young companion forget at the rock?"
+  },
+  "answers": {
+   "ar": [
+    "الحوت",
+    "السمكة",
+    "سمكة",
+    "السمك"
+   ],
+   "en": [
+    "The fish",
+    "Fish"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخبز",
+    "التمر",
+    "العسل"
+   ],
+   "en": [
+    "Bread",
+    "Dates",
+    "Honey"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0166",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من فتى موسى الذي رافقه في رحلته إلى الخضر؟",
+   "en": "Who was the young man with Moses on his journey to Al-Khidr?"
+  },
+  "answers": {
+   "ar": [
+    "يوشع بن نون",
+    "يوشع"
+   ],
+   "en": [
+    "Yusha ibn Nun",
+    "Joshua",
+    "Yusha"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هارون",
+    "السامري",
+    "طالوت"
+   ],
+   "en": [
+    "Aaron",
+    "As-Samiri",
+    "Talut"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0167",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من النبي الذي حُبست له الشمس حتى فتح القرية على المشهور؟",
+   "en": "For which prophet was the sun held back until he conquered the town?"
+  },
+  "answers": {
+   "ar": [
+    "يوشع بن نون",
+    "يوشع"
+   ],
+   "en": [
+    "Joshua",
+    "Yusha ibn Nun",
+    "Yusha"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان",
+    "داود",
+    "إلياس"
+   ],
+   "en": [
+    "Solomon",
+    "David",
+    "Elijah"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0168",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الملك الذي قاتل داود في جيشه ضد جالوت؟",
+   "en": "In which king's army did David fight Goliath?"
+  },
+  "answers": {
+   "ar": [
+    "طالوت"
+   ],
+   "en": [
+    "Talut",
+    "Saul"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "النمرود",
+    "ذو القرنين",
+    "كسرى"
+   ],
+   "en": [
+    "Nimrod",
+    "Dhul-Qarnayn",
+    "Khosrow"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0169",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا كان داود يصنع من الحديد ليحمي المقاتلين؟",
+   "en": "What did David make from iron to protect fighters?"
+  },
+  "answers": {
+   "ar": [
+    "الدروع",
+    "دروع",
+    "درع",
+    "الدرع"
+   ],
+   "en": [
+    "Armour",
+    "Chain mail",
+    "Shields"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السفن",
+    "الأبواب",
+    "التماثيل"
+   ],
+   "en": [
+    "Ships",
+    "Doors",
+    "Statues"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0170",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الذي كان يسبّح مع داود عليه السلام؟",
+   "en": "What used to glorify Allah along with David?"
+  },
+  "answers": {
+   "ar": [
+    "الجبال والطير",
+    "الطير والجبال",
+    "الجبال",
+    "الطير",
+    "الطيور"
+   ],
+   "en": [
+    "The mountains and birds",
+    "Mountains",
+    "Birds"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البحار والأسماك",
+    "الأشجار والثمار",
+    "الغيوم والمطر"
+   ],
+   "en": [
+    "Seas and fish",
+    "Trees and fruit",
+    "Clouds and rain"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0171",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي كان يصوم يوماً ويفطر يوماً؟",
+   "en": "Which prophet used to fast every other day?"
+  },
+  "answers": {
+   "ar": [
+    "داود",
+    "داوود",
+    "سيدنا داود",
+    "داود عليه السلام"
+   ],
+   "en": [
+    "David",
+    "Dawud"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "زكريا",
+    "أيوب"
+   ],
+   "en": [
+    "Moses",
+    "Zechariah",
+    "Job"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0172",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من النبي الذي اشتهر بصوته الجميل ومزاميره؟",
+   "en": "Which prophet was famous for his beautiful voice and psalms?"
+  },
+  "answers": {
+   "ar": [
+    "داود",
+    "داوود",
+    "سيدنا داود"
+   ],
+   "en": [
+    "David",
+    "Dawud"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سليمان",
+    "يوسف",
+    "إدريس"
+   ],
+   "en": [
+    "Solomon",
+    "Joseph",
+    "Idris"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0173",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما الشيء الذي أكلته دابة الأرض فعرف الجن أن سليمان مات؟",
+   "en": "What did a creature eat, so the jinn knew Solomon had died?"
+  },
+  "answers": {
+   "ar": [
+    "عصاه",
+    "العصا",
+    "منسأته",
+    "المنسأة",
+    "عصا سليمان"
+   ],
+   "en": [
+    "His staff",
+    "His stick",
+    "Staff"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ثوبه",
+    "كرسيه",
+    "خاتمه"
+   ],
+   "en": [
+    "His robe",
+    "His chair",
+    "His ring"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0174",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي بلد عربي اليوم كانت مملكة سبأ؟",
+   "en": "In which Arab country today was the kingdom of Sheba?"
+  },
+  "answers": {
+   "ar": [
+    "اليمن"
+   ],
+   "en": [
+    "Yemen"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العراق",
+    "سوريا",
+    "المغرب"
+   ],
+   "en": [
+    "Iraq",
+    "Syria",
+    "Morocco"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0175",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي مادة كان الصرح الذي ظنته ملكة سبأ ماءً؟",
+   "en": "From what was the palace floor that the Queen of Sheba thought was water?"
+  },
+  "answers": {
+   "ar": [
+    "الزجاج",
+    "زجاج",
+    "قوارير",
+    "القوارير"
+   ],
+   "en": [
+    "Glass"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذهب",
+    "الرخام",
+    "الفضة"
+   ],
+   "en": [
+    "Gold",
+    "Marble",
+    "Silver"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0176",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا كانت ملكة سبأ وقومها يعبدون قبل إيمانهم؟",
+   "en": "What did the Queen of Sheba and her people worship before believing?"
+  },
+  "answers": {
+   "ar": [
+    "الشمس",
+    "شمس"
+   ],
+   "en": [
+    "The sun",
+    "Sun"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القمر",
+    "النار",
+    "النجوم"
+   ],
+   "en": [
+    "The moon",
+    "Fire",
+    "The stars"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0177",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي كفل السيدة مريم ورعاها؟",
+   "en": "Which prophet took care of Mary?"
+  },
+  "answers": {
+   "ar": [
+    "زكريا",
+    "زكريا عليه السلام",
+    "سيدنا زكريا"
+   ],
+   "en": [
+    "Zechariah",
+    "Zakariya"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يحيى",
+    "إلياس",
+    "داود"
+   ],
+   "en": [
+    "John",
+    "Elijah",
+    "David"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0178",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أين كان زكريا يجد الرزق عند مريم؟",
+   "en": "Where did Zechariah find food provided for Mary?"
+  },
+  "answers": {
+   "ar": [
+    "المحراب",
+    "في المحراب",
+    "محراب"
+   ],
+   "en": [
+    "The prayer room",
+    "Mihrab",
+    "The sanctuary"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السوق",
+    "الكهف",
+    "الحديقة"
+   ],
+   "en": [
+    "The market",
+    "A cave",
+    "The garden"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0179",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي أتباع عيسى عليه السلام المخلصين؟",
+   "en": "What do we call the loyal followers of Jesus?"
+  },
+  "answers": {
+   "ar": [
+    "الحواريون",
+    "الحواريين",
+    "حواريون"
+   ],
+   "en": [
+    "The disciples",
+    "Disciples",
+    "Hawariyyun"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأنصار",
+    "المهاجرون",
+    "الصابئون"
+   ],
+   "en": [
+    "The Ansar",
+    "The Muhajirun",
+    "The Sabians"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0180",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي مادة كان عيسى يصنع شكل الطير فينفخ فيه بإذن الله؟",
+   "en": "From what did Jesus shape a bird and breathe into it by Allah's permission?"
+  },
+  "answers": {
+   "ar": [
+    "الطين",
+    "طين"
+   ],
+   "en": [
+    "Clay"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخشب",
+    "الشمع",
+    "الحديد"
+   ],
+   "en": [
+    "Wood",
+    "Wax",
+    "Iron"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0181",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "تحت أي شجرة ولدت مريم عيسى عليه السلام؟",
+   "en": "Under which tree did Mary give birth to Jesus?"
+  },
+  "answers": {
+   "ar": [
+    "النخلة",
+    "نخلة",
+    "النخل"
+   ],
+   "en": [
+    "A palm tree",
+    "Palm tree",
+    "Palm"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التينة",
+    "الزيتونة",
+    "السدرة"
+   ],
+   "en": [
+    "A fig tree",
+    "An olive tree",
+    "A lote tree"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0182",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا أكلت مريم بعد ولادة عيسى عليه السلام؟",
+   "en": "What did Mary eat after giving birth to Jesus?"
+  },
+  "answers": {
+   "ar": [
+    "الرطب",
+    "رطب",
+    "التمر",
+    "تمر",
+    "البلح"
+   ],
+   "en": [
+    "Fresh dates",
+    "Dates"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العنب",
+    "التين",
+    "الرمان"
+   ],
+   "en": [
+    "Grapes",
+    "Figs",
+    "Pomegranates"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0183",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا كان عيسى يحيي بإذن الله معجزةً له؟",
+   "en": "Whom did Jesus bring to life by Allah's permission?"
+  },
+  "answers": {
+   "ar": [
+    "الموتى",
+    "الاموات",
+    "الأموات",
+    "الميت"
+   ],
+   "en": [
+    "The dead",
+    "Dead people"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الجبال",
+    "النجوم",
+    "الأصنام"
+   ],
+   "en": [
+    "Mountains",
+    "Stars",
+    "Idols"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0184",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من الذي سيقتله عيسى عليه السلام في آخر الزمان؟",
+   "en": "Whom will Jesus kill at the end of time?"
+  },
+  "answers": {
+   "ar": [
+    "المسيح الدجال",
+    "الدجال",
+    "الأعور الدجال"
+   ],
+   "en": [
+    "The Antichrist",
+    "Dajjal",
+    "The false messiah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إبليس",
+    "يأجوج",
+    "النمرود"
+   ],
+   "en": [
+    "Iblis",
+    "Gog",
+    "Nimrod"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0185",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بأي اسم بشّر عيسى بالنبي الذي يأتي بعده؟",
+   "en": "By what name did Jesus foretell the prophet after him?"
+  },
+  "answers": {
+   "ar": [
+    "أحمد",
+    "احمد"
+   ],
+   "en": [
+    "Ahmad"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "محمود",
+    "حامد",
+    "المصطفى"
+   ],
+   "en": [
+    "Mahmud",
+    "Hamid",
+    "Al-Mustafa"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0186",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم والد السيدة مريم؟",
+   "en": "What was the name of Mary's father?"
+  },
+  "answers": {
+   "ar": [
+    "عمران"
+   ],
+   "en": [
+    "Imran"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "زكريا",
+    "يعقوب",
+    "لقمان"
+   ],
+   "en": [
+    "Zechariah",
+    "Jacob",
+    "Luqman"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0187",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من النبي الملقب بـ«المسيح»؟",
+   "en": "Which prophet is called \"the Messiah\"?"
+  },
+  "answers": {
+   "ar": [
+    "عيسى",
+    "عيسى عليه السلام",
+    "سيدنا عيسى",
+    "عيسى بن مريم"
+   ],
+   "en": [
+    "Jesus",
+    "Isa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "يحيى",
+    "داود"
+   ],
+   "en": [
+    "Moses",
+    "John",
+    "David"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0188",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اسم الصنم الذي كان يعبده قوم إلياس؟",
+   "en": "Which idol did the people of Elijah worship?"
+  },
+  "answers": {
+   "ar": [
+    "بعل",
+    "بعلا"
+   ],
+   "en": [
+    "Baal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "هبل",
+    "ود",
+    "مناة"
+   ],
+   "en": [
+    "Hubal",
+    "Wadd",
+    "Manat"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0189",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من القوم المفسدون الذين بنى ذو القرنين السد ليحبسهم؟",
+   "en": "Which corrupt people did Dhul-Qarnayn's wall hold back?"
+  },
+  "answers": {
+   "ar": [
+    "يأجوج ومأجوج",
+    "ياجوج وماجوج",
+    "مأجوج ويأجوج"
+   ],
+   "en": [
+    "Gog and Magog",
+    "Yajuj and Majuj"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عاد وثمود",
+    "الأوس والخزرج",
+    "الفرس والروم"
+   ],
+   "en": [
+    "Aad and Thamud",
+    "Aws and Khazraj",
+    "Persians and Romans"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0190",
+  "category": "الأنبياء",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي معدنين بنى ذو القرنين السد؟",
+   "en": "From which two metals did Dhul-Qarnayn build the wall?"
+  },
+  "answers": {
+   "ar": [
+    "الحديد والنحاس",
+    "النحاس والحديد"
+   ],
+   "en": [
+    "Iron and copper",
+    "Copper and iron"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الذهب والفضة",
+    "الفضة والنحاس",
+    "الرصاص والذهب"
+   ],
+   "en": [
+    "Gold and silver",
+    "Silver and copper",
+    "Lead and gold"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0191",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما المعجزة الباقية إلى اليوم للنبي محمد ﷺ؟",
+   "en": "What is the lasting miracle of the Prophet Muhammad ﷺ?"
+  },
+  "answers": {
+   "ar": [
+    "القرآن",
+    "القرآن الكريم",
+    "القران"
+   ],
+   "en": [
+    "The Quran",
+    "Quran"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الناقة",
+    "العصا",
+    "السفينة"
+   ],
+   "en": [
+    "The camel",
+    "The staff",
+    "The ark"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0192",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في زمن أي نبي انشق القمر معجزةً له؟",
+   "en": "In the time of which prophet did the moon split as a miracle?"
+  },
+  "answers": {
+   "ar": [
+    "محمد",
+    "محمد ﷺ",
+    "النبي محمد",
+    "سيدنا محمد"
+   ],
+   "en": [
+    "Muhammad",
+    "Prophet Muhammad"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موسى",
+    "عيسى",
+    "صالح"
+   ],
+   "en": [
+    "Moses",
+    "Jesus",
+    "Salih"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0193",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي بلد عربي يقع جبل الطور في سيناء؟",
+   "en": "In which Arab country is Mount Sinai?"
+  },
+  "answers": {
+   "ar": [
+    "مصر"
+   ],
+   "en": [
+    "Egypt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأردن",
+    "لبنان",
+    "اليمن"
+   ],
+   "en": [
+    "Jordan",
+    "Lebanon",
+    "Yemen"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0194",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم زوجة إبراهيم التي سعت بين الصفا والمروة تبحث عن الماء؟",
+   "en": "Which wife of Abraham ran between Safa and Marwa looking for water?"
+  },
+  "answers": {
+   "ar": [
+    "هاجر",
+    "السيدة هاجر"
+   ],
+   "en": [
+    "Hagar",
+    "Hajar"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "سارة",
+    "آسية",
+    "مريم"
+   ],
+   "en": [
+    "Sarah",
+    "Asiya",
+    "Mary"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0195",
+  "category": "الأنبياء",
+  "difficulty": "easy",
+  "question": {
+   "ar": "من الذين كانوا يسخرون من نوح وهو يصنع السفينة؟",
+   "en": "Who laughed at Noah while he built the ark on dry land?"
+  },
+  "answers": {
+   "ar": [
+    "قومه",
+    "الكفار",
+    "قوم نوح",
+    "الناس"
+   ],
+   "en": [
+    "His people",
+    "The people"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أبناؤه",
+    "الملائكة",
+    "الجن"
+   ],
+   "en": [
+    "His sons",
+    "The angels",
+    "The jinn"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0196",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي أُلقي عليه القرعة فرُمي من السفينة؟",
+   "en": "Which prophet was thrown off the ship after lots were drawn?"
+  },
+  "answers": {
+   "ar": [
+    "يونس",
+    "يونس عليه السلام",
+    "سيدنا يونس"
+   ],
+   "en": [
+    "Jonah",
+    "Yunus"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نوح",
+    "موسى",
+    "إلياس"
+   ],
+   "en": [
+    "Noah",
+    "Moses",
+    "Elijah"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0197",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي عاش طويلاً مريضاً ثم شفاه الله بماء اغتسل منه؟",
+   "en": "Which prophet was ill for years and then healed by water he washed with?"
+  },
+  "answers": {
+   "ar": [
+    "أيوب",
+    "أيوب عليه السلام",
+    "سيدنا أيوب",
+    "ايوب"
+   ],
+   "en": [
+    "Job",
+    "Ayyub"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "يعقوب",
+    "زكريا",
+    "شعيب"
+   ],
+   "en": [
+    "Jacob",
+    "Zechariah",
+    "Shu'ayb"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0198",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي كان يفهم كلام النمل وابتسم من قولها؟",
+   "en": "Which prophet smiled at the words of an ant?"
+  },
+  "answers": {
+   "ar": [
+    "سليمان",
+    "سليمان عليه السلام",
+    "سيدنا سليمان"
+   ],
+   "en": [
+    "Solomon",
+    "Sulayman"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "داود",
+    "يونس",
+    "إدريس"
+   ],
+   "en": [
+    "David",
+    "Jonah",
+    "Idris"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0199",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي رفع قواعد الكعبة مع أبيه؟",
+   "en": "Which prophet raised the foundations of the Kaaba with his father?"
+  },
+  "answers": {
+   "ar": [
+    "إسماعيل",
+    "اسماعيل",
+    "سيدنا إسماعيل"
+   ],
+   "en": [
+    "Ishmael",
+    "Ismail"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إسحاق",
+    "يعقوب",
+    "لوط"
+   ],
+   "en": [
+    "Isaac",
+    "Jacob",
+    "Lot"
+   ]
+  }
+ },
+ {
+  "id": "PRO-0200",
+  "category": "الأنبياء",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من النبي الذي بُشّر بابنه يحيى وهو شيخ كبير؟",
+   "en": "Which prophet was given news of his son John when he was very old?"
+  },
+  "answers": {
+   "ar": [
+    "زكريا",
+    "زكريا عليه السلام",
+    "سيدنا زكريا"
+   ],
+   "en": [
+    "Zechariah",
+    "Zakariya"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إبراهيم",
+    "داود",
+    "عمران"
+   ],
+   "en": [
+    "Abraham",
+    "David",
+    "Imran"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0116",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا يقول الصائم إذا شتمه أحد كما علّمنا النبي ﷺ؟",
+   "en": "What does a fasting person say when insulted, as the Prophet ﷺ taught?"
+  },
+  "answers": {
+   "ar": [
+    "إني صائم",
+    "أنا صائم",
+    "اني صائم",
+    "إني امرؤ صائم"
+   ],
+   "en": [
+    "I am fasting"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "إني غاضب",
+    "ما شاء الله",
+    "الله أكبر"
+   ],
+   "en": [
+    "I am angry",
+    "Masha Allah",
+    "Allahu akbar"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0117",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم فرحة للصائم كما في الحديث؟",
+   "en": "How many joys does a fasting person have, according to the hadith?"
+  },
+  "answers": {
+   "ar": [
+    "2"
+   ],
+   "en": [
+    "2"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "4",
+    "1"
+   ],
+   "en": [
+    "3",
+    "4",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0118",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "أين محل نية الصيام؟",
+   "en": "Where is the intention to fast made?"
+  },
+  "answers": {
+   "ar": [
+    "القلب",
+    "في القلب"
+   ],
+   "en": [
+    "In the heart",
+    "The heart"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللسان",
+    "اليد",
+    "العين"
+   ],
+   "en": [
+    "The tongue",
+    "The hand",
+    "The eye"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0119",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما العيد الآخر الذي يحرم صيامه غير عيد الفطر؟",
+   "en": "Besides Eid al-Fitr, which other Eid is it forbidden to fast on?"
+  },
+  "answers": {
+   "ar": [
+    "عيد الأضحى",
+    "الأضحى",
+    "العيد الكبير"
+   ],
+   "en": [
+    "Eid al-Adha"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المولد النبوي",
+    "رأس السنة الهجرية",
+    "عاشوراء"
+   ],
+   "en": [
+    "The Prophet's birthday",
+    "Hijri New Year",
+    "Ashura"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0120",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي صيام يومين متتاليين بدون إفطار بينهما؟",
+   "en": "What do we call fasting two days in a row without breaking the fast?"
+  },
+  "answers": {
+   "ar": [
+    "الوصال",
+    "وصال",
+    "صوم الوصال"
+   ],
+   "en": [
+    "Wisal",
+    "Al-Wisal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القضاء",
+    "التطوع",
+    "الاعتكاف"
+   ],
+   "en": [
+    "Qada",
+    "Tatawwu",
+    "I'tikaf"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0121",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الصيام غير الواجب الذي نصومه طلباً للأجر؟",
+   "en": "What do we call fasting that is not required but done for reward?"
+  },
+  "answers": {
+   "ar": [
+    "التطوع",
+    "صيام التطوع",
+    "النافلة",
+    "تطوع"
+   ],
+   "en": [
+    "Voluntary fasting",
+    "Tatawwu",
+    "Nafl"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القضاء",
+    "الكفارة",
+    "الفدية"
+   ],
+   "en": [
+    "Qada",
+    "Kaffarah",
+    "Fidyah"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0122",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "في أي يوم من شهر شوال يكون عيد الفطر؟",
+   "en": "On which day of Shawwal is Eid al-Fitr?"
+  },
+  "answers": {
+   "ar": [
+    "1",
+    "الأول",
+    "اول يوم",
+    "الأول من شوال",
+    "واحدة",
+    "وحدة"
+   ],
+   "en": [
+    "1",
+    "first",
+    "the first"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3",
+    "10",
+    "15"
+   ],
+   "en": [
+    "3",
+    "10",
+    "15"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0123",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم يوماً كان النبي ﷺ يعتكف في رمضان عادةً؟",
+   "en": "How many days did the Prophet ﷺ usually spend in i'tikaf in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "10"
+   ],
+   "en": [
+    "10"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "20",
+    "12",
+    "13"
+   ],
+   "en": [
+    "20",
+    "12",
+    "13"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0124",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم يوماً اعتكف النبي ﷺ في العام الذي توفي فيه؟",
+   "en": "How many days of i'tikaf did the Prophet ﷺ do in his last year?"
+  },
+  "answers": {
+   "ar": [
+    "20"
+   ],
+   "en": [
+    "20"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "25",
+    "40"
+   ],
+   "en": [
+    "10",
+    "25",
+    "40"
+   ]
+  },
+  "range": {
+   "answer": 20,
+   "from": 1,
+   "to": 30,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0125",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم رمضاناً صام النبي ﷺ بعد أن فُرض الصيام؟",
+   "en": "How many Ramadans did the Prophet ﷺ fast after it became obligatory?"
+  },
+  "answers": {
+   "ar": [
+    "9"
+   ],
+   "en": [
+    "9"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "8",
+    "7",
+    "18"
+   ],
+   "en": [
+    "8",
+    "7",
+    "18"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0126",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما اليوم الذي كان المسلمون يصومونه قبل أن يُفرض رمضان؟",
+   "en": "Which day did Muslims fast before Ramadan became obligatory?"
+  },
+  "answers": {
+   "ar": [
+    "عاشوراء",
+    "يوم عاشوراء",
+    "العاشر من محرم"
+   ],
+   "en": [
+    "Ashura",
+    "The day of Ashura"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عرفة",
+    "ليلة القدر",
+    "أول محرم"
+   ],
+   "en": [
+    "Arafah",
+    "Laylat al-Qadr",
+    "First of Muharram"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0127",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الكتاب الذي يُلقَّب رمضان بشهره؟",
+   "en": "Ramadan is called the month of which book?"
+  },
+  "answers": {
+   "ar": [
+    "القرآن",
+    "القرآن الكريم",
+    "القران"
+   ],
+   "en": [
+    "The Quran",
+    "Quran"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التوراة",
+    "الإنجيل",
+    "الزبور"
+   ],
+   "en": [
+    "The Torah",
+    "The Gospel",
+    "The Psalms"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0128",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشهر الذي كان النبي ﷺ يكثر الصيام فيه أكثر من غيره بعد رمضان؟",
+   "en": "In which month did the Prophet ﷺ fast the most, after Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "شعبان"
+   ],
+   "en": [
+    "Sha'ban",
+    "Shaban"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رجب",
+    "صفر",
+    "محرم"
+   ],
+   "en": [
+    "Rajab",
+    "Safar",
+    "Muharram"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0129",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من الخليفة الراشد الذي استُشهد في رمضان سنة 40 للهجرة؟",
+   "en": "Which Rightly Guided Caliph was martyred in Ramadan of 40 AH?"
+  },
+  "answers": {
+   "ar": [
+    "علي بن أبي طالب",
+    "علي"
+   ],
+   "en": [
+    "Ali ibn Abi Talib",
+    "Ali"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عثمان بن عفان",
+    "عمر بن الخطاب",
+    "أبو بكر الصديق"
+   ],
+   "en": [
+    "Uthman ibn Affan",
+    "Umar ibn al-Khattab",
+    "Abu Bakr"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0130",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من حفيد النبي ﷺ الذي وُلد في رمضان سنة 3 للهجرة؟",
+   "en": "Which grandson of the Prophet ﷺ was born in Ramadan of 3 AH?"
+  },
+  "answers": {
+   "ar": [
+    "الحسن",
+    "الحسن بن علي",
+    "حسن"
+   ],
+   "en": [
+    "Al-Hasan",
+    "Hasan",
+    "Al-Hasan ibn Ali"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحسين",
+    "إبراهيم",
+    "القاسم"
+   ],
+   "en": [
+    "Al-Husayn",
+    "Ibrahim",
+    "Al-Qasim"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0131",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم الحرب العربية التي بدأت في العاشر من رمضان عام 1973؟",
+   "en": "Which Arab war began on 10 Ramadan in 1973?"
+  },
+  "answers": {
+   "ar": [
+    "حرب أكتوبر",
+    "أكتوبر",
+    "حرب تشرين",
+    "العبور"
+   ],
+   "en": [
+    "The October War",
+    "October War"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حرب حزيران",
+    "معركة الكرامة",
+    "حرب السويس"
+   ],
+   "en": [
+    "The June War",
+    "Battle of Karameh",
+    "Suez War"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0132",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المدينة الرومية التي فتحها المعتصم في رمضان سنة 223 للهجرة؟",
+   "en": "Which Byzantine city did Al-Mu'tasim conquer in Ramadan of 223 AH?"
+  },
+  "answers": {
+   "ar": [
+    "عمورية"
+   ],
+   "en": [
+    "Amorium",
+    "Ammuriyah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنطاكية",
+    "القسطنطينية",
+    "نيقية"
+   ],
+   "en": [
+    "Antioch",
+    "Constantinople",
+    "Nicaea"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0133",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة هجرية بدأ فتح الأندلس في رمضان؟",
+   "en": "In which Hijri year did the conquest of Andalusia begin, in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "92"
+   ],
+   "en": [
+    "92"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "15",
+    "65",
+    "132"
+   ],
+   "en": [
+    "15",
+    "65",
+    "132"
+   ]
+  },
+  "range": {
+   "answer": 92,
+   "from": 1,
+   "to": 200,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0134",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الآلة التي يضرب عليها المسحراتي ليوقظ الناس؟",
+   "en": "What does the musaharati beat to wake people up?"
+  },
+  "answers": {
+   "ar": [
+    "الطبلة",
+    "الطبل",
+    "طبلة",
+    "طبل"
+   ],
+   "en": [
+    "A drum",
+    "Drum"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العود",
+    "الناي",
+    "الربابة"
+   ],
+   "en": [
+    "Oud",
+    "Flute",
+    "Rebab"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0135",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أكمل نداء المسحراتي المشهور: «اصحى يا نايم وحّد ...»",
+   "en": "Finish the musaharati's famous call: \"Wake up, sleeper, and praise the ...\""
+  },
+  "answers": {
+   "ar": [
+    "الدايم",
+    "الدائم"
+   ],
+   "en": [
+    "Everlasting",
+    "Ad-Dayem"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرحمن",
+    "العالم",
+    "الجبار"
+   ],
+   "en": [
+    "Merciful",
+    "World",
+    "Mighty"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0136",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي بلد جاءت أغنية الأطفال الرمضانية «وحوي يا وحوي»؟",
+   "en": "From which country is the Ramadan children's song \"Wahawi ya Wahawi\"?"
+  },
+  "answers": {
+   "ar": [
+    "مصر"
+   ],
+   "en": [
+    "Egypt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "لبنان",
+    "المغرب",
+    "العراق"
+   ],
+   "en": [
+    "Lebanon",
+    "Morocco",
+    "Iraq"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0137",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من المطرب المصري الذي غنّى «رمضان جانا»؟",
+   "en": "Which Egyptian singer sang \"Ramadan Gana\"?"
+  },
+  "answers": {
+   "ar": [
+    "محمد عبد المطلب",
+    "محمد عبدالمطلب",
+    "عبد المطلب"
+   ],
+   "en": [
+    "Mohamed Abdel Muttalib"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "عبد الحليم حافظ",
+    "فريد الأطرش",
+    "محمد فوزي"
+   ],
+   "en": [
+    "Abdel Halim Hafez",
+    "Farid al-Atrash",
+    "Mohamed Fawzi"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0138",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشكل الذي نعلّقه مع النجمة في زينة رمضان؟",
+   "en": "Which shape do we hang with the star in Ramadan decorations?"
+  },
+  "answers": {
+   "ar": [
+    "الهلال",
+    "هلال"
+   ],
+   "en": [
+    "A crescent",
+    "Crescent"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القلب",
+    "المربع",
+    "الشجرة"
+   ],
+   "en": [
+    "A heart",
+    "A square",
+    "A tree"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0139",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بكم يوم تقريباً يتقدّم رمضان كل سنة في التقويم الميلادي؟",
+   "en": "About how many days earlier does Ramadan come each year?"
+  },
+  "answers": {
+   "ar": [
+    "11",
+    "10"
+   ],
+   "en": [
+    "11",
+    "10"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "5",
+    "20",
+    "30"
+   ],
+   "en": [
+    "5",
+    "20",
+    "30"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0140",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "على أي جرم سماوي تعتمد الأشهر الهجرية؟",
+   "en": "Which object in the sky do the Hijri months follow?"
+  },
+  "answers": {
+   "ar": [
+    "القمر",
+    "قمر",
+    "الهلال"
+   ],
+   "en": [
+    "The moon",
+    "Moon"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الشمس",
+    "المريخ",
+    "النجوم"
+   ],
+   "en": [
+    "The sun",
+    "Mars",
+    "The stars"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0141",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كل كم سنة تقريباً يعود رمضان إلى نفس الفصل من السنة؟",
+   "en": "About every how many years does Ramadan return to the same season?"
+  },
+  "answers": {
+   "ar": [
+    "33"
+   ],
+   "en": [
+    "33"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "10",
+    "20",
+    "50"
+   ],
+   "en": [
+    "10",
+    "20",
+    "50"
+   ]
+  },
+  "range": {
+   "answer": 33,
+   "from": 5,
+   "to": 60,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0142",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الرد المشهور على من يقول «رمضان كريم»؟",
+   "en": "What is the famous reply to \"Ramadan Kareem\"?"
+  },
+  "answers": {
+   "ar": [
+    "الله أكرم",
+    "الله اكرم"
+   ],
+   "en": [
+    "Allahu Akram",
+    "Allah is more generous"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الله أكبر",
+    "ما شاء الله",
+    "الحمد لله"
+   ],
+   "en": [
+    "Allahu akbar",
+    "Masha Allah",
+    "Alhamdulillah"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0143",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا نسمي زيارة الأقارب والسؤال عنهم في العيد؟",
+   "en": "What do we call visiting and caring for relatives at Eid?"
+  },
+  "answers": {
+   "ar": [
+    "صلة الرحم",
+    "صلة الأرحام",
+    "صله الرحم"
+   ],
+   "en": [
+    "Silat ar-Rahim",
+    "Keeping family ties"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صلاة الجماعة",
+    "إفطار صائم",
+    "كفالة اليتيم"
+   ],
+   "en": [
+    "Congregational prayer",
+    "Feeding the fasting",
+    "Sponsoring an orphan"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0144",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "أين كان النبي ﷺ يصلي صلاة العيد غالباً؟",
+   "en": "Where did the Prophet ﷺ usually pray the Eid prayer?"
+  },
+  "answers": {
+   "ar": [
+    "المصلى",
+    "في المصلى",
+    "الخلاء",
+    "ساحة خارج المدينة"
+   ],
+   "en": [
+    "At the open prayer ground",
+    "Al-Musalla",
+    "Open ground"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكعبة",
+    "مسجد قباء",
+    "الروضة"
+   ],
+   "en": [
+    "The Kaaba",
+    "Quba Mosque",
+    "Ar-Rawdah"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0145",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم تكبيرة في الركعة الأولى من صلاة العيد كما في الحديث؟",
+   "en": "How many takbirs are in the first unit of the Eid prayer, according to the hadith?"
+  },
+  "answers": {
+   "ar": [
+    "7"
+   ],
+   "en": [
+    "7"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "9",
+    "10",
+    "6"
+   ],
+   "en": [
+    "9",
+    "10",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0146",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم تكبيرة في الركعة الثانية من صلاة العيد كما في الحديث؟",
+   "en": "How many takbirs are in the second unit of the Eid prayer, according to the hadith?"
+  },
+  "answers": {
+   "ar": [
+    "5"
+   ],
+   "en": [
+    "5"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "4",
+    "6",
+    "3"
+   ],
+   "en": [
+    "4",
+    "6",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0147",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من أي كلمة جاء اسم صلاة التراويح؟",
+   "en": "From which word does \"Tarawih\" come?"
+  },
+  "answers": {
+   "ar": [
+    "الراحة",
+    "راحة",
+    "الاستراحة"
+   ],
+   "en": [
+    "Rest",
+    "Rahah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الرائحة",
+    "الرحيل",
+    "الريح"
+   ],
+   "en": [
+    "Smell",
+    "Departure",
+    "Wind"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0148",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما معنى أصل كلمة رمضان في اللغة على المشهور؟",
+   "en": "What does the root of the word Ramadan mean, by the well-known view?"
+  },
+  "answers": {
+   "ar": [
+    "شدة الحر",
+    "الحر",
+    "الحر الشديد",
+    "الرمضاء"
+   ],
+   "en": [
+    "Intense heat",
+    "Heat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "شدة الجوع",
+    "كثرة المطر",
+    "نور القمر"
+   ],
+   "en": [
+    "Strong hunger",
+    "Heavy rain",
+    "Moonlight"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0149",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الشراب الذي يجب أن يكثر منه الصائم بين الإفطار والسحور؟",
+   "en": "What should a fasting person drink a lot of between iftar and suhoor?"
+  },
+  "answers": {
+   "ar": [
+    "الماء",
+    "ماء",
+    "المي"
+   ],
+   "en": [
+    "Water"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القهوة",
+    "المشروبات الغازية",
+    "الشاي"
+   ],
+   "en": [
+    "Coffee",
+    "Soft drinks",
+    "Tea"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0150",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الطعم الذي يزيد العطش إذا كثر في طعام السحور؟",
+   "en": "Which taste in suhoor food makes you thirstier?"
+  },
+  "answers": {
+   "ar": [
+    "المالح",
+    "الملح",
+    "الأكل المالح",
+    "ملح"
+   ],
+   "en": [
+    "Salty",
+    "Salt"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحامض",
+    "المر",
+    "الحلو"
+   ],
+   "en": [
+    "Sour",
+    "Bitter",
+    "Sweet"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0151",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المشروب الذي يسبب تركه المفاجئ صداعاً لكثير من الصائمين؟",
+   "en": "Suddenly giving up which drink causes many fasting people headaches?"
+  },
+  "answers": {
+   "ar": [
+    "القهوة",
+    "قهوة",
+    "الكافيين"
+   ],
+   "en": [
+    "Coffee"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الحليب",
+    "عصير البرتقال",
+    "الماء"
+   ],
+   "en": [
+    "Milk",
+    "Orange juice",
+    "Water"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0152",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي الجدول المطبوع الذي فيه مواقيت الفجر والمغرب لأيام رمضان؟",
+   "en": "What do we call the printed timetable of Fajr and Maghrib for Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "الإمساكية",
+    "إمساكية رمضان",
+    "امساكية"
+   ],
+   "en": [
+    "Imsakiyah",
+    "Imsakia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الروزنامة",
+    "المسبحة",
+    "المفكرة"
+   ],
+   "en": [
+    "Wall calendar",
+    "Prayer beads",
+    "Notebook"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0153",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي التوقف عن الأكل والشرب عند الفجر استعداداً للصيام؟",
+   "en": "What do we call stopping food and drink at dawn before fasting?"
+  },
+  "answers": {
+   "ar": [
+    "الإمساك",
+    "إمساك",
+    "الامساك"
+   ],
+   "en": [
+    "Imsak"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الإفطار",
+    "السحور",
+    "القضاء"
+   ],
+   "en": [
+    "Iftar",
+    "Suhoor",
+    "Qada"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0154",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بماذا تُعرف الموائد المجانية التي تُمد للفقراء في شوارع مصر برمضان؟",
+   "en": "What are the free iftar tables for the poor in Egypt's streets called?"
+  },
+  "answers": {
+   "ar": [
+    "موائد الرحمن",
+    "مائدة الرحمن"
+   ],
+   "en": [
+    "Mawaed al-Rahman",
+    "Tables of the Merciful"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "موائد العيد",
+    "موائد الملوك",
+    "سفرة رمضان"
+   ],
+   "en": [
+    "Eid tables",
+    "Kings' tables",
+    "Ramadan spread"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0155",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما العادة الخليجية التي يطوف فيها الأطفال لجمع الحلوى والمكسرات في منتصف رمضان؟",
+   "en": "What is the Gulf custom of children collecting sweets in mid-Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "القرقيعان",
+    "قرقيعان",
+    "القرنقعوه",
+    "قرقاعون",
+    "القرنقشوه"
+   ],
+   "en": [
+    "Gargee'an",
+    "Qarqian",
+    "Garangao",
+    "Gergean"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العيدية",
+    "الحكواتي",
+    "المسحراتي"
+   ],
+   "en": [
+    "Eidiya",
+    "Hakawati",
+    "Musaharati"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0156",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "بأي اسم تُعرف عادة القرقيعان في دولة قطر؟",
+   "en": "What is the Gargee'an custom called in Qatar?"
+  },
+  "answers": {
+   "ar": [
+    "القرنقعوه",
+    "قرنقعوه",
+    "كرنكعوه"
+   ],
+   "en": [
+    "Garangao",
+    "Qaranqasho"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "حق الليلة",
+    "العيدية",
+    "الناصفة"
+   ],
+   "en": [
+    "Haq Al Laila",
+    "Eidiya",
+    "Al-Nasfa"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0157",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي دولة تُسمى عادة جمع الأطفال للحلوى في منتصف شعبان «حق الليلة»؟",
+   "en": "In which country is the children's sweets custom called \"Haq Al Laila\"?"
+  },
+  "answers": {
+   "ar": [
+    "الإمارات",
+    "الامارات",
+    "الإمارات العربية المتحدة"
+   ],
+   "en": [
+    "UAE",
+    "United Arab Emirates",
+    "Emirates"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "مصر",
+    "تونس",
+    "لبنان"
+   ],
+   "en": [
+    "Egypt",
+    "Tunisia",
+    "Lebanon"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0158",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الطبق المصري من البقوليات الذي يشتهر على مائدة السحور؟",
+   "en": "Which Egyptian bean dish is famous at suhoor?"
+  },
+  "answers": {
+   "ar": [
+    "الفول",
+    "فول",
+    "الفول المدمس",
+    "فول مدمس"
+   ],
+   "en": [
+    "Ful",
+    "Ful medames",
+    "Fava beans"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكشري",
+    "الملوخية",
+    "المحشي"
+   ],
+   "en": [
+    "Koshari",
+    "Molokhia",
+    "Mahshi"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0159",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المعجنات التونسية الرقيقة المحشوة بالبيض التي تُقلى في رمضان؟",
+   "en": "What thin fried Tunisian pastry is filled with egg in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "البريك",
+    "بريك",
+    "البريكة"
+   ],
+   "en": [
+    "Brik",
+    "Brick"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبة",
+    "المسمن",
+    "الفطير"
+   ],
+   "en": [
+    "Kibbeh",
+    "Msemen",
+    "Feteer"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0160",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشراب المصري من الفواكه المجففة المنقوعة الذي يُقدَّم قبل الإفطار؟",
+   "en": "What Egyptian drink of soaked dried fruit is served before iftar?"
+  },
+  "answers": {
+   "ar": [
+    "الخشاف",
+    "خشاف"
+   ],
+   "en": [
+    "Khoshaf"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "السوبيا",
+    "السحلب",
+    "الجلاب"
+   ],
+   "en": [
+    "Sobia",
+    "Sahlab",
+    "Jallab"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0161",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشراب الأبيض المصنوع من الأرز أو جوز الهند ويشتهر برمضان في مصر والحجاز؟",
+   "en": "What white rice or coconut drink is popular in Egypt and Hejaz in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "السوبيا",
+    "سوبيا"
+   ],
+   "en": [
+    "Sobia",
+    "Soubia"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الخشاف",
+    "الكركديه",
+    "السحلب"
+   ],
+   "en": [
+    "Khoshaf",
+    "Hibiscus",
+    "Sahlab"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0162",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما المشروب السوداني الرمضاني المصنوع من رقائق الذرة المخبوزة؟",
+   "en": "What Sudanese Ramadan drink is made from baked sorghum flakes?"
+  },
+  "answers": {
+   "ar": [
+    "الحلو مر",
+    "حلو مر",
+    "الآبري",
+    "الابري"
+   ],
+   "en": [
+    "Hilu-mur",
+    "Helo Murr",
+    "Abreh"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكركديه",
+    "الجلاب",
+    "السوبيا"
+   ],
+   "en": [
+    "Hibiscus",
+    "Jallab",
+    "Sobia"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0163",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الخبز الشامي الحلو الذي يُباع في رمضان ويُرش بالسمسم أو يُحشى بالتمر؟",
+   "en": "What sweet Levantine Ramadan bread is topped with sesame or filled with dates?"
+  },
+  "answers": {
+   "ar": [
+    "المعروك",
+    "معروك"
+   ],
+   "en": [
+    "Maarouk",
+    "Ma'arouk"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الطابون",
+    "التنور",
+    "الشراك"
+   ],
+   "en": [
+    "Taboon",
+    "Tannour",
+    "Shrak"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0164",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحلوى المصرية المخبوزة من الرقاق والحليب والمكسرات؟",
+   "en": "What Egyptian dessert is baked with pastry, milk and nuts?"
+  },
+  "answers": {
+   "ar": [
+    "أم علي",
+    "ام علي"
+   ],
+   "en": [
+    "Umm Ali",
+    "Om Ali"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البسبوسة",
+    "المهلبية",
+    "الكنافة"
+   ],
+   "en": [
+    "Basbousa",
+    "Muhallabia",
+    "Kunafa"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0165",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحلوى المصنوعة من السميد والقطر وتُقطع مربعات أو معينات؟",
+   "en": "What semolina and syrup sweet is cut into squares or diamonds?"
+  },
+  "answers": {
+   "ar": [
+    "البسبوسة",
+    "بسبوسة",
+    "الهريسة",
+    "النمورة",
+    "هريسة"
+   ],
+   "en": [
+    "Basbousa",
+    "Namoura",
+    "Harissa"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "المعمول",
+    "البقلاوة",
+    "القطايف"
+   ],
+   "en": [
+    "Maamoul",
+    "Baklava",
+    "Qatayef"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0166",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الحلوى المقلية المخططة التي تُغمس بالقطر وتُسمى كحلوى باسم فاكهة شامية؟",
+   "en": "What fried ridged pastry in syrup is named after a Levantine fruit?"
+  },
+  "answers": {
+   "ar": [
+    "بلح الشام"
+   ],
+   "en": [
+    "Balah el Sham"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "تين الشام",
+    "رمان الشام",
+    "توت الشام"
+   ],
+   "en": [
+    "Teen el Sham",
+    "Rumman el Sham",
+    "Toot el Sham"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0167",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ماذا نسمي القطايف الصغيرة غير المقلية المحشوة بالقشطة؟",
+   "en": "What are the small unfried qatayef filled with cream called?"
+  },
+  "answers": {
+   "ar": [
+    "القطايف العصافيري",
+    "العصافيري",
+    "عصافيري"
+   ],
+   "en": [
+    "Qatayef asafiri",
+    "Asafiri"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "القطايف الملكي",
+    "القطايف الشامي",
+    "القطايف البلدي"
+   ],
+   "en": [
+    "Royal qatayef",
+    "Shami qatayef",
+    "Baladi qatayef"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0168",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الحشوتان الأشهر للقطايف في الأردن وفلسطين؟",
+   "en": "What are the two most popular fillings for qatayef in Jordan and Palestine?"
+  },
+  "answers": {
+   "ar": [
+    "الجوز والجبنة",
+    "الجبنة والجوز",
+    "الجوز والجبن",
+    "جوز وجبنة"
+   ],
+   "en": [
+    "Walnuts and cheese",
+    "Cheese and walnuts"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التمر واللوز",
+    "اللحم والبصل",
+    "الموز والعسل"
+   ],
+   "en": [
+    "Dates and almonds",
+    "Meat and onion",
+    "Banana and honey"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0169",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما اسم كعك العيد في مصر الذي يُرش بالسكر الناعم؟",
+   "en": "What are Egypt's Eid cookies dusted with powdered sugar called?"
+  },
+  "answers": {
+   "ar": [
+    "الكحك",
+    "كحك",
+    "كحك العيد"
+   ],
+   "en": [
+    "Kahk"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "البسبوسة",
+    "الغريبة",
+    "القرص"
+   ],
+   "en": [
+    "Basbousa",
+    "Ghorayeba",
+    "Oras"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0170",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما المشروب المركّز البنفسجي الذي تشتهر به موائد الإفطار في الخليج؟",
+   "en": "Which purple cordial is famous on Gulf iftar tables?"
+  },
+  "answers": {
+   "ar": [
+    "الفيمتو",
+    "فيمتو"
+   ],
+   "en": [
+    "Vimto"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "التانج",
+    "السفن أب",
+    "الكركديه"
+   ],
+   "en": [
+    "Tang",
+    "7 Up",
+    "Hibiscus"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0171",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشوربة المصنوعة من القمح الأخضر المحمّص وتكثر في رمضان؟",
+   "en": "What soup is made from roasted green wheat and common in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "الفريكة",
+    "شوربة الفريكة",
+    "شوربة فريكة",
+    "الفريك"
+   ],
+   "en": [
+    "Freekeh soup",
+    "Freekeh"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العدس",
+    "الحريرة",
+    "الشوفان"
+   ],
+   "en": [
+    "Lentil",
+    "Harira",
+    "Oat"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0172",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما الأكلة المقلية من الحمص المطحون التي تكثر في السحور والإفطار؟",
+   "en": "What fried snack of ground chickpeas is popular at suhoor and iftar?"
+  },
+  "answers": {
+   "ar": [
+    "الفلافل",
+    "فلافل",
+    "الطعمية"
+   ],
+   "en": [
+    "Falafel",
+    "Taameya"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الكبة",
+    "السمبوسك",
+    "المحشي"
+   ],
+   "en": [
+    "Kibbeh",
+    "Samosa",
+    "Mahshi"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0173",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الطعام الذي وصفه الحديث بأنه «نِعم سحور المؤمن»؟",
+   "en": "Which food does the hadith call \"the best suhoor for a believer\"?"
+  },
+  "answers": {
+   "ar": [
+    "التمر",
+    "تمر"
+   ],
+   "en": [
+    "Dates"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "العسل",
+    "الخبز",
+    "الزيتون"
+   ],
+   "en": [
+    "Honey",
+    "Bread",
+    "Olives"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0174",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا كان النبي ﷺ يفطر عليه إذا لم يجد التمر؟",
+   "en": "What did the Prophet ﷺ break his fast with if he had no dates?"
+  },
+  "answers": {
+   "ar": [
+    "الماء",
+    "ماء",
+    "حسوات من ماء"
+   ],
+   "en": [
+    "Water"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "اللبن",
+    "العسل",
+    "الخبز"
+   ],
+   "en": [
+    "Milk",
+    "Honey",
+    "Bread"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0175",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "من السيدة التي نذرت الصوم عن الكلام كما ذكر القرآن؟",
+   "en": "Which lady vowed to fast from speaking, as the Quran mentions?"
+  },
+  "answers": {
+   "ar": [
+    "مريم",
+    "السيدة مريم",
+    "مريم بنت عمران"
+   ],
+   "en": [
+    "Mary",
+    "Maryam"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "آسية",
+    "هاجر",
+    "خديجة"
+   ],
+   "en": [
+    "Asiya",
+    "Hagar",
+    "Khadijah"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0176",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ما اسم الفاكهة المجففة التي نبدأ بها الإفطار عادةً؟",
+   "en": "What fruit do we usually start iftar with?"
+  },
+  "answers": {
+   "ar": [
+    "التمر",
+    "تمر",
+    "البلح"
+   ],
+   "en": [
+    "Dates",
+    "Date"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الموز",
+    "التفاح",
+    "العنب"
+   ],
+   "en": [
+    "Bananas",
+    "Apples",
+    "Grapes"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0177",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من أي حبوب غير التمر كانت تُخرج زكاة الفطر زمن النبي ﷺ؟",
+   "en": "Besides dates, which grain was given as zakat al-fitr in the Prophet's ﷺ time?"
+  },
+  "answers": {
+   "ar": [
+    "الشعير",
+    "شعير",
+    "القمح",
+    "قمح"
+   ],
+   "en": [
+    "Barley",
+    "Wheat"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الأرز",
+    "الذرة",
+    "العدس"
+   ],
+   "en": [
+    "Rice",
+    "Corn",
+    "Lentils"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0178",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "هل يُؤذَّن لصلاة العيد؟",
+   "en": "Is there an adhan for the Eid prayer?"
+  },
+  "answers": {
+   "ar": [
+    "لا",
+    "لا يؤذن",
+    "لا يوجد أذان"
+   ],
+   "en": [
+    "No"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "نعم، أذان واحد",
+    "نعم، أذانان",
+    "في مكة فقط"
+   ],
+   "en": [
+    "Yes, one adhan",
+    "Yes, two adhans",
+    "Only in Makkah"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0179",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "في أي جهة من الكرة الأرضية تكون ساعات الصيام أطول إذا جاء رمضان في الصيف؟",
+   "en": "In a summer Ramadan, where on Earth are fasting hours longest?"
+  },
+  "answers": {
+   "ar": [
+    "الشمال",
+    "أقصى الشمال",
+    "شمال الأرض",
+    "الدول الشمالية"
+   ],
+   "en": [
+    "The far north",
+    "North"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "خط الاستواء",
+    "الجنوب",
+    "الوسط"
+   ],
+   "en": [
+    "The equator",
+    "The south",
+    "The middle"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0180",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ماذا نسمي مبلغ المال أو الطعام الذي يدفعه من لا يستطيع الصيام أبداً؟",
+   "en": "What does someone who can never fast pay instead?"
+  },
+  "answers": {
+   "ar": [
+    "الفدية",
+    "فدية",
+    "فديه"
+   ],
+   "en": [
+    "Fidyah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "الدية",
+    "الجزية",
+    "النصاب"
+   ],
+   "en": [
+    "Diyah",
+    "Jizyah",
+    "Nisab"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0181",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "من الصحابي الذي وكّله النبي ﷺ بحفظ زكاة رمضان فجاءه الشيطان يسرق؟",
+   "en": "Which companion guarded the zakat of Ramadan when Satan came to steal?"
+  },
+  "answers": {
+   "ar": [
+    "أبو هريرة",
+    "ابو هريرة"
+   ],
+   "en": [
+    "Abu Hurayrah",
+    "Abu Hurairah"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أنس بن مالك",
+    "بلال بن رباح",
+    "أبو ذر الغفاري"
+   ],
+   "en": [
+    "Anas ibn Malik",
+    "Bilal ibn Rabah",
+    "Abu Dharr"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0182",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "ماذا يلبس الأطفال صباح العيد عادةً؟",
+   "en": "What do children usually wear on Eid morning?"
+  },
+  "answers": {
+   "ar": [
+    "ملابس جديدة",
+    "ثياب جديدة",
+    "الملابس الجديدة",
+    "ملابس العيد"
+   ],
+   "en": [
+    "New clothes"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "ملابس المدرسة",
+    "ملابس النوم",
+    "ملابس الإحرام"
+   ],
+   "en": [
+    "School uniform",
+    "Pyjamas",
+    "Ihram clothes"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0183",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "بعد رؤية هلال أي شهر نحتفل بعيد الفطر؟",
+   "en": "After sighting which month's crescent do we celebrate Eid al-Fitr?"
+  },
+  "answers": {
+   "ar": [
+    "شوال",
+    "هلال شوال"
+   ],
+   "en": [
+    "Shawwal"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "رمضان",
+    "ذو الحجة",
+    "شعبان"
+   ],
+   "en": [
+    "Ramadan",
+    "Dhul-Hijjah",
+    "Sha'ban"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0184",
+  "category": "رمضان",
+  "difficulty": "easy",
+  "question": {
+   "ar": "أكمل دعاء الإفطار المشهور: «اللهم لك صمت وعلى رزقك ...»",
+   "en": "Finish the famous iftar dua: \"O Allah, for You I fasted, and with Your provision I ...\""
+  },
+  "answers": {
+   "ar": [
+    "أفطرت",
+    "افطرت"
+   ],
+   "en": [
+    "broke my fast",
+    "break my fast"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "توكلت",
+    "شكرت",
+    "سجدت"
+   ],
+   "en": [
+    "relied",
+    "gave thanks",
+    "bowed down"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0185",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الاسم الذي يُطلق على الثلث الأخير من رمضان وفيه ليلة القدر؟",
+   "en": "What is the final third of Ramadan, containing Laylat al-Qadr, called?"
+  },
+  "answers": {
+   "ar": [
+    "العشر الأواخر",
+    "العشر الاواخر"
+   ],
+   "en": [
+    "The last ten nights",
+    "Last ten days",
+    "Al-Ashr al-Awakhir"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "أيام البيض",
+    "أيام التشريق",
+    "الأشهر الحرم"
+   ],
+   "en": [
+    "The White Days",
+    "Days of Tashreeq",
+    "Sacred months"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0186",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ما الشهر الهجري السابع الذي يأتي قبل شعبان؟",
+   "en": "Which seventh Hijri month comes before Sha'ban?"
+  },
+  "answers": {
+   "ar": [
+    "رجب"
+   ],
+   "en": [
+    "Rajab"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "صفر",
+    "محرم",
+    "شوال"
+   ],
+   "en": [
+    "Safar",
+    "Muharram",
+    "Shawwal"
+   ]
+  }
+ },
+ {
+  "id": "RAM-0187",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "ليلة القدر خير من كم شهراً كما في القرآن؟",
+   "en": "Laylat al-Qadr is better than how many months, as in the Quran?"
+  },
+  "answers": {
+   "ar": [
+    "1000"
+   ],
+   "en": [
+    "1000"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "3000",
+    "20000",
+    "7000"
+   ],
+   "en": [
+    "3000",
+    "20000",
+    "7000"
+   ]
+  },
+  "range": {
+   "answer": 1000,
+   "from": 100,
+   "to": 1000000,
+   "scale": "log",
+   "unit": {
+    "ar": "شهر",
+    "en": "months"
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0188",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "كم سنة تقريباً تساوي ليلة القدر من العبادة؟",
+   "en": "About how many years of worship is Laylat al-Qadr worth?"
+  },
+  "answers": {
+   "ar": [
+    "83 سنة"
+   ],
+   "en": [
+    "83 years"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "60 سنة",
+    "44 سنة",
+    "160 سنة"
+   ],
+   "en": [
+    "60 years",
+    "44 years",
+    "160 years"
+   ]
+  },
+  "range": {
+   "answer": 83,
+   "from": 40,
+   "to": 100,
+   "scale": "linear",
+   "unit": {
+    "ar": "سنة",
+    "en": "years"
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "RAM-0189",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم صفحة تقريباً في الجزء الواحد من مصحف المدينة؟",
+   "en": "About how many pages are in one juz of the Madinah Mushaf?"
+  },
+  "answers": {
+   "ar": [
+    "20"
+   ],
+   "en": [
+    "20"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "50",
+    "10",
+    "40"
+   ],
+   "en": [
+    "50",
+    "10",
+    "40"
+   ]
+  },
+  "range": {
+   "answer": 20,
+   "from": 3,
+   "to": 60,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": true
+  }
+ },
+ {
+  "id": "RAM-0190",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما رقم آية «أُحِلَّ لكم ليلة الصيام» في سورة البقرة؟",
+   "en": "What is the number of the verse “permitted to you on the night of fasting” in Al-Baqarah?"
+  },
+  "answers": {
+   "ar": [
+    "187"
+   ],
+   "en": [
+    "187"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "135",
+    "486",
+    "266"
+   ],
+   "en": [
+    "135",
+    "486",
+    "266"
+   ]
+  },
+  "range": {
+   "answer": 187,
+   "from": 10,
+   "to": 250,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0191",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "ما رقم سورة القدر في ترتيب المصحف؟",
+   "en": "What number is Surah Al-Qadr in the Mushaf?"
+  },
+  "answers": {
+   "ar": [
+    "97"
+   ],
+   "en": [
+    "97"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "140",
+    "70",
+    "180"
+   ],
+   "en": [
+    "140",
+    "70",
+    "180"
+   ]
+  },
+  "range": {
+   "answer": 97,
+   "from": 30,
+   "to": 150,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0192",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة ميلادية وقعت معركة عين جالوت في رمضان؟",
+   "en": "In what year CE was the Battle of Ain Jalut, in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "1260"
+   ],
+   "en": [
+    "1260"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1195",
+    "1460",
+    "1085"
+   ],
+   "en": [
+    "1195",
+    "1460",
+    "1085"
+   ]
+  },
+  "range": {
+   "answer": 1260,
+   "from": 1150,
+   "to": 1650,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0193",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة ميلادية دخل طارق بن زياد الأندلس؟",
+   "en": "In what year CE did Tariq ibn Ziyad enter Andalusia?"
+  },
+  "answers": {
+   "ar": [
+    "711"
+   ],
+   "en": [
+    "711"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "911",
+    "536",
+    "601"
+   ],
+   "en": [
+    "911",
+    "536",
+    "601"
+   ]
+  },
+  "range": {
+   "answer": 711,
+   "from": 350,
+   "to": 850,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0194",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة هجرية فتح المعتصم عمورية في رمضان؟",
+   "en": "In what Hijri year did Al-Mu’tasim take Amorium, in Ramadan?"
+  },
+  "answers": {
+   "ar": [
+    "223"
+   ],
+   "en": [
+    "223"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "179",
+    "273",
+    "197"
+   ],
+   "en": [
+    "179",
+    "273",
+    "197"
+   ]
+  },
+  "range": {
+   "answer": 223,
+   "from": 150,
+   "to": 350,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0195",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة ميلادية فتح المعتصم عمورية؟",
+   "en": "In what year CE did Al-Mu’tasim take Amorium?"
+  },
+  "answers": {
+   "ar": [
+    "838"
+   ],
+   "en": [
+    "838"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "888",
+    "918",
+    "768"
+   ],
+   "en": [
+    "888",
+    "918",
+    "768"
+   ]
+  },
+  "range": {
+   "answer": 838,
+   "from": 700,
+   "to": 900,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0196",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "في أي سنة وقعت حرب العاشر من رمضان؟",
+   "en": "In what year was the 10th of Ramadan War?"
+  },
+  "answers": {
+   "ar": [
+    "1973"
+   ],
+   "en": [
+    "1973"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "1998",
+    "1960",
+    "2013"
+   ],
+   "en": [
+    "1998",
+    "1960",
+    "2013"
+   ]
+  },
+  "range": {
+   "answer": 1973,
+   "from": 1930,
+   "to": 2030,
+   "scale": "year",
+   "unit": {
+    "ar": "",
+    "en": ""
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0197",
+  "category": "رمضان",
+  "difficulty": "medium",
+  "question": {
+   "ar": "كم يوماً يصوم من صام ثلاثين يوماً من رمضان وستة من شوال؟",
+   "en": "How many days is a 30-day Ramadan plus six days of Shawwal?"
+  },
+  "answers": {
+   "ar": [
+    "36"
+   ],
+   "en": [
+    "36"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "94",
+    "67",
+    "13"
+   ],
+   "en": [
+    "94",
+    "67",
+    "13"
+   ]
+  },
+  "range": {
+   "answer": 36,
+   "from": 2,
+   "to": 50,
+   "scale": "linear",
+   "unit": {
+    "ar": "يوم",
+    "en": "days"
+   },
+   "approx": false
+  }
+ },
+ {
+  "id": "RAM-0198",
+  "category": "رمضان",
+  "difficulty": "hard",
+  "question": {
+   "ar": "بقدر كم آية كان بين سحور النبي ﷺ والأذان كما في حديث زيد بن ثابت؟",
+   "en": "About how many verses’ time was between the Prophet’s suhoor and the adhan, in Zayd’s hadith?"
+  },
+  "answers": {
+   "ar": [
+    "50"
+   ],
+   "en": [
+    "50"
+   ]
+  },
+  "type": "text",
+  "image": null,
+  "status": "approved",
+  "wrong": {
+   "ar": [
+    "90",
+    "30",
+    "70"
+   ],
+   "en": [
+    "90",
+    "30",
+    "70"
+   ]
+  },
+  "range": {
+   "answer": 50,
+   "from": 30,
+   "to": 80,
+   "scale": "linear",
+   "unit": {
+    "ar": "",
+    "en": ""
    },
    "approx": true
   }
