@@ -319,7 +319,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 </style>
 <link rel="modulepreload" href="./ui/js/fb-10.12.2.js">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link href="ui/ggs.css?v=76" rel="stylesheet">
+<link href="ui/ggs.css?v=77" rel="stylesheet">
 <link id="css-maf" href="ui/maf.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-esc" href="ui/esc.css?v=61" rel="stylesheet" media="print" onload="this.media='all'">
 <link id="css-jak" href="ui/jak.css?v=65" rel="stylesheet" media="print" onload="this.media='all'">
@@ -904,32 +904,38 @@ function showCev(){
   });
   if(!R.cqRun)cqNext();
 }
-let LIB={},BANK_OK=false,BANKMETA={};
-const BKV='0c3c9b51';
+// بنك الأسئلة: bank/i.json فهرس صغير، وملف لكل مجال bank/{بادئة}.json بينزل لما يلزم. LIB[مجال] بيضل فاضي لحد ما ينزل (BKL)
+let LIB={},BANK_OK=false,BANKMETA={},BKI={},BKX={},BKL=new Set(),BKC={};
+const BKV='0ce90b9c';
+const bkGet=async(u,i)=>{const r=await fetch('bank/'+u,{cache:i?'reload':'force-cache'});if(!r.ok)throw new Error('bank '+r.status);return r.json()};
 async function loadBank(i){
-  const r=await fetch('bank.json?v='+BKV,{cache:i?'reload':'force-cache'});
-  if(!r.ok)throw new Error('bank '+r.status);
-  const d=await r.json();if(!d||!d.cats)throw new Error('bank format');
-  LIB=d.cats;BANK_OK=Object.keys(LIB).length>0;if(!BANK_OK)throw new Error('bank empty');
-  BANKMETA=d.meta||{};
+  const d=await bkGet('i.json?v='+BKV,i);if(!d||!d.c||!Object.keys(d.c).length)throw new Error('bank format');
+  BKI=d.c;BANKMETA=d.meta||{};Object.keys(BKI).forEach(k=>{LIB[k]=LIB[k]||[]});BANK_OK=true;
 }
 async function loadExtra(){
   try{
     {const m=BANKMETA||{};Object.entries(m.icons||{}).forEach(([k,i])=>{ICON[k]=i});Object.entries(m.en||{}).forEach(([k,n])=>{CATEN[k]=n});
      Object.entries(m.add||{}).forEach(([g,cs])=>{const G=GROUPS.find(x=>x[1]===g);if(G)cs.forEach(c=>{if(!G[2].includes(c))G[2].push(c)})})}
-    const v=(await get(ref(db,'bank'))).val()||{},hide=v.hide||{};
-    if(Object.keys(hide).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].filter(q=>!hide[qk(q[0],q[2])])});
-    const edt=v.edits||{};if(Object.keys(edt).length)Object.keys(LIB).forEach(k=>{LIB[k]=LIB[k].map(q=>{const e=edt[qk(q[0],q[2])];if(!e)return q;const a=e.a?Object.values(e.a):q[1],qe=e.qe!==undefined?(e.qe||null):q[3],ae=e.ae?Object.values(e.ae):(q[4]||[]);return [e.q||q[0],a,q[2],qe,qe?ae:null,e.d==='e'||e.d==='m'||e.d==='h'?e.d:q[5],e.w?Object.values(e.w):(q[6]||null),e.we?Object.values(e.we):(q[7]||null),q[8],e.r?Object.values(e.r):e.r===0?null:(q[9]||null)]})});
+    const v=BKX=(await get(ref(db,'bank'))).val()||{};
     Object.entries(v.cats||{}).forEach(([k,c])=>{if(c&&c.i)ICON[k]=c.i;if(c&&c.en)CATEN[k]=c.en});
-    Object.values(v.extra||{}).forEach(x=>{if(!x||!x.c||!x.q||!x.a||x.s==='p')return;const a=Object.values(x.a);if(!a.length)return;(LIB[x.c]=LIB[x.c]||[]).push([x.q,a,x.i||null,x.qe||null,x.qe?Object.values(x.ae||{}):null,x.d==='m'||x.d==='h'?x.d:'e',x.w?Object.values(x.w):null,x.we?Object.values(x.we):null,null,x.r?Object.values(x.r):null])});
+    Object.values(v.extra||{}).forEach(x=>{if(exOk(x))LIB[x.c]=LIB[x.c]||[]});
   }catch(e){console.error(e)}
 }
+const exOk=x=>!!(x&&x.c&&x.q&&x.a&&x.s!=='p'&&Object.values(x.a).length);
+// تعديلات لوحة التحكم فوق أسئلة المجال: المخفي، ثم المعدّل، ثم المضاف
+function catFix(k,L){
+  const v=BKX,hide=v.hide||{},edt=v.edits||{};L=L.filter(q=>!hide[qk(q[0],q[2])]).map(q=>{const e=edt[qk(q[0],q[2])];if(!e)return q;const a=e.a?Object.values(e.a):q[1],qe=e.qe!==undefined?(e.qe||null):q[3],ae=e.ae?Object.values(e.ae):(q[4]||[]);return [e.q||q[0],a,q[2],qe,qe?ae:null,e.d==='e'||e.d==='m'||e.d==='h'?e.d:q[5],e.w?Object.values(e.w):(q[6]||null),e.we?Object.values(e.we):(q[7]||null),q[8],e.r?Object.values(e.r):e.r===0?null:(q[9]||null)]});
+  Object.values(v.extra||{}).forEach(x=>{if(exOk(x)&&x.c===k)L.push([x.q,Object.values(x.a),x.i||null,x.qe||null,x.qe?Object.values(x.ae||{}):null,x.d==='m'||x.d==='h'?x.d:'e',x.w?Object.values(x.w):null,x.we?Object.values(x.we):null,null,x.r?Object.values(x.r):null])});return L}
+const loadCat=k=>BKL.has(k)?Promise.resolve():BKC[k]||(BKC[k]=(async()=>{for(let i=0;;i++){try{const L=BKI[k]?await bkGet(BANKMETA.px[k]+'.json?v='+BKI[k][0],i):[];LIB[k]=catFix(k,L);BKL.add(k);return}catch(e){console.error(e);if(i>1){delete BKC[k];throw e}await new Promise(r=>setTimeout(r,1200*(i+1)))}}})()),
+ loadCats=L=>Promise.all(L.filter(k=>LIB[k]).map(loadCat));
+// باقي المجالات بالخلفية، أربعة أربعة (بتلزم لبطاقة «الاختصاص» وللتأكد إنه الجواب مش اسم ثاني)
+let BKA=false;async function loadRest(){if(BKA)return;BKA=true;const L=shuffle(Object.keys(LIB)),go=async()=>{while(L.length)await loadCat(L.pop()).catch(()=>{BKA=false})};await Promise.all([go(),go(),go(),go()])}
 function bankErr(){
   msgPg(T2('تعذّر تحميل الأسئلة','Couldn’t load the questions'),T2('تأكد من الإنترنت ثم أعد المحاولة.','Check your connection and try again.'),`<button class="cta" onclick="location.reload()">${T2('إعادة المحاولة','Try again')}</button>`);
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*(typeof FL.coinMul==='number'&&FL.coinMul>=0&&FL.coinMul<=10?FL.coinMul:1)),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=76;
+const APPV=80;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -1285,7 +1291,8 @@ const GROUPS=[["🌍","جغرافيا وعالم",["أعلام الدول","عو
 const ICON={"أعلام الدول":"🚩","عواصم":"🏛️","جغرافيا":"🗺️","علوم":"🧪","هندسة":"🏗️","حيوانات":"🦁","ثقافة عامة":"💡","تاريخ":"📜","لغة عربية":"📖","أكل عربي":"🍽️","كرة قدم":"⚽","رياضة":"🏅","أفلام ومسلسلات":"🎬","فن وثقافة":"🎨","الرياضيات":"🧮","قياس وهندسة":"📐","القرآن الكريم":"🌙","السنة والعبادات":"🕋","السيرة النبوية":"🕌","التطبيقات":"📱","البراندات العالمية":"🏷️","الكهرباء":"⚡","طب وأسنان":"🩺","التمريض":"🩺","أنواع اللحوم":"🥩","أنواع السيارات":"🚗","القانون":"⚖️"};
 const CATEN={"ثقافة عامة": "General Knowledge", "جغرافيا": "Geography", "علوم": "Science", "تاريخ": "History", "رياضة": "Sports", "هندسة": "Engineering", "فن وثقافة": "Art & Culture", "لغة عربية": "Arabic Language", "أعلام الدول": "Flags", "عواصم": "Capitals", "حيوانات": "Animals", "أكل عربي": "Arab Food", "كرة قدم": "Football", "أفلام ومسلسلات": "Movies & Series", "الرياضيات": "Math", "قياس وهندسة": "Measurement & Geometry", "القرآن الكريم": "Quran", "السنة والعبادات": "Sunnah & Worship", "السيرة النبوية": "Prophetic Biography", "التطبيقات": "Apps", "البراندات العالمية": "Global Brands", "الكهرباء": "Electricity", "طب وأسنان": "Medicine & Dentistry", "التمريض": "Nursing", "أنواع اللحوم": "Meat Types", "أنواع السيارات": "Car Types", "القانون": "Law"};
 const catName=k=>LANG==='en'?(CATEN[k]||k):k;
-const enN=k=>(LIB[k]||[]).filter(q=>q[3]).length;
+const enN=k=>BKL.has(k)||!BKI[k]?(LIB[k]||[]).filter(q=>q[3]).length+(BKL.has(k)?0:exN(k,x=>x.qe)):BKI[k][2]+exN(k,x=>x.qe),exN=(k,f)=>Object.values(BKX.extra||{}).filter(x=>exOk(x)&&x.c===k&&f(x)).length,
+ rgHas=k=>BKL.has(k)?LIB[k].some(q=>q[9]&&(LANG!=='en'||q[3])):!!((BKI[k]||[])[LANG==='en'?4:3]||exN(k,x=>x.r&&(LANG!=='en'||x.qe)));
 const hasEN=k=>enN(k)>=10;
 let QT='w';
 // 🔒 قفل الغرفة: صاحبها بيقفلها، والمتروكة (ما حدا فيها ساعة، meta/hb) بتنقفل أول ما حدا يحاول يدخلها
@@ -1377,7 +1384,7 @@ function markSeen(q){
   try{if(!UID||!q||q.id==null||!BANKMETA.px)return;const p=BANKMETA.px[q.c];if(!p||!LIB[q.c])return;
     let a=MYQS[p]||new Uint8Array(0);if(qsHas(a,q.id))return;if((q.id>>3)>=a.length){const b=new Uint8Array((q.id>>3)+1);b.set(a);a=b}
     a[q.id>>3]|=1<<(q.id&7);
-    if(LIB[q.c].every(x=>x[8]==null||qsHas(a,x[8]))){a=new Uint8Array((q.id>>3)+1);a[q.id>>3]|=1<<(q.id&7)}
+    if(BKL.has(q.c)&&LIB[q.c].every(x=>x[8]==null||qsHas(a,x[8]))){a=new Uint8Array((q.id>>3)+1);a[q.id>>3]|=1<<(q.id&7)}
     MYQS[p]=a;set(ref(db,'users/'+UID+'/qs/'+p),qsEnc(a)).catch(()=>{});
   }catch(e){}
 }
@@ -1403,6 +1410,7 @@ async function launch(o){
   Object.keys(R.cardsData||{}).forEach(u=>{if(!o.part||o.part.includes(u))upd['cards/'+u+'/u']=false});
   Object.keys(R.cd2||{}).forEach(u=>{if(!o.part||o.part.includes(u))upd['cards2/'+u+'/u']=false});
   await loadPSeen(Object.keys(R.players).filter(u=>R.players[u].on!==false&&(!o.part||o.part.includes(u))));
+  try{await loadCats(o.cats||m.cats)}catch(e){toast(T2('تعذّر تحميل الأسئلة. تأكد من الإنترنت ثم أعد المحاولة.','Couldn’t load the questions. Check your connection and try again.'));return}
   const cats=o.cats||m.cats,n=((o.part?'classic':(o.mode||m.mode))==='elim')?ELIM_N:(o.n||m.n),lvl=o.lv||(m.lv>=1&&m.lv<=3?m.lv:3);let qs=pickQs(cats,n,new Set(Object.keys(R.qmem||{})),lvl,true),reset=false;
   if(qs.length<n){qs=pickQs(cats,n,null,lvl,true);reset=true}
   if(qs.length<n){qs=pickQs(cats,n,null,lvl,false)}
@@ -1655,7 +1663,7 @@ function resolveCards(g){
     else if(x.c==='half')fx.half={u:x.u,by:x.by};
     else if(x.c==='late')fx.late={u:x.u,by:x.by,m:x.m||{}};
     else if(x.c==='flip')fx.flip={u:x.u,by:x.by,b:100};
-    else if(x.c==='spec'&&LIB[x.cat]){fx.spec={u:x.u,by:x.by,cat:x.cat,x:x.x};specQ=pickSpecial(x.cat,g)}});
+    else if(x.c==='spec'&&LIB[x.cat]){fx.spec={u:x.u,by:x.by,cat:x.cat,x:x.x};specQ=LIB[x.cat].length?pickSpecial(x.cat,g):freshQ(g)}});
   upd['game/lx']=Object.keys(lx).length?lx:null;
   P.forEach(x=>{if(scores[x]!==init[x])upd['players/'+x+'/score']=Math.round(scores[x])});
   return {fx,upd,rested,specQ};
@@ -1733,6 +1741,7 @@ async function judge(id,v,g,q,qk,P){
 }
 function supervise(){
   const m=R.meta,g=R.game;if(!m||!R.rd.m||!R.rd.p)return;
+  if(m.cats&&EXOK){const c=rmCats(m);if(c.some(k=>!BKL.has(k)))loadCats(c).catch(()=>{});else loadRest()}
   shieldWatch();
   if(m.host!==UID){
     if(m.owner===UID&&Date.now()-(R.rcT||0)>2500){R.rcT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}
@@ -2264,7 +2273,7 @@ ${QL.length>1?`<h2>${T2('نوع الأسئلة','Question types')} <button id="q
   const draw=()=>{const set=(id,f)=>document.querySelectorAll(`[data-sg="${id}"] button:not([data-solo])`).forEach(b=>{const o=f(b.dataset.v);b.classList.toggle('xon',o);b.setAttribute('aria-pressed',o)});
     set('mode',v=>v===mode);set('qt',v=>qs.has(v));set('num',v=>+v===num);set('secs',v=>+v===secs);set('lvl',v=>+v===lvl);const qa=$('#qall');if(qa)qa.classList.toggle('xon',qs.size===QL.length);
     $('#nwr').hidden=mode==='elim';$('#mdh').textContent=t2(MDD[mode]);$('#lvh').textContent=[0,T2('أسئلة سهلة ومعروفة، تناسب الصغار.','Easy, well-known questions. Good for kids.'),T2('سهلة ومتوسطة، للجميع.','Easy and medium, for everyone.'),T2('كل المستويات، وفيها أسئلة صعبة.','All levels, including hard questions.')][lvl]+(qs.has('lt')?' '+T2('رتّب الحروف: ','Unscramble: ')+[0,T2('كلمات من 3 و4 أحرف.','3 and 4 letter words.'),T2('كلمات حتى 6 أحرف.','words up to 6 letters.'),T2('كلمات بكل الأطوال.','words of any length.')][lvl]:'');
-    {const h=$('#rgh'),C=qs.has('rg')?keys.filter(k=>LIB[k].some(q=>q[9]&&(LANG!=='en'||q[3]))):[];h.hidden=!C.length;h.textContent=C.length?T2('اختر رقماً على شريط، والأقرب يأخذ أكثر. أسئلة «من – إلى» موجودة الآن في: ','Pick a number on a line; closer scores more. Range questions are in: ')+C.map(catName).join(T2('، ',', ')):''}const L=[];if(qs.has('rg')&&secs!==RGS)L.push(t2(QTN.rg)+' '+N2(RGS)+T2(' ث',' s'));if(qs.has('lt')&&secs<LTM)L.push(t2(QTN.lt)+' '+N2(LTM)+T2(' ث',' s'));if(qs.has('tf'))L.push(t2(QTN.tf)+' '+N2(Math.min(secs,8))+T2(' ث',' s'));if(qs.has('mc'))L.push(t2(QTN.mc)+' '+N2(Math.min(secs,12))+T2(' ث',' s'));$('#tmh').textContent=L.length?L.join(T2('، ',', ')):'';
+    {const h=$('#rgh'),C=qs.has('rg')?keys.filter(rgHas):[];h.hidden=!C.length;h.textContent=C.length?T2('اختر رقماً على شريط، والأقرب يأخذ أكثر. أسئلة «من – إلى» موجودة الآن في: ','Pick a number on a line; closer scores more. Range questions are in: ')+C.map(catName).join(T2('، ',', ')):''}const L=[];if(qs.has('rg')&&secs!==RGS)L.push(t2(QTN.rg)+' '+N2(RGS)+T2(' ث',' s'));if(qs.has('lt')&&secs<LTM)L.push(t2(QTN.lt)+' '+N2(LTM)+T2(' ث',' s'));if(qs.has('tf'))L.push(t2(QTN.tf)+' '+N2(Math.min(secs,8))+T2(' ث',' s'));if(qs.has('mc'))L.push(t2(QTN.mc)+' '+N2(Math.min(secs,12))+T2(' ث',' s'));$('#tmh').textContent=L.length?L.join(T2('، ',', ')):'';
     document.querySelectorAll('.tp').forEach(b=>{const o=sel.includes(b.dataset.c);b.classList.toggle('xon',o);b.setAttribute('aria-pressed',o)});
     $('#slt').innerHTML=Array.from({length:MAX},(_,i)=>sel[i]?`<button data-x="${i}" aria-label="${T2('إزالة','Remove')} ${esc(catName(sel[i]))}">${catImg(sel[i])}</button>`:`<i class="${i<MIN?'nd':''}"></i>`).join('');
     const g=$('#mkg'),n=sel.length;g.disabled=n<MIN||busy;g.textContent=n<MIN?T2(`اختر المجالات: ${N2(n)} من ${N2(MIN)}`,`Pick topics: ${n} of ${MIN}`):ED?T2('حفظ التغييرات','Save changes'):RG?T2('ابدأ لعبة جديدة','Start a new game'):T2('إنشاء الغرفة','Create room')};
@@ -2301,12 +2310,12 @@ async function joinFlow(id){
     if(m.pv!==APPV){verPg();return}
     if(m.cz||await czTry(m)){czScreen(m);return}
     const pl=(await get(rr('players'))).val()||{};
-    if(pl[UID]){if(!await needB())return;if(m.state==='lobby')await rgFix(id,pl[UID]);attach();return}
+    if(pl[UID]){if(!await needB(()=>rmCats(m)))return;if(m.state==='lobby')await rgFix(id,pl[UID]);attach();return}
     if(m.state!=='lobby'){msgPg(T2('اللعبة بدأت','The game has started'),T2('انتظر حتى تنتهي، أو أنشئ غرفة جديدة.','Wait for it to finish, or create your own room.'));return}
     const h=pl[m.host]||Object.values(pl)[0]||{},n=Object.keys(pl).length,own=PROFILE&&PROFILE.name;
     pg('invite',`<section class="full">${lgbH()}${picH(GM.ans)}<div class="tx"><div class="who">${avP(h)}<div><b>${T2(`${esc(iso(h.name)||'صديق')} يدعوك`,`${esc(iso(h.name)||'Your friend')} invited you`)}</b><div class="xmu">${T2(n===1?'بيستناك بالغرفة':N2(n)+(n===2?' لاعبين':n>10?' لاعب':' لاعبين')+' بالغرفة',n+(n===1?' player is in':' players are in'))}</div></div></div><h1>${t2(GM.ans.n)}</h1><p style="font-size:17px;color:var(--i2)">${esc(m.name)} · ${mSum(m)}</p><form id="nf" style="display:grid;gap:11px"><input id="nfn" placeholder="${T2('ما اسمك؟','What’s your name?')}" aria-label="${T2('اسمك','Your name')}" maxlength="14" autocomplete="nickname" ${own?'hidden':''}><button class="cta">${own?T2(`الدخول باسم ${esc(iso(own))}`,`Join as ${esc(iso(own))}`):T2('ادخل والعب','Join the game')}</button></form><div class="trust"><span>${ic('ok')}${T2('بدون تحميل','No download')}</span><span>${ic('ok')}${T2('مجاناً','Free')}</span></div></div></section>`,{bare:1,re:()=>joinFlow(id)});
     const i=$('#nfn');i.value=myN()===T2('لاعب','Player')?'':myN();
-    nmIn(i);$('#nf').onsubmit=async ev=>{ev.preventDefault();const nm=cleanNm(i.value);if(!nm){i.focus();return}PNAME=nm;setName(nm);gGate(async()=>{const b=$('#nf .cta');if(b)b.disabled=true;if(!await needB())return;
+    nmIn(i);$('#nf').onsubmit=async ev=>{ev.preventDefault();const nm=cleanNm(i.value);if(!nm){i.focus();return}PNAME=nm;setName(nm);gGate(async()=>{const b=$('#nf .cta');if(b)b.disabled=true;if(!await needB(()=>rmCats(m)))return;
       try{const p2=(await get(rr('players'))).val()||{},e=myEmo(new Set(Object.values(p2).map(p=>p.e))),nr=Object.values(p2).filter(p=>p.tm==='r').length,nb=Object.values(p2).filter(p=>p.tm==='b').length;
         await set(rr('players/'+UID),Object.assign({name:nm,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:vetMs(VW),...eqP()},m.mode==='war'?{tm:nr>nb?'b':'r'}:{}));attach()}catch(err){fail(err)}},'#room-'+id)};
   }catch(err){fail(err)}
@@ -3197,11 +3206,12 @@ ${RP.k==='swp'?`<h3>${T2('ماذا تريد بدلاً منه؟','What would you
 <p class="rpn">${T2('نراجع الطلب أولاً، ويصلك الرد في صفحة الشكاوى والدعم.','We review the request first. The answer arrives on the Support page.')}</p>
 <button class="cta" id="rpg" ${rpOk()?'':'disabled'}>${T2('إرسال الطلب','Send the request')}</button><p class="err" id="rpe" role="alert"></p></div>`}
 // ===== الفتح السريع: الصفحة ما بتستنى بنك الأسئلة ولا أي موقع خارجي. الأسئلة بتنزل بالخلفية وبتنحفظ على الجهاز =====
-let BKP=null,EXOK=false;
+let BKP=null,EXOK=false,EXP=null;
+const rmCats=m=>(m&&Array.isArray(m.cats)?m.cats:Object.values((m&&m.cats)||{})).filter(k=>LIB[k]);
 const bankP=()=>BKP||(BKP=(async()=>{for(let i=0;;i++){try{return await loadBank(i)}catch(e){console.error(e);if(i>1){BKP=null;throw e}await new Promise(r=>setTimeout(r,1500*(i+1)))}}})()),
-  bankX=async()=>{await bankP();if(UID&&!EXOK){EXOK=true;await loadExtra()}};
+  bankX=async()=>{await bankP();if(UID&&!EXOK){await(EXP=EXP||loadExtra());EXOK=true}};
 // قبل أي شي بدّه أسئلة (إنشاء غرفة أسئلة أو دخولها)
-async function needB(){if(BANK_OK&&EXOK)return true;const t=setTimeout(()=>showWait(T2('نحمّل الأسئلة، لحظة من فضلك…','Loading the questions, one moment…')),250);try{await bankX();return true}catch(e){bankErr();return false}finally{clearTimeout(t);hideWait()}}
+async function needB(L){if(BANK_OK&&EXOK&&(!L||L().every(k=>BKL.has(k))))return true;const t=setTimeout(()=>showWait(T2('نحمّل الأسئلة، لحظة من فضلك…','Loading the questions, one moment…')),250);try{await bankX();if(L)await loadCats(L());return true}catch(e){bankErr();return false}finally{clearTimeout(t);hideWait()}}
 // تنسيق المافيا ويلا نهرب بينزل بدون ما يوقف الفتح، واللعبة بتستناه قبل ما ترسم
 const cssOk=k=>new Promise(r=>{const l=document.getElementById('css-'+k);if(!l||l.media==='all')return r();l.addEventListener('load',()=>r());l.addEventListener('error',()=>r());setTimeout(r,8000)});
 let QRP=null;const qrGo=()=>QRP||(QRP=new Promise(r=>{const s=document.createElement('script');s.src='ui/js/qr.js?v=1';s.onload=()=>r();s.onerror=()=>{QRP=null;r()};document.head.append(s)}));
@@ -3247,9 +3257,11 @@ function soloScreen(){
   const keep=()=>{try{localStorage.setItem('gg_sok',JSON.stringify(SOK))}catch(e){}sfx('click');draw()};
   document.querySelectorAll('[data-som]').forEach(e=>e.onclick=()=>{SOK.m=e.dataset.som;keep()});document.querySelectorAll('[data-sot]').forEach(e=>e.onclick=()=>{SOK.t=+e.dataset.sot;keep()});document.querySelectorAll('[data-sok]').forEach(e=>e.onclick=()=>{SOK.k=e.dataset.sok;keep()});
   $('#sor').onclick=()=>{RKG=1;RKP=0;RKB=soB(SOK).slice(0,-1);RKK=SOK.k;nav('rank')};$('#sog').onclick=soStart;
-  if(SO.uid!==UID)SO.rec={};draw();soRecs().then(()=>{if(SCR==='solo')draw()});needB();
+  if(SO.uid!==UID)SO.rec={};draw();soRecs().then(()=>{if(SCR==='solo')draw()});needB().then(o=>{if(o)loadCats(soCats()).catch(()=>{})});
 }
 // ---------- الأسئلة: كل المجالات، نفس نسبة الصعوبة للجميع، والتي لم يرها اللاعب أولاً ----------
+// الجولة بتبلّش بـ14 مجال عشوائي (أو كل اللي نازل على الجهاز)، والباقي بينزل بالخلفية وبيدخل لما تخلص أسئلتهم
+let SOK0={};const soCats=()=>{const en=LANG==='en',r=SOK.k==='r',K=Object.keys(LIB).filter(k=>!COFF.has(k)&&(!en||hasEN(k))&&(!r||rgHas(k))),c=(r?'r':'a')+LANG,H=K.filter(k=>BKL.has(k));if(H.length>=14)return H;const o=SOK0[c]=SOK0[c]||shuffle(K);return [...H,...o.filter(k=>!BKL.has(k)&&K.includes(k))].slice(0,14)};
 function soQs(){const en=LANG==='en',lt=SOK.k==='l',P=BANKMETA.px||{},B={e:[],m:[],h:[]},A=[];Object.keys(LIB).filter(k=>!COFF.has(k)&&(!en||hasEN(k))).forEach(k=>LIB[k].forEach((q,i)=>{if((!en||q[3])&&(SOK.k==='r'?!!q[9]:!(q[9]&&q[9][6]&&SOK.k!=='c'))&&(!lt||q[5]!=='h'&&ltOk({a:q[1],qe:q[3],ae:q[4]},3)))A.push([k,i,P[k]&&q[8]!=null&&MYQS[P[k]]&&qsHas(MYQS[P[k]],q[8])?1:0])}));
   // رتّب الحروف: الصعوبة من طول الكلمة
   const dl=q=>{const n=ltN(ltAr(q[1]));return n<=LTL[1]?'e':n<=LTL[2]?'m':'h'};shuffle(A).sort((a,b)=>a[2]-b[2]).forEach(x=>{const q=LIB[x[0]][x[1]],d=lt?dl(q):q[5];B[d in B?d:'e'].push(x)});return B}
@@ -3265,7 +3277,7 @@ const soLive=()=>{if(!SO.on||!UID)return;const r=ref(db,'solo/'+UID),q=SO.q;SOL=
 // ---------- اللعب ----------
 const soStop=()=>{SO.on=false;SO.id++;soDead();clearInterval(SO.tk);tension(false);document.querySelectorAll('#ov .cd').forEach(x=>x.remove())};
 async function soStart(){
-  if(banActive()){bannedScreen();return}if(!UID){loginScreen();return}if(!await needB())return;soStop();clearSubs();R.view=null;
+  if(banActive()){bannedScreen();return}if(!UID){loginScreen();return}if(!await needB(soCats))return;loadRest();soStop();clearSubs();R.view=null;
   const t=SOK.m==='t',w=SOK.k==='w',b=soB(SOK),id=SO.id;Object.assign(SO,{on:true,b,s:0,miss:[],lock:true,old:SO.rec[b]||0,B:soQs(),pi:0,lc:'',end:0,f:0,te:0,xq:false,tot:(t?SOK.t:SOS[SOK.k])*1000,t0:Date.now(),q:null});SO.nx=soPick();
   pg('play',`<section class="qz sol ${w?'wq':''}" id="qz"><div class="bgx">${dbH('ui/img/m_solo.webp','')}</div><div class="qh"><div class="qt"><button class="back" id="qx" aria-label="${T2('إنهاء الجولة','End the round')}">${ic('no')}</button><div class="sop"><div><i id="sob"></i></div><small id="sor">${SO.old?T2('رقمك ','Best ')+N2(SO.old):soMd(SOK.m)}</small></div><b class="soc" id="soc">${N2(0)}</b></div></div>
 <div class="qc" id="qc"><div class="tmw"><div class="xtm" id="tm" role="timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" stroke="rgb(var(--i)/.18)"/><circle id="tr" cx="50" cy="50" r="43" stroke-dasharray="270.2"/></svg><b id="tn">${N2(SO.tot/1000)}</b></div></div><div class="qbd" id="qbd"><div id="soq"></div>${w?`<form class="xwr" id="af"><div class="xmsg ${t?'sk0':''}">${t?`<button type="button" id="skp">${T2('تخطّي','Skip')}</button>`:''}<input id="ai" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" maxlength="60" placeholder="${T2('اكتب إجابتك','Type your answer')}" aria-label="${T2('إجابتك','Your answer')}"><button id="ab" aria-label="${T2('أجب','Answer')}">${ic('send','fl')}</button></div></form>`:SOK.k==='l'&&t?`<button type="button" class="lsk" id="skp">${T2('تخطّي','Skip')}</button>`:''}</div><div class="xfb" id="fb" role="status"></div></div></section>`,{bare:1,re:soloScreen});
