@@ -1,7 +1,7 @@
 // لعبة «يلا نهرب» بالتصميم الجديد. الصفحة الرئيسية بتحمّل هالملف أول ما حدا يفتح غرف الهروب
 // الحلول مش هون ولا بأي ملف: بتنفحص بقواعد Firebase
 import {ref,set,get,update,remove,push,onValue,onChildAdded,onDisconnect,serverTimestamp,increment,query,limitToLast} from './js/fb-10.12.2.js';
-const EV=9;
+const EV=10;
 let A,db,UID=null,ISREG=false,ADM=null,T2,t2,N2,esc,$,ic,sheet,shut,avP,iso,msgPg,pg,nav,calm,GM,vib;
 export function init(a){A=a;db=a.db;({T2,t2,N2,esc,$,ic,sheet,shut,avP,iso,msgPg,pg,nav,calm,GM,vib}=a);if(!document.getElementById('ezfn')){const l=document.createElement('link');l.id='ezfn';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Orbitron:wght@700;800&family=Reem+Kufi:wght@600;700&display=swap';document.head.append(l)}}
 const sNow=()=>A.now(),who=()=>{const u=A.uid();if(u!==UID)ADM=null;UID=u;ISREG=A.reg()},LG=()=>A.lang(),D=document;
@@ -29,7 +29,10 @@ function noise(d,v){if(A.muted())return;try{const a=actx(),n=Math.floor(a.sample
 const SFX={ok:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,'triangle',.13,i*.09)),bad:()=>{[0,.28,.56].forEach(d=>{tone(880,.22,'square',.07,d);tone(587,.22,'square',.07,d+.14)});tone(110,.8,'sawtooth',.08)},tap:()=>tone(720,.05,'triangle',.07),find:()=>[660,990,1320].forEach((f,i)=>tone(f,.2,'sine',.12,i*.07)),door:()=>{tone(70,1.2,'sawtooth',.1);noise(1.1,.06)},tick:()=>{tone(1900,.02,'square',.04);tone(300,.04,'triangle',.08)},win:()=>[523,659,784,659,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.14,i*.14)),lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.5,'sawtooth',.1,i*.25)),vote:()=>[440,554].forEach((f,i)=>tone(f,.2,'sine',.1,i*.1)),paper:()=>noise(.16,.07),lock:()=>{tone(120,.12,'square',.08);tone(95,.16,'square',.08,.12)},msg:()=>{tone(980,.09,'sine',.06);tone(1310,.12,'sine',.06,.08)}};
 // ====== الغرفة ======
 const DEFS={};
-const DEF=()=>{const m=R.meta,k=m&&m.rm,r=k&&DEFS[k];if(!r)return null;const g='_'+LG();return r[g]||(r[g]=loc(r.d))};
+const DEF=()=>{const m=R.meta,k=m&&m.rm,r=k&&DEFS[k];if(!r)return null;const g='_'+LG();const b=r[g]||(r[g]=loc(r.d));return b.ov&&ovOk()?R.ov.o[g]||(R.ov.o[g]=ovMix(b,loc(R.ov.v))):b};
+// إعدادات خاصة بكل نسخة (pub.ov=true): escsec/…/td/ov = {pz:{لغز:{cfg,…}}, sp:{مشهد:{مكان:{x,y}}}} فوق بيانات الغرفة
+const ovOk=()=>!!(R.ov&&R.ov.v&&R.ov.k===SECP()),ovMix=(b,o)=>{const d={...b,pz:{...b.pz},scenes:{...b.scenes}};ent(o.pz||{}).forEach(([k,x])=>{const z=b.pz[k];if(z)d.pz[k]={...z,...x,cfg:{...z.cfg,...x.cfg}}});ent(o.sp||{}).forEach(([m,s])=>{const c=b.scenes[m];if(!c)return;const t={...c.spots};ent(s).forEach(([k,q])=>{t[k]={...t[k],...q}});d.scenes[m]={...c,spots:t}});return d};
+async function loadOv(){const d=DEF();if(!d||!d.ov||!R.meta.vr||ovOk())return;const k=SECP();if(R.ov&&R.ov.k===k&&R.ov.p)return R.ov.p;const t=R.ov={k,o:{}};return t.p=get(ref(db,k+'/td/ov')).then(v=>{t.v=v.val()||{};if(R.ov===t){R.vk=null;draw()}}).catch(e=>{console.error('ov',e);if(R.ov===t)R.ov=null})}
 async function loadDef(rm){if(!DEFS[rm]){const v=(await get(ref(db,'escpub/'+rm))).val();if(!v)return null;DEFS[rm]={d:v}}return DEFS[rm].d}
 const pname=u=>iso((R.players&&R.players[u]&&R.players[u].name)||T2('لاعب','Player'));
 const seatName=s=>{const d=DEF(),x=d&&d.seats&&d.seats[s];return x?x.n||s:s};
@@ -104,7 +107,7 @@ async function egStats(){const m=R.meta,d=DEF(),xe=R.xe;if(!isHost()||!m||!d||!x
   for(const b of ['stats/daily/'+dy+'/','stats/totals/']){u[b+'eg']=increment(1);u[b+'egp']=increment(o.p);if(o.w)u[b+'egw']=increment(1)}
   update(ref(db),u).catch(e=>console.error('eg daily',e))}
 
-async function loadClues(){const m=R.meta,d=DEF();if(!m||!d||m.state==='lobby')return;R.clues=R.clues||{};
+async function loadClues(){const m=R.meta,d=DEF();if(!m||!d||m.state==='lobby')return;await loadOv();R.clues=R.clues||{};
   for(const s of mySeats()){if(R.clues[s]||R.cluesBusy===s)continue;R.cluesBusy=s;try{const cv=(await get(ref(db,SECP()+'/c/'+s))).val()||{};(R.clr=R.clr||{})[s]=cv;(R.clues=R.clues||{})[s]=loc(cv);R.vk=null;draw()}catch(e){console.error('clues',e)}R.cluesBusy=null}}
 const fragOf=(p,pz)=>pz.give&&(pz.give.f||(R.frag||{})[p]);
 async function loadFrag(p){const pz=(DEF()||{pz:{}}).pz[p]||{};if(!pz.give||pz.give.f)return pz.give&&pz.give.f;if(pz.cfg&&pz.cfg.fo&&!(R.xv&&R.xv[p]&&R.xv[p].u===UID))return null;R.frag=R.frag||{};if(R.frag[p])return R.frag[p];
@@ -385,11 +388,12 @@ Object.assign(BLOCKS,{
     const w=el('div');w.append(s,tray,info,rowOf(btn(T2('إزالة القطع','Take apart'),()=>{cur={};inp(p,cur);paint()},'btn ghost'),btn(T2('تأكيد','Confirm'),async()=>{if(Object.keys(cur).length!==cols*rows){toast(T2('ضع كل القطع','Place every piece'));return}const gone=Object.values(cur).filter(k=>hold(k)!==UID);if(gone.length){toast(''+gone.map(k=>(items[k]||{}).n||k).join(T2('، ',', '))+T2(' ليست معك الآن',' isn’t with you now'));return}await submit(p,Array.from({length:cols*rows},(_,i)=>cur[i]).join(','),s)})));return w},
   
   
-  beam(p,pz){const c=pz.cfg||{},M=ent(c.m||{}).filter(([,v])=>v),N=c.n||12,{s,ov}=stage(pz,'bmb');let st=inp(p);if(!st){st=M.map(([k])=>+(((c.st||{})[k])||0));inp(p,st)}
+  beam(p,pz){const c=pz.cfg||{},A=ent(c.m||{}).filter(([,v])=>v),od=c.ord&&vals(c.ord),M=od?od.map(k=>[k,c.m[k]]):A,N=c.n||12,{s,ov}=stage(pz,'bmb');let st=inp(p);if(!st){st=M.map(([k])=>+(((c.st||{})[k])||0));inp(p,st)}
     const NS='http://www.w3.org/2000/svg',sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 160 90');sv.setAttribute('preserveAspectRatio','none');sv.classList.add('z-bmsv');
     const ln=document.createElementNS(NS,'polyline'),ln2=document.createElementNS(NS,'polyline');ln.classList.add('z-bmg');ln2.classList.add('z-bmc');sv.append(ln,ln2);ov.append(sv);
     const P=q=>[(100-(q.x??50))*1.6,(q.y??50)*.9],dst=el('div','bmt');pl(dst,c.dst||{});ov.append(dst);let sent=false;
     const bs=M.map(([k,v],i)=>{const b=el('button','bmr');b.type='button';pl(b,v);const bar=el('i');b.append(bar);b.onclick=()=>{st[i]=(st[i]+1)%N;inp(p,st);tone(520+i*90,.05,'triangle',.05);vib(12);paint()};ov.append(b);return{b,bar}});
+    /* مراية ما إلها دور بهالنسخة */if(od)A.filter(([k])=>!od.includes(k)).forEach(([k,v])=>{const b=el('button','bmr'),bar=el('i');b.type='button';pl(b,v);b.append(bar);let r=+((c.st||{})[k]||0);const f=()=>bar.style.transform='rotate('+(r*180/N)+'deg)';f();b.onclick=()=>{r=(r+1)%N;tone(480,.05,'triangle',.05);vib(12);f()};ov.append(b)});
     const run=()=>{let cur=P(c.src||{}),pts=[cur],nx=M.length?P(M[0][1]):P(c.dst||{}),d=[nx[0]-cur[0],nx[1]-cur[1]];let L=Math.hypot(...d);d=[d[0]/L,d[1]/L];
       for(let i=0;i<=M.length;i++){const T=i<M.length?P(M[i][1]):P(c.dst||{}),v=[T[0]-cur[0],T[1]-cur[1]],l=Math.hypot(...v),cs=(v[0]*d[0]+v[1]*d[1])/l;
         if(cs<Math.cos(15*Math.PI/180)){pts.push([cur[0]+d[0]*400,cur[1]+d[1]*400]);return{pts,hit:i}}
@@ -823,7 +827,7 @@ function onSolved(old,nw){if(!R.loaded)return;const d=DEF();if(!d)return;Object.
 const isSt=p=>{const z=DEF().pz[p]||{};return !!z.zimg};
 // اللغز ما بيبيّن إلا لما تكون صوره جاهزة (حد أقصى ثانية)، حتى ما تطلع شاشة سودا قبله
 async function shRdy(){const t=performance.now(),I=()=>[...(($('#ezz')||D).querySelectorAll('#ezz img'))];if($('#ezz.zh')){while(performance.now()-t<1000&&I().some(i=>!i.complete||!i.naturalWidth))await sleep(40);await Promise.race([Promise.all(I().map(i=>i.decode?i.decode().catch(()=>{}):0)),sleep(400)])}const n=$('#ezz');if(n&&n.classList.contains('zh')){n.classList.remove('zh');n.classList.add('zi')}}
-function openSheet(p,q){if(!DEF().pz[p]||S.bz)return;S.rk=S.rk||{};pnl();R.open=p;R.sv=null;S.zi=1;S.told=0;const go=()=>{const z=Zq();z.dataset.ph='zoom';dims();if(isSt(p)&&z.dataset.o==='p'&&!noRot()){S.ar=1;setRot(true)}renderSheet();dockR();const rd=shRdy();const d=DEF().pz[p];if(d.d&&!solved(p)&&isSt(p))setTimeout(()=>{if(R.open===p)toast(d.d,5200)},500);return rd};if(q&&!DEF().mod)camIn(q.x+q.w/2,q.y+q.h/2,go,0,1);else go()}
+function openSheet(p,q){if(!DEF().pz[p]||S.bz)return;if(DEF().ov&&R.meta.vr&&!ovOk()){loadOv().then(()=>{if(ovOk())openSheet(p,q);else toast(T2('الإنترنت بطيء، حاول مرة أخرى','Slow connection, please try again'))});return}S.rk=S.rk||{};pnl();R.open=p;R.sv=null;S.zi=1;S.told=0;const go=()=>{const z=Zq();z.dataset.ph='zoom';dims();if(isSt(p)&&z.dataset.o==='p'&&!noRot()){S.ar=1;setRot(true)}renderSheet();dockR();const rd=shRdy();const d=DEF().pz[p];if(d.d&&!solved(p)&&isSt(p))setTimeout(()=>{if(R.open===p)toast(d.d,5200)},500);return rd};if(q&&!DEF().mod)camIn(q.x+q.w/2,q.y+q.h/2,go,0,1);else go()}
 function closeSheet(){const p=R.open;if(!p)return;R.open=null;R.disc=null;pnl();const s=$('#ezz'),z=Zq();if(s){s.id='';s.classList.add('zo');setTimeout(()=>s.remove(),calm()?0:240)}if(!z)return;z.dataset.ph=DEF().mod?'mod':'scene';if(S.ar&&!DEF().mod){S.ar=0;setRot(false)}toast('',1);const e=$('#est2');if(e)e.classList.remove('xon');dockR();if(!DEF().mod){sceneV();camIn(z.offsetWidth/2,z.offsetHeight/2,()=>{},1,2)}}
 function renderSheet(){const p=R.open,d=DEF();if(!p||!d||!Zq())return;const pz=d.pz[p],z0=Zq();
   const sk=JSON.stringify([LG(),p,(pz.sub?vals(pz.sub).map(q=>solved(q)):0),solved(p),mySeats(),proxySeats(),R.xvd&&R.xvd[p],R.vres&&R.vres[p],R.xs,(R.xtc||{})[p],(R.xsp||{})[p],(R.xgo||{})[p],(R.xmv||{})[p],(R.xmt||{})[p],(R.xrp||{})[p],R.td&&R.td[p]!=null,(R.xmr||{})[p],(R.xro||{})[p],R.xhd,(R.xlr||{})[p],(R.xlb||{})[p],(R.xlm||{})[p],R.glp,R.uv&&R.uv[p]!=null,R.uvm&&Object.keys(R.uvm).filter(k=>R.uvm[k]!=null).length,(R.xfz||{})[p],R.fsel,(R.xjp||{})[p],R.tsel,Object.keys(R.clues||{}),R.xv&&R.xv[p]&&fragOf(p,pz)]);
