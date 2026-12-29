@@ -12,6 +12,7 @@
 
 ## طريقة العمل على المستودع
 - الموقع منشور على GitHub Pages: https://siesok.github.io/GGs/ من الفرع `main`.
+- 🌐 **الدومين `play-ggs.com`** (اشتراه محمد من Cloudflare، 2026-12-29، تجديد سنوي): الاستضافة بتضل GitHub Pages، والرابط القديم بيحوّل لحاله بعد الربط. الـDNS سجلين CNAME (`@` و`www`) على `siesok.github.io` بدون بروكسي (DNS only). الدومين لازم يضل بـFirebase Auth ← Authorized domains (دخول Google). ملف `CNAME` بالمستودع بيعمله GitHub من Settings ← Pages: **ممنوع ينحذف**. وممنوع أي مسار مكتوب فيه `/GGs/`. روابط `og:` و`canonical` على الدومين.
 - اشتغل على فرع جديد وافتح Pull Request بوصف عربي واضح، وأنا أعمل Merge من تطبيق GitHub. لا تدفع مباشرة على `main` إلا إذا طلبت.
 - **ارفع `APPV` في index.html بمقدار 1 مع كل تعديل على index.html أو على أي ملف بـ`ui/`** (الملفات بتتحمّل بـ`?v=APPV`، وبيظهر شريط التحديث للاعبين، والغرف القديمة تُرفض). ومع كل تعديل على `ui/ggs.css` ارفع رقم `?v=` تبعه براس index.html، وعلى `ui/admin.css` أو `ui/escedit.css` بـadmin.html وescedit.html (بدونه المتصفح بيضل ماسك الشكل القديم). **ومع كل رفع لـ`APPV` اكتب نفس الرقم بـ`ui/v.txt`** (منه بيعرف اللاعب إنه في تحديث، بدل تحميل الصفحة كاملة كل 5 دقائق).
 - 🔀 **التبديل تم (APPV 38):** الرابط الأصلي `https://siesok.github.io/GGs/` هو التصميم الجديد، وما في صفحة لعبة ثانية. `new.html` و`mafia.html` و`escape.html` صفحات تحويل صغيرة بس (بتحافظ على `#room-ID` و`#pass`) عشان الروابط القديمة. كل ذكر تحت لـ`mafia.html` معناه `ui/maf.js`، ولـ`escape.html` معناه `ui/esc.js`، ولـ`new.html` معناه `index.html`: التعديل بمكان واحد بس.
