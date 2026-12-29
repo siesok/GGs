@@ -8,7 +8,7 @@ export const HOLE=[['فوق على اليسار','top left'],['فوق بالنص
 export const PART=[['فم الجرّة','mouth'],['رقبة الجرّة','neck'],['بطن الجرّة','belly'],['قاعدة الجرّة','base']];
 export const PCOL=[['أحمر','red',[0]],['أصفر','yellow',[1]],['أزرق','blue',[2]],['برتقالي','orange',[0,1]],['أخضر','green',[1,2]],['بنفسجي','purple',[0,2]]];
 export const DOOR=[['الشمس','sun'],['النخلة','palm'],['السمكة','fish'],['الغزال','gazelle']];
-export const SR=6,SC=4;                                                                                 // حجارة البركة: 6 صفوف × 4
+export const SR=7,SC=4;                                                                                 // حجارة البركة: 7 صفوف × 4
 export const ITEM=[['الجرس','the bell'],['قطعة القماش','the piece of cloth'],['الجرّة','the jar'],['التمر','the dates']];
 export const RID=[
   [['ما عندي لسان، بس إذا هزّيتني بحكي رنّ رنّ!','I have no tongue, but shake me and I say ding ding!'],['مربوط برقبة زعتر، وكل ما يمشي بغنّي معه.','I hang on Zaatar’s neck and sing with every step he takes.']],
@@ -24,14 +24,14 @@ export function gen(r=Math.random){const M={};
   {const a=ri(r,2,4);M.pot=[a,ri(r,1,a-1),ri(r,4,5),ri(r,2,3)]}M.ps=sh(r,rg(4));
   do M.col=sh(r,rg(6)).slice(0,4);while(M.col.filter(c=>c>2).length<2);M.cs=sh(r,rg(4));
   do M.echo=rg(4).map(()=>ri(r,1,4));while(new Set(M.echo).size<3);M.zt=ri(r,0,3);M.es=sh(r,rg(4));
-  do M.st=walk(r,SR,SC);while(turns(M.st)<3);M.ss=[...sh(r,rg(4)),...sh(r,rg(4)).slice(0,2)];
+  do M.st=walk(r,SR,SC);while(turns(M.st)<3);M.ss=[...sh(r,rg(4)),...sh(r,rg(4)).slice(0,3)];
   M.lion=sh(r,rg(4));M.rd=rg(4).map(()=>ri(r,0,1));M.is=sh(r,rg(4));                                    // lion[i] = الغرض اللي بدّه الأسد i
   do M.rope=rg(8).map(()=>+(r()<.55));while(!M.rope[0]||ones(M.rope)<4||ones(M.rope)>5||/000|111/.test(M.rope.join('')+M.rope.join('')));M.bs=sh(r,rg(4));
   return M}
 const ones=a=>a.reduce((x,y)=>x+y,0);
 export const heard=M=>M.echo.map((n,i)=>n+(i===M.zt));
 export const sol=M=>({lamps:M.lan.join(),tracks:M.path.join(),rug:M.rug.join(),pot:M.pot.join(),paint:M.col.join(),echo:String(M.zt),stones:M.st.join(),lions:M.lion.join(),rope:M.rope.join('')});
-const N1=[['الأول','first'],['الثاني','second'],['الثالث','third'],['الرابع','fourth']],NF=[['الأولى','first'],['الثانية','second'],['الثالثة','third'],['الرابعة','fourth']],SN=[['الأول','first'],['الثاني','second'],['الثالث','third'],['الرابع','fourth'],['الخامس','fifth'],['السادس','sixth']],TM=[['مرة وحدة','once'],['مرتين','twice'],['3 مرات','3 times'],['4 مرات','4 times']];
+const N1=[['الأول','first'],['الثاني','second'],['الثالث','third'],['الرابع','fourth']],NF=[['الأولى','first'],['الثانية','second'],['الثالثة','third'],['الرابعة','fourth']],SN=[['الأول','first'],['الثاني','second'],['الثالث','third'],['الرابع','fourth'],['الخامس','fifth'],['السادس','sixth'],['السابع','seventh']],TM=[['مرة وحدة','once'],['مرتين','twice'],['3 مرات','3 times'],['4 مرات','4 times']];
 // دفتر كل لاعب: t = النص (عربي¦¦إنجليزي)، d = بيانات الرسمة اللي بترسمها اللعبة على الصفحة
 export function texts(M){const C=[{},{},{},{}],put=(s,k,a,e,d)=>{C[s][k]={t:a+'¦¦'+e,d:JSON.stringify(d)}};
   const on=b=>rg(3).filter(i=>b>>i&1),J=(a,l)=>a.map(i=>N1[i][l]).join(l?' and the ':' و');
