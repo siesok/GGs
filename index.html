@@ -935,7 +935,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*cMul()),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=91;
+const APPV=92;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -3061,7 +3061,7 @@ async function vxChain(c,k){const I=c.createBiquadFilter(),O=c.createGain();I.ty
   I.connect(n);n.connect(O);return{in:I,out:O,n,stop(){try{I.disconnect();n.disconnect();O.disconnect();n.port?n.port.postMessage(0):n.onaudioprocess=null}catch(e){}}}}
 // المايك لكل الألعاب. إذا اختار صوت معدّل وما زبط التعديل، المايك ما بيفتح أبداً (ما بينبعت الصوت الحقيقي)
 async function gMic(){const k=vxK(),raw=await navigator.mediaDevices.getUserMedia(VXM);if(!k)return raw;
-  try{const c=await vxCtx(),s=c.createMediaStreamSource(raw),h=await vxChain(c,k),o=c.createMediaStreamDestination(),t=o.stream.getAudioTracks()[0],end=t.stop.bind(t),H={s,h,o,raw};s.connect(h.in);h.out.connect(o);VXH.add(H);
+  try{const c=await vxCtx(),s=c.createMediaStreamSource(raw),h=await vxChain(c,k),o=c.createMediaStreamDestination(),t=o.stream.getAudioTracks()[0],end=t.stop.bind(t),H={s,h,o,raw};raw.getAudioTracks()[0].onended=()=>t.dispatchEvent(new Event('ended'));s.connect(h.in);h.out.connect(o);VXH.add(H);
     t.stop=()=>{end();raw.getTracks().forEach(x=>x.stop());try{s.disconnect()}catch(e){}h.stop();VXH.delete(H);if(!VXH.size&&!VXN)c.suspend().catch(()=>{})};return o.stream}
   catch(e){raw.getTracks().forEach(x=>x.stop());console.error(e);throw e}}
 function vxStop(){const N=VXN;VXN=null;if(!N)return;clearInterval(N.iv);clearTimeout(N.to);try{N.rec&&N.rec.state!=='inactive'&&N.rec.stop()}catch(e){}if(N.st)N.st.getTracks().forEach(t=>t.stop());try{N.src&&N.src.stop()}catch(e){}if(N.h)N.h.stop();if(VXC&&!VXH.size)VXC.suspend().catch(()=>{})}
@@ -3169,7 +3169,13 @@ function kkBar(){const L=kkCan('')?Object.entries(KK.L||{}).filter(([,v])=>v&&v.
 setInterval(()=>{const id=UID?kkId():'',key=id&&id+UID;
   if(KK.key!==key){(KK.s||[]).forEach(f=>f());if(KK.hs)KK.hs();KK={key,id,s:[]};if(!id){kkBar();return}const K=KK,bad=()=>{};
     K.s=[onValue(ref(rdb(id),'rooms/'+id+'/meta'),x=>{const o=K.m;K.m=x.val();if(KK===K&&K.me&&(!o||!K.m||o.state!==K.m.state||!o.cz!==!K.m.cz))kkScreen(id,K.me)},bad),onValue(ref(rdb(id),'rooms/'+id+'/kk/'+UID),x=>{if(KK!==K)return;const v=x.val(),was=K.me;K.me=v;if(v){shut();kkScreen(id,v)}else if(was)kkBack(id)},bad)]}
-  const h=!!(KK.id&&KK.m&&KK.m.host===UID);if(h&&!KK.hs){const K=KK;K.hs=onValue(kkR(),x=>{K.L=x.val()||{}},()=>{})}else if(!h&&KK.hs){KK.hs();KK.hs=null;KK.L={}}kkBar();if(AR!==R)shSync()},500);
+  const h=!!(KK.id&&KK.m&&KK.m.host===UID);if(h&&!KK.hs){const K=KK;K.hs=onValue(kkR(),x=>{K.L=x.val()||{}},()=>{})}else if(!h&&KK.hs){KK.hs();KK.hs=null;KK.L={}}kkBar();if(AR!==R)shSync();wkGo();
+  // السيرفر عرف متأخر إن اتصالي القديم انقطع فكتبني «غير متصل» وأنا موجود
+  {const X=AR,me=X.id&&(X.players||{})[UID];if(me&&me.on===false&&X.meta&&!X.meta.cz){if(++onN>3){onN=0;set(ref(rdb(X.id),'rooms/'+X.id+'/players/'+UID+'/on'),true).catch(()=>{})}}else onN=0}},500);
+// الشاشة ما بتطفي وانت بغرفة: انطفاؤها بيقطع الصوت واللعب. بتوقف بعد 10 دقائق بدون لمس
+let onN=0,WKL=null,WKB=0,TCH=Date.now();function wkGo(){const w=document.visibilityState==='visible'&&!!kkId()&&Date.now()-TCH<6e5;if(w&&!WKL&&Date.now()>WKB&&navigator.wakeLock){WKB=Date.now()+8e3;navigator.wakeLock.request('screen').then(l=>{WKL=l;l.addEventListener('release',()=>{if(WKL===l)WKL=null})}).catch(()=>{})}else if(!w&&WKL){const l=WKL;WKL=null;l.release().catch(()=>{})}}
+// رجوع للصفحة أو لمسة: أي صوت وقّفه الجوال بيكمّل
+const auGo=()=>{TCH=Date.now();document.querySelectorAll('audio').forEach(a=>{if(a.srcObject&&a.paused)a.play().catch(()=>{})});if(VXC&&VXH.size&&VXC.state!=='running')VXC.resume().catch(()=>{})};addEventListener('pointerdown',auGo,true);addEventListener('keydown',()=>{TCH=Date.now()},true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')auGo()});
 // ===== VIP: كل 500 مركز أول بصراع الإجابات = محطة ونصف ثانية، ست محطات (3 ثوانٍ) =====
 const VIP=[['برونزي','Bronze','#ffd3a8','#c47d43','#5a2f12'],['فضي','Silver','#ffffff','#aeb6c6','#4c5465'],['ذهبي','Gold','#fff3c0','#e9b233','#7a4d04'],['بلاتيني','Platinum','#ffffff','#a9d0dc','#3a6272'],['زمردي','Emerald','#c4ffe2','#22b277','#054429'],['ألماسي','Diamond','#ffffff','#6cc0ff','#2546ad']],
  vTier=w=>Math.min(6,Math.floor(Math.max(0,w||0)/500)),vipOf=p=>vTier(p&&p.vb),vSec=t=>N2(t%2?(t/2).toFixed(1):t/2),vTx=t=>T2(['','نصف ثانية','ثانية واحدة','ثانية ونصف','ثانيتان','ثانيتان ونصف','3 ثوانٍ'][t],vSec(t)+' s'),vNm=t=>'VIP '+t2(VIP[t-1]),

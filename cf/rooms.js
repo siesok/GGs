@@ -33,10 +33,11 @@ export class Rooms extends DurableObject{
   async fetch(req){
     if(req.headers.get('upgrade')!=='websocket')return new Response('ws',{status:426});
     if(this.C.size>=1500)return new Response('full',{status:503});
+    const Q=new URL(req.url),ls=Q.searchParams.get('ls');if(ls)for(const o of this.C)if(o.s===ls)this.kill(o); // نفس الجهاز رجع باتصال جديد: القديم بينقفل قبل، حتى ما يشيل اللاعب بعد ما رجع
     const [a,ws]=Object.values(new WebSocketPair());ws.accept();
-    const c={ws,L:new Map(),od:[],auth:null,tok:'',t:Date.now(),t0:Date.now(),b:400,p:Promise.resolve(),n:0,f:''};this.C.add(c);
+    const c={ws,s:crypto.randomUUID(),L:new Map(),od:[],auth:null,tok:'',t:Date.now(),t0:Date.now(),b:400,p:Promise.resolve(),n:0,f:''};this.C.add(c);
     ws.addEventListener('message',e=>this.msg(c,e.data));const x=()=>this.end(c);ws.addEventListener('close',x);ws.addEventListener('error',x);
-    this.tx(c,{t:'c',d:{t:'h',d:{ts:Date.now(),v:'5',h:new URL(req.url).host,s:crypto.randomUUID()}}});
+    this.tx(c,{t:'c',d:{t:'h',d:{ts:Date.now(),v:'5',h:Q.host,s:c.s}}});
     if(!this.tm)this.tm=setInterval(()=>this.tick(),2000);
     return new Response(null,{status:101,webSocket:a})}
   tx(c,o){try{c.ws.send(JSON.stringify(o))}catch(e){}}

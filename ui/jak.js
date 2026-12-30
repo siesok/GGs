@@ -258,7 +258,7 @@ const link=()=>A.rmLink('jak',R.id),invO=()=>({link:link(),id:R.id,g:GM.jak,has:
 async function go(id){R.id=id;A.rmIn(R);R.t0=sNow();try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.jz){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({jz:1},'',u)}else history.replaceState({jz:1},'',u)}catch(e){}
   try{const pr=(await get(rr('players/'+UID))).val();if(pr){if(pr.on===false)await set(rr('players/'+UID+'/on'),true);onDisconnect(rr('players/'+UID+'/on')).set(false)}}catch(e){err(e)}if(R.id!==id)return;
   hbStart(id);
-  R.subs.push(onValue(ref(A.rdb(id),'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
+  R.subs.push(onValue(ref(A.rdb(id),'.info/connected'),s=>{if(!s.val()||R.id!==id)return;pvKeep(1);const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>{if(R.id===id)f(s.val())},e=>console.error(p,e)));
   sub('meta',v=>{if(v&&v.cz){leave();czScr(v);return}if(!v){if(R.meta){leave();msgPg(T2('الغرفة انتهت','The room has ended'),T2('أنشئ غرفة جديدة أو ادخل بكود آخر.','Create a new room or join with another code.'),'','jak')}return}R.meta=v;draw()});
   sub('players',v=>{R.players=A.cleanP(v||{});A.seen(id,'jak',R.players);draw()});
@@ -335,19 +335,23 @@ const pvS=u=>String((R.xmp||{})[u]||'').split('|'),pvIn=u=>!!((R.xmp||{})[u]&&R.
 const pvKey=u=>UID<u?PV.sid+'_'+pvS(u)[0]:pvS(u)[0]+'_'+PV.sid,pvBase=k=>String(k).split('#')[0];
 async function pvStart(){PV.on=1;PV.sid=Math.random().toString(36).slice(2,10);const id=R.id,sid=PV.sid;await loadTurn();if(PV.sid!==sid||R.id!==id)return;
   try{await onDisconnect(rr('xmp/'+UID)).remove();await set(rr('xmp/'+UID),sid+'|0')}catch(e){console.error('pv',e);PV.on=0;return}
-  if(PV.sid!==sid){return}PV.subs.push(onValue(rr('xmp'),s=>{R.xmp=s.val()||{};if(PV.sid===sid){pvSync();draw()}}));PV.T=setInterval(pvLevels,220)}
-function pvStop(local){if(!PV.on)return;PV.on=0;PV.subs.forEach(f=>{try{f()}catch(e){}});Object.values(PV.off).forEach(f=>{try{f()}catch(e){}});Object.keys(PV.pcs).forEach(pvDrop);if(PV.st)PV.st.getTracks().forEach(t=>t.stop());if(PV.ac)PV.ac.close().catch(()=>{});clearInterval(PV.T);
+  if(PV.sid!==sid){return}PV.subs.push(onValue(rr('xmp'),s=>{R.xmp=s.val()||{};if(PV.sid===sid){pvKeep();pvSync();draw()}}));PV.T=setInterval(pvLevels,220)}
+function pvStop(local){if(!PV.on)return;PV.on=0;PV.subs.forEach(f=>{try{f()}catch(e){}});Object.values(PV.off).forEach(f=>{try{f()}catch(e){}});Object.keys(PV.pcs).forEach(pvDrop);if(PV.st)PV.st.getTracks().forEach(t=>t.stop());if(PV.ac)PV.ac.close().catch(()=>{});clearInterval(PV.T);clearTimeout(PV.kT);
   if(R.id&&UID)try{const o=rr('xmp/'+UID);onDisconnect(o).cancel().catch(()=>{});remove(o).catch(()=>{})}catch(e){}Object.assign(PV,{sid:'',mic:0,st:null,pcs:{},subs:[],off:{},rt:{},lv:{},lo:{},ac:null,an:null,blk:0,busy:0});R.xmp={};void local}
-function pvDrop(u){const c=PV.pcs[u];if(!c)return;delete PV.pcs[u];clearTimeout(c.T);try{c.pc.close()}catch(e){}if(c.a)c.a.remove()}
+// بعد رمشة نت السيرفر بيشيلني من المكالمة: برجّع حالي لحالي
+function pvKeep(on){if(!PV.on||!PV.sid)return;const o=rr('xmp/'+UID),sid=PV.sid;if(on)onDisconnect(o).remove().catch(()=>{});if(!on&&(R.xmp||{})[UID]===sid+'|'+(PV.mic?1:0))return;clearTimeout(PV.kT);PV.kT=setTimeout(()=>{const v=sid+'|'+(PV.mic?1:0);if(PV.on&&PV.sid===sid&&(on||(R.xmp||{})[UID]!==v))set(o,v).catch(()=>{})},on?0:600)}
+// المايك انسحب من المتصفح (مكالمة هاتف مثلاً): بينفتح من جديد
+function pvReop(st){if(PV.st!==st||!PV.on)return;const was=PV.mic;PV.st=null;PV.mic=0;if(PV.ac)PV.ac.close().catch(()=>{});PV.ac=PV.an=null;set(rr('xmp/'+UID),PV.sid+'|0').catch(()=>{});if(was)setTimeout(()=>{if(PV.on&&!PV.st&&!PV.mic)pvMic()},900)}
+function pvDrop(u){const c=PV.pcs[u];if(!c)return;delete PV.pcs[u];clearTimeout(c.T);clearTimeout(c.gT);try{c.pc.close()}catch(e){}if(c.a)c.a.remove()}
 // كل اتصال ناقص: صاحب المعرّف الأصغر يعرض، والأكبر ينتظر العرض
-function pvSync(){if(!PV.on)return;const L=Object.keys(R.xmp||{}).filter(u=>u!==UID&&pvIn(u));Object.keys(PV.pcs).forEach(u=>{if(!L.includes(u)||pvBase(PV.pcs[u].k)!==pvKey(u))pvDrop(u)});
+function pvSync(){if(!PV.on)return;const L=Object.keys(R.xmp||{}).filter(u=>u!==UID&&pvIn(u));Object.keys(PV.pcs).forEach(u=>{const c=PV.pcs[u];if(!L.includes(u)){if(c.pc.connectionState==='connected'&&(R.players||{})[u]){c.go=c.go||Date.now();if(Date.now()-c.go<12e3){clearTimeout(c.gT);c.gT=setTimeout(()=>{if(PV.pcs[u]===c)pvSync()},12100);return}}pvDrop(u);return}c.go=0;if(pvBase(c.k)!==pvKey(u))pvDrop(u)});
   L.forEach(u=>{if(UID<u){if(!PV.pcs[u]&&(PV.mic||pvTalk(u)))pvOffer(u,pvKey(u))}else if(!PV.off[u])PV.off[u]=onValue(rr('xm/'+u+'/'+UID+'/o'),s=>{PV.lo[u]=s.val();pvAnswer(u,PV.lo[u])});else if(!PV.pcs[u]&&PV.lo[u])pvAnswer(u,PV.lo[u])})}
 function pvPc(u,k){pvDrop(u);const pc=new RTCPeerConnection(ICE),c=PV.pcs[u]={pc,k};
   pc.ontrack=e=>{if(!c.a){c.a=document.createElement('audio');c.a.autoplay=true;c.a.setAttribute('playsinline','');document.body.append(c.a)}c.a.srcObject=new MediaStream([e.track]);c.a.play().then(()=>{if(PV.blk){PV.blk=0;draw()}}).catch(()=>{PV.blk=1;draw()})};
   const lost=()=>{if(PV.pcs[u]!==c||!PV.on)return;if(UID<u)pvAgain(u);else set(rr('xm/'+u+'/'+UID+'/a'),JSON.stringify({k,rq:Date.now()})).catch(()=>{})};
   pc.onconnectionstatechange=()=>{const s=pc.connectionState;clearTimeout(c.T);if(s==='connected'){PV.rt[u]=0;pvRate(c)}else if(s==='failed')lost();else if(s==='disconnected')c.T=setTimeout(lost,3000)};c.T=setTimeout(()=>{if(pc.connectionState!=='connected')lost()},15000);return c}
 const pvRate=c=>{try{const s=c.tx.sender,p=s.getParameters();if(p.encodings&&p.encodings[0]){p.encodings[0].maxBitrate=24000;s.setParameters(p).catch(()=>{})}}catch(e){}},pvTr=()=>PV.st?PV.st.getAudioTracks()[0]||null:null;
-function pvAgain(u){PV.rt[u]=(PV.rt[u]||0)+1;if(PV.rt[u]>5)return;PV.sq=(PV.sq||0)+1;const n=PV.sq,sid=PV.sid;setTimeout(()=>{if(PV.sid===sid&&pvIn(u))pvOffer(u,pvKey(u)+'#'+n)},PV.rt[u]===1?300:2000)}
+function pvAgain(u){PV.rt[u]=(PV.rt[u]||0)+1;PV.sq=(PV.sq||0)+1;const n=PV.sq,sid=PV.sid;setTimeout(()=>{if(PV.sid===sid&&pvIn(u))pvOffer(u,pvKey(u)+'#'+n)},PV.rt[u]===1?300:PV.rt[u]<6?2000:10000)}
 async function pvOffer(u,k){const c=pvPc(u,k),pc=c.pc,at=rr('xm/'+UID+'/'+u+'/a');try{c.tx=pc.addTransceiver('audio',{direction:'sendrecv'});const t=pvTr();if(t)await c.tx.sender.replaceTrack(t);await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);if(PV.pcs[u]!==c)return;
   if(PV.off[u])PV.off[u]();PV.off[u]=onValue(at,async s=>{const x=s.val(),q=PV.pcs[u];if(!x||!q)return;try{const o=JSON.parse(x);if(o.k!==q.k)return;if(o.rq){if(q.rq!==o.rq){q.rq=o.rq;pvAgain(u)}return}if(q.pc.signalingState==='have-local-offer')await q.pc.setRemoteDescription({type:'answer',sdp:o.s})}catch(e){console.error('pv',e)}});
   await set(rr('xm/'+UID+'/'+u+'/o'),JSON.stringify({k,s:pc.localDescription.sdp}))}catch(e){console.error('pv',e)}}
@@ -356,7 +360,7 @@ async function pvAnswer(u,x){if(!x||!PV.on)return;let o;try{o=JSON.parse(x)}catc
 async function pvMic(){if(!PV.on||PV.busy)return;vib(15);if(PV.mic){PV.mic=0;const t=pvTr();if(t)t.enabled=false;await set(rr('xmp/'+UID),PV.sid+'|0').catch(()=>{});return draw()}
   if(Object.keys(R.xmp||{}).filter(u=>u!==UID&&pvTalk(u)).length>=PV_MAX)return toast(T2(`يتحدث ${N2(PV_MAX)} لاعبين الآن. انتظر حتى يغلق أحدهم مايكه.`,`${PV_MAX} people have their mics on. Wait until one turns off.`));
   const sid=PV.sid;PV.busy=1;draw();if(!PV.st){let st;try{st=await A.mic()}catch(e){PV.busy=0;draw();return toast(T2('المتصفح لم يسمح بالمايك. اسمح للموقع من الإعدادات وجرّب مرة أخرى.','The browser blocked the mic. Allow it in settings and try again.'))}
-    if(PV.sid!==sid){st.getTracks().forEach(t=>t.stop());return}PV.st=st;const t=pvTr();try{const AC=window.AudioContext||window.webkitAudioContext;PV.ac=new AC();PV.an=PV.ac.createAnalyser();PV.an.fftSize=512;PV.ac.createMediaStreamSource(st).connect(PV.an)}catch(e){}
+    if(PV.sid!==sid){st.getTracks().forEach(t=>t.stop());return}PV.st=st;const t=pvTr();if(t)t.onended=()=>pvReop(st);try{const AC=window.AudioContext||window.webkitAudioContext;PV.ac=new AC();PV.an=PV.ac.createAnalyser();PV.an.fftSize=512;PV.ac.createMediaStreamSource(st).connect(PV.an)}catch(e){}
     await Promise.all(Object.values(PV.pcs).map(c=>c.tx&&c.tx.sender.replaceTrack(t).then(()=>pvRate(c)).catch(e=>console.error('pv',e))))}
   const t=pvTr();if(t)t.enabled=true;PV.mic=1;PV.busy=0;await set(rr('xmp/'+UID),sid+'|1').catch(e=>console.error('pv',e));pvSync();draw()}
 function pvLevels(){const L={};if(PV.an&&PV.mic){const b=PV.buf=PV.buf||new Uint8Array(512);PV.an.getByteTimeDomainData(b);let m=0;for(const v of b)m=Math.max(m,Math.abs(v-128));if(m>9)L[UID]=1}

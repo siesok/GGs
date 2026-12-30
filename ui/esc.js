@@ -602,18 +602,20 @@ async function mtListen(u,t,key){await loadTurn();const off=onValue(rr('mt/'+u+'
     try{await pc.setRemoteDescription({type:'offer',sdp:o});await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);await set(rr('mt/'+u+'/a/'+UID),pc.localDescription.sdp)}catch(e){console.error(e)}});setTimeout(()=>{try{off()}catch(e){}},20000)}
 async function voiceStart(){if(R.voice)return;let st=null;try{st=await A.mic()}catch(e){toast(T2('تعذّر فتح المايك، ويمكنك الاستماع فقط','Your mic didn’t open. You can only listen'))}
   try{actx()}catch(e){}R.voice={sid:Math.random().toString(36).slice(2,10),st,pcs:{},els:{},subs:[]};
-  try{await set(rr('xmp/'+UID),R.voice.sid);onDisconnect(rr('xmp/'+UID)).remove()}catch(e){console.error(e);toast(T2('تعذّر ذلك','That didn’t work'));voiceStop(true);return}paintMic();voiceSync()}
+  try{await set(rr('xmp/'+UID),R.voice.sid);onDisconnect(rr('xmp/'+UID)).remove();const t=st&&st.getAudioTracks()[0],v0=R.voice;if(t)t.onended=()=>{if(R.voice===v0){voiceStop();setTimeout(()=>{if(R.id&&!R.voice)voiceStart()},900)}}}catch(e){console.error(e);toast(T2('تعذّر ذلك','That didn’t work'));voiceStop(true);return}paintMic();voiceSync()}
 function voiceStop(local){const v=R.voice;if(!v)return;v.subs.forEach(f=>{try{f()}catch(e){}});Object.values(v.pcs).forEach(p=>{try{p.pc.close()}catch(e){}});Object.values(v.els).forEach(a=>a.remove());if(v.st)v.st.getTracks().forEach(t=>t.stop());R.voice=null;if(!local&&R.id)set(rr('xmp/'+UID),null).catch(()=>{});paintMic()}
+// بعد رمشة نت السيرفر بيشيلني من المكالمة: برجّع حالي
+function voiceKeep(on){const v=R.voice;if(!v)return;const o=rr('xmp/'+UID);if(on)onDisconnect(o).remove().catch(()=>{});if(!on&&(R.xmp||{})[UID]===v.sid)return;clearTimeout(v.kT);v.kT=setTimeout(()=>{if(R.voice===v&&(on||(R.xmp||{})[UID]!==v.sid))set(o,v.sid).catch(()=>{})},on?0:600)}
 function voiceSync(){const v=R.voice;if(!v)return;const mp=Object.fromEntries(Object.entries(R.xmp||{}).filter(([u])=>R.players&&R.players[u]));
-  Object.keys(v.pcs).forEach(u=>{if(!mp[u]||kBase(v.pcs[u].k)!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
+  Object.keys(v.pcs).forEach(u=>{const c=v.pcs[u];if(mp[u])c.go=0;else if(c.pc.connectionState==='connected'&&(R.players||{})[u]){c.go=c.go||Date.now();if(Date.now()-c.go<12e3){clearTimeout(c.gT);c.gT=setTimeout(()=>{if(R.voice===v&&v.pcs[u]===c)voiceSync()},12100);return}}if(!mp[u]||kBase(v.pcs[u].k)!==pairKey(u)){try{v.pcs[u].pc.close()}catch(e){}if(v.els[u]){v.els[u].remove();delete v.els[u]}delete v.pcs[u]}});
   Object.keys(mp).filter(u=>u!==UID).forEach(u=>{const k=pairKey(u);if(v.pcs[u]&&kBase(v.pcs[u].k)===k)return;if(UID<u)voiceOffer(u,k);else voiceWait(u,k)})}
 
 const kBase=k=>String(k||'').split('#')[0];
 
 function voiceLost(u,k){if(UID<u)voiceRetry(u);else set(rr('xm/'+u+'/'+UID+'/a'),JSON.stringify({k,rq:Date.now()})).catch(()=>{})}
-function voiceRetry(u){const v=R.voice;if(!v||!(R.xmp||{})[u])return;v.rt=v.rt||{};v.rt[u]=(v.rt[u]||0)+1;if(v.rt[u]>6)return;v.sq=(v.sq||0)+1;const k=pairKey(u)+'#'+v.sq;
-  setTimeout(()=>{if(R.voice!==v||!(R.xmp||{})[u])return;voiceOffer(u,k)},v.rt[u]===1?300:2000)}
-const pairKey=u=>{const a=UID<u?UID:u,b=UID<u?u:UID;return (R.xmp[a]||'')+'_'+(R.xmp[b]||'')};
+function voiceRetry(u){const v=R.voice;if(!v||!(R.xmp||{})[u])return;v.rt=v.rt||{};v.rt[u]=(v.rt[u]||0)+1;v.sq=(v.sq||0)+1;const k=pairKey(u)+'#'+v.sq;
+  setTimeout(()=>{if(R.voice!==v||!(R.xmp||{})[u])return;voiceOffer(u,k)},v.rt[u]===1?300:v.rt[u]<7?2000:10000)}
+const pairKey=u=>{const me=(R.voice||{}).sid||'',o=(R.xmp||{})[u]||'';return UID<u?me+'_'+o:o+'_'+me};
 function mkPc(u,k){const v=R.voice;if(v.pcs[u]){try{v.pcs[u].pc.close()}catch(e){}}const pc=new RTCPeerConnection(ICE);v.pcs[u]={pc,k};let dT=null;
   pc.onconnectionstatechange=()=>{if(R.voice!==v||!v.pcs[u]||v.pcs[u].pc!==pc)return;const st=pc.connectionState;if(st==='connected'){clearTimeout(dT);if(v.rt)v.rt[u]=0}
     else if(st==='disconnected'){clearTimeout(dT);dT=setTimeout(()=>{if(v.pcs[u]&&v.pcs[u].pc===pc&&pc.connectionState!=='connected')voiceLost(u,k)},3000)}else if(st==='failed'){clearTimeout(dT);voiceLost(u,k)}};if(v.st)v.st.getTracks().forEach(t=>pc.addTrack(t,v.st));else pc.addTransceiver('audio',{direction:'recvonly'});
@@ -666,7 +668,7 @@ function invited(id,m,P,d){const h=P[m.host]||Object.values(P)[0]||{},n=Object.v
 async function go(id){R.id=id;try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.ez){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({ez:1},'',u)}else history.replaceState({ez:1},'',u)}catch(e){}
   try{const pr=(await get(rr('players/'+UID))).val();if(pr){if(pr.on===false)await set(rr('players/'+UID+'/on'),true);onDisconnect(rr('players/'+UID+'/on')).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp())}await set(ref(db,'users/'+UID+'/xr'),id)}catch(e){err(e)}
   if(R.id!==id)return;hbStart(id);
-  R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
+  R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;voiceKeep(1);const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>{if(R.id===id)f(s.val())},e=>console.error(p,e)));
   sub('meta',v=>{if(v&&v.cz){leave();czScr(v);return}if(!v){if(R.meta){leave();msgPg(T2('الغرفة انتهت','The room has ended'),T2('أنشئ غرفة جديدة أو ادخل بكود آخر.','Create a new room or join with another code.'),'','esc')}return}
     const old=R.meta;R.meta=v;if(old&&(old.x0!==v.x0||old.vr!==v.vr)){resetG();setTimeout(loadClues,300)}
@@ -685,7 +687,7 @@ async function go(id){R.id=id;try{const u=location.pathname+'#room-'+id;if(!hist
   sub('xpx',v=>{R.xpx=v||{}});sub('xhv',v=>{R.xhv=v||{};draw();voteCheck()});
   ['xtp','xtc','xtl','xrp','xsp','xgo','xmv','xmt'].forEach(k=>sub(k,v=>{const o=R[k];R[k]=v||{};if(R.open)renderSheet();if(k==='xsp'||k==='xgo')setTimeout(simulCheck,400);if(k==='xrp')showTick(o||{});if(k==='xmt')memTick(o||{})}));
   sub('xpt',v=>{R.xpt=v||0;draw()});
-  sub('xmp',v=>{const o=R.xmp;R.xmp=v||{};if(o&&R.loaded&&$('#ez')){const n=Object.keys(R.xmp).find(u=>!o[u]&&u!==UID);if(n&&!R.voice)toast(T2(`${cname(n)} فتح المايك. افتح مايكك لتتحدثوا.`,`${cname(n)} turned on their mic. Turn yours on to talk.`))}voiceSync();paintMic()});
+  sub('xmp',v=>{const o=R.xmp;R.xmp=v||{};if(o&&R.loaded&&$('#ez')){const n=Object.keys(R.xmp).find(u=>!o[u]&&u!==UID);if(n&&!R.voice)toast(T2(`${cname(n)} فتح المايك. افتح مايكك لتتحدثوا.`,`${cname(n)} turned on their mic. Turn yours on to talk.`))}voiceKeep();voiceSync();paintMic()});
   R.chat=[];R.subs.push(onChildAdded(query(rr('chat'),limitToLast(40)),s=>{const v=s.val();if(v&&R.id===id)chatIn(v)}));
   setTimeout(()=>{if(R.id===id)R.loaded=1},1500);
   R.tick=setInterval(()=>{try{sup()}catch(e){console.error(e)}try{hostTick()}catch(e){console.error(e)}try{tick()}catch(e){console.error(e)}},500)}
