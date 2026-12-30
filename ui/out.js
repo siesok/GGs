@@ -255,7 +255,7 @@ export function setup(ed){who();const E=ed&&R.meta,c=cfgOf(E||prefs('gg_out_cfg'
   $('#ofx').onclick=()=>{if(E){const x=$('.oed');if(x)x.remove();draw()}else history.length>1?history.back():nav('home',1)};
   $('#ofg').onclick=async()=>{const b=$('#ofg'),o={rn:c.rn,st:c.st,lp:c.lp,mic:c.mic,tp:tpS(c)};b.disabled=true;try{localStorage.setItem('gg_out_cfg',JSON.stringify(o))}catch(e){}
     if(E){try{await update(rr('meta'),o);const x=$('.oed');if(x)x.remove();draw()}catch(e){err(e);b.disabled=false}return}
-    const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz23456789'[rnd(32)]).join('');try{await set(ref(db,'rooms/'+id),{meta:Object.assign({game:'out',mv:OUTV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),name:String(A.name()).slice(0,14)},o),players:{[UID]:meP()}});go(id)}catch(e){err(e);b.disabled=false}}}
+    const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz2345678'[rnd(31)]).join('');try{await set(ref(db,'rooms/'+id),{meta:Object.assign({game:'out',mv:OUTV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),name:String(A.name()).slice(0,14)},o),players:{[UID]:meP()}});go(id)}catch(e){err(e);b.disabled=false}}}
 
 // ====== الإعدادات والخروج ======
 const swH=(m,t,s,o)=>`<button class="swr" data-o="${m}" role="switch" aria-checked="${!!o}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span><i class="swi"></i></button>`;
