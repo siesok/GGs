@@ -41,7 +41,7 @@ const podH=(L,av,nm)=>`<div class="ozp n${Math.min(3,L.length)}">${[1,0,2].filte
 
 // ====== الغرفة ======
 const R={subs:[]},S={};
-const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:'')),isHost=()=>!!R.meta&&R.meta.host===UID,isOwner=()=>isHost()&&R.meta.owner===UID&&!R.meta.cz,G=()=>R.game||{};
+const rr=p=>ref(A.rdb(R.id),'rooms/'+R.id+(p?'/'+p:'')),isHost=()=>!!R.meta&&R.meta.host===UID,isOwner=()=>isHost()&&R.meta.owner===UID&&!R.meta.cz,G=()=>R.game||{};
 const Pl=u=>(R.players||{})[u]||{},pname=u=>iso(Pl(u).name||(G().nm||{})[u]||T2('لاعب','Player')),nmE=u=>esc(u===UID?T2('أنت','You'):Pl(u).name||(G().nm||{})[u]||T2('لاعب','Player')),av0=(u,s)=>Pl(u).name?avP(Pl(u),s):avH('',(G().nm||{})[u]||'?','',s);
 const on1=u=>!!Pl(u).name&&Pl(u).on!==false,left=()=>Math.max(0,Math.ceil(((G().end||0)-sNow())/1000)),inR=g=>Object.keys(g.in||{}),amIn=()=>!!(G().in||{})[UID];
 const H=k=>(R.hear||{})[k]||{},mine=()=>{const p=R.priv||{},g=G();return p.g===g.gid&&p.k===g.k?p:null};
@@ -58,9 +58,9 @@ function maSup(){const m=R.meta,P=R.players;if(!m||!P||!P[UID])return;
 export const on=()=>R.id?($('.oed')?'edit':R.meta&&R.meta.state==='playing'&&R.game&&R.game.ph!=='end'&&R.players&&R.players[UID]?'play':'room'):PS&&PS.ph&&PS.ph!=='end'&&$('.oz.opm')?'pass':'';
 export const id=()=>R.id;
 export function leave(){clearInterval(R.hbT);clearInterval(R.tick);clearTimeout(S.rvT);clearTimeout(S.pkT);clearInterval(S.pt);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{})}}catch(e){}try{pvStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});
-  Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];L$('#ov .ozv').forEach(x=>x.remove())}
+  A.rmOut(R);Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];L$('#ov .ozv').forEach(x=>x.remove())}
 const meP=()=>{const a=A.av();return Object.assign({name:String(A.name()).slice(0,14),e:String(a[0]||'').slice(0,8),c:a[1]||A.hue(A.name()),j:serverTimestamp(),score:0,on:true,rg:ISREG},A.eqP(),ISREG?{vb:A.vb()}:null)};
-export async function enter(id,m){who();leave();R.id=id;if(m.mv!==OUTV){leave();A.verPg();return}if(m.cz||await czTry(m)){leave();czScr(m);return}
+export async function enter(id,m){who();leave();R.id=id;A.rmIn(R);if(m.mv!==OUTV){leave();A.verPg();return}if(m.cz||await czTry(m)){leave();czScr(m);return}
   let pr=null,P={};try{P=(await get(rr('players'))).val()||{};pr=P[UID]}catch(e){err(e)}
   if(!pr)return Object.values(P).filter(p=>p.on!==false).length>=MAX?(leave(),msgPg(T2('الغرفة ممتلئة','This room is full'),T2(`الحد ${N2(MAX)} لاعباً في الغرفة الواحدة.`,`A room takes ${N2(MAX)} players at most.`),'','out')):invited(id,m,P);
   if(m.state==='lobby')await A.rgFix(id,pr);go(id)}
@@ -71,10 +71,10 @@ const link=()=>A.rmLink('out',R.id),invO=()=>({link:link(),id:R.id,g:GM.out,has:
 // عدّاد جولاتي بهاللعبة (محفوظ بالتبويب حتى يضل بعد تحديث الصفحة، وكل جولة بتنحسب مرة)
 const cntG=g=>{let c=null;try{c=JSON.parse(sessionStorage.getItem('gg_oc'))}catch(e){}return c&&c.id===R.id+g.gid?c:{id:R.id+g.gid,v:0,b:0,c:0,k:''}};
 function cntR(g){const c=cntG(g);if(c.k===g.k||!(g.in||{})[UID])return;c.k=g.k;if(g.o===UID){if(!g.cg)c.b++;if(g.rt)c.c++}else if((g.dl||{})[UID])c.v++;try{sessionStorage.setItem('gg_oc',JSON.stringify(c))}catch(e){}}
-async function go(id){R.id=id;R.t0=sNow();try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.oz){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({oz:1},'',u)}else history.replaceState({oz:1},'',u)}catch(e){}
+async function go(id){R.id=id;A.rmIn(R);R.t0=sNow();try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.oz){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({oz:1},'',u)}else history.replaceState({oz:1},'',u)}catch(e){}
   try{const pr=(await get(rr('players/'+UID))).val();if(pr){if(pr.on===false)await set(rr('players/'+UID+'/on'),true);onDisconnect(rr('players/'+UID+'/on')).set(false)}}catch(e){err(e)}if(R.id!==id)return;
   hbStart(id);
-  R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
+  R.subs.push(onValue(ref(A.rdb(id),'.info/connected'),s=>{if(!s.val()||R.id!==id)return;const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>{if(R.id===id)f(s.val())},e=>console.error(p,e)));
   sub('meta',v=>{if(v&&v.cz){leave();czScr(v);return}if(!v){if(R.meta){leave();msgPg(T2('الغرفة انتهت','The room has ended'),T2('أنشئ غرفة جديدة أو ادخل بكود آخر.','Create a new room or join with another code.'),'','out')}return}R.meta=v;draw()});
   sub('players',v=>{R.players=A.cleanP(v||{});A.seen(id,'out',R.players);draw()});
@@ -255,7 +255,7 @@ export function setup(ed){who();const E=ed&&R.meta,c=cfgOf(E||prefs('gg_out_cfg'
   $('#ofx').onclick=()=>{if(E){const x=$('.oed');if(x)x.remove();draw()}else history.length>1?history.back():nav('home',1)};
   $('#ofg').onclick=async()=>{const b=$('#ofg'),o={rn:c.rn,st:c.st,lp:c.lp,mic:c.mic,tp:tpS(c)};b.disabled=true;try{localStorage.setItem('gg_out_cfg',JSON.stringify(o))}catch(e){}
     if(E){try{await update(rr('meta'),o);const x=$('.oed');if(x)x.remove();draw()}catch(e){err(e);b.disabled=false}return}
-    const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz2345678'[rnd(31)]).join('');try{await set(ref(db,'rooms/'+id),{meta:Object.assign({game:'out',mv:OUTV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),name:String(A.name()).slice(0,14)},o),players:{[UID]:meP()}});go(id)}catch(e){err(e);b.disabled=false}}}
+    const id=await A.newId('rto');try{const V={meta:Object.assign({game:'out',mv:OUTV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),name:String(A.name()).slice(0,14)},o),players:{[UID]:meP()}};await set(ref(A.rdb(id),'rooms/'+id),V);await A.shNew(id,V);go(id)}catch(e){err(e);b.disabled=false}}}
 
 // ====== الإعدادات والخروج ======
 const swH=(m,t,s,o)=>`<button class="swr" data-o="${m}" role="switch" aria-checked="${!!o}"><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span><i class="swi"></i></button>`;
@@ -273,7 +273,7 @@ const ACT={lv:lvS,lv2:out2,opt:optS,chat:chatS,mic:()=>pvMic(),home:()=>{leave()
   next:b=>{const g=G();b.disabled=true;R.force=fk(g)},skip:()=>{const g=G();shut();R.force=fk(g)},tov:async()=>{const g=G();shut();if(g.ph==='ask')await askTo(g,g.q.length)},
   nc:async()=>{await set(rr('meta/nochat'),R.meta.nochat?null:true);chatS()},nc2:async()=>{await set(rr('meta/nochat'),R.meta.nochat?null:true);optS()},
   again:async b=>{b.disabled=true;await newRound()},go:async b=>{S.st=1;b.disabled=true;await startGame();S.st=0;draw()},
-  cz:()=>sheet(`<h2>${T2('إغلاق الغرفة؟','Lock the room?')}</h2><p class="xmu">${on()==='play'?T2('تنتهي اللعبة للجميع، ولا يحصل أحد على عملات.','The game ends for everyone and nobody gets coins.'):T2('لا يدخلها أحد بعد ذلك.','Nobody can join it after that.')}</p>${btn('cz2',T2('إغلاق للجميع','Lock it'),'dng')}<button class="cta alt" data-shut>${T2('إلغاء','Cancel')}</button>`),cz2:async()=>{shut();await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}};
+  cz:()=>sheet(`<h2>${T2('إغلاق الغرفة؟','Lock the room?')}</h2><p class="xmu">${on()==='play'?T2('تنتهي اللعبة للجميع، ولا يحصل أحد على عملات.','The game ends for everyone and nobody gets coins.'):T2('لا يدخلها أحد بعد ذلك.','Nobody can join it after that.')}</p>${btn('cz2',T2('إغلاق للجميع','Lock it'),'dng')}<button class="cta alt" data-shut>${T2('إلغاء','Cancel')}</button>`),cz2:async()=>{shut();await A.czSet(R.id)}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-o]');if(!b||b.disabled)return;const f=ACT[b.dataset.o];if(f)Promise.resolve().then(()=>f(b,e)).catch(err)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R.id&&R.meta)try{draw()}catch(e){}});
 

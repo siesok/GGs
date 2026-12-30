@@ -82,7 +82,7 @@ export class Rooms extends DurableObject{
   lim(q){if(q.i&&q.i!=='.key'||'sp'in q||'ep'in q||!(q.l>0))throw new No('invalid','query');return q}
   may(c,P){if(!canRead(R0,P,this.tree(c,P[1],this.room(P[1]).v),c.auth,Date.now()))throw new No('permission_denied','Permission denied')}
   lk(b){return seg(b.p).join('/')+'|'+(b.t||'')}
-  listen(c,b,say){const P=this.path(b.p);this.may(c,P);if(c.L.size>80)throw new No('too_big');const m=this.room(P[1]),l={c,P,Q:P.slice(2),q:b.q&&b.q.l?this.lim(b.q):null,qq:b.q,t:b.t,m},k=this.lk(b);
+  listen(c,b,say){const P=this.path(b.p);this.may(c,P);if(c.L.size>200)throw new No('too_big');const m=this.room(P[1]),l={c,P,Q:P.slice(2),q:b.q&&b.q.l?this.lim(b.q):null,qq:b.q,t:b.t,m},k=this.lk(b);
     const o=c.L.get(k);if(o)o.m.L.delete(o);c.L.set(k,l);m.L.add(l);let v=at(m.v,l.Q);if(l.q){v=win(v,l.q);l.s=JSON.stringify(v)}this.ev(l,'d',P,v);say('ok',{})}
   un(c,b){const k=this.lk(b),l=c.L.get(k);if(l){l.m.L.delete(l);c.L.delete(k)}}
   ev(l,a,P,v){const b={p:P.join('/'),d:v===undefined?null:v};if(l.t)b.t=l.t;this.push(l.c,a,b)}
