@@ -4,8 +4,8 @@
 import {DurableObject} from 'cloudflare:workers';
 import RULES from '../database.rules.json';
 import {seg,at,canRead,canWrite} from './rules.js';
-const R0={rooms:RULES.rules.rooms},DB0='https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app',PRJ='gg-gathering-games',JWK='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
-const DAY=864e5,MAXB=1.8e6,IDK=/^[a-z0-9]{6}$/,KEY=/^[^.#$\[\]\/\x00-\x1f\x7f]{1,200}$/;
+const R0={rooms:RULES.rules.rooms,escpub:RULES.rules.escpub,escsec:RULES.rules.escsec,users:{$u:{xr:RULES.rules.users.$u.xr}}},DB0='https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app',PRJ='gg-gathering-games',JWK='https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
+const DAY=864e5,MAXB=1.8e6,IDK=/^[a-z0-9]{6}$/,RMK=/^[a-z0-9_]{1,12}$/,KEY=/^[^.#$\[\]\/\x00-\x1f\x7f]{1,200}$/;
 const isI=k=>/^(0|-?[1-9]\d{0,9})$/.test(k)&&Math.abs(+k)<=2147483647,ord=(a,b)=>{const x=isI(a),y=isI(b);return x&&y?a-b:x?-1:y?1:a<b?-1:a>b?1:0};
 class No extends Error{constructor(s,d){super(d||s);this.s=s}}
 // ---------- البيانات ----------
@@ -29,7 +29,9 @@ async function who(env,tok){const [a,b,c]=String(tok).split('.');let h,p;try{h=j
   if(!/^[\w-]{1,128}$/.test(uid||''))throw new No('invalid_token');return {uid,token:p}}
 
 export class Rooms extends DurableObject{
-  constructor(ctx,env){super(ctx,env);this.C=new Set();this.M=new Map();this.U=new Map();this.sq=ctx.storage.sql;this.sq.exec('CREATE TABLE IF NOT EXISTS room(id TEXT PRIMARY KEY,j TEXT,t INTEGER)');this.tm=null;this.cl=0}
+  constructor(ctx,env){super(ctx,env);this.C=new Set();this.M=new Map();this.U=new Map();this.sq=ctx.storage.sql;this.sq.exec('CREATE TABLE IF NOT EXISTS room(id TEXT PRIMARY KEY,j TEXT,t INTEGER)');
+    // غرف «يلا نهرب»: نسخة من escpub/escsec بيرفعها الأدمن من لوحة التحكم، ومين بأي غرفة (users/{uid}/xr)
+    this.E=new Map();this.X=new Map();this.sq.exec('CREATE TABLE IF NOT EXISTS esc(k TEXT PRIMARY KEY,j TEXT)');this.sq.exec('CREATE TABLE IF NOT EXISTS xr(u TEXT PRIMARY KEY,r TEXT,t INTEGER)');this.tm=null;this.cl=0}
   async fetch(req){
     if(req.headers.get('upgrade')!=='websocket')return new Response('ws',{status:426});
     if(this.C.size>=1500)return new Response('full',{status:503});
@@ -48,7 +50,7 @@ export class Rooms extends DurableObject{
   tick(){const n=Date.now();for(const c of [...this.C]){c.b=Math.min(400,c.b+120);if(n-c.t>75e3||(!c.auth&&n-c.t0>3e4))this.kill(c)}
     for(const [id,m] of this.M){if(m.d&&(m.now||n-m.d>1e4))this.save(id,m);if(!m.d&&!m.L.size&&n-m.t>6e4)this.M.delete(id)}
     for(const [u,o] of this.U)if(n-o.t>6e5)this.U.delete(u);
-    if(n-this.cl>36e5){this.cl=n;this.sq.exec('DELETE FROM room WHERE t<?',n-3*DAY)}
+    if(n-this.cl>36e5){this.cl=n;this.sq.exec('DELETE FROM room WHERE t<?',n-3*DAY);this.sq.exec('DELETE FROM xr WHERE t<?',n-3*DAY);this.X.clear()}
     if(!this.C.size&&![...this.M.values()].some(m=>m.d)){clearInterval(this.tm);this.tm=null}}
   save(id,m){m.d=0;m.now=0;if(m.v===undefined){this.sq.exec('DELETE FROM room WHERE id=?',id);return}const j=JSON.stringify(m.v);m.big=j.length>MAXB;if(j.length<2e6)this.sq.exec('INSERT OR REPLACE INTO room VALUES(?,?,?)',id,j,Date.now())}
   room(id){let m=this.M.get(id);if(!m){const r=[...this.sq.exec('SELECT j FROM room WHERE id=?',id)][0];m={v:r?JSON.parse(r.j):undefined,L:new Set(),d:0,t:0};this.M.set(id,m)}m.t=Date.now();return m}
@@ -56,7 +58,16 @@ export class Rooms extends DurableObject{
   async rd(c,p){const u=(this.env.DB_URL||DB0)+'/'+p+'.json?auth='+encodeURIComponent(c.tok)+(this.env.DB_NS?'&ns='+this.env.DB_NS:'');for(let i=0;;i++)try{const r=await fetch(u,{signal:AbortSignal.timeout(6000)});if(r.ok)return norm(await r.json(),undefined,0);throw 0}catch(e){if(i)throw new No('unavailable')}}
   async more(c){const u=c.auth.uid,[a,e,b,own,inv,w1,ct]=await Promise.all(['admins/'+u,'editors/'+u,'bans/'+u,'users/'+u+'/own','users/'+u+'/inv','users/'+u+'/st/w1','users/'+u+'/ct'].map(p=>this.rd(c,p)));
     const w={own,inv,ct,st:w1===undefined?undefined:{w1}};for(const k in w)if(w[k]===undefined)delete w[k];const o={t:Date.now(),d:{admins:{[u]:a},editors:{[u]:e},bans:{[u]:b},users:{[u]:w}}};for(const k in o.d)if(o.d[k][u]===undefined)delete o.d[k][u];this.U.set(u,o);return o}
-  tree(c,id,v){const o=c.auth&&this.U.get(c.auth.uid);return {...(o?o.d:{}),rooms:v===undefined?{}:{[id]:v}}}
+  // cf:true بيقول للقاعدة إنها على هالسيرفر (مش على نسخة الظل بـFirebase). rm = غرف الهروب اللي القاعدة بدها بياناتها
+  tree(c,id,v,rm){const o=c.auth&&this.U.get(c.auth.uid),T={...(o?o.d:{}),cf:true,rooms:v===undefined?{}:{[id]:v}},g=v&&v.meta&&v.meta.game==='escape'?v.meta.rm:null;for(const k of [g,rm])if(typeof k==='string'&&RMK.test(k))for(const t of ['escpub','escsec']){const x=this.esc(t,k);if(x!==undefined)T[t]={...T[t],[k]:x}}return T}
+  esc(t,k){const q=t+'/'+k;if(!this.E.has(q)){const r=[...this.sq.exec('SELECT j FROM esc WHERE k=?',q)][0];this.E.set(q,r?JSON.parse(r.j):undefined)}return this.E.get(q)}
+  xr(u){let r=this.X.get(u);if(r===undefined){const q=[...this.sq.exec('SELECT r FROM xr WHERE u=?',u)][0];r=q?q.r:'';this.X.set(u,r)}return r}
+  // قراءة سر الغرفة: القاعدة بتفحص غرفة اللاعب (xr) ومقعده واللي انحل
+  escG(c,P){const r=this.xr(c.auth.uid),T=this.tree(c,r,IDK.test(r)?this.room(r).v:undefined,P[1]),u=c.auth.uid;T.users={...T.users,[u]:{...(T.users||{})[u],xr:r}};if(!canRead(R0,P,T,c.auth,Date.now()))throw new No('permission_denied','Permission denied');return at(T,P)}
+  escW(c,a,P,d){if(a!=='p'||P.length!==(P[0]==='users'?3:2))throw new No('permission_denied','Permission denied');const now=Date.now(),v=norm(d,undefined,now),old=this.tree(c,'',undefined,P[0]==='users'?null:P[1]),no=canWrite(R0,[P],old,put(old,P,v),c.auth,now);if(no)throw new No('permission_denied','Permission denied');
+    if(P[0]==='users'){this.X.set(P[1],v||'');if(v)this.sq.exec('INSERT OR REPLACE INTO xr VALUES(?,?,?)',P[1],v,now);else this.sq.exec('DELETE FROM xr WHERE u=?',P[1]);return}
+    const q=P.join('/'),j=v===undefined?'':JSON.stringify(v);if(j.length>MAXB)throw new No('too_big');if(j)this.sq.exec('INSERT OR REPLACE INTO esc VALUES(?,?)',q,j);else this.sq.exec('DELETE FROM esc WHERE k=?',q);this.E.set(q,v)}
+  isE(p){const P=seg(p),k=P[0];return (k==='escpub'||k==='escsec')&&RMK.test(P[1]||'')&&P.length<12&&P.every(x=>KEY.test(x))||k==='users'&&P.length===3&&P[2]==='xr'&&/^[\w-]{1,128}$/.test(P[1])?P:null}
   // ---------- الرسائل ----------
   msg(c,s){c.t=Date.now();if(c.x||typeof s!=='string')return;if(s==='0')return;
     if(--c.b<0||s.length>7e5)return this.kill(c);
@@ -72,7 +83,7 @@ export class Rooms extends DurableObject{
       if(a==='unauth'){this.drop(c);c.auth=null;return say('ok')}
       if(!c.auth)throw new No('permission_denied');
       if(a==='q')return this.listen(c,b,say);if(a==='n'){this.un(c,b);return say('ok')}
-      if(a==='g'){const P=this.path(b.p);this.may(c,P);const v=at(this.room(P[1]).v,P.slice(2));return say('ok',(b.q&&b.q.l?win(v,this.lim(b.q)):v)??null)}
+      if(a==='g'){const Z=this.isE(b.p);if(Z&&Z[0]!=='users')return say('ok',this.escG(c,Z)??null);const P=this.path(b.p);this.may(c,P);const v=at(this.room(P[1]).v,P.slice(2));return say('ok',(b.q&&b.q.l?win(v,this.lim(b.q)):v)??null)}
       if(a==='p'||a==='m'){try{this.write(c,a,b.p,b.d,b.h)}catch(e){const o=this.U.get(c.auth.uid);if(!(e instanceof No)||e.s!=='permission_denied'||(o&&Date.now()-o.t<4000))throw e;try{await this.more(c)}catch(x){throw e}this.write(c,a,b.p,b.d,b.h)}return say('ok')}
       if(a==='o'||a==='om'){this.path(b.p);if(c.od.length>40)throw new No('too_big');c.od.push({a:a==='o'?'p':'m',p:b.p,d:b.d});return say('ok')}
       if(a==='oc'){const p=seg(b.p).join('/');c.od=c.od.filter(o=>{const q=seg(o.p).join('/');return q!==p&&!q.startsWith(p+'/')});return say('ok')}
@@ -88,15 +99,15 @@ export class Rooms extends DurableObject{
   un(c,b){const k=this.lk(b),l=c.L.get(k);if(l){l.m.L.delete(l);c.L.delete(k)}}
   ev(l,a,P,v){const b={p:P.join('/'),d:v===undefined?null:v};if(l.t)b.t=l.t;this.push(l.c,a,b)}
   // ---------- الكتابة: القواعد أول، بعدها الكل بيوصله التغيير بضربة وحدة ----------
-  write(c,a,p,d,h){const now=Date.now();let W;const B=seg(p);
+  write(c,a,p,d,h){const Z=this.isE(p);if(Z)return this.escW(c,a,Z,d);const now=Date.now();let W;const B=seg(p);
     if(a==='p')W=[[this.path(p),d]];else{if(!d||typeof d!=='object')throw new No('invalid');W=Object.keys(d).map(k=>[this.path([...B,...seg(k)].join('/')),d[k]]);if(!W.length)return}
     const id=W[0][0][1];if(W.some(w=>w[0][1]!==id))throw new No('permission_denied','Permission denied');
     const m=this.room(id),old=m.v;if(h!==undefined&&hash(at(old,W[0][0].slice(2)))!==h)throw new No('datastale','');
     let neu=old;const X=[];for(const [P,x] of W){const Q=P.slice(2),v=norm(x,at(old,Q),now);neu=put(neu,Q,v);X.push(Q)}
     if(m.big&&neu!==undefined)throw new No('too_big');
-    const no=canWrite(R0,W.map(w=>w[0]),this.tree(c,id,old),this.tree(c,id,neu),c.auth,now);if(no){if(this.env.DB_NS)console.log('no',no);throw new No('permission_denied','Permission denied')}
+    const mr=x=>x&&x.meta&&x.meta.game==='escape'?x.meta.rm:null,no=canWrite(R0,W.map(w=>w[0]),this.tree(c,id,old,mr(neu)),this.tree(c,id,neu,mr(old)),c.auth,now);if(no){if(this.env.DB_NS)console.log('no',no);throw new No('permission_denied','Permission denied')}
     m.v=neu;if(!m.d)m.d=now;
-    const g=o=>o&&JSON.stringify([o.meta&&[o.meta.state,o.meta.host],o.game&&[o.game.qi,o.game.phase,o.game.ph]]);if(g(old)!==g(neu))m.now=1; // نقطة مهمة باللعبة: حفظ فوري
+    const g=o=>o&&JSON.stringify([o.meta&&[o.meta.state,o.meta.host],o.game&&[o.game.qi,o.game.phase,o.game.ph],o.xv&&Object.keys(o.xv).length,!!o.xe]);if(g(old)!==g(neu))m.now=1; // نقطة مهمة باللعبة: حفظ فوري
     for(const l of [...m.L]){const L=l.Q,n=L.length;
       const up=X.some(Q=>Q.length<=n&&Q.every((k,i)=>k===L[i])),in_=X.filter(Q=>Q.length>n&&L.every((k,i)=>k===Q[i]));if(!up&&!in_.length)continue;
       const v=at(neu,L);if(v===at(old,L))continue;

@@ -32,7 +32,7 @@ const DEFS={};
 const DEF=()=>{const m=R.meta,k=m&&m.rm,r=k&&DEFS[k];if(!r)return null;const g='_'+LG();const b=r[g]||(r[g]=loc(r.d));return b.ov&&ovOk()?R.ov.o[g]||(R.ov.o[g]=ovMix(b,loc(R.ov.v))):b};
 // إعدادات خاصة بكل نسخة (pub.ov=true): escsec/…/td/ov = {pz:{لغز:{cfg,…}}, sp:{مشهد:{مكان:{x,y}}}} فوق بيانات الغرفة
 const ovOk=()=>!!(R.ov&&R.ov.v&&R.ov.k===SECP()),ovMix=(b,o)=>{const d={...b,pz:{...b.pz},scenes:{...b.scenes}};ent(o.pz||{}).forEach(([k,x])=>{const z=b.pz[k];if(z)d.pz[k]={...z,...x,cfg:{...z.cfg,...x.cfg}}});ent(o.sp||{}).forEach(([m,s])=>{const c=b.scenes[m];if(!c)return;const t={...c.spots};ent(s).forEach(([k,q])=>{t[k]={...t[k],...q}});d.scenes[m]={...c,spots:t}});return d};
-async function loadOv(){const d=DEF();if(!d||!d.ov||!R.meta.vr||ovOk())return;const k=SECP();if(R.ov&&R.ov.k===k&&R.ov.p)return R.ov.p;const t=R.ov={k,o:{}};return t.p=get(ref(db,k+'/td/ov')).then(v=>{t.v=v.val()||{};if(R.ov===t){R.vk=null;draw()}}).catch(e=>{console.error('ov',e);if(R.ov===t)R.ov=null})}
+async function loadOv(){const d=DEF();if(!d||!d.ov||!R.meta.vr||ovOk())return;const k=SECP();if(R.ov&&R.ov.k===k&&R.ov.p)return R.ov.p;const t=R.ov={k,o:{}};return t.p=get(ref(sdb(),k+'/td/ov')).then(v=>{t.v=v.val()||{};if(R.ov===t){R.vk=null;draw()}}).catch(e=>{console.error('ov',e);if(R.ov===t)R.ov=null})}
 async function loadDef(rm){if(!DEFS[rm]){const v=(await get(ref(db,'escpub/'+rm))).val();if(!v)return null;DEFS[rm]={d:v}}return DEFS[rm].d}
 const pname=u=>iso((R.players&&R.players[u]&&R.players[u].name)||T2('لاعب','Player'));
 const seatName=s=>{const d=DEF(),x=d&&d.seats&&d.seats[s];return x?x.n||s:s};
@@ -49,7 +49,7 @@ const ent=o=>o?Object.entries(o).sort((a,b)=>((a[1]&&a[1].o)||0)-((b[1]&&b[1].o)
 const vals=o=>Array.isArray(o)?o.filter(x=>x!=null):o?Object.keys(o).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(k=>o[k]):[];
 const RTONES=[330,440,587,784];
 const R={};
-const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
+const sdb=()=>A.rdb(R.id),rr=p=>ref(sdb(),'rooms/'+R.id+(p?'/'+p:''));
 const isHost=()=>R.meta&&R.meta.host===UID;
 const mySeats=()=>Object.keys(R.xs||{}).filter(s=>R.xs[s]===UID).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const solved=p=>!!(R.xv&&R.xv[p]);
@@ -108,11 +108,11 @@ async function egStats(){const m=R.meta,d=DEF(),xe=R.xe;if(!isHost()||!m||!d||!x
   update(ref(db),u).catch(e=>console.error('eg daily',e))}
 
 async function loadClues(){const m=R.meta,d=DEF();if(!m||!d||m.state==='lobby')return;await loadOv();R.clues=R.clues||{};
-  for(const s of mySeats()){if(R.clues[s]||R.cluesBusy===s)continue;R.cluesBusy=s;try{const cv=(await get(ref(db,SECP()+'/c/'+s))).val()||{};(R.clr=R.clr||{})[s]=cv;(R.clues=R.clues||{})[s]=loc(cv);R.vk=null;draw()}catch(e){console.error('clues',e)}R.cluesBusy=null}}
+  for(const s of mySeats()){if(R.clues[s]||R.cluesBusy===s)continue;R.cluesBusy=s;try{const cv=(await get(ref(sdb(),SECP()+'/c/'+s))).val()||{};(R.clr=R.clr||{})[s]=cv;(R.clues=R.clues||{})[s]=loc(cv);R.vk=null;draw()}catch(e){console.error('clues',e)}R.cluesBusy=null}}
 const fragOf=(p,pz)=>pz.give&&(pz.give.f||(R.frag||{})[p]);
 async function loadFrag(p){const pz=(DEF()||{pz:{}}).pz[p]||{};if(!pz.give||pz.give.f)return pz.give&&pz.give.f;if(pz.cfg&&pz.cfg.fo&&!(R.xv&&R.xv[p]&&R.xv[p].u===UID))return null;R.frag=R.frag||{};if(R.frag[p])return R.frag[p];
-  try{const v=(await get(ref(db,SECP()+'/f/'+p))).val();if(v!=null){R.frag[p]=String(v);R.vk=null;R.sv=null;draw()}}catch(e){console.error('frag',e)}return R.frag[p]}
-async function hintText(p){R.hints=R.hints||{};if(R.hints[p]!=null)return R.hints[p];try{R.hints[p]=loc((await get(ref(db,SECP()+'/h/'+p))).val()||'');}catch(e){R.hints[p]=''}return R.hints[p]}
+  try{const v=(await get(ref(sdb(),SECP()+'/f/'+p))).val();if(v!=null){R.frag[p]=String(v);R.vk=null;R.sv=null;draw()}}catch(e){console.error('frag',e)}return R.frag[p]}
+async function hintText(p){R.hints=R.hints||{};if(R.hints[p]!=null)return R.hints[p];try{R.hints[p]=loc((await get(ref(sdb(),SECP()+'/h/'+p))).val()||'');}catch(e){R.hints[p]=''}return R.hints[p]}
 
 async function pickVr(d,on){const n=d.nv||0;if(!n)return null;const cnt={};for(let i=1;i<=n;i++)cnt[i]=0;
   await Promise.all(on.map(u=>get(ref(db,'users/'+u+'/xp/'+R.meta.rm)).then(x=>Object.keys(x.val()||{}).forEach(k=>{if(cnt[k]!=null)cnt[k]++})).catch(()=>{})));
@@ -131,10 +131,10 @@ const MODAPI={R,get UID(){return UID},DEF,solved,submit,mySeats,seatName,cname,p
   swap:(a,it)=>update(rr(),{...Object.fromEntries(a.map(k=>['xhd/'+k,null])),['xi/'+it]:{u:UID,t:serverTimestamp()},['xhd/'+it]:UID}),
   hold:(on,k)=>{const st=mySeats()[0];if(!st)return Promise.resolve();return on?set(rr('xw/'+st),{t:serverTimestamp(),k:String(k)}):remove(rr('xw/'+st))},
   deadline:()=>deadline(),
-  pattern:async(p,i)=>String((await get(ref(db,SECP()+'/gp/'+p+'/'+i))).val()||''),
-  uv:async(p,k)=>String((await get(ref(db,SECP()+'/uv/'+p+'/'+k))).val()||''),
+  pattern:async(p,i)=>String((await get(ref(sdb(),SECP()+'/gp/'+p+'/'+i))).val()||''),
+  uv:async(p,k)=>String((await get(ref(sdb(),SECP()+'/uv/'+p+'/'+k))).val()||''),
   
-  mem:{see:async(p,s)=>{await set(rr('xmv/'+p+'/'+s),serverTimestamp());return(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val()},read:async(p,s)=>(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val(),
+  mem:{see:async(p,s)=>{await set(rr('xmv/'+p+'/'+s),serverTimestamp());return(await get(ref(sdb(),SECP()+'/m/'+s+'/'+p))).val()},read:async(p,s)=>(await get(ref(sdb(),SECP()+'/m/'+s+'/'+p))).val(),
     again:async p=>{const n=(R.xmr||{})[p]||0,old=(R.xpp||{})[p]||0,np=penOf(p,(R.xk||{})[p]||0,n+1);await update(rr(),{['xmr/'+p]:n+1,['xpp/'+p]:np,xlp:p,xpt:(R.xpt||0)+np-old,['xmt/'+p]:serverTimestamp()})},
     left:p=>Math.max(0,((((DEF().pz[p]||{}).cfg||{}).mem||{}).rv||1)-((R.xmr||{})[p]||0)),cost:()=>(DEF().pen||{}).mr||0}};
 function sceneOpen(sk){const d=DEF();return ent(d.scenes).some(([k,s])=>ent(s.spots).some(([,sp])=>sp.go===sk&&(!sp.need||needOk(sp.need))&&(k===d.start||R.visited&&R.visited[k])))||(R.visited&&R.visited[sk])}
@@ -142,7 +142,7 @@ function subsEl(pz){const d=DEF(),w=el('div','subs');vals(pz.sub).forEach(q=>{co
     if(solved(q)){c.append(el('div','sv',String(R.xv[q].a||'✓')))}
     else if(mySeats().includes(sp.own)){const cl=R.clues&&R.clues[sp.own]&&R.clues[sp.own][q];if(cl){const b=el('div','clue');b.append(el('b','who',T2('لغزك: ','Your puzzle: ')),document.createTextNode(cl.t||''));if(cl.big)b.append(el('span','big',cl.big));c.append(b)}c.append(BLOCKS.lock(q,sp))}
     else c.append(el('div','mu',T2('مع ','With ')+(()=>{const u=R.xs&&R.xs[sp.own];return u?cname(u):'—'})()+T2('، وهو وحده يراه ويحلّه.','. Only they can see and solve it.')));w.append(c)});return w}
-async function hintLvl(p,L){R.hl=R.hl||{};const k=p+'/'+L;if(R.hl[k]!=null)return R.hl[k];try{R.hl[k]=loc((await get(ref(db,SECP()+'/h/'+p+'/'+L))).val()||'')}catch(e){R.hl[k]=''}return R.hl[k]}
+async function hintLvl(p,L){R.hl=R.hl||{};const k=p+'/'+L;if(R.hl[k]!=null)return R.hl[k];try{R.hl[k]=loc((await get(ref(sdb(),SECP()+'/h/'+p+'/'+L))).val()||'')}catch(e){R.hl[k]=''}return R.hl[k]}
 function paintAtt(){const a=document.getElementById('att');if(!a||!R.open)return;const p=R.open;a.replaceChildren(...Object.entries(R.xa||{}).filter(([,v])=>v&&v.p===p&&!solved(p)&&sNow()-v.t<120000).sort((x,y)=>y[1].t-x[1].t).slice(0,4).map(([u,v])=>el('div',null,''+pname(u)+T2(' جرّب: ',' tried: ')+prettyAns(p,v.a))))}
 function prettyAns(p,a){const pz=DEF().pz[p];if(pz.t==='order')return String(a).split(',').map(k=>(pz.cfg.it[k]||{}).n||k).join(' ← ');if(pz.t==='seq')return String(a).split(',').map(k=>(pz.cfg.op[k]||{}).e||k).join(' ');if(pz.t==='wires')return String(a).split(',').map(x=>((pz.cfg.w[x[0]]||{}).n||x[0])+'→'+x.slice(1)).join(T2('، ',', '));return a}
 
@@ -255,7 +255,7 @@ function fuseSh(p,pz){const c=pz.cfg,F=ent(c.f||{}),n=c.n||6,{s,ov}=stage(pz,'fu
   w.append(s,el('div','mu c',full?T2('جاهزون؟','Ready?'):T2('فيوزاتك مضيئة. اختر واحداً ثم اضغط خانته.','Your fuses are lit. Pick one, then tap its slot.')),btn(T2('تشغيل اللوحة','Power the board'),async()=>{if(!full){toast(T2('يجب ملء كل الخانات: ','Fill every slot: ')+n);return}await submit(p,Array.from({length:n},(_,i)=>bd[i+1]).join(','),s)},'btn'+(full?'':' ghost')));return w}
 
 function uvMulti(p,pz){const c=pz.cfg,{s,ov}=stage(pz,'uvb uvm'),hd=R.xhd||{},it=DEF().items||{},T=ent(c.tq),mine=T.filter(([k])=>hd[k]===UID);R.uvm=R.uvm||{};
-  mine.forEach(([k,q])=>{const key=p+'/'+k;if(R.uvm[key]===undefined){R.uvm[key]=null;get(ref(db,SECP()+'/uv/'+p+'/'+k)).then(v=>{R.uvm[key]=loc(v.val()||'');R.sv=null;renderSheet()}).catch(e=>{console.error(e);R.uvm[key]=''})}
+  mine.forEach(([k,q])=>{const key=p+'/'+k;if(R.uvm[key]===undefined){R.uvm[key]=null;get(ref(sdb(),SECP()+'/uv/'+p+'/'+k)).then(v=>{R.uvm[key]=loc(v.val()||'');R.sv=null;renderSheet()}).catch(e=>{console.error(e);R.uvm[key]=''})}
     const t=el('div','uvtxt');t.append(el('span',null,R.uvm[key]||''));area(t,q.area);t.style.setProperty('--uc',q.c||'#c4b5fd');ov.append(t)});
   if(c.bad&&hd[c.bad]===UID&&!mine.length)ov.append(el('div','uvmsg',T2('الكشاف الذي معك مكسور ولا يكشف شيئاً. ابحثوا عن غيره.','Your torch is broken and shows nothing. Find another one.')));
   else if(!mine.length){const who=T.map(([k])=>hd[k]).filter(Boolean);ov.append(el('div','uvmsg',who.length?T2('الكشافات مع: ','The torches are with ')+[...new Set(who)].map(pname).join(T2('، ',', '))+T2('، وهم وحدهم يرون الكتابة.','. Only they can see the writing.'):T2('السبورة فارغة… تحتاجون كشافات فوق بنفسجية.','The board looks empty… you need ultraviolet torches.')))}
@@ -323,7 +323,7 @@ Object.assign(BLOCKS,{
   
   uv(p,pz){const c=pz.cfg||{};if(c.tq)return uvMulti(p,pz);const {s,ov}=stage(pz,'uvb'),h=(R.xhd||{})[pz.nd];
     if(h!==UID){ov.append(el('div','uvmsg',h?T2('الكشاف مع ','The torch is with ')+pname(h)+T2('. اطلبه منه، أو دعه يكشف الكتابة.','. Ask for it, or let them reveal the writing.'):T2('تحتاج إلى الكشاف','You need the torch')))}
-    else{R.uv=R.uv||{};if(R.uv[p]===undefined){R.uv[p]=null;get(ref(db,SECP()+'/uv/'+p)).then(v=>{R.uv[p]=loc(v.val()||'');R.sv=null;renderSheet()}).catch(()=>{R.uv[p]=''})}
+    else{R.uv=R.uv||{};if(R.uv[p]===undefined){R.uv[p]=null;get(ref(sdb(),SECP()+'/uv/'+p)).then(v=>{R.uv[p]=loc(v.val()||'');R.sv=null;renderSheet()}).catch(()=>{R.uv[p]=''})}
       const t=el('div','uvtxt',R.uv[p]||'');area(t,c.area||{x:10,y:15,w:80,h:60});ov.append(t);ov.append(el('div','uvhint',T2('حرّك إصبعك فوق السبورة','Move your finger over the board')));
       const mv=uvMv(s);s.onpointermove=mv;s.onpointerdown=mv;s.onpointerleave=()=>s.classList.remove('z-lit')}
     const w=el('div');w.append(s,BLOCKS.lock(p,{cfg:{k:c.k||'num',len:c.len||4}}));return w},
@@ -338,7 +338,7 @@ Object.assign(BLOCKS,{
     if(x.f){setL([]);s.classList.add('z-gldark');const left=x.f+WT-now;info.append(el('div','glcount',T2('انطفأت… نمط جديد بعد ','It went dark… new pattern in ')+Math.max(0,Math.ceil(left/1000))));
       if(left<=0){if(x.k===UID||left<-4000)setTimeout(start,0);else later(800)}else later(Math.min(left,1000));return w}
     if(now<x.t+SH){const key=p+'/'+x.r,pat=(R.glp||{})[key];
-      if(pat==null){R.glp=R.glp||{};R.glp[key]='';get(ref(db,'escsec/'+R.meta.rm+(R.meta.vr?'/v/'+R.meta.vr:'')+'/gp/'+p+'/'+x.i)).then(v=>{R.glp={...R.glp,[key]:String(v.val()||'')};if(R.open===p){R.sv=null;renderSheet()}}).catch(e=>console.error(e));setL([])}
+      if(pat==null){R.glp=R.glp||{};R.glp[key]='';get(ref(sdb(),'escsec/'+R.meta.rm+(R.meta.vr?'/v/'+R.meta.vr:'')+'/gp/'+p+'/'+x.i)).then(v=>{R.glp={...R.glp,[key]:String(v.val()||'')};if(R.open===p){R.sv=null;renderSheet()}}).catch(e=>console.error(e));setL([])}
       else setL(String(pat).split('').map(Number));
       const left=x.t+SH-now;s.classList.add('z-glshow');info.append(el('div','glcount',T2('احفظوا! ','Memorise! ')+Math.ceil(left/1000)));later(Math.min(left,1000));return w}
     const B=()=>((R.xlb||{})[p]||{})[x.r]||{},U=()=>((R.xlm||{})[p]||{})[x.r]||{},st=[...Array(9)].map((_,i)=>+(B()[i]||0)),cap=MV*Math.max(1,mySeats().length),mine=U()[UID]||0;setL(st);
@@ -478,7 +478,7 @@ function morseStg(p,pz,c){const td=R.td&&R.td[p];if(td===undefined)tdata(p);cons
 
 const nd=x=>String(x||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 
-async function tdata(p){R.td=R.td||{};if(R.td[p]!==undefined)return R.td[p];R.td[p]=null;try{R.td[p]=loc((await get(ref(db,SECP()+'/td/'+p))).val()||{})}catch(e){R.td[p]={}}if(R.open===p){R.sv=null;renderSheet()}return R.td[p]}
+async function tdata(p){R.td=R.td||{};if(R.td[p]!==undefined)return R.td[p];R.td[p]=null;try{R.td[p]=loc((await get(ref(sdb(),SECP()+'/td/'+p))).val()||{})}catch(e){R.td[p]={}}if(R.open===p){R.sv=null;renderSheet()}return R.td[p]}
 
 async function showTick(old){const d=DEF();if(!d)return;for(const [p,v] of Object.entries(R.xrp||{})){if(!v||(old[p]&&old[p].n===v.n)||sNow()-v.t>8000)continue;const td=await tdata(p);const sq=(td&&td.sq)||[];if(!sq.length)continue;if(R.open!==p)openSheet(p);await sleep(500);
   const pre=(d.pz[p].cfg||{}).pre||sq.length;for(let i=0;i<sq.length;i++){if(i===pre){toast(T2('بقي المزيد…','There’s more…'));await sleep(900)}const x=document.querySelector('#lights .z-lt[data-k="'+sq[i]+'"]');if(x){x.classList.add('z-fl');const o=(d.pz[p].cfg.opts||{})[sq[i]]||{};tone(o.f||440,.35,'sine',.13)}await sleep(650);if(x)x.classList.remove('z-fl');await sleep(200)}}}
@@ -493,7 +493,7 @@ async function simulCheck(){const d=DEF();if(!d||!R.meta||R.meta.state!=='play')
   const res=await submit(p,ok?'ok':'r'+r);if(!res&&!solved(p)){await update(rr(),{['xsp/'+p]:null,['xgo/'+p]:null}).catch(()=>{});toast(early?T2('ضغط أحدكم قبل الإشارة الخضراء! من البداية','Someone pressed before the green light! Start over'):T2('لم تضغطوا معاً (الفرق ','Not together (gap ')+spr+T2(' جزء من ألف). من البداية',' ms). Start over'))}}}
 
 async function memTick(old){const d=DEF();if(!d||d.mod)return;for(const [p,t] of Object.entries(R.xmt||{})){if(!t||old[p]===t)continue;const ms=((d.pz[p].cfg||{}).mem||{}).s||15;if(sNow()-t>ms*1000)continue;if(R.open!==p)openSheet(p);memShow(p,Object.keys(d.seats||{}),t+ms*1000)}}
-async function memShow(p,seats,until){R.mm=R.mm||{};for(const s of seats){try{const v=(await get(ref(db,SECP()+'/m/'+s+'/'+p))).val();if(v)R.mm[p+'/'+s]={v:loc(v),until}}catch(e){}}memPaint(p)}
+async function memShow(p,seats,until){R.mm=R.mm||{};for(const s of seats){try{const v=(await get(ref(sdb(),SECP()+'/m/'+s+'/'+p))).val();if(v)R.mm[p+'/'+s]={v:loc(v),until}}catch(e){}}memPaint(p)}
 function memPaint(p){const box=document.getElementById('memb');if(!box)return;box.querySelectorAll('.z-ml:not(.z-dec)').forEach(x=>{const k=p+'/'+x.dataset.s,m=(R.mm||{})[k];const on=m&&sNow()<m.until;x.classList.toggle('z-on',!!on);x.querySelector('.z-mv').textContent=on?((m.v.e||'')+' '+(m.v.t||'')):'?'})}
 function plaques(p){const out=[];ent(DEF().pz).forEach(([q,z])=>{const m=z&&z.cfg&&z.cfg.mem;if(!m||!m.camo||m.sat!==p)return;const td=R.td&&R.td[q];if(td===undefined){tdata(q).then(()=>{if(R.open===p){R.sv=null;renderSheet()}});return}
   if(!td||!td.sign)return;const sg=el('div','msign plq');area(sg,m.sign);sg.append(el('i','rv'),el('i','rv'),el('i','rv'),el('i','rv'),el('span',null,td.sign));out.push(sg)});return out}
@@ -649,12 +649,12 @@ addEventListener('pointerdown',()=>{if(R.voice)Object.values(R.voice.els).forEac
 export const on=()=>R.id?(R.meta&&R.meta.state==='play'&&!R.xe&&$('#ez')?'play':'room'):'';
 export const id=()=>R.id;
 export function leave(){if(R.id&&AC){try{AC.close()}catch(e){}AC=null}clearInterval(R.hbT);try{if(R.id&&R.players&&R.players[UID]&&R.players[UID].on!==false){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});set(o,false).catch(()=>{});set(rr('players/'+UID+'/off'),serverTimestamp()).catch(()=>{})}}catch(e){}
-  try{voiceStop();if(MT.t)mtStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});clearInterval(R.tick);clearTimeout(R.glT);Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];D.body.classList.remove('ezp')}
+  try{voiceStop();if(MT.t)mtStop()}catch(e){}(R.subs||[]).forEach(f=>{try{f()}catch(e){}});clearInterval(R.tick);clearTimeout(R.glT);A.rmOut(R);Object.keys(R).forEach(k=>delete R[k]);Object.keys(S).forEach(k=>delete S[k]);R.subs=[];D.body.classList.remove('ezp')}
 const meP=()=>{const a=A.av();return Object.assign({name:String(A.name()).slice(0,14),e:String(a[0]||'').slice(0,8),c:a[1]||A.hue(A.name()),j:serverTimestamp(),score:0,on:true,rg:ISREG},A.eqP(),ISREG?{vb:A.vb()}:null)};
 const link=()=>A.rmLink('esc',R.id),invO=()=>({link:link(),id:R.id,g:GM.esc,has:u=>!!(R.players||{})[u],n:T2('يلا نهرب','Break Out')});
 const czMsg=m=>{const r=m&&m.cz&&m.cz.r;return r==='o'?T2('أغلقها صاحب الغرفة.','The owner locked it.'):r==='m'?T2('أغلقتها الإدارة.','It was locked by the site team.'):T2('أُغلقت لأنها بقيت فارغة أكثر من ساعة.','It was locked after being empty for over an hour.')},czScr=m=>msgPg(T2('الغرفة مغلقة','This room is locked'),czMsg(m),'','esc');
 const isAdm=async()=>{if(ADM===null){ADM=false;if(ISREG)try{ADM=(await get(ref(db,'admins/'+UID))).val()===true;if(!ADM)ADM=!!(await get(ref(db,'editors/'+UID+'/p/es'))).val()}catch(e){}}return ADM};
-export async function enter(id,m){who();leave();R.id=id;if(m.ev!==EV){leave();A.verPg();return}if(m.cz||await czTry(m)){leave();czScr(m);return}
+export async function enter(id,m){who();leave();R.id=id;A.rmIn(R);if(m.ev!==EV){leave();A.verPg();return}if(m.cz||await czTry(m)){leave();czScr(m);return}
   let d=null;try{d=await loadDef(m.rm)}catch(e){console.error(e)}if(d&&(d.v||0)>EV){leave();A.verPg();return}isAdm().then(x=>{if(x&&R.meta&&R.meta.state==='lobby')draw()});
   let P={};try{P=(await get(rr('players'))).val()||{}}catch(e){err(e)}R.meta=m;const dd=DEF();R.meta=null;if(!P[UID]&&(m.state==='lobby'||m.state==='play'))return invited(id,m,P,dd||{});go(id)}
 const cover=(d,k)=>`<picture>${imH(A.rmIm(k,d),'class="bg"')}</picture>`;
@@ -665,10 +665,10 @@ function invited(id,m,P,d){const h=P[m.host]||Object.values(P)[0]||{},n=Object.v
     try{for(let n=0;;n++){const sl=(await get(rr('slot'))).val()||{},mx=Math.min(8,d.maxP||8);let k=0;for(let q=1;q<=mx;q++)if(!sl[q]){k=q;break}if(!k){leave();msgPg(T2('الغرفة ممتلئة','The room is full'),T2(`تتسع لـ${N2(mx)} لاعبين فقط.`,`It only fits ${N2(mx)} players.`),'','esc');return}
       // اثنين دخلوا بنفس اللحظة على نفس المكان: جرّب المكان اللي بعده
       try{await update(rr(),{['slot/'+k]:UID,['players/'+UID]:Object.assign(meP(),seenV?{rp:true}:null)});break}catch(x){if(n>4)throw x;await new Promise(r=>setTimeout(r,150+Math.random()*350))}}go(id)}catch(x){err(x);if($('#nf'))$('#nf .cta').disabled=false}},'#room-'+id)}}
-async function go(id){R.id=id;try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.ez){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({ez:1},'',u)}else history.replaceState({ez:1},'',u)}catch(e){}
-  try{const pr=(await get(rr('players/'+UID))).val();if(pr){if(pr.on===false)await set(rr('players/'+UID+'/on'),true);onDisconnect(rr('players/'+UID+'/on')).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp())}await set(ref(db,'users/'+UID+'/xr'),id)}catch(e){err(e)}
+async function go(id){R.id=id;A.rmIn(R);try{const u=location.pathname+'#room-'+id;if(!history.state||!history.state.ez){if(!history.state)history.replaceState({k:'home'},'',location.pathname);history.pushState({ez:1},'',u)}else history.replaceState({ez:1},'',u)}catch(e){}
+  try{const pr=(await get(rr('players/'+UID))).val();if(pr){if(pr.on===false)await set(rr('players/'+UID+'/on'),true);onDisconnect(rr('players/'+UID+'/on')).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp())}await set(ref(sdb(),'users/'+UID+'/xr'),id)}catch(e){err(e)}
   if(R.id!==id)return;hbStart(id);
-  R.subs.push(onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;voiceKeep(1);const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
+  R.subs.push(onValue(ref(sdb(),'.info/connected'),s=>{if(!s.val()||R.id!==id)return;voiceKeep(1);const o=rr('players/'+UID+'/on');get(rr('players/'+UID)).then(x=>{if(!x.exists()||R.id!==id)return;onDisconnect(o).set(false);onDisconnect(rr('players/'+UID+'/off')).set(serverTimestamp());if(x.val().on!==true)set(o,true).catch(()=>{})}).catch(()=>{})}));
   const sub=(p,f)=>R.subs.push(onValue(rr(p),s=>{if(R.id===id)f(s.val())},e=>console.error(p,e)));
   sub('meta',v=>{if(v&&v.cz){leave();czScr(v);return}if(!v){if(R.meta){leave();msgPg(T2('الغرفة انتهت','The room has ended'),T2('أنشئ غرفة جديدة أو ادخل بكود آخر.','Create a new room or join with another code.'),'','esc')}return}
     const old=R.meta;R.meta=v;if(old&&(old.x0!==v.x0||old.vr!==v.vr)){resetG();setTimeout(loadClues,300)}
@@ -707,9 +707,11 @@ export function setup(){who();leave();const re=()=>setup();
 const epMax=d=>`<button class="epm" data-rw="esc" data-df="${d.diff||2}">${T2('المكافأة حتى','Earn up to')} ${A.cnI}${N2(A.ePay({df:d.diff||2,win:1,left:1,tot:1}).c)}${ic('plus')}</button>`;
 function roomPg(k){const r=DEFS[k];if(!r)return setup();const d=loc(r.d),lock=d.price&&!ADM;SFX.tap();try{history.pushState({k:'new-esc'},'','#new-esc')}catch(e){}
   pg('new-esc',`<section class="ez pk0" data-rm="${TH(d)}"><div class="epk"><div class="epb">${k==='pt'&&A.rmSq(k,d)!==A.rmIm(k,d)?imH(A.rmSq(k,d),'class="sqt"')+imH(A.rmIm(k,d),'class="sqo"'):imH(A.rmIm(k,d))}</div><button class="back" data-hb aria-label="${T2('رجوع','Back')}">${ic('bk','fl')}</button><div class="epc"><h1>${esc(rmN(k,d))}</h1><p>${esc(d.d||'')}</p><small>${plT(d)} · ${mnT(d.mins)}</small><div class="epw">${A.rmTg(k,d)}${A.rmNts(d)}</div><div class="epw">${A.prH(d.price||0)}${epMax(d)}</div><button class="cta" data-e="mk" data-r="${esc(k)}" ${lock?'disabled':''}>${lock?T2('غرفة مدفوعة، قريباً','Paid room, coming soon'):T2('إنشاء الغرفة','Create the room')}</button></div></div></section>`,{bare:1,re:()=>roomPg(k)});szO()}
+// السيرفر الجديد عنده نسخة من الغرفة، ولازم تكون نفس آخر حفظ بلوحة التحكم (sv)، وإلا بتنفتح على Firebase
+const synced=async(rm,d2)=>{const [a,b]=await Promise.all([db,d2].map(d=>get(ref(d,'escpub/'+rm+'/sv'))));return !!a.val()&&a.val()===b.val()};
 async function create(rm,b){const r=DEFS[rm];if(!r||r.d.price&&!ADM)return;if(b)b.disabled=true;leave();
-  const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz2345678'[Math.floor(Math.random()*31)]).join('');
-  try{await set(ref(db,'rooms/'+id),{meta:{game:'escape',ev:EV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),rm,name:String(A.name()).slice(0,14)},players:{[UID]:meP()},slot:{1:UID}});go(id)}
+  const id=await A.newId('rte',D2=>synced(rm,D2));
+  try{const V={meta:{game:'escape',ev:EV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),rm,name:String(A.name()).slice(0,14)},players:{[UID]:meP()},slot:{1:UID}};await set(ref(A.rdb(id),'rooms/'+id),V);await A.shNew(id,V);go(id)}
   catch(e){err(e,T2('تعذّر إنشاء الغرفة','We couldn’t create the room'));if(b)b.disabled=false}}
 const itN=k=>((DEF().items||{})[k]||{}).n||k;
 // ====== غرفة الانتظار ======
@@ -733,7 +735,7 @@ function mtP(){const e=$('#emt');if(!e||!R.meta)return;const M=R.mt||{},P=R.play
   put(e,h)}
 function lvS(){const pl=on()==='play',o=isOwner(),h=`<h2>${pl?T2('الخروج من اللعبة؟','Leave the game?'):T2('الخروج من الغرفة؟','Leave the room?')}</h2><p class="xmu">${pl?T2('يكمل فريقك بدونك، ويمكنك الرجوع من نفس الرابط.','Your team goes on without you. You can come back with the same link.'):T2('يمكنك الرجوع بنفس الكود.','You can come back with the same code.')}${o?' '+T2('وإذا أغلقت الغرفة تنتهي للجميع.','Locking the room ends it for everyone.'):''}</p>`,b=`<button class="cta" data-e="lv2">${T2('خروج','Leave')}</button>${o?`<button class="cta dng" data-e="cz">${T2('إغلاق الغرفة للجميع','Lock the room for everyone')}</button>`:''}`;if($('#ez'))modal(h+b+`<button class="cta alt" data-e="mx">${T2('البقاء هنا','Stay')}</button>${A.rpt(R.id)}`);else sheet(h+b+`<button class="cta alt" data-shut>${T2('البقاء هنا','Stay')}</button>${A.rpt(R.id)}`)}
 async function out2(){shut();R.joined=null;try{if(R.meta&&R.meta.state==='lobby'&&!isHost()&&R.players[UID]){const o=rr('players/'+UID+'/on');onDisconnect(o).cancel().catch(()=>{});const k=Object.keys(R.slot||{}).find(x=>R.slot[x]===UID),u={['players/'+UID]:null};if(k)u['slot/'+k]=null;await update(rr(),u);delete R.players[UID]}}catch(e){}leave();nav('home')}
-async function czA(){shut();mdX();try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}catch(e){err(e,T2('تعذّر إغلاق الغرفة','The room didn’t lock'))}}
+async function czA(){shut();mdX();try{await A.czSet(R.id)}catch(e){err(e,T2('تعذّر إغلاق الغرفة','The room didn’t lock'))}}
 // ====== شاشة اللعب: الصورة على الشاشة كلها ======
 const lzr=()=>LG()==='ar',CLK=()=>{if(OT())return null;const d=deadline();return d?Math.max(0,Math.round((d-sNow())/1000)):null};
 function dims(){const z=Zq(),w=z.offsetWidth,h=z.offsetHeight,o=w<h*1.05?'p':h<560?'l':'d';if(z.dataset.o!==o)z.dataset.o=o;const s=o==='p'?0:o==='l'?84:112,rt=lzr(),t=o==='p'?(S.tabs?116:70):o==='l'?0:0;return{w,h,o,ax:rt?0:s,aw:w-s,ay:t,ah:o==='p'?h-t-104:h}}
@@ -922,9 +924,9 @@ const payId=()=>R.id+'_'+R.meta.x0;
 function payOf(u,win,T,hn){const d=DEF(),m=R.meta,p=(R.players||{})[u],x0=m.x0;if(!p||!p.rg)return null;const st=Math.max(x0,p.j||0),en=p.on===false?Math.min(T,p.off||x0):T,q=T>x0?Math.max(0,Math.min(1,(en-st)/(T-x0))):0,M=mainPz(),
   o=A.ePay({df:d.diff||2,win,left:Math.max(0,deadline()-T)/1000,tot:d.mins*60,hints:hn,sv:M.filter(([z])=>solved(z)).length,all:M.length,rep:!!((m.rp||{})[u]||p.rp)}),r5=x=>Math.round(x*q/5)*5;
   if(q<.95){o.b=r5(o.b);o.t=r5(o.t);o.h=r5(o.h);o.l=r5(o.l);o.c=o.b+o.t+o.h+o.l;o.q=q}o.rep=!!((m.rp||{})[u]||p.rp);return o}
-async function payW(win,T,hn){const m=R.meta,xe=R.xe||{};if(!isHost()||m.solo||xe.a||!m.x0||(xe.t&&sNow()-xe.t>6e5)||R.pyK===payId())return;const id=R.pyK=payId(),P=R.players||{},ids=Object.keys(P),p={};let rg=0;
+async function payW(win,T,hn){const m=R.meta,xe=R.xe;if(!xe||!isHost()||m.solo||xe.a||!m.x0||(xe.t&&sNow()-xe.t>6e5)||R.pyK===payId())return;const id=R.pyK=payId(),P=R.players||{},ids=Object.keys(P),p={};let rg=0;
   ids.forEach(u=>{const o=payOf(u,win,T,hn);if(P[u].rg)rg++;p[u]=Object.assign({k:1,s:0,rg:!!P[u].rg},o?{c:o.c}:null)});if(!rg)return;
-  try{if((await get(ref(db,'results/'+id+'/ok'))).exists())return;await set(ref(db,'results/'+id),{t:serverTimestamp(),r:R.id,k:'normal',n:Math.max(1,Math.min(40,ids.length)),rg,ok:false,p})}catch(e){console.error('pay',e)}}
+  for(let i=0;;i++)try{if(/^9/.test(R.id)){/* نسخة Firebase: قاعدة النتائج بتفحص المضيف ووقت البداية والنهاية منها */if(R.id+'_'+m.x0!==id)return;await update(ref(db,'rooms/'+R.id),{'meta/state':'end','meta/x0':m.x0,'meta/solo':null,xe:{w:xe.w===true,t:serverTimestamp()}})}if((await get(ref(db,'results/'+id+'/ok'))).exists())return;await set(ref(db,'results/'+id),{t:serverTimestamp(),r:R.id,k:'normal',n:Math.max(1,Math.min(40,ids.length)),rg,ok:false,p});return}catch(e){console.error('pay',e);if(i>4||!R.id||!R.meta||payId()!==id||(R.xe||{}).a)return;await new Promise(r=>setTimeout(r,1500))}}
 async function payC(){const id=payId();if(!ISREG||R.pyC===id)return;R.pyC=id;R.pyV=null;const rm=R.id;
   for(let i=0;i<20;i++){try{const [a,b]=await Promise.all([get(ref(db,'results/'+id+'/p/'+UID)),get(ref(db,'users/'+UID+'/claims/'+id))]),v=a.val();if(b.exists()){R.pyV=b.val();break}if(v){const c=v.c||0,u={['users/'+UID+'/claims/'+id]:c};if(c>0)u['users/'+UID+'/w/e']=increment(c);await update(ref(db),u);R.pyV=c;if(c>0)SFX.ok();break}}catch(e){console.error('claim',e)}
     await new Promise(r=>setTimeout(r,900));if(R.id!==rm||!R.meta||payId()!==id)return}
@@ -950,7 +952,7 @@ async function act(k,b){const p=R.open;
   if(k==='rm')return roomPg(b.dataset.r);if(k==='mk')return create(b.dataset.r,b);if(k==='lv')return lvS();if(k==='lv2'){mdX();return out2()}if(k==='cz')return czA();
   if(k==='pl')return A.pl(b.dataset.u,Pl(b.dataset.u),R.id);if(k==='inv')return A.invite(invO());if(k==='shr')return A.share(invO());if(k==='cpy')return A.copy(R.id);
   if(k==='abt'){const d=DEF();return sheet(`<h2>${esc(rmN(R.meta.rm,d))}</h2><p>${esc(d.story||d.d||'')}</p><p class="xmu">${meta(d)}</p>${A.rw('esc')}${isHost()?`<button class="cta alt" data-e="chg">${T2('تغيير الغرفة','Change the room')}</button>`:''}<button class="cta" data-shut>${T2('حسناً','Got it')}</button>`)}
-  if(k==='chg'){shut();try{const r=(await get(ref(db,'escpub'))).val()||{},n=Object.keys(R.players).filter(u=>Pl(u).on!==false).length,L=ent(r).filter(([q,v])=>v&&(v.on!==false||ADM)&&(v.v||0)<=EV&&(!v.price||ADM)&&q!==R.meta.rm&&(v.maxP||4)>=n);sheet(`<h2>${T2('تغيير الغرفة','Change the room')}</h2>${L.map(([q,v])=>{const x=loc(v);DEFS[q]={d:v};return `<button class="cta alt" data-e="chr" data-r="${esc(q)}">${esc(rmN(q,x))}<small>${meta(x)}</small></button>`}).join('')||`<p class="xmu">${T2('لا توجد غرفة أخرى تناسب عددكم.','No other room fits your group.')}</p>`}`)}catch(e){err(e)}return}
+  if(k==='chg'){shut();try{const r=(await get(ref(db,'escpub'))).val()||{},n=Object.keys(R.players).filter(u=>Pl(u).on!==false).length,L0=ent(r).filter(([q,v])=>v&&(v.on!==false||ADM)&&(v.v||0)<=EV&&(!v.price||ADM)&&q!==R.meta.rm&&(v.maxP||4)>=n),nw=/^9/.test(R.id)?(await Promise.all(L0.map(([q])=>synced(q,sdb()).catch(()=>false)))):null,L=nw?L0.filter((x,i)=>nw[i]):L0;sheet(`<h2>${T2('تغيير الغرفة','Change the room')}</h2>${L.map(([q,v])=>{const x=loc(v);DEFS[q]={d:v};return `<button class="cta alt" data-e="chr" data-r="${esc(q)}">${esc(rmN(q,x))}<small>${meta(x)}</small></button>`}).join('')||`<p class="xmu">${T2('لا توجد غرفة أخرى تناسب عددكم.','No other room fits your group.')}</p>`}`)}catch(e){err(e)}return}
   if(k==='chr'){shut();try{const u={'meta/rm':b.dataset.r};Object.keys(R.players).forEach(x=>{if(Pl(x).ch)u['players/'+x+'/ch']=null});await update(rr(),u)}catch(e){err(e)}return}
   if(k==='qk')return send(b.dataset.v);if(k==='lch')return sheet(`<h2>${T2('الرسائل','Messages')}</h2><div class="chl" id="ecl">${chl()}</div>`);
   if(k==='ch'){if(b.getAttribute('aria-disabled'))return toast(T2('اختارها لاعب آخر.','Another player picked that one.'));SFX.tap();return set(rr('players/'+UID+'/ch'),b.dataset.k).catch(e=>err(e))}

@@ -935,7 +935,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*cMul()),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=92;
+const APPV=93;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -951,7 +951,7 @@ const rdb=id=>{if(!isCF(id))return db;if(!RDB){RDB=getDatabase(fapp,'https://pla
 const rtUp=()=>new Promise(done=>{let f=null,t=setTimeout(()=>e(false),4000);const e=v=>{clearTimeout(t);setTimeout(()=>f&&f());done(v)};try{f=onValue(ref(rdb('9aaaaa'),'.info/connected'),s=>{if(s.val())e(true)})}catch(x){console.error(x);e(false)}});
 const sNow=()=>Date.now()+(OFC!==null&&(isCF(AR.id)||isCF(R.id))?OFC:OFF);
 // كود غرفة جديدة: بيبدأ بـ9 إذا مفتاح اللعبة شغّال (flags) والسيرفر ردّ. باقي الألعاب بتستعمل هدول من A
-const newId=async k=>{const cf=FL[k]===true&&await rtUp();if(!cf)rtOn(0);return cf?'9'+rnd(5):rnd(6).replace(/^9/,'8')};
+const newId=async(k,ok)=>{const cf=FL[k]===true&&await rtUp()&&(!ok||await Promise.race([ok(rdb('9aaaaa')).catch(e=>{console.error(e);return false}),new Promise(r=>setTimeout(()=>r(false),4000))]));if(!cf)rtOn(0);return cf?'9'+rnd(5):rnd(6).replace(/^9/,'8')};
 const rmIn=X=>{AR=X;if(isCF(X.id))rtOn(1);if(netCk)netCk()},rmOut=X=>{const id=X.id;if(isCF(id)){if(X.shd)shOut(id);rtOn(0)}if(AR===X)AR=R;if(netCk)netCk()};
 const shNew=(id,V)=>isCF(id)?set(shR(id),{meta:V.meta,players:{[UID]:shMe(V.players[UID])}}).catch(e=>console.error(e)):null,czSet=async id=>{const v={t:serverTimestamp(),r:'o'};await set(ref(rdb(id),'rooms/'+id+'/meta/cz'),v);if(isCF(id))set(shR(id,'meta/cz'),v).catch(()=>{})};
 const rr=p=>ref(rdb(R.id),'rooms/'+R.id+(p?'/'+p:''));
@@ -963,7 +963,7 @@ function shSync(){const X=AR,id=X.id,m=X.meta,me=(X.players||{})[UID];if(!isCF(i
   if(m.host!==UID){S.h=0;return}
   if(!S.h){if(Date.now()-(S.ht||0)<3000)return;S.ht=Date.now();set(shR(id,'meta/host'),UID).then(()=>{S.h=1;S.sg='';shSync()}).catch(()=>{});return}
   const {cz,hb,host,...q}=m,sg=JSON.stringify([q,!!cz,Object.keys(X.players).sort()]);if(sg===S.sg)return;S.sg=sg;
-  const u={};for(const k in q)if(!['owner','createdAt'].includes(k))u['meta/'+k]=q[k];(S.pl||[]).forEach(x=>{if(!X.players[x])u['players/'+x]=null});S.pl=Object.keys(X.players);if(cz)u['meta/cz']={t:serverTimestamp(),r:cz.r};update(shR(id),u).catch(()=>{S.sg=''})}
+  const u={};for(const k in q)if(!['owner','createdAt'].includes(k)&&!(m.game==='escape'&&['vr','xt','rp'].includes(k)))u['meta/'+k]=q[k];if(m.game==='escape'){u['meta/solo']=m.solo||null;if(m.state!=='end')u.xe=null}(S.pl||[]).forEach(x=>{if(!X.players[x])u['players/'+x]=null});S.pl=Object.keys(X.players);if(cz)u['meta/cz']={t:serverTimestamp(),r:cz.r};update(shR(id),u).catch(()=>{S.sg=''})}
 const shOut=(id,all)=>{const S=AR.shd;AR.shd=null;if(!isCF(id))return;if(S&&S.off)S.off();onDisconnect(shR(id,'players/'+UID+'/on')).cancel().catch(()=>{});(all===1?remove(shR(id)):all===2?remove(shR(id,'players/'+UID)):set(shR(id,'players/'+UID+'/on'),false)).catch(()=>{})};
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 // الاسم حروف وأرقام بس: بدون إيموجي ولا رموز
