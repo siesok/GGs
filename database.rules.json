@@ -1417,6 +1417,9 @@
       "promo": {
         ".validate": "newData.isString() && newData.val().length <= 20000"
       },
+      "prt": {
+        ".validate": "newData.isString() && newData.val().length <= 30000"
+      },
       "rem": {
         ".validate": "newData.isString() && newData.val().length <= 12000",
         ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
