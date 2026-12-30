@@ -1,0 +1,8 @@
+// إعدادات Cloudflare: الموقع كله + سيرفر الدفع (cf/worker.js). الأسرار بتنحط من لوحة Cloudflare، ممنوع هون.
+{
+  "name": "play-ggs",
+  "main": "cf/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {"directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "observability": {"enabled": true}
+}
