@@ -1,4 +1,22 @@
+# الصفحات والكود: بيسأل الموقع كل 10 دقائق إذا في جديد (نفس GitHub، حتى يوصل التحديث فوراً).
 /*
   Cache-Control: public, max-age=600
+# الصور والخطوط: بتضل على جهاز اللاعب أسبوع. إذا تغيّرت صورة لازم اسم جديد أو ?v= جديد.
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+/ui/v.txt
+  ! Cache-Control
+  Cache-Control: no-cache
 /api/*
+  ! Cache-Control
   Cache-Control: no-store
