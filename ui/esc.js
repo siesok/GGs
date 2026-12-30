@@ -706,7 +706,7 @@ const epMax=d=>`<button class="epm" data-rw="esc" data-df="${d.diff||2}">${T2('�
 function roomPg(k){const r=DEFS[k];if(!r)return setup();const d=loc(r.d),lock=d.price&&!ADM;SFX.tap();try{history.pushState({k:'new-esc'},'','#new-esc')}catch(e){}
   pg('new-esc',`<section class="ez pk0" data-rm="${TH(d)}"><div class="epk"><div class="epb">${k==='pt'&&A.rmSq(k,d)!==A.rmIm(k,d)?imH(A.rmSq(k,d),'class="sqt"')+imH(A.rmIm(k,d),'class="sqo"'):imH(A.rmIm(k,d))}</div><button class="back" data-hb aria-label="${T2('رجوع','Back')}">${ic('bk','fl')}</button><div class="epc"><h1>${esc(rmN(k,d))}</h1><p>${esc(d.d||'')}</p><small>${plT(d)} · ${mnT(d.mins)}</small><div class="epw">${A.rmTg(k,d)}${A.rmNts(d)}</div><div class="epw">${A.prH(d.price||0)}${epMax(d)}</div><button class="cta" data-e="mk" data-r="${esc(k)}" ${lock?'disabled':''}>${lock?T2('غرفة مدفوعة، قريباً','Paid room, coming soon'):T2('إنشاء الغرفة','Create the room')}</button></div></div></section>`,{bare:1,re:()=>roomPg(k)});szO()}
 async function create(rm,b){const r=DEFS[rm];if(!r||r.d.price&&!ADM)return;if(b)b.disabled=true;leave();
-  const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)]).join('');
+  const id=Array.from({length:6},()=>'abcdefghijkmnpqrstuvwxyz2345678'[Math.floor(Math.random()*31)]).join('');
   try{await set(ref(db,'rooms/'+id),{meta:{game:'escape',ev:EV,host:UID,owner:UID,state:'lobby',createdAt:serverTimestamp(),rm,name:String(A.name()).slice(0,14)},players:{[UID]:meP()},slot:{1:UID}});go(id)}
   catch(e){err(e,T2('تعذّر إنشاء الغرفة','We couldn’t create the room'));if(b)b.disabled=false}}
 const itN=k=>((DEF().items||{})[k]||{}).n||k;

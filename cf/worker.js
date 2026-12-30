@@ -3,6 +3,7 @@
 //   FIREBASE_KEY مفتاح Firebase، PADDLE_SECRET توقيع الدفع الحقيقي، PADDLE_SANDBOX_SECRET توقيع التجربة
 // السيرفر بيدخل على قاعدة البيانات باسم gg-pay، والقواعد بتسمحله يسجّل عمليات الدفع وعملاتها بس، ولا شي ثاني.
 import {PACKS} from '../ui/js/packs.js';
+export {Rooms} from './rooms.js';
 const DB0='https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app',WHO=encodeURIComponent('{"uid":"gg-pay"}'),T=new TextEncoder();
 const say=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const b64=b=>btoa(typeof b==='string'?b:String.fromCharCode(...new Uint8Array(b))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
@@ -66,6 +67,8 @@ async function check(env){let f=false;if(env.FIREBASE_KEY||env.DB_TOKEN)try{f=(a
 
 export default {async fetch(req,env){
   const p=new URL(req.url).pathname;
+  // غرف اللعب المباشر (cf/rooms.js): سيرفر واحد لكل الغرف، قريب من الشرق الأوسط
+  if(p==='/.ws'){if(req.headers.get('upgrade')!=='websocket')return say({e:'ws'},426);const o=req.headers.get('origin')||'';if(!/^(https:\/\/(www\.)?play-ggs\.com|https:\/\/play-ggs\.siesok\.workers\.dev|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)$/.test(o))return say({e:'origin'},403);return env.ROOMS.get(env.ROOMS.idFromName('s0'),{locationHint:'me'}).fetch(req)}
   try{if(p==='/api/pay/hook')return await hook(req,env);if(p==='/api/pay/check')return await check(env)}catch(e){console.error('pay',e&&e.message);return say({e:'server'},500)}
   if(p.startsWith('/api/'))return say({e:'none'},404);
   return env.ASSETS.fetch(req)}};

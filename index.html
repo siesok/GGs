@@ -935,15 +935,31 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*cMul()),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=89;
+const APPV=90;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
+let KK={},netF=null,netCk=null;const netGo=(k,v)=>{if(netF)netF(k,v)};
 let PICK=null,UID=null,OFF=0,ROOM=null,PNAME='',PROFILE=null,CONFIG={},FL={},COFF=new Set(),BANNED=false,SCR=null;
 const R={subs:[],qsubs:[],timers:[],rd:{}};
 const FR={subs:[],vsubs:[],reqs:{},fr:{},inv:{},fc:null};
-const sNow=()=>Date.now()+OFF;
-const rr=p=>ref(db,'rooms/'+R.id+(p?'/'+p:''));
+// 🛰️ سيرفر الغرف (cf/rooms.js على Cloudflare): الغرفة اللي كودها بيبدأ بـ9 لعبها المباشر هناك، بنفس مكتبة Firebase ونفس القواعد.
+// على Firebase بيضل منها ظل صغير (meta وplayers) للنتائج واللوحة. بينفتح ويتسكّر من اللوحة (flags/rt)، وإذا السيرفر ما ردّ الغرفة بتنفتح على Firebase لحالها.
+const isCF=id=>/^9[a-z0-9]{5}$/.test(id||'');let RDB=null,OFC=null,rtT=null;
+const rtOn=(on)=>{clearTimeout(rtT);rtT=null;if(!RDB)return;const f=()=>{try{const c=(RDB._repoInternal||RDB._repo).persistentConnection_;c[on?'resume':'interrupt']('rt')}catch(e){console.error(e)}};if(on)f();else rtT=setTimeout(()=>{rtT=null;if(!isCF(R.id)&&!(KK&&isCF(KK.id)))f()},2e4)};
+const rdb=id=>{if(!isCF(id))return db;if(!RDB){RDB=getDatabase(fapp,'https://play-ggs.com/?ns=s0');onValue(ref(RDB,'.info/serverTimeOffset'),s=>{OFC=s.val()||0});onValue(ref(RDB,'.info/connected'),s=>netGo('r',!!s.val()))}else rtOn(1);return RDB};
+const rtUp=()=>new Promise(done=>{let f=null,t=setTimeout(()=>e(false),4000);const e=v=>{clearTimeout(t);setTimeout(()=>f&&f());done(v)};try{f=onValue(ref(rdb('9aaaaa'),'.info/connected'),s=>{if(s.val())e(true)})}catch(x){console.error(x);e(false)}});
+const sNow=()=>Date.now()+(OFC!==null&&isCF(R.id)?OFC:OFF);
+const rr=p=>ref(rdb(R.id),'rooms/'+R.id+(p?'/'+p:''));
+// الظل على Firebase: كل لاعب بيكتب حضوره، والمضيف بيكتب حالة الغرفة
+const shR=(id,p)=>ref(db,'rooms/'+id+(p?'/'+p:'')),shMe=p=>{const o={};for(const k of ['name','e','c','j','on','rg','fr'])if(p[k]!==undefined)o[k]=p[k];return {...o,score:0}};
+function shSync(){const id=R.id,m=R.meta,me=(R.players||{})[UID];if(!isCF(id)||!m||!me)return;const S=R.shd&&R.shd.id===id?R.shd:R.shd={id};
+  if(!S.me){S.me=1;const o=shR(id,'players/'+UID+'/on');S.off=onValue(ref(db,'.info/connected'),s=>{if(!s.val()||R.id!==id)return;get(o).then(x=>x.exists()?set(o,true):set(shR(id,'players/'+UID),shMe(me))).then(()=>{if(R.id===id)return onDisconnect(o).set(false)}).catch(()=>{})})}
+  if(m.host!==UID){S.h=0;return}
+  if(!S.h){if(Date.now()-(S.ht||0)<3000)return;S.ht=Date.now();set(shR(id,'meta/host'),UID).then(()=>{S.h=1;S.sg='';shSync()}).catch(()=>{});return}
+  const {cz,hb,host,...q}=m,sg=JSON.stringify([q,!!cz,Object.keys(R.players).sort()]);if(sg===S.sg)return;S.sg=sg;
+  const u={};for(const k in q)if(!['owner','createdAt'].includes(k))u['meta/'+k]=q[k];(S.pl||[]).forEach(x=>{if(!R.players[x])u['players/'+x]=null});S.pl=Object.keys(R.players);if(cz)u['meta/cz']={t:serverTimestamp(),r:cz.r};update(shR(id),u).catch(()=>{S.sg=''})}
+const shOut=(id,all)=>{const S=R.shd;R.shd=null;if(!isCF(id))return;if(S&&S.off)S.off();onDisconnect(shR(id,'players/'+UID+'/on')).cancel().catch(()=>{});(all===1?remove(shR(id)):all===2?remove(shR(id,'players/'+UID)):set(shR(id,'players/'+UID+'/on'),false)).catch(()=>{})};
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 // الاسم حروف وأرقام بس: بدون إيموجي ولا رموز
 const cpEl=c=>{const e=el('div','code',c);e.style.cursor='pointer';e.setAttribute('role','button');e.onclick=async()=>{try{await navigator.clipboard.writeText(c);e.textContent='✓';setTimeout(()=>{e.textContent=c},900)}catch(x){}};return e};
@@ -953,7 +969,7 @@ const setName=n=>{try{localStorage.setItem('gg_name',cleanNm(n))}catch(e){}};
 function btn(t,f,c){const b=el('button',c||'btn',t);b.onclick=f;return b}
 function qrImg(t){if(typeof qrcode==='undefined')return null;try{const q=qrcode(0,'M');q.addData(t);q.make();const i=document.createElement('img');i.className='qr';i.alt='QR';i.src=q.createDataURL(5,2);return i}catch(e){return null}}
 function clearView(){document.querySelectorAll('#ov .ovl,#ov .shp,#ov .wfx2').forEach(x=>x.remove());document.body.classList.remove('danger');{const mb=document.getElementById('msgb');if(mb)mb.remove();const mo=document.querySelector('.msgov');if(mo)mo.remove()}clearInterval(R.tick);R.curQ=null;if(R.cdov){R.cdov.remove();R.cdov=null}if(R.chatSub){R.chatSub();R.chatSub=null}R.qsubs.forEach(f=>f());R.qsubs=[];R.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});R.timers=[]}
-function clearSubs(){clearInterval(R.sup);clearInterval(R.hbT);czFab(false);if(R.qmSub){R.qmSub();R.qmSub=null}if(R.cardSub){R.cardSub();R.cardSub=null}if(R.actSub){R.actSub();R.actSub=null}if(R.act2Sub){R.act2Sub();R.act2Sub=null}if(R.c2Sub){R.c2Sub();R.c2Sub=null}R.actKey=null;clearView();R.subs.forEach(f=>f());R.subs=[];R.id=null}
+function clearSubs(){clearInterval(R.sup);clearInterval(R.hbT);czFab(false);if(R.qmSub){R.qmSub();R.qmSub=null}if(R.cardSub){R.cardSub();R.cardSub=null}if(R.actSub){R.actSub();R.actSub=null}if(R.act2Sub){R.act2Sub();R.act2Sub=null}if(R.c2Sub){R.c2Sub();R.c2Sub=null}R.actKey=null;clearView();R.subs.forEach(f=>f());R.subs=[];if(isCF(R.id)){if(R.shd)shOut(R.id);rtOn(0)}R.id=null}
 function dedupe(pl){
   return pl;
   const used=new Set(),out={};
@@ -1101,8 +1117,8 @@ function logGame(){
       p[u]=e});
     const rid=push(ref(db,'results')).key,id=R.id,w={};
     w['results/'+rid]={t:serverTimestamp(),r:id,k:g.kind||'normal',n:g.qs.length,rg:regN,ok:ok,cn:cok,p:p};
-    w['rooms/'+id+'/game/resId']=rid;
-    update(ref(db),w).catch(e=>{console.error(e);toast('['+(e.code||e.message)+'] '+tr('تعذّر تسجيل نتيجة اللعبة'))});
+    const cf=isCF(id);if(!cf)w['rooms/'+id+'/game/resId']=rid;
+    (cf?update(ref(db),w).then(()=>set(ref(rdb(id),'rooms/'+id+'/game/resId'),rid)):update(ref(db),w)).catch(e=>{console.error(e);toast('['+(e.code||e.message)+'] '+tr('تعذّر تسجيل نتيجة اللعبة'))});
   }catch(e){console.error(e)}
 }
 const isReg=()=>!!auth.currentUser&&!auth.currentUser.isAnonymous;
@@ -1301,7 +1317,7 @@ function czMsg(m){const r=m&&m.cz&&m.cz.r;return r==='o'?tr('صاحب الغرف
 async function czTry(m){if(!isStale(m))return false;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'a'});m.cz={r:'a'};return true}catch(e){return false}}
 const isOwner=()=>!!R.meta&&R.meta.owner===UID&&R.meta.host===UID&&!R.meta.cz;
 async function czAsk(pl){if(!confirm(tr(pl?'متأكد بدك تقفل الغرفة؟ اللعبة رح تنتهي للكل وما حدا رح ياخد عملات عنها.':'متأكد بدك تقفل الغرفة؟ ما حدا رح يقدر يدخلها بعدها.')))return;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}catch(e){toast(tr('تعذّر قفل الغرفة')+' ['+((e&&e.code)||'خطأ')+']')}}
-function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
+function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{});if(isCF(id))set(shR(id,'meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
 function czBtn(){return btn('🔒 اقفل الغرفة',()=>czAsk(false),'btn ghost')}
 // زر صغير وقت اللعب لصاحب الغرفة
 function attach(){
@@ -1310,15 +1326,15 @@ function attach(){
   R.sup=setInterval(supervise,500);
   try{const u=location.pathname+'#room-'+R.id;if(!hDp()){history.replaceState({k:'home'},'',location.pathname+location.search);history.pushState({k:'room'},'',u)}else history.replaceState({k:'room'},'',u)}catch(e){}
   R.subs=[
-    onValue(ref(db,'.info/connected'),s=>{if(s.val()){const o=rr('players/'+UID+'/on');onDisconnect(o).set(false);set(o,true).catch(()=>{})}}),
-    onValue(rr('meta'),s=>{R.meta=s.val();R.rd.m=1;render()}),
-    onValue(rr('players'),s=>{R.players=dedupe(cleanPl(s.val()||{}));R.rd.p=1;rcSeen(R.id,'ans',R.players);render()}),
+    onValue(ref(rdb(R.id),'.info/connected'),s=>{if(s.val()){const o=rr('players/'+UID+'/on');onDisconnect(o).set(false);set(o,true).catch(()=>{})}}),
+    onValue(rr('meta'),s=>{R.meta=s.val();R.rd.m=1;shSync();render()}),
+    onValue(rr('players'),s=>{R.players=dedupe(cleanPl(s.val()||{}));R.rd.p=1;rcSeen(R.id,'ans',R.players);shSync();render()}),
     onValue(rr('game'),s=>{R.game=s.val();R.rd.g=1;render()}),
     onValue(rr('cards/'+UID),s=>{R.myCard=s.val();R.rd.c=1;goCards()}),
     onValue(rr('cards2/'+UID),s=>{R.myCard2=s.val();R.rd.c2=1;goCards()},()=>{R.rd.c2=1}),
     onChildAdded(query(rr('msgs'),limitToLast(5)),s=>onMsg(s.val()),()=>{})
   ];
-  R.msgFrom=sNow()-1500;hbStart(R.id);
+  R.msgFrom=sNow()-1500;hbStart(R.id);if(netCk)netCk();
 }
 function render(){
   if(!R.rd.m||!R.rd.p||!R.rd.g)return;
@@ -1343,7 +1359,7 @@ function maskBad(t){
 }
 async function leaveRoom(){
   const m=R.meta,host=m&&m.host===UID,id=R.id;
-  const p=host?remove(ref(db,'rooms/'+id)):remove(ref(db,'rooms/'+id+'/players/'+UID));
+  const p=host?remove(rr()):remove(rr('players/'+UID));shOut(id,host?1:2);
   clearSubs();try{await p}catch(e){}
   home();
 }
@@ -1440,7 +1456,8 @@ function hideWait(){if(WAITEL){WAITEL.remove();WAITEL=null}}
 function waitWrap(fn,msg){return async function(...a){const t=setTimeout(()=>showWait(msg),2500);try{return await fn.apply(this,a)}finally{clearTimeout(t);hideWait()}}}
 (function(){let off=null;
   const arm=()=>{if(off)return;off=setTimeout(()=>{off=null;if(document.getElementById('splash'))return arm();showWait('الاتصال ضعيف… لا تخرج، انتظر قليلاً');const w=WAITEL;setTimeout(()=>{if(w&&w===WAITEL)w.firstChild.append(ckLnk())},9000)},5000)};
-  onValue(ref(db,'.info/connected'),s=>{if(s.val()){if(off){clearTimeout(off);off=null}hideWait()}else arm()});
+  const st={m:false,r:false},ck=()=>{if(isCF(R.id)?st.r:st.m){if(off){clearTimeout(off);off=null}hideWait()}else arm()};netF=(k,v)=>{st[k]=v;ck()};netCk=ck;
+  onValue(ref(db,'.info/connected'),s=>netGo('m',!!s.val()));
 })();
 // 24 كرت: 10 مجانية (CARDS، مستوى واحد) و14 مدفوعة (SPEC، 3 مستويات). كل أرقام المستويات من LV، ومدة الكروت الممتدة من LXN، والقوة من PWR
 const CARDS={rest:{n:'ريح معلم',e:'😴',c:'#8b5cf6'},first:{n:'قبل الكل',e:'⚡',c:'#f59e0b'},peek:{n:'غششني',e:'👁️',c:'#0ea5e9'},half:{n:'بكفيكم نص',e:'⏳',c:'#ef4444'},late:{n:'ريمونتادا',e:'🐢',c:'#f97316'},gift:{n:'تبرع سخي',e:'🎁',c:'#22c55e'},more:{n:'كمان 2',e:'➕',c:'#8b5cf6'},carry:{n:'خذوني معكم',e:'🚌',c:'#0ea5e9'},blur:{n:'صعبها عليهم',e:'😵',c:'#64748b'},flip:{n:'مقلوبة',e:'🙃',c:'#ec4899'}};
@@ -1748,7 +1765,7 @@ function supervise(){
   qPre(R.game);if(R.meta&&R.meta.host===UID&&R.meta.state==='playing')try{dudPre(R.game)}catch(e){console.error(e)}
   const m=R.meta,g=R.game;if(!m||!R.rd.m||!R.rd.p)return;
   if(m.cats&&EXOK){const c=rmCats(m);if(c.some(k=>!BKL.has(k)))loadCats(c).catch(()=>{});else loadRest()}
-  shieldWatch();
+  shieldWatch();shSync();
   if(m.host!==UID){
     if(m.owner===UID&&Date.now()-(R.rcT||0)>2500){R.rcT=Date.now();set(rr('meta/host'),UID).catch(()=>{})}
     const h=R.players[m.host];
@@ -2184,7 +2201,7 @@ const rmRoom=()=>$('#sg,#mzl,#ezl,#ozl,#jzl');
 const gLob=id=>{if(RMO)return;let k=RMR;try{k=k||sessionStorage.getItem('gg_rmr')||''}catch(e){}if(k===id||!rmDue())return gLobG(id);RMR=id;try{sessionStorage.setItem('gg_rmr',id)}catch(e){}setTimeout(()=>{if(rmRoom()&&!$('#sh.xon'))rmSh(()=>rmRoom()&&gLobG(id),rmRoom);else RMR='';if(!RMR)try{sessionStorage.removeItem('gg_rmr')}catch(e){}},500)},
   gEnd=()=>{GSK='';RMR='';try{sessionStorage.removeItem('gg_rmr')}catch(e){}};
 // اللي سجّل وهو بالغرفة: اسمه بينكتب من جديد كمسجّل حتى تنحسب عملاته
-const rgFix=async(id,p)=>{if(!p||p.rg||!isReg())return;const f=ref(db,'rooms/'+id+'/players/'+UID);try{await remove(f);await set(f,{...p,rg:true,on:true,score:0})}catch(e){console.error(e)}};
+const rgFix=async(id,p)=>{if(!p||p.rg||!isReg())return;const f=ref(rdb(id),'rooms/'+id+'/players/'+UID);try{await remove(f);await set(f,{...p,rg:true,on:true,score:0})}catch(e){console.error(e)}};
 // عنده حساب من قبل بس المتصفح ما بيعرفه (رابط جديد أو جهاز ثاني): بيطلع الضيف المؤقت، وبعد الدخول بيرجع لنفس الغرفة أو الصفحة
 const acH=()=>isReg()?'':`<div class="lnks"><button type="button" data-acl>${T2('لدي حساب، تسجيل الدخول','I have an account, sign in')}</button></div>`;
 async function goOld(to){const id=UID;LGM='';if(to!==undefined)GRET=to;if(!id){shut();return nav('login')}let g=0;try{g=(await get(ref(db,'users/'+id+'/st/g'))).val()||0}catch(e){}
@@ -2233,7 +2250,7 @@ const PRV=[['mail',['نطلب البريد الإلكتروني فقط','We only
   [['والدردشة المكتوبة؟','What about text chat?'],['يقرؤها لاعبو الغرفة، وتستطيع الإدارة مراجعتها لحماية اللاعبين أو عند وصول شكوى. أما دردشة الخارجين في المافيا فلا يقرؤها أثناء اللعبة إلا من خرج منها والراوي. تُحذف الغرفة وكل ما كُتب فيها تلقائياً بعد 3 أيام.','Players in the room can read it, and our team can review it to protect players or when a report comes in. In Mafia, the chat for players who are out can only be read during the game by them and the narrator. The room and everything written in it is deleted automatically after 3 days.']],
   [['هل ترى الإدارة لعبي؟','Can your team see me play?'],['نعم، حتى نكشف الغش ونصلح الأعطال: ترى الإدارة الألعاب الجارية، من يلعب وما السؤال والنتيجة. ولا تسمع أي صوت. ومتابعة الجولة الفردية تُمسح فور انتهائها، وتبقى نتيجتها فقط.','Yes, so we can catch cheating and fix problems: our team can see games in progress, who is playing, the question and the score. They never hear any sound. The live view of a solo round is deleted the moment it ends, and only its result is kept.']],
   [['ماذا يحدث عند إرسال شكوى؟','What happens when I send a report?'],['تصلنا الشكوى مع آخر ما كتبه اللاعب في الدردشة، ولا يصلنا أي صوت. وتبقى تلك الرسائل داخل الشكوى حتى نعالجها ونحذفها. ولا نخبر اللاعب بمن اشتكى عليه. وفي شكوى العطل الفني يصلنا نوع جهازك ومتصفحك.','We get your report with that player’s latest chat messages, never any audio. Those messages stay in the report until we resolve and delete it. We don’t tell players who reported them. For technical problems we also get your device and browser type.']],
-  [['مع من نشارك بياناتك؟','Who do we share your data with?'],['لا نعطيها لأي معلن أو شركة تسويق، ولا توجد إعلانات شركات أخرى. قد ترى عروض GGS نفسها فقط، وقد تأتي صورة العرض من موقع آخر، فيرى ذلك الموقع عنوان اتصالك كأي موقع تفتحه. الموقع يعمل على خدمة Firebase من Google، وعليها تُحفظ بيانات اللعب والحسابات. وإذا اشتريت، تتم عملية الدفع عند شركة Paddle.','No advertisers or marketing companies, and there are no ads from other companies. You may only see GGS’s own offers. An offer’s picture may load from another website, which then sees your connection address, like any site you open. The site runs on Google’s Firebase, which is where accounts and game data are stored. If you buy something, the payment is handled by Paddle.']],
+  [['مع من نشارك بياناتك؟','Who do we share your data with?'],['لا نعطيها لأي معلن أو شركة تسويق، ولا توجد إعلانات شركات أخرى. قد ترى عروض GGS نفسها فقط، وقد تأتي صورة العرض من موقع آخر، فيرى ذلك الموقع عنوان اتصالك كأي موقع تفتحه. الموقع يعمل على خدمتين: Firebase من Google، وعليها تُحفظ الحسابات وبيانات اللعب، وCloudflare، وعليها ملفات الموقع وبعض غرف اللعب المباشر. وإذا اشتريت، تتم عملية الدفع عند شركة Paddle.','No advertisers or marketing companies, and there are no ads from other companies. You may only see GGS’s own offers. An offer’s picture may load from another website, which then sees your connection address, like any site you open. The site runs on two services: Google’s Firebase, which stores accounts and game data, and Cloudflare, which hosts the site’s files and some live game rooms. If you buy something, the payment is handled by Paddle.']],
   [['ماذا يحدث عند الشراء؟','What happens when I buy something?'],['تطلب منك Paddle بريدك وبلدك وبيانات الدفع في نافذتها، وهي المسؤولة عنها. لا نرى بطاقتك ولا نحفظها. نحفظ فقط رقم العملية والمبلغ وعدد العملات ومعرّف حسابك، حتى تصل عملاتك ونستطيع مساعدتك.','Paddle asks for your email, country and payment details in its own window and is responsible for them. We never see or store your card. We only keep the order number, the amount, the number of coins and your account ID, so your coins arrive and we can help you.']],
   [['كيف أحذف حسابي؟','How do I delete my account?'],['من «حسابي» ثم «حذف حسابي». يُحذف بريدك واسمك وعملاتك ونقاطك وأصدقاؤك نهائياً. قد تبقى نتائج ألعاب سابقة لا ترتبط ببريدك.','Go to your account, then “Delete my account”. Your email, name, coins, points and friends are removed for good. Results of past games may remain, with no link to your email.']]];
 function privacyScreen(){const g=FL.guest!==false;pg('privacy',`<div class="pg0"><h1>${T2('سياسة الخصوصية','Privacy policy')}</h1><p>${T2('مكتوبة بكلام واضح: ماذا نطلب، وماذا نحفظ، وما الذي لا نفعله.','In plain words: what we ask for, what we keep, and what we don’t do.')}</p></div><section class="goal prv"><ul>${(g?[...PRV,PRVG]:PRV).map(x=>`<li>${ic(x[0])}<p><b>${t2(x[1])}</b><span>${t2(x[2])}</span></p></li>`).join('')}</ul></section><section class="sec"><h2>${T2('التفاصيل','The details')}</h2></section><div class="qa">${PRVD.map(x=>`<details><summary>${t2(x[0])}${ic('plus')}</summary><p>${t2(x[1])}</p></details>`).join('')}</div><p class="txt" style="margin-top:26px">${T2('لديك سؤال عن خصوصيتك؟ راسلنا من «الشكاوى والدعم» داخل حسابك.','Questions about your privacy? Reach us through “Support” in your account.')}</p><p class="txt" style="font-size:14px">${T2('آخر تحديث: 30 ديسمبر 2026','Last updated: December 30, 2026')}</p>${footH()}`)}
@@ -2361,14 +2378,14 @@ async function makeRoom(cats,n,secs,mode,lv){
   const q=QT||'w';
   if(R.edcats){R.edcats=false;R.view=null;try{await update(rr('meta'),{cats,n,secs,mode:mode||'classic',qt:q,lv:lv||1})}catch(e){fail(e);return}render();return}
   if(R.regame){R.regame=false;launch({cats,n,secs,mode,lv});return}
-  R.id=rnd(6);const e=myEmo(new Set());
-  try{await set(rr(),{meta:{name:ROOM.name,host:UID,owner:UID,cl:todayCards().join(','),pv:APPV,state:'lobby',cats,n,secs,mode:mode||'classic',qt:q,lv:lv||1,createdAt:serverTimestamp()},players:{[UID]:Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:vetMs(VW),...eqP()},mode==='war'?{tm:'r'}:{})}});attach()}catch(err){fail(err)}
+  const sc=SCR,cf=FL.rt===true&&await rtUp();if(!cf)rtOn(0);if(SCR!==sc)return;R.id=cf?'9'+rnd(5):rnd(6).replace(/^9/,'8');const e=myEmo(new Set());
+  try{const V={meta:{name:ROOM.name,host:UID,owner:UID,cl:todayCards().join(','),pv:APPV,state:'lobby',cats,n,secs,mode:mode||'classic',qt:q,lv:lv||1,createdAt:serverTimestamp()},players:{[UID]:Object.assign({name:PNAME,e:e[0],c:e[1],j:serverTimestamp(),score:0,on:true,rg:isReg(),vb:vetMs(VW),...eqP()},mode==='war'?{tm:'r'}:{})}};await set(rr(),V);if(cf)await set(shR(R.id),{meta:V.meta,players:{[UID]:shMe(V.players[UID])}}).catch(e=>console.error(e));attach()}catch(err){fail(err)}
 }
 // ===== الدعوة: اللي بيفتح رابط الغرفة =====
 const mSum=m=>[t2(MDN[m.mode]||MDN.classic),T2(N2(m.n)+(m.n>10?' سؤال':' أسئلة'),m.n+' questions'),N2(m.secs)+T2(' ث',' s')].join(T2('، ',', '));
 async function joinFlow(id){
   if(banActive()){bannedScreen();return}
-  if(UID)try{const k=(await get(ref(db,'rooms/'+id+'/kk/'+UID))).val();if(k){kkScreen(id,k);return}}catch(e){}
+  if(UID)try{const k=(await get(ref(rdb(id),'rooms/'+id+'/kk/'+UID))).val();if(k){kkScreen(id,k);return}}catch(e){}
   R.id=id;
   try{
     const m=(await get(rr('meta'))).val();
@@ -3131,13 +3148,13 @@ function rqShow(){clearTimeout(rqT);RQP=RQP.filter(x=>FR.reqs[x.u]&&/^#room-/.te
   const go=()=>{RQP=RQP.filter(y=>y.u!==x.u);rqShow()};$('#rqn').onclick=go;$('#rqy').onclick=guard(async()=>{await acceptReq(x.u);go();toast(T2('أصبحتما صديقين','You are now friends'))})}
 // ===== الإخراج من غرفة الانتظار: جزء واحد للألعاب الخمس =====
 // rooms/{id}/kk/{لاعب}={n,e,fr,t,r كم رفض,q وقت طلب العودة}. القاعدة بتمنع اللي إله kk من الدخول لحد ما المضيف يمسحه (قبول)
-let KK={};const kkId=()=>(location.hash.match(/^#room-([a-z0-9]{6})$/)||[])[1]||'',kkR=(p='')=>ref(db,'rooms/'+KK.id+'/kk'+p),kkCan=u=>!!(KK.id&&KK.m&&KK.m.host===UID&&KK.m.state==='lobby'&&u!==UID&&u!==KK.m.owner);
+KK={};const kkId=()=>(location.hash.match(/^#room-([a-z0-9]{6})$/)||[])[1]||'',kkR=(p='')=>ref(rdb(KK.id),'rooms/'+KK.id+'/kk'+p),kkCan=u=>!!(KK.id&&KK.m&&KK.m.host===UID&&KK.m.state==='lobby'&&u!==UID&&u!==KK.m.owner);
 function kkAsk(u,p){const nm=esc(iso(cleanNm(p.name)||T2('هذا اللاعب','this player')));sheet(`<h2>${T2(`إخراج ${nm} من الغرفة؟`,`Remove ${nm} from the room?`)}</h2><p class="xmu">${T2('لا يستطيع الدخول من جديد إلا إذا طلب العودة وقبلت طلبه.','They can’t come back unless they ask and you accept.')}</p><button class="cta dng" id="kk1">${T2('إخراج','Remove')}</button><button class="cta alt" data-shut>${T2('إلغاء','Cancel')}</button>`);
-  $('#kk1').onclick=async e=>{e.currentTarget.disabled=true;const id=KK.id;try{if(!kkCan(u))throw new Error('state');const sl=KK.m.game==='escape'?(await get(ref(db,'rooms/'+id+'/slot'))).val()||{}:{},v={n:cleanNm(p.name)||T2('لاعب','Player'),e:String(p.e||''),t:serverTimestamp(),r:0};if(p.fr)v.fr=p.fr;const up={['players/'+u]:null,['kk/'+u]:v,['vote/st/'+u]:null,['mt/'+u]:null,['xmp/'+u]:null};Object.keys(sl).forEach(k=>{if(sl[k]===u)up['slot/'+k]=null});await update(ref(db,'rooms/'+id),up);shut();toast(T2('خرج من الغرفة','Removed from the room'))}catch(x){console.error(x);shut();toast(T2('تعذّر إخراجه الآن','That didn’t work, try again'))}}}
+  $('#kk1').onclick=async e=>{e.currentTarget.disabled=true;const id=KK.id;try{if(!kkCan(u))throw new Error('state');const sl=KK.m.game==='escape'?(await get(ref(rdb(id),'rooms/'+id+'/slot'))).val()||{}:{},v={n:cleanNm(p.name)||T2('لاعب','Player'),e:String(p.e||''),t:serverTimestamp(),r:0};if(p.fr)v.fr=p.fr;const up={['players/'+u]:null,['kk/'+u]:v,['vote/st/'+u]:null,['mt/'+u]:null,['xmp/'+u]:null};Object.keys(sl).forEach(k=>{if(sl[k]===u)up['slot/'+k]=null});await update(ref(rdb(id),'rooms/'+id),up);shut();toast(T2('خرج من الغرفة','Removed from the room'))}catch(x){console.error(x);shut();toast(T2('تعذّر إخراجه الآن','That didn’t work, try again'))}}}
 // شاشة اللي طلع: طلب العودة (مرتين كحد أقصى)
 function kkScreen(id,k){if(R.id)clearSubs();const M=KK.id===id?KK.m:undefined,end=M===null||!!(M&&M.cz),no=k.r>=2||end,ply=!!M&&M.state!=='lobby';
   pg('kk',`<section class="full one1">${picH(GM[{mafia:'maf',escape:'esc',out:'out',jak:'jak'}[M&&M.game]]||GM.ans)}<div class="tx"><h1>${T2('أخرجك المضيف من الغرفة','The host removed you from the room')}</h1><p role="status">${end?T2('وأُغلقت الغرفة بعدها.','The room has closed since then.'):no?T2('لم يقبل المضيف عودتك إلى هذه الغرفة.','The host didn’t accept you back into this room.'):k.q&&ply?T2('اللعبة بدأت. يصل طلبك إلى المضيف عندما يعودون إلى غرفة الانتظار.','The game has started. The host will see your request when they’re back in the lobby.'):k.q?T2('وصل طلبك إلى المضيف. انتظر قليلاً، وستدخل فور قبوله.','Your request reached the host. You’ll go in as soon as they accept.'):k.r?T2('رفض المضيف طلبك. يمكنك المحاولة مرة أخيرة.','The host declined. You can ask one last time.'):T2('وتقدر تطلب العودة.','You can ask to come back.')}</p>${no?'':`<button class="cta" id="kkq" ${k.q?'disabled':''}>${k.q?T2('بانتظار المضيف…','Waiting for the host…'):T2('اطلب العودة','Ask to come back')}</button>`}<button class="cta alt" data-nav="home">${T2('الرئيسية','Home')}</button></div></section>`,{bare:1,re:()=>kkScreen(id,KK.me||k)});
-  if($('#kkq'))$('#kkq').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await set(ref(db,'rooms/'+id+'/kk/'+UID+'/q'),serverTimestamp());sfx('ping')}catch(x){console.error(x);b.disabled=false;toast(T2('لم يُرسل الطلب','Request not sent'))}}}
+  if($('#kkq'))$('#kkq').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await set(ref(rdb(id),'rooms/'+id+'/kk/'+UID+'/q'),serverTimestamp());sfx('ping')}catch(x){console.error(x);b.disabled=false;toast(T2('لم يُرسل الطلب','Request not sent'))}}}
 // قُبل: بيدخل لحاله بنفس الاسم
 async function kkBack(id){toast(T2('قبل المضيف عودتك','The host let you back in'));sfx('win');await joinFlow(id);for(let i=0;i<60;i++){if(kkId()!==id)return;const f=$('#nf'),n=$('#nfn');if(f){if(n&&(n.value.trim()||n.hidden))f.requestSubmit();return}await new Promise(r=>setTimeout(r,120))}}
 // طلبات العودة عند المضيف (أو اللي استلم الإدارة)
@@ -3146,7 +3163,7 @@ function kkBar(){const L=kkCan('')?Object.entries(KK.L||{}).filter(([,v])=>v&&v.
   const go=up=>async()=>{b.querySelectorAll('button').forEach(x=>x.disabled=true);try{await update(kkR('/'+u),up)}catch(x){console.error(x);toast(T2('تعذّر ذلك، حاول مرة أخرى','That didn’t work, try again'))}b.remove()};$('#kky').onclick=async()=>{$('#kky').disabled=$('#kkn').disabled=true;try{await remove(kkR('/'+u))}catch(x){console.error(x)}b.remove()};$('#kkn').onclick=go({q:null,r:(v.r||0)+1})}
 setInterval(()=>{const id=UID?kkId():'',key=id&&id+UID;
   if(KK.key!==key){(KK.s||[]).forEach(f=>f());if(KK.hs)KK.hs();KK={key,id,s:[]};if(!id){kkBar();return}const K=KK,bad=()=>{};
-    K.s=[onValue(ref(db,'rooms/'+id+'/meta'),x=>{const o=K.m;K.m=x.val();if(KK===K&&K.me&&(!o||!K.m||o.state!==K.m.state||!o.cz!==!K.m.cz))kkScreen(id,K.me)},bad),onValue(ref(db,'rooms/'+id+'/kk/'+UID),x=>{if(KK!==K)return;const v=x.val(),was=K.me;K.me=v;if(v){shut();kkScreen(id,v)}else if(was)kkBack(id)},bad)]}
+    K.s=[onValue(ref(rdb(id),'rooms/'+id+'/meta'),x=>{const o=K.m;K.m=x.val();if(KK===K&&K.me&&(!o||!K.m||o.state!==K.m.state||!o.cz!==!K.m.cz))kkScreen(id,K.me)},bad),onValue(ref(rdb(id),'rooms/'+id+'/kk/'+UID),x=>{if(KK!==K)return;const v=x.val(),was=K.me;K.me=v;if(v){shut();kkScreen(id,v)}else if(was)kkBack(id)},bad)]}
   const h=!!(KK.id&&KK.m&&KK.m.host===UID);if(h&&!KK.hs){const K=KK;K.hs=onValue(kkR(),x=>{K.L=x.val()||{}},()=>{})}else if(!h&&KK.hs){KK.hs();KK.hs=null;KK.L={}}kkBar()},500);
 // ===== VIP: كل 500 مركز أول بصراع الإجابات = محطة ونصف ثانية، ست محطات (3 ثوانٍ) =====
 const VIP=[['برونزي','Bronze','#ffd3a8','#c47d43','#5a2f12'],['فضي','Silver','#ffffff','#aeb6c6','#4c5465'],['ذهبي','Gold','#fff3c0','#e9b233','#7a4d04'],['بلاتيني','Platinum','#ffffff','#a9d0dc','#3a6272'],['زمردي','Emerald','#c4ffe2','#22b277','#054429'],['ألماسي','Diamond','#ffffff','#6cc0ff','#2546ad']],
