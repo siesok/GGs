@@ -156,3 +156,4 @@ input[type=file]{width:100%;font-size:14px}input[type=file]::file-selector-butto
 .sov{flex:none;min-width:66px;text-align:center;line-height:1.35}.sov b{display:block;font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}.ln .sov small{font-size:12px}.sop{flex:none;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
 .sot{gap:6px;margin-top:5px}.pl.wn{background:rgb(240 192 78/.14);color:var(--warn)}
 .sotl{margin-top:14px}.card .sotl .tls{grid-template-columns:repeat(3,minmax(0,1fr))}.soq{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.soq small{display:block}.soq img{display:block;width:84px;height:84px;object-fit:contain;margin:8px 0}
+.pyt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pyt .tile{background:var(--up2);border-radius:14px;padding:12px 14px}.idc{direction:ltr;text-align:right;opacity:.75;overflow-wrap:anywhere}

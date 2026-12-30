@@ -23,7 +23,7 @@ const rn=k=>ROLE[k]?t2(ROLE[k].n):'',rp=(k,u)=>{const p=ROLE[k].p;let h=0;for(co
 const MC={b:{p:100,min:8},s:{p:150,min:10},n:{p:200,min:12}},MCK=['b','s','n'],BOY_MS=20000;
 const SFX={night:()=>[220,165,110].forEach((f,i)=>setTimeout(()=>tone(f,.6,'triangle'),i*220)),day:()=>[392,523,659].forEach((f,i)=>setTimeout(()=>tone(f,.35),i*150)),kill:()=>{tone(90,.8,'sawtooth',.18);setTimeout(()=>tone(70,.9,'sawtooth',.15),200)},tick:()=>tone(880,.05,'square',.05),vote:()=>tone(600,.12),win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.4),i*140))};
 const cardsOn=(m,n)=>MCK.filter(k=>m&&m.cards&&m.cards[k]&&n>=MC[k].min);
-async function walletBal(){const w=(await get(ref(db,'users/'+UID+'/w'))).val()||{};return {e:w.e||0,s:w.s||0,a:w.a||0,b:(w.e||0)+(w.a||0)-(w.s||0)}}
+async function walletBal(){const w=(await get(ref(db,'users/'+UID+'/w'))).val()||{};return {e:w.e||0,s:w.s||0,a:w.a||0,b:(w.e||0)+(w.a||0)+(w.c||0)+(w.p||0)-(w.s||0)}}
 const dKey=()=>new Date(sNow()).toISOString().slice(0,10).replace(/-/g,'');
 const mafN=n=>n<=7?1:n<=11?2:3;
 const NIGHT_MS=35000,VOTE_MS=35000,ROLES_MS=12000,ANN_MS=9000;

@@ -832,12 +832,17 @@
           "s": {
             ".read": "auth != null && auth.uid === $u",
             ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u",
-            ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) && newData.val() <= (data.exists() ? data.val() : 0) + 2000 && newData.val() <= (root.child('users/'+$u+'/w/e').exists() ? root.child('users/'+$u+'/w/e').val() : 0) + (root.child('users/'+$u+'/w/a').exists() ? root.child('users/'+$u+'/w/a').val() : 0) + (root.child('users/'+$u+'/w/c').exists() ? root.child('users/'+$u+'/w/c').val() : 0)"
+            ".validate": "newData.isNumber() && newData.val() >= (data.exists() ? data.val() : 0) && newData.val() <= (data.exists() ? data.val() : 0) + 2000 && newData.val() <= (root.child('users/'+$u+'/w/e').exists() ? root.child('users/'+$u+'/w/e').val() : 0) + (root.child('users/'+$u+'/w/a').exists() ? root.child('users/'+$u+'/w/a').val() : 0) + (root.child('users/'+$u+'/w/c').exists() ? root.child('users/'+$u+'/w/c').val() : 0) + (root.child('users/'+$u+'/w/p').exists() ? root.child('users/'+$u+'/w/p').val() : 0)"
           },
           "c": {
             ".read": "auth != null && auth.uid === $u",
             ".write": "auth != null && auth.token.firebase.sign_in_provider !== 'anonymous' && auth.uid === $u && !data.exists()",
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= (root.child('users/'+$u+'/inv/gift').exists() && (root.child('users/'+$u+'/usd/gift').exists() ? root.child('users/'+$u+'/usd/gift').val() : 0) < root.child('users/'+$u+'/inv/gift').val() ? 400 * (root.child('users/'+$u+'/inv/gift').val() === 1 ? 1 : (root.child('users/'+$u+'/inv/gift').val() === 2 ? 1.5 : 2.5)) * (root.child('users/'+$u+'/inv/gift').val() - (root.child('users/'+$u+'/usd/gift').exists() ? root.child('users/'+$u+'/usd/gift').val() : 0)) / root.child('users/'+$u+'/inv/gift').val() : 0) + (root.child('users/'+$u+'/inv/blur').exists() && (root.child('users/'+$u+'/usd/blur').exists() ? root.child('users/'+$u+'/usd/blur').val() : 0) < root.child('users/'+$u+'/inv/blur').val() ? 400 * (root.child('users/'+$u+'/inv/blur').val() === 1 ? 1 : (root.child('users/'+$u+'/inv/blur').val() === 2 ? 1.5 : 2.5)) * (root.child('users/'+$u+'/inv/blur').val() - (root.child('users/'+$u+'/usd/blur').exists() ? root.child('users/'+$u+'/usd/blur').val() : 0)) / root.child('users/'+$u+'/inv/blur').val() : 0) + (root.child('users/'+$u+'/inv/carry').exists() && (root.child('users/'+$u+'/usd/carry').exists() ? root.child('users/'+$u+'/usd/carry').val() : 0) < root.child('users/'+$u+'/inv/carry').val() ? 400 * (root.child('users/'+$u+'/inv/carry').val() === 1 ? 1 : (root.child('users/'+$u+'/inv/carry').val() === 2 ? 1.5 : 2.5)) * (root.child('users/'+$u+'/inv/carry').val() - (root.child('users/'+$u+'/usd/carry').exists() ? root.child('users/'+$u+'/usd/carry').val() : 0)) / root.child('users/'+$u+'/inv/carry').val() : 0) + (root.child('users/'+$u+'/inv/flip').exists() && (root.child('users/'+$u+'/usd/flip').exists() ? root.child('users/'+$u+'/usd/flip').val() : 0) < root.child('users/'+$u+'/inv/flip').val() ? 800 * (root.child('users/'+$u+'/inv/flip').val() === 1 ? 1 : (root.child('users/'+$u+'/inv/flip').val() === 2 ? 1.5 : 2.5)) * (root.child('users/'+$u+'/inv/flip').val() - (root.child('users/'+$u+'/usd/flip').exists() ? root.child('users/'+$u+'/usd/flip').val() : 0)) / root.child('users/'+$u+'/inv/flip').val() : 0) + (root.child('users/'+$u+'/inv/more').exists() && (root.child('users/'+$u+'/usd/more').exists() ? root.child('users/'+$u+'/usd/more').val() : 0) < root.child('users/'+$u+'/inv/more').val() ? 1500 * (root.child('users/'+$u+'/inv/more').val() === 1 ? 1 : (root.child('users/'+$u+'/inv/more').val() === 2 ? 1.5 : 2.5)) * (root.child('users/'+$u+'/inv/more').val() - (root.child('users/'+$u+'/usd/more').exists() ? root.child('users/'+$u+'/usd/more').val() : 0)) / root.child('users/'+$u+'/inv/more').val() : 0) + 0.5"
+          },
+          "p": {
+            ".read": "auth != null && auth.uid === $u",
+            ".write": "auth != null && auth.uid === 'gg-pay'",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
           },
           "a": {
             ".read": "auth != null && auth.uid === $u",
@@ -1405,6 +1410,10 @@
         ".validate": "newData.isString() && newData.val().length <= 30000",
         ".write": "root.child('editors/'+auth.uid+'/p/ui').val() === 'w'"
       },
+      "pay": {
+        ".validate": "newData.isString() && newData.val().length <= 4000",
+        ".write": "root.child('admins').child(auth.uid).val() === true"
+      },
       "turn": {
         ".validate": "newData.isString() && newData.val().length <= 4000",
         ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
@@ -1769,6 +1778,47 @@
       "$u": {
         ".write": "auth != null && auth.uid === $u && newData.exists()",
         ".validate": "newData.val() === now"
+      }
+    },
+    "pays": {
+      ".read": "root.child('admins').child(auth.uid).val() === true",
+      ".indexOn": [
+        "t"
+      ],
+      "$t": {
+        ".read": "auth != null && auth.uid === 'gg-pay'",
+        ".write": "auth != null && auth.uid === 'gg-pay' && !data.exists() && newData.exists()",
+        ".validate": "$t.matches(/^[a-z]{3}_[a-z0-9]{10,40}$/) && newData.hasChildren(['u','c','k','t'])",
+        "u": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9]{10,64}$/)"
+        },
+        "c": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000000"
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "m": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "cu": {
+          ".validate": "newData.isString() && newData.val().length === 3"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "x": {
+          ".validate": "newData.val() === true && root.child('admins/'+newData.parent().child('u').val()).val() === true"
+        },
+        "a": {
+          "$a": {
+            ".write": "auth != null && auth.uid === 'gg-pay' && !data.exists() && data.parent().parent().child('c').exists()",
+            ".validate": "newData.isNumber() && newData.val() >= 0 - newData.parent().parent().child('c').val() && newData.val() <= newData.parent().parent().child('c').val()"
+          }
+        },
+        "$o": {
+          ".validate": false
+        }
       }
     },
     "vm": {
