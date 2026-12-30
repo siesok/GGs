@@ -701,9 +701,11 @@ function tCheck(b){const {E,W}=checks();const p=P();
   const sz=JSON.stringify(build()).length;
   b.append(card('✅ الفحص ('+E.length+' أخطاء، '+W.length+' ملاحظات)',l),card('💾 الحفظ',vis,el('p','mu','الحلول والأدلة بتنحفظ بمكان سري ما بيقرأه غير الأدمن. حجم الغرفة: '+Math.round(sz/1024)+' كيلوبايت (بدون الصور).'),
     btn(E.length?'❌ صلّح الأخطاء أول':'💾 احفظ الغرفة',save,E.length?'btn ghost':'btn'),mini('📤 نزّل ملف الغرفة (نسخة احتياطية، فيه الحلول، لا تنشره)',exportJ),el('p','mu','بعد الحفظ: افتح «يلا نهرب» من نفس الحساب، الغرفة المخفية بتطلعلك مكتوب عليها 🧪 تجربة. اعمل غرفة وخلي صحابك يدخلوا بالكود.')))}
+// نفس النسخ تبع لوحة التحكم (esUp بـadmin.html)
+let RDB=null;async function upCF(id){try{RDB=RDB||getDatabase(fapp,'https://play-ggs.com/?ns=s0');const f=p=>ref(RDB,p),[a,b]=await Promise.all([get(ref(db,'escpub/'+id)),get(ref(db,'escsec/'+id))]);await set(f('escsec/'+id),b.val());await set(f('escpub/'+id),a.val())}catch(e){console.error('cf',e)}}
 async function save(){const {E}=checks();if(E.length){toast('في '+E.length+' أخطاء');return}
   if(!EXISTS){try{const x=await get(ref(db,'escpub/'+D.id));if(x.exists()&&!confirm('في غرفة بنفس المعرّف «'+D.id+'». تستبدلها؟'))return}catch(e){}}
-  const d=build();try{if(!KEEP)await set(ref(db,'escsec/'+d.id),d.sec);await set(ref(db,'escpub/'+d.id),d.pub);EXISTS=true;UNSAVED=false;D.pub.v=EDV;try{localStorage.removeItem('escedit_draft')}catch(e){}
+  const d=build();try{if(!KEEP)await set(ref(db,'escsec/'+d.id),d.sec);d.pub.sv=Date.now();await set(ref(db,'escpub/'+d.id),d.pub);upCF(d.id);EXISTS=true;UNSAVED=false;D.pub.v=EDV;try{localStorage.removeItem('escedit_draft')}catch(e){}
     try{push(ref(db,'adminlog'),{u:String(USER.email||USER.uid).slice(0,60),a:('محرّر الغرف: حفظ '+d.id).slice(0,190),t:Date.now()}).catch(()=>{})}catch(e){}
     toast('✅ انحفظت «'+(d.pub.n||d.id)+'»'+(d.pub.on===false?' (مخفية للتجربة)':''),3500);render()}catch(e){toast('تعذّر الحفظ: '+(e.code||e.message),4000)}}
 function exportJ(){const d=build();const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));a.download=(d.id||'room')+'_room.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
