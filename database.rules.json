@@ -211,8 +211,8 @@
           ".read": "root.child('rooms/'+$r+'/meta/host').val() === auth.uid",
           "$u": {
             ".read": "auth != null && (auth.uid === $u || root.child('rooms/'+$r+'/meta/host').val() === auth.uid)",
-            ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && !data.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
-            ".validate": "newData.hasChildren(['c','u','l']) && newData.child('u').isBoolean() && newData.child('l').isNumber() && newData.child('l').val() >= 1 && newData.child('l').val() <= 3 && (data.exists() || root.child('users/'+$u+'/inv/'+newData.child('c').val()).val() >= newData.child('l').val())",
+            ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && auth.uid === $u && (auth.token.firebase.sign_in_provider !== 'anonymous' || root.child('rooms/'+$r+'/meta/gc').val() === true) && !data.exists() && root.child('rooms/'+$r+'/players/'+auth.uid).exists()",
+            ".validate": "newData.hasChildren(['c','u','l']) && newData.child('u').isBoolean() && newData.child('l').isNumber() && newData.child('l').val() >= 1 && newData.child('l').val() <= 3 && (data.exists() || (root.child('rooms/'+$r+'/meta/gc').val() === true && newData.child('f').val() === true && newData.child('l').val() === 1) || (root.child('users/'+$u+'/inv/'+newData.child('c').val()).exists() && root.child('users/'+$u+'/inv/'+newData.child('c').val()).val() >= newData.child('l').val()))",
             "c": {
               ".validate": "newData.isString() && newData.val().matches(/^(swap|grab|steal|spec|shield|quake|bon|phil|trap|dbl|zero|split|drain|match)$/)"
             }
@@ -968,6 +968,34 @@
             }
           }
         },
+        "pk": {
+          ".read": "auth != null && (auth.uid === $u || auth.uid === 'gg-pay')",
+          "$t": {
+            ".write": "auth != null && (auth.uid === 'gg-pay' || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))",
+            ".validate": "$t.matches(/^[A-Za-z0-9_-]{3,60}$/) && newData.hasChildren(['n','z','t'])",
+            "n": {
+              ".write": "auth != null && auth.uid === $u && data.exists() && data.val() > 0 && newData.val() === data.val() - 1",
+              ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 10000"
+            },
+            "z": {
+              ".validate": "newData.isNumber() && newData.val() >= 0"
+            },
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
+        "gc": {
+          ".read": "auth != null && auth.uid === $u",
+          ".write": "auth != null && auth.uid === $u && newData.exists()",
+          ".validate": "newData.hasChildren(['d','n','s','t']) && newData.child('d').val() === (now + 10800000 - (now + 10800000) % 86400000) / 86400000 && (!data.exists() || newData.child('t').val() >= data.child('t').val() && (data.child('d').val() !== newData.child('d').val() || newData.child('n').val() >= data.child('n').val() && newData.child('s').val() >= data.child('s').val()) && (!data.child('ans').exists() || newData.child('ans').val() >= data.child('ans').val()) && (!data.child('maf').exists() || newData.child('maf').val() >= data.child('maf').val()) && (!data.child('out').exists() || newData.child('out').val() >= data.child('out').val()) && (!data.child('jak').exists() || newData.child('jak').val() >= data.child('jak').val()))",
+          "$o": {
+            ".validate": "($o === 'd' || $o === 'n' || $o === 's' || $o === 't' || $o === 'ans' || $o === 'maf' || $o === 'out' || $o === 'jak') && newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+          }
+        },
         "prem": {
           ".read": "auth != null && auth.uid === $u",
           ".validate": "newData.isNumber() && newData.val() >= 0"
@@ -1476,6 +1504,10 @@
       },
       "prt": {
         ".validate": "newData.isString() && newData.val().length <= 30000"
+      },
+      "lim": {
+        ".validate": "newData.isString() && newData.val().length <= 6000",
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       },
       "rem": {
         ".validate": "newData.isString() && newData.val().length <= 12000",
