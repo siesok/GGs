@@ -1063,13 +1063,13 @@
           "tm": {
             "$u": {
               ".write": "auth != null && auth.uid === $u",
-              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1440 && newData.val() <= (data.exists() ? data.val() : 0) + 2"
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1440 && newData.val() <= (data.exists() ? data.val() : 0) + 15"
             }
           },
           "h": {
             "$hh": {
               ".write": "auth != null",
-              ".validate": "newData.isNumber() && newData.val() <= (data.exists() ? data.val() : 0) + 2"
+              ".validate": "newData.isNumber() && newData.val() <= (data.exists() ? data.val() : 0) + 15"
             }
           },
           "eg": {
@@ -1372,6 +1372,13 @@
         ".write": "auth != null && auth.uid === $u",
         ".validate": "newData.val() === true",
         ".read": "auth != null && (auth.uid === $u || root.child('friends').child(auth.uid).child($u).exists())"
+      }
+    },
+    "ping": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && root.child('cf').val() === true && (auth.uid === $u || !data.exists() || data.val() < now - 1500)",
+        ".validate": "newData.val() === now"
       }
     },
     "solo": {
