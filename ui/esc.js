@@ -918,7 +918,7 @@ function story(){S.seen=1;const d=DEF(),k='xs_'+R.id+'_'+R.meta.x0;let was=0;try
 // ====== النهاية ======
 // الأوسمة: كل لاعب بيحسب لعبته مرة وحدة، وتجربة الأدمن لحاله ما بتنحسب
 function msEnd(win,used,hn){const m=R.meta,xe=R.xe||{};if(!ISREG||!m||m.solo||!m.x0||xe.a||!(R.players||{})[UID]||(xe.t&&sNow()-xe.t>6e5)||!A.once('e'+R.id+m.x0))return;
-  const es=Object.values(R.xv||{}).filter(x=>x&&x.u===UID).length;A.ms({eg:1,ew:win?1:0,es,en:win&&!hn?1:0,ef:win&&used<=DEF().mins*30?1:0,ho:m.owner===UID?1:0},null,win?{['erm/'+m.rm]:true}:null,4200)}
+  A.sn(win);const es=Object.values(R.xv||{}).filter(x=>x&&x.u===UID).length;A.ms({eg:1,ew:win?1:0,es,en:win&&!hn?1:0,ef:win&&used<=DEF().mins*30?1:0,ho:m.owner===UID?1:0},null,win?{['erm/'+m.rm]:true}:null,4200)}
 // ====== عملات الهروب: المضيف بيكتب النتيجة مرة وحدة، وكل لاعب مسجّل بيستلم حصته ======
 const payId=()=>R.id+'_'+R.meta.x0;
 function payOf(u,win,T,hn){const d=DEF(),m=R.meta,p=(R.players||{})[u],x0=m.x0;if(!p||!p.rg)return null;const st=Math.max(x0,p.j||0),en=p.on===false?Math.min(T,p.off||x0):T,q=T>x0?Math.max(0,Math.min(1,(en-st)/(T-x0))):0,M=mainPz(),
