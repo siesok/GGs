@@ -971,6 +971,14 @@
         "prem": {
           ".read": "auth != null && auth.uid === $u",
           ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "ad": {
+          ".read": "auth != null && auth.uid === $u",
+          ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && (newData.exists() || !data.child('d').exists() || data.child('d').val() < (now + 10800000 - (now + 10800000) % 86400000) / 86400000)",
+          ".validate": "newData.hasChildren(['n','d','l']) && root.child('config/ads/on').val() === true && newData.child('l').val() === now && (!data.child('l').exists() || now - data.child('l').val() >= 3000) && newData.child('d').val() === (now + 10800000 - (now + 10800000) % 86400000) / 86400000 && newData.child('n').isNumber() && newData.child('n').val() === (data.child('d').val() === newData.child('d').val() ? data.child('n').val() : 0) + 1 && newData.child('n').val() <= root.child('config/ads/rm').val()",
+          "$o": {
+            ".validate": "$o === 'n' || $o === 'd' || $o === 'l'"
+          }
         }
       },
       ".indexOn": [
@@ -1515,6 +1523,24 @@
       },
       "prem": {
         ".validate": "newData.isString() && newData.val().length <= 8000"
+      },
+      "ads": {
+        ".validate": "newData.hasChildren(['on','rc','rm','j'])",
+        "on": {
+          ".validate": "newData.isBoolean()"
+        },
+        "rc": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000"
+        },
+        "rm": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 50"
+        },
+        "j": {
+          ".validate": "newData.isString() && newData.val().length <= 2000"
+        },
+        "$o": {
+          ".validate": "false"
+        }
       }
     },
     "admins": {
