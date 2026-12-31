@@ -15,7 +15,9 @@ const KEY=()=>'ls_'+(RM().id||'')+'_'+((RM().meta||{}).x0||0);let U={room:'a',wa
 const loadU=()=>{let u=null;try{u=JSON.parse(localStorage.getItem(KEY()))}catch(e){}U=u&&typeof u==='object'?u:{room:'a',wall:0};U.f=U.f||{};U.x0=(RM().meta||{}).x0||0},save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(U))}catch(e){}};
 const once=k=>U.f[k]?false:(U.f[k]=1,save(),true);
 const solved=p=>api.solved(p),SE=['s1','s2','s3','s4'],mine=()=>api.mySeats(),me=()=>mine()[0],own=i=>mine().includes(SE[i]),seatU=i=>(RM().xs||{})[SE[i]],nameOf=u=>u?api.cname(u):'';
-const crew=()=>{const o=[];SE.forEach((s,i)=>{const u=seatU(i);if(u&&!o.includes(u)&&((RM().players||{})[u]||{}).on!==false)o.push(u)});return o},lead=()=>own(0);
+const crew=()=>{const o=[];SE.forEach((s,i)=>{const u=seatU(i);if(u&&!o.includes(u)&&((RM().players||{})[u]||{}).on!==false)o.push(u)});return o},lead=()=>own(0),
+// اللغز اللي بينحل لحاله: أول لاعب متصل بيبعت الحل، وإذا جواله نايم أو طالع لتطبيق ثاني بيبعته اللي بعده بثانيتين
+jW=()=>Math.max(0,crew().indexOf(api.UID))*2;
 const WHO=[['د. نعمان','Dr. Numan'],['د. سلمى','Dr. Salma'],['المهندس رائد','Engineer Raed'],['د. هيام','Dr. Hiyam']];
 // حالة لحظية: كل مقعد بيكتب عن حاله بس، والقيمة المشتركة = آخر وحدة انكتبت (kT)
 const pend={};function put(s,o){if(!s)return;const p=pend[s]=pend[s]||{o:{},t:0};Object.assign(p.o,o);const r=RM();r.xw=r.xw||{};r.xw[s]={...(r.xw[s]||{}),...o};if(p.t)return;p.t=setTimeout(()=>{const v=p.o;p.o={};p.t=0;api.update(api.rr('xw/'+s),{t:api.serverTimestamp(),...v}).catch(e=>console.warn('xw',e&&e.message))},90)}
@@ -35,9 +37,9 @@ const put2=(e,x,y,w,h)=>{e.style.left=x+'px';e.style.top=y+'px';if(w!=null)e.sty
 function pic(n,x,y,w,h){const m=document.createElement('img');m.src=I(n);m.alt='';m.draggable=false;m.className='lx-im';return put2(m,x,y,w,h)}
 const cvs=(w,h,x,y,W,H)=>{const k=document.createElement('canvas');k.width=Math.round(w);k.height=Math.round(h);k.className='lx-cv';k.style.pointerEvents='none';return put2(k,x,y,W,H)};
 const SV=(h,x,y,w,hh)=>{const d=E('lx-im',`<svg viewBox="${x} ${y} ${w} ${hh}" style="display:block;width:100%;height:100%;overflow:visible">${h}</svg>`);return put2(d,x,y,w,hh)};
-function drag(e,o){let on=null;e.style.touchAction='none';e.addEventListener('pointerdown',v=>{if(v.button||busy)return;v.stopPropagation();snd();const p=wp(v);on={id:v.pointerId,p0:p,p,mv:0,t:Date.now()};if(o.start&&o.start(p,on,v)===false){on=null;return}try{e.setPointerCapture(v.pointerId)}catch(x){}});
+function drag(e,o){let on=null;e.style.touchAction='none';e.addEventListener('pointerdown',v=>{if(v.button||busy)return;v.stopPropagation();snd();const p=wp(v);on={id:v.pointerId,p0:p,p,mv:0,t:Date.now()};if(o.start&&o.start(p,on,v)===false){on=null;return}addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);try{e.setPointerCapture(v.pointerId)}catch(x){}});
   e.addEventListener('pointermove',v=>{if(!on||v.pointerId!==on.id)return;const p=wp(v);on.mv=Math.max(on.mv,Math.hypot(p[0]-on.p0[0],p[1]-on.p0[1]));const d=[p[0]-on.p[0],p[1]-on.p[1]];on.p=p;o.move&&o.move(p,on,d)});
-  const up=v=>{if(!on||v.pointerId!==on.id)return;const g=on;on=null;if(v.type==='pointercancel')g.p=g.p0;else if(g.mv<14&&o.tap)o.tap(g.p,g);o.end&&o.end(g.p,g)};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);return e}
+  const up=v=>{if(!on||v.pointerId!==on.id)return;const g=on;on=null;removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);if(v.type==='pointercancel')g.p=g.p0;else if(g.mv<14&&o.tap)o.tap(g.p,g);o.end&&o.end(g.p,g)};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);return e}
 /* ===== المشاهد: حيط ← تقريب (رزمة طبقات) ===== */
 const WALLS={},ZOOMS={},ACT={},DONE={},LIVE=[],TICK=[];let stack=[],busy=0;const cur=()=>stack[stack.length-1],zoomed=()=>stack.length>1;
 function mkView(def){const l=E('lx-l'),v={def,l,id:def.id};v.src=typeof def.img==='function'?def.img():def.img;const m=document.createElement('img');m.className='lx-bg';m.decoding='sync';m.src=I(v.src);m.alt='';m.draggable=false;l.append(m);v.bg=m;v.ui=E('lx-ui');l.append(v.ui);(def.hs||[]).forEach(h=>{const d=E('lx-hs');put2(d,h.r[0],h.r[1],h.r[2]-h.r[0],h.r[3]-h.r[1]);d.dataset.h=h.id;v.ui.append(d)});if(def.open)def.open(v);return v}
