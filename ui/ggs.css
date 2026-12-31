@@ -1247,3 +1247,19 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 #adr:empty{display:none}#adr{padding:14px 20px 0}.adw{display:flex!important;align-items:center;gap:13px;width:100%;max-width:560px;margin-inline:auto;padding:13px 16px!important;border-radius:18px;background:linear-gradient(120deg,#ffd36a,#eea52c)!important;color:#301900!important;text-align:start}.adw svg{flex:none;width:30px;height:30px}.adw b{display:block;font-size:17px;line-height:1.4}.adw small{font-size:14px}
 .pg .tabs button .tsl{display:inline-block;margin:0 7px}.pg>.pmr:first-child,.pg>#adr:not(:empty):first-child{padding-top:calc(84px + var(--st));margin-top:0}.pg>.pmr:first-child~.xshop,.pg>#adr:not(:empty)~.xshop{padding-top:14px}@media(min-width:900px){.pg>.pmr:first-child,.pg>#adr:not(:empty):first-child{padding-top:112px}.pg>.pmr:first-child~.xshop,.pg>#adr:not(:empty)~.xshop{padding-top:24px}}
 @media(max-height:640px){.prq>img{display:none}.prq .sn-cr{margin-top:0;width:44px;height:44px}.prq h2{font-size:20px}#sh .prn{display:none}}
+
+/* فئات المتجر: شريطة معدنية على الزاوية (برونز نادرة، فضة ملحمية، ذهب أسطورية) والمنتج نفسه على خلفيته الهادية */
+.pg .rare:is(.it,.buy),.tmr.rare{--r1:#f3b98a;--r2:#b8692f;--r3:#7c3f16;--rx:#3a1a05;--g:#eba773}
+.pg .epic:is(.it,.buy),.tmr.epic{--r1:#ffffff;--r2:#b4bfcd;--r3:#7b8797;--rx:#1f2833;--g:#d5dde7}
+.pg .leg:is(.it,.buy),.tmr.leg{--r1:#fff3b8;--r2:#f0b429;--r3:#a86a06;--rx:#3d2400;--g:#ffd25e}
+.pg .it::before{display:none}
+.tmr{display:grid;align-content:start;justify-items:center;width:22px;height:34px;padding-top:4px;box-sizing:border-box;color:var(--rx)!important;background:linear-gradient(100deg,var(--r3),var(--r1) 38%,var(--r2) 62%,var(--r3));clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.tmr svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.pg .it .tmr{margin:0}
+.pg .it .tmw{position:absolute;top:0;inset-inline-end:auto;width:22px!important;display:block;inset-inline-start:9px;max-width:none;overflow:visible;z-index:2;filter:drop-shadow(0 2px 3px rgb(0 0 0/.55))}
+.pg .it.wide>span:not(.tmw){margin-inline-start:30px}
+.tml{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 2px;padding:0;list-style:none;font-size:14px;color:var(--i2)}
+.tml li{display:flex;align-items:center;gap:7px}
+.tml .tmr{width:15px;height:21px;padding-top:2px}.tml .tmr svg{width:10px;height:10px}
+@media(max-width:899px){.pg .it .tmw{width:19px!important}.pg .it .tmw .tmr{width:19px;height:29px}.pg .it .tmw svg{width:12px;height:12px}}
+[dir=rtl] .pg .it .stg{left:7px;right:auto}
