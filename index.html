@@ -935,7 +935,7 @@ function bankErr(){
 }
 const cfg={apiKey:"AIzaSyDBYg3UyRIhztcJPO9oXfrwWqWHotAEjz0",authDomain:"gg-gathering-games.firebaseapp.com",databaseURL:"https://gg-gathering-games-default-rtdb.europe-west1.firebasedatabase.app",projectId:"gg-gathering-games",storageBucket:"gg-gathering-games.firebasestorage.app",messagingSenderId:"335625538137",appId:"1:335625538137:web:d90ec2efad77e2ae543f48"};
 const WRONGP=5,POINTS=[500,450,400,350,300,250,200,150,100],REST=50,CMUL=[20,15,10,5],coinsFor=(i,n)=>Math.round((CMUL[i]||1)*n*cMul()),ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر'];
-const APPV=97;
+const APPV=98;
 setTimeout(function chkUpd(){fetch('ui/v.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^(\d+)/);if(m&&+m[1]>APPV&&!document.querySelector('.updb')){const b=el('div','updb');b.append(el('span',null,tr('في تحديث جديد للعبة')),btn(tr('حدّث الآن'),()=>location.replace(location.pathname+'?v='+m[1]+'-'+Date.now()%1e5+location.hash)));document.body.append(b)}}).catch(()=>{});setTimeout(chkUpd,300000)},4000);
 const EMO=['😎','🦊','🐯','🐻','🐼','🦁','🐸','🦄','🐧','🐙','🐵','🐶','🐱','🐭','🐹','🐰','🐨','🐮','🐷','🐔','🦉','🦅','🦋','🐢','🐬','🐳','🦈','🐊','🦒','🐘','🦓','🦌','🐺','🦔','🐝','🐞','🦀','🐠','🦜','🦚'].map((e,i)=>[e,'hsl('+(i*47%360)+',70%,55%)']);
 const fapp=initializeApp(cfg),auth=getAuth(fapp),db=getDatabase(fapp);
@@ -946,8 +946,25 @@ const FR={subs:[],vsubs:[],reqs:{},fr:{},inv:{},fc:null};
 // 🛰️ سيرفر الغرف (cf/rooms.js على Cloudflare): الغرفة اللي كودها بيبدأ بـ9 لعبها المباشر هناك، بنفس مكتبة Firebase ونفس القواعد.
 // على Firebase بيضل منها ظل صغير (meta وplayers) للنتائج واللوحة. بينفتح ويتسكّر من اللوحة (flags/rt)، وإذا السيرفر ما ردّ الغرفة بتنفتح على Firebase لحالها.
 const isCF=id=>/^9[a-z0-9]{5}$/.test(id||'');let RDB=null,OFC=null,rtT=null;
-const rtOn=(on)=>{clearTimeout(rtT);rtT=null;if(!RDB)return;const f=()=>{try{const c=(RDB._repoInternal||RDB._repo).persistentConnection_;c[on?'resume':'interrupt']('rt')}catch(e){console.error(e)}};if(on)f();else rtT=setTimeout(()=>{rtT=null;if(!isCF(AR.id)&&!isCF(R.id)&&!(KK&&isCF(KK.id)))f()},2e4)};
-const rdb=id=>{if(!isCF(id))return db;if(!RDB){RDB=getDatabase(fapp,'https://play-ggs.com/?ns=s0');onValue(ref(RDB,'.info/serverTimeOffset'),s=>{OFC=s.val()||0});onValue(ref(RDB,'.info/connected'),s=>netGo('r',!!s.val()))}else rtOn(1);return RDB};
+const rtOn=(on)=>{clearTimeout(rtT);rtT=null;if(!RDB)return;const f=()=>{try{const c=(RDB._repoInternal||RDB._repo).persistentConnection_;c[on?'resume':'interrupt']('rt')}catch(e){console.error(e)}};if(on)f();else rtT=setTimeout(()=>{rtT=null;if(!(LZ&&UID)&&!isCF(AR.id)&&!isCF(R.id)&&!(KK&&isCF(KK.id)))f()},2e4)};
+const rdb=id=>{if(!isCF(id))return db;if(!RDB){RDB=getDatabase(fapp,'https://play-ggs.com/?ns=s0');onValue(ref(RDB,'.info/serverTimeOffset'),s=>{OFC=s.val()||0});RDN=Date.now();onValue(ref(RDB,'.info/connected'),s=>{RDN=s.val()?0:Date.now();netGo('r',!!s.val())})}else rtOn(1);return RDB};
+// 🌙 الوضع الخفيف (flags/lz): خط Firebase بينقطع بعد كم ثانية هدوء وبيرجع لحاله مع أي طلب (قراءة، كتابة، اشتراك)، فاللاعب ما بينحسب من حد الـ100 المتصلين.
+// بيضل مفتوح إذا: غرفة مفتوحة على Firebase، تسجيل صوت مافيا مرفوع (بينمسح مع الانقطاع)، أو سيرفر الغرف ما بيرد. «مين متصل» والجولات الفردية و«في إشي جديد إلك» (ping) على سيرفر الغرف.
+let LZ=0,RDN=0,lzU=0,lzS=0,lzA=0,TMQ=null;const lzV=new Set();
+const lzPC=()=>(db._repoInternal||db._repo).persistentConnection_,lvD=()=>LZ&&UID?rdb('9aaaaa'):db;
+const lzUp=(ms=4e3)=>{lzU=Math.max(lzU,Date.now()+ms);if(lzS){lzS=0;try{lzPC().resume('lz')}catch(e){console.error(e)}if(netCk)netCk()}};
+const lzTick=()=>{if(!LZ)return;const n=Date.now(),pc=lzPC(),fb=[AR.id,R.id,KK&&KK.id].some(x=>x&&!isCF(x)),hold=fb||lzV.size||!UID||(RDN&&n-RDN>2e4&&navigator.onLine!==false);
+  if(hold){if(lzS)lzUp();return}if(lzS)return;if(TMQ)tmGo();
+  if(n<lzU||!pc.connected_||pc.outstandingPutCount_||pc.outstandingGetCount_||Object.keys(pc.requestCBHash_).length)return;lzS=1;lzA=n;pc.interrupt('lz');if(netCk)netCk()};
+function lzOn(){const on=FL.lz===true;if(on===!!LZ)return;if(!on){LZ=0;lzS=0;try{lzPC().resume('lz')}catch(e){}if(UID)presGo();return}
+  LZ=1;lzU=Date.now()+5e3;if(!lzOn.p){lzOn.p=1;const pc=lzPC(),w=(k,f)=>{const o=pc[k];pc[k]=function(...a){if(LZ){if(f)f(a);lzUp()}return o.apply(this,a)}},vm=p=>/^\/?vm\//.test(p)?p:'';
+    w('get');w('listen',a=>{if(vm(a[0]._path.toString()))lzU=Date.now()+6e4});w('putInternal',a=>{if(a[0]==='p'&&a[2]===null)for(const v of [...lzV])if(v===a[1]||v.startsWith(a[1]+'/'))lzV.delete(v)});w('onDisconnectPut',a=>{if(vm(a[0]))lzV.add(a[0])});w('onDisconnectMerge');w('onDisconnectCancel',a=>lzV.delete(a[0]));
+    onValue(ref(db,'.info/connected'),s=>{if(s.val())lzU=Math.max(lzU,Date.now()+3e3)});setInterval(lzTick,1e3);
+    document.addEventListener('visibilitychange',()=>{if(!LZ)return;if(document.visibilityState!=='visible'){lzU=0;setTimeout(lzTick,600)}else if(lzS&&Date.now()-lzA>3e5)lzUp()})}
+  if(UID)presGo()}
+const png=id=>{if(LZ&&UID&&id)set(ref(rdb('9aaaaa'),'ping/'+id),serverTimestamp()).catch(()=>{})};
+// دقائق اللعب بتتجمّع وبتنبعت مع أول صحوة (أو كل 10 دقائق)
+const tmGo=()=>{const Q=TMQ;TMQ=null;try{localStorage.removeItem('gg_tm')}catch(e){}if(!Q||Q.u!==UID)return;const u={};for(const k in Q.v)u['stats/daily/'+k]=increment(Math.min(15,Q.v[k]));update(ref(db),u).catch(()=>{})};
 const rtUp=()=>new Promise(done=>{let f=null,t=setTimeout(()=>e(false),4000);const e=v=>{clearTimeout(t);setTimeout(()=>f&&f());done(v)};try{f=onValue(ref(rdb('9aaaaa'),'.info/connected'),s=>{if(s.val())e(true)})}catch(x){console.error(x);e(false)}});
 const sNow=()=>Date.now()+(OFC!==null&&(isCF(AR.id)||isCF(R.id))?OFC:OFF);
 // كود غرفة جديدة: بيبدأ بـ9 إذا مفتاح اللعبة شغّال (flags) والسيرفر ردّ. باقي الألعاب بتستعمل هدول من A
@@ -956,15 +973,16 @@ const rmIn=X=>{AR=X;if(isCF(X.id))rtOn(1);if(netCk)netCk()},rmOut=X=>{const id=X
 const shNew=(id,V)=>isCF(id)?set(shR(id),{meta:V.meta,players:{[UID]:shMe(V.players[UID])}}).catch(e=>console.error(e)):null,czSet=async id=>{const v={t:serverTimestamp(),r:'o'};await set(ref(rdb(id),'rooms/'+id+'/meta/cz'),v);if(isCF(id))set(shR(id,'meta/cz'),v).catch(()=>{})};
 const rr=p=>ref(rdb(R.id),'rooms/'+R.id+(p?'/'+p:''));
 // الظل على Firebase: كل لاعب بيكتب حضوره، والمضيف بيكتب حالة الغرفة
-const shR=(id,p)=>ref(db,'rooms/'+id+(p?'/'+p:'')),shMe=p=>{const o={};for(const k of ['name','e','c','j','on','rg','fr'])if(p[k]!==undefined)o[k]=p[k];return {...o,score:0}};
+const shR=(id,p)=>ref(db,'rooms/'+id+(p?'/'+p:'')),shMe=p=>{const o={};for(const k of ['name','e','c','j','on','rg','fr'])if(p[k]!==undefined)o[k]=p[k];if(LZ)o.on=false;return {...o,score:0}}; // بالوضع الخفيف الظل ما بيعرف مين انقطع، فـon دايماً false حتى يقدر المضيف الجديد يستلم الظل ويحفظ النتيجة
 function shSync(){const X=AR,id=X.id,m=X.meta,me=(X.players||{})[UID];if(!isCF(id)||!m||!me)return;const S=X.shd&&X.shd.id===id?X.shd:X.shd={id,hb:Date.now()-296e3};
-  if(X!==R&&!m.cz&&Date.now()-S.hb>3e5){S.hb=Date.now();set(shR(id,'meta/hb'),serverTimestamp()).catch(()=>{})}
+  if((LZ?m.host===UID:X!==R)&&!m.cz&&Date.now()-S.hb>(LZ?9e5:3e5)){S.hb=Date.now();set(shR(id,'meta/hb'),serverTimestamp()).catch(()=>{})}
+  if(!S.me&&LZ){S.me=1;const o=shR(id,'players/'+UID);get(o).then(x=>X.id!==id?0:x.exists()?x.val().on===false||set(shR(id,'players/'+UID+'/on'),false):set(o,shMe(me))).catch(()=>{S.me=0})}
   if(!S.me){S.me=1;const o=shR(id,'players/'+UID+'/on');S.off=onValue(ref(db,'.info/connected'),s=>{if(!s.val()||X.id!==id)return;get(o).then(x=>x.exists()?set(o,true):set(shR(id,'players/'+UID),shMe(me))).then(()=>{if(X.id===id)return onDisconnect(o).set(false)}).catch(()=>{})})}
   if(m.host!==UID){S.h=0;return}
   if(!S.h){if(Date.now()-(S.ht||0)<3000)return;S.ht=Date.now();set(shR(id,'meta/host'),UID).then(()=>{S.h=1;S.sg='';shSync()}).catch(()=>{});return}
   const {cz,hb,host,...q}=m,sg=JSON.stringify([q,!!cz,Object.keys(X.players).sort()]);if(sg===S.sg)return;S.sg=sg;
   const u={};for(const k in q)if(!['owner','createdAt'].includes(k)&&!(m.game==='escape'&&['vr','xt','rp'].includes(k)))u['meta/'+k]=q[k];if(m.game==='escape'){u['meta/solo']=m.solo||null;if(m.state!=='end')u.xe=null}(S.pl||[]).forEach(x=>{if(!X.players[x])u['players/'+x]=null});S.pl=Object.keys(X.players);if(cz)u['meta/cz']={t:serverTimestamp(),r:cz.r};update(shR(id),u).catch(()=>{S.sg=''})}
-const shOut=(id,all)=>{const S=AR.shd;AR.shd=null;if(!isCF(id))return;if(S&&S.off)S.off();onDisconnect(shR(id,'players/'+UID+'/on')).cancel().catch(()=>{});(all===1?remove(shR(id)):all===2?remove(shR(id,'players/'+UID)):set(shR(id,'players/'+UID+'/on'),false)).catch(()=>{})};
+const shOut=(id,all)=>{const S=AR.shd;AR.shd=null;if(!isCF(id))return;if(S&&S.off)S.off();if(!LZ)onDisconnect(shR(id,'players/'+UID+'/on')).cancel().catch(()=>{});(all===1?remove(shR(id)):all===2?remove(shR(id,'players/'+UID)):set(shR(id,'players/'+UID+'/on'),false)).catch(()=>{})};
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
 // الاسم حروف وأرقام بس: بدون إيموجي ولا رموز
 const cpEl=c=>{const e=el('div','code',c);e.style.cursor='pointer';e.setAttribute('role','button');e.onclick=async()=>{try{await navigator.clipboard.writeText(c);e.textContent='✓';setTimeout(()=>{e.textContent=c},900)}catch(x){}};return e};
@@ -1067,11 +1085,14 @@ const ansShow=q=>LANG==='en'&&q.ae&&q.ae[0]?q.ae[0]:q.a[0];
 
 let presOff=null;
 const dayKey=()=>new Date(sNow()).toISOString().slice(0,10).replace(/-/g,'');
+function presGo(){if(presOff){presOff();presOff=null}const D=lvD(),id=UID;
+  const a=onValue(ref(D,'.info/connected'),s=>{if(!s.val()||UID!==id)return;const p=ref(D,'presence/'+id);if(PREFS.inv){remove(p).catch(()=>{});return}onDisconnect(p).remove();set(p,true).catch(()=>{})});
+  const b=LZ?onValue(ref(D,'ping/'+id),s=>{if(!s.exists())return;remove(ref(D,'ping/'+id)).catch(()=>{});lzUp(6e3)},()=>{}):null;presOff=()=>{a();if(b)b()}}
 function track(){
-  if(presOff){presOff();presOff=null}
-  presOff=onValue(ref(db,'.info/connected'),s=>{if(!s.val())return;const p=ref(db,'presence/'+UID);if(PREFS.inv){remove(p).catch(()=>{});return}onDisconnect(p).remove();set(p,true).catch(()=>{})});
+  presGo();
+  try{const q=JSON.parse(localStorage.getItem('gg_tm')||'null');if(q&&q.u===UID&&!TMQ)TMQ=q;if(TMQ&&!LZ)tmGo()}catch(e){}
   set(ref(db,'stats/daily/'+dayKey()+'/dau/'+UID),true).catch(()=>{});
-  if(!window.__tmT)window.__tmT=setInterval(()=>{if(!UID||document.visibilityState!=='visible')return;const d=dayKey(),h=String(new Date(sNow()).getUTCHours()).padStart(2,'0');update(ref(db),{['stats/daily/'+d+'/tm/'+UID]:increment(1),['stats/daily/'+d+'/h/'+h]:increment(1)}).catch(()=>{})},60000);
+  if(!window.__tmT)window.__tmT=setInterval(()=>{if(!UID||document.visibilityState!=='visible')return;const d=dayKey(),h=String(new Date(sNow()).getUTCHours()).padStart(2,'0');if(LZ){if(!TMQ||TMQ.u!==UID)TMQ={u:UID,n:0,v:{}};for(const k of [d+'/tm/'+UID,d+'/h/'+h])TMQ.v[k]=(TMQ.v[k]||0)+1;try{localStorage.setItem('gg_tm',JSON.stringify(TMQ))}catch(e){}if(++TMQ.n>=10)tmGo();return}update(ref(db),{['stats/daily/'+d+'/tm/'+UID]:increment(1),['stats/daily/'+d+'/h/'+h]:increment(1)}).catch(()=>{})},60000);
   const u=auth.currentUser;
   if(u){
     const mu={l:serverTimestamp(),g:!!u.isAnonymous,p:((u.providerData&&u.providerData[0]&&u.providerData[0].providerId)||'anonymous')};if(u.email)mu.em=u.email;
@@ -1085,7 +1106,7 @@ const banActive=()=>BANV===true||(typeof BANV==='number'&&BANV>sNow());
 async function loadBan(){try{BANV=(await get(ref(db,'bans/'+UID))).val()}catch(e){BANV=null}BANNED=banActive()}
 async function loadConfig(w){try{CONFIG=(await get(ref(db,'config'))).val()||{}}catch(e){CONFIG={_x:1}}if(w)await w;try{applyCfg();pmWatch();snWatch();if(!CONFIG._x)uiSet(CONFIG.ui||'')||imWatch()}catch(e){console.error(e)}}
 function applyCfg(){
-  FL=CONFIG.flags&&typeof CONFIG.flags==='object'?CONFIG.flags:{};
+  FL=CONFIG.flags&&typeof CONFIG.flags==='object'?CONFIG.flags:{};lzOn();
   COFF=new Set(String(CONFIG.catsOff||'').split('|').filter(Boolean));
   let st={};try{st=JSON.parse(CONFIG.store||'{}')||{}}catch(e){st={}}
   const tx=(v,n)=>typeof v==='string'&&v.trim()?v.trim().slice(0,n):null;
@@ -1184,7 +1205,7 @@ async function ensureFC(){
     FR.fc=fc;frChanged();
   }catch(e){console.error(e)}
 }
-const acceptReq=from=>{const u={};u['friends/'+UID+'/'+from]={t:serverTimestamp()};u['friends/'+from+'/'+UID]={t:serverTimestamp()};u['friendReq/'+UID+'/'+from]=null;return update(ref(db),u)};
+const acceptReq=from=>{const u={};u['friends/'+UID+'/'+from]={t:serverTimestamp()};u['friends/'+from+'/'+UID]={t:serverTimestamp()};u['friendReq/'+UID+'/'+from]=null;return update(ref(db),u).then(()=>png(from))};
 const declineReq=from=>remove(ref(db,'friendReq/'+UID+'/'+from));
 const unfriend=id=>{const u={};u['friends/'+UID+'/'+id]=null;u['friends/'+id+'/'+UID]=null;return update(ref(db),u)};
 const blockUser=id=>{const u={};u['blocks/'+UID+'/'+id]=true;u['friendReq/'+UID+'/'+id]=null;u['friends/'+UID+'/'+id]=null;u['friends/'+id+'/'+UID]=null;return update(ref(db),u)};
@@ -1322,7 +1343,7 @@ function czMsg(m){const r=m&&m.cz&&m.cz.r;return r==='o'?tr('صاحب الغرف
 async function czTry(m){if(!isStale(m))return false;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'a'});m.cz={r:'a'};return true}catch(e){return false}}
 const isOwner=()=>!!R.meta&&R.meta.owner===UID&&R.meta.host===UID&&!R.meta.cz;
 async function czAsk(pl){if(!confirm(tr(pl?'متأكد بدك تقفل الغرفة؟ اللعبة رح تنتهي للكل وما حدا رح ياخد عملات عنها.':'متأكد بدك تقفل الغرفة؟ ما حدا رح يقدر يدخلها بعدها.')))return;try{await set(rr('meta/cz'),{t:serverTimestamp(),r:'o'})}catch(e){toast(tr('تعذّر قفل الغرفة')+' ['+((e&&e.code)||'خطأ')+']')}}
-function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{});if(isCF(id))set(shR(id,'meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
+function hbStart(id){clearInterval(R.hbT);const f=()=>{if(R.id!==id||!R.players||!R.players[UID]||(R.meta&&R.meta.cz))return;set(rr('meta/hb'),serverTimestamp()).catch(()=>{});if(isCF(id)&&!LZ)set(shR(id,'meta/hb'),serverTimestamp()).catch(()=>{})};R.hbT=setInterval(f,3e5);setTimeout(f,4000)}
 function czBtn(){return btn('🔒 اقفل الغرفة',()=>czAsk(false),'btn ghost')}
 // زر صغير وقت اللعب لصاحب الغرفة
 function attach(){
@@ -1461,7 +1482,7 @@ function hideWait(){if(WAITEL){WAITEL.remove();WAITEL=null}}
 function waitWrap(fn,msg){return async function(...a){const t=setTimeout(()=>showWait(msg),2500);try{return await fn.apply(this,a)}finally{clearTimeout(t);hideWait()}}}
 (function(){let off=null;
   const arm=()=>{if(off)return;off=setTimeout(()=>{off=null;if(document.getElementById('splash'))return arm();showWait('الاتصال ضعيف… لا تخرج، انتظر قليلاً');const w=WAITEL;setTimeout(()=>{if(w&&w===WAITEL)w.firstChild.append(ckLnk())},9000)},5000)};
-  const st={m:false,r:false},ck=()=>{if(isCF(AR.id)?st.r:st.m){if(off){clearTimeout(off);off=null}hideWait()}else arm()};netF=(k,v)=>{st[k]=v;ck()};netCk=ck;
+  const st={m:false,r:false},ck=()=>{if(isCF(AR.id)?st.r:st.m||LZ&&lzS){if(off){clearTimeout(off);off=null}hideWait()}else arm()};netF=(k,v)=>{st[k]=v;ck()};netCk=ck;
   onValue(ref(db,'.info/connected'),s=>netGo('m',!!s.val()));
 })();
 // 24 كرت: 10 مجانية (CARDS، مستوى واحد) و14 مدفوعة (SPEC، 3 مستويات). كل أرقام المستويات من LV، ومدة الكروت الممتدة من LXN، والقوة من PWR
@@ -2054,7 +2075,7 @@ let HFT=0;
 async function hFriends(){
   const b=$('#hfr'),ids=Object.keys(FR.fr).slice(0,24),n=++HFT;if(!b)return;
   if(!ids.length){b.innerHTML=`<div class="one xnof"><div><b>${T2('أضف أصدقاءك','Add your friends')}</b><span>${T2('شاهد المتصلين منهم وادعُهم بضغطة.','See who’s online and invite them in one tap.')}</span></div><button class="cta" data-nav="friends" style="width:auto">${T2('إضافة','Add')}</button></div>`;return}
-  try{const L=(await Promise.all(ids.map(async id=>({id,on:(await get(ref(db,'presence/'+id))).val()===true,p:(await get(ref(db,'users/'+id+'/public'))).val()||{}})))).sort((a,c)=>c.on-a.on);if(n!==HFT||!$('#hfr'))return;
+  try{const L=(await Promise.all(ids.map(async id=>({id,on:(await get(ref(lvD(),'presence/'+id)).catch(()=>({val:()=>false}))).val()===true,p:(await get(ref(db,'users/'+id+'/public'))).val()||{}})))).sort((a,c)=>c.on-a.on);if(n!==HFT||!$('#hfr'))return;
     b.innerHTML=L.map(f=>`<button class="${f.on?'':'off'}" data-nav="friends">${avH(f.p.e,f.p.name)}<i class="dt"></i><em>${esc(cleanNm(f.p.name)||T2('لاعب','Player'))}</em></button>`).join('')}catch(e){console.error(e)}
 }
 function goCode(v){v=String(v||'').trim().toLowerCase();if(!/^[a-z0-9]{6}$/.test(v)){toast(T2('الكود 6 خانات: أحرف إنجليزية وأرقام','The code is 6 characters: letters and numbers'));return false}joinFlow(v);return true}
@@ -2083,7 +2104,7 @@ function friendsScreen(){
   const draw=()=>{if(!fl.isConnected)return;fl.innerHTML=Object.entries(F).sort((a,b)=>(b[1].on||0)-(a[1].on||0)||String(a[1].p.name||'').localeCompare(String(b[1].p.name||''))).map(([id,f])=>`<div class="li fri ${f.on?'':'off'}"><span class="fav">${avH(f.p.e,f.p.name)}<i></i></span><div><b class="xnm">${esc(cleanNm(f.p.name)||T2('لاعب','Player'))}</b><span>${f.on?T2('متصل الآن','Online now'):T2('غير متصل','Offline')}</span></div><button class="mre" data-fm="${esc(id)}" aria-label="${T2('خيارات','Options')}">${ic('mre')}</button></div>`).join('');
     fl.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>friendSheet(b.dataset.fm,F[b.dataset.fm]))};
   let dq=0;const dr=()=>{clearTimeout(dq);dq=setTimeout(draw,60)};
-  ids.forEach(id=>{F[id]={p:{},on:false};FR.vsubs.push(onValue(ref(db,'users/'+id+'/public'),x=>{F[id].p=x.val()||{};dr()},()=>{}),onValue(ref(db,'presence/'+id),x=>{F[id].on=x.val()===true;dr()},()=>{}))});draw();
+  ids.forEach(id=>{F[id]={p:{},on:false};FR.vsubs.push(onValue(ref(db,'users/'+id+'/public'),x=>{F[id].p=x.val()||{};dr()},()=>{}),onValue(ref(lvD(),'presence/'+id),x=>{F[id].on=x.val()===true;dr()},()=>{}))});draw();
 }
 async function friendSheet(id,f){
   sheet(`<div class="fsp">${avH(f.p.e,f.p.name,null,72)}<div><b>${esc(cleanNm(f.p.name)||T2('لاعب','Player'))}</b><span class="xmu">${f.on?T2('متصل الآن','Online now'):T2('غير متصل','Offline')}</span></div></div><div class="xsx" id="fst"></div><button class="cta alt" id="s1">${T2('إزالة من الأصدقاء','Remove friend')}</button><button class="cta dng" id="s2">${T2('حظر اللاعب','Block player')}</button><button class="rpl" id="s3">${ic('flag')}${T2('إرسال شكوى','Send a report')}</button>`);$('#s3').onclick=()=>rpSheet('pl',{u:id,un:cleanNm(f.p.name),ue:f.p.e,one:1});
@@ -2099,7 +2120,7 @@ async function findFriend(v){
     if(FR.reqs[uid]){await acceptReq(uid);toast(T2('أصبحتما صديقين','You are now friends'));return}
     const p=(await get(ref(db,'users/'+uid+'/public'))).val()||{},sent=(await get(ref(db,'friendReq/'+uid+'/'+UID))).val();if(!o.isConnected)return;
     o.innerHTML=`<div class="li fri"><span class="fav nod">${avH(p.e,p.name)}</span><div><b class="xnm">${esc(cleanNm(p.name)||T2('لاعب','Player'))}</b></div><button class="cta" id="fsd" ${sent?'disabled':''}>${sent?T2('تم إرسال الطلب','Request sent'):T2('إرسال طلب','Send request')}</button></div>`;
-    $('#fsd').onclick=guard(async()=>{const b=$('#fsd');b.disabled=true;try{await set(ref(db,'friendReq/'+uid+'/'+UID),{n:PROFILE.name,e:selfAv()[0],t:serverTimestamp()});b.textContent=T2('تم إرسال الطلب','Request sent')}catch(e){b.disabled=false;throw e}});
+    $('#fsd').onclick=guard(async()=>{const b=$('#fsd');b.disabled=true;try{await set(ref(db,'friendReq/'+uid+'/'+UID),{n:PROFILE.name,e:selfAv()[0],t:serverTimestamp()});png(uid);b.textContent=T2('تم إرسال الطلب','Request sent')}catch(e){b.disabled=false;throw e}});
   }catch(e){say(T2('تعذّر البحث، حاول مرة أخرى.','Search failed, try again.'))}
 }
 function frChanged(){plPaint();if(SCR==='home'){if($('#hfr'))hFriends();chrome('home')}else if(SCR==='friends')friendsScreen();else if($('#tb')&&!$('#tb').hidden&&SCR)chrome(SCR==='store'?'store':SCR,{old:app.classList.contains('oldp')})}
@@ -2133,7 +2154,7 @@ async function meScreen(){
   adBtn();$('#mso').onclick=()=>signOff();$('#mdl').onclick=()=>delAccount($('#mer'));
   if(!g)try{const t=(await get(ref(db,'users/'+UID+'/st'))).val()||{};if($('#mst')){$('#mst').innerHTML=stH(t);STT=t;STU=UID;$('#mbd').innerHTML=meBdg(t);msDot()}}catch(e){}
 }
-async function signOff(){if(isG()&&!confirm(T2('أنت ضيف: إذا خرجت ستفقد هذا اللاعب. هل أنت متأكد؟','You are a guest: signing out loses this player. Are you sure?')))return;tension(false);try{await remove(ref(db,'presence/'+UID))}catch(e){}await signOut(auth)}
+async function signOff(){if(isG()&&!confirm(T2('أنت ضيف: إذا خرجت ستفقد هذا اللاعب. هل أنت متأكد؟','You are a guest: signing out loses this player. Are you sure?')))return;tension(false);try{await remove(ref(lvD(),'presence/'+UID))}catch(e){}await signOut(auth)}
 // حذف الحساب: القواعد ما بتسمح بمسح users/{uid} مرة وحدة، فبنمسح كل جزء شخصي لحاله وبعدها حساب الدخول
 async function delAccount(out){
   const u=auth.currentUser,id=UID;if(!u||!confirm(T2('سيُحذف حسابك وعملاتك وأصدقاؤك نهائياً. هل أنت متأكد؟','Your account, coins and friends will be deleted for good. Are you sure?')))return;
@@ -2142,7 +2163,7 @@ async function delAccount(out){
       if(pv.includes('google.com'))await reauthenticateWithPopup(u,new GoogleAuthProvider());
       else{const pw=await new Promise(r=>{sheet(`<h2>${T2('تأكيد الحذف','Confirm deletion')}</h2><p class="xmu">${T2('اكتب كلمة المرور للتأكيد.','Type your password so we know it’s you.')}</p><form id="dpf" style="display:grid;gap:11px"><input id="dpw" type="password" dir="ltr" autocomplete="current-password" aria-label="${T2('كلمة المرور','Password')}"><button class="cta dng">${T2('حذف حسابي','Delete my account')}</button></form><button class="cta alt" id="dpn">${T2('لا، احتفظ به','Keep it')}</button>`);$('#dpw').focus();$('#dpf').onsubmit=e=>{e.preventDefault();r($('#dpw').value)};$('#dpn').onclick=()=>r(null)});shut();if(!pw)return;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,pw))}}
     clearSubs();const rm=k=>remove(ref(db,k)),me='users/'+id+'/';
-    await Promise.allSettled([...Object.keys(FR.fr).flatMap(f=>[rm('friends/'+id+'/'+f),rm('friends/'+f+'/'+id)]),...Object.keys(FR.reqs).map(f=>rm('friendReq/'+id+'/'+f)),rm('lb/all/'+id),rm('lb/'+weekId()+'/'+id),...SOA.flatMap(b=>[rm(soLb(b)+'/'+id),rm(soLb(b,1)+'/'+id)]),rm('presence/'+id),rm(me+'ct'),...['st','eq','prefs','xr','w/e','w/s'].map(k=>rm(me+k)),...Object.keys(INV).map(k=>rm(me+'inv/'+k)),...Object.keys(USD).map(k=>rm(me+'usd/'+k))]);
+    await Promise.allSettled([...Object.keys(FR.fr).flatMap(f=>[rm('friends/'+id+'/'+f),rm('friends/'+f+'/'+id)]),...Object.keys(FR.reqs).map(f=>rm('friendReq/'+id+'/'+f)),rm('lb/all/'+id),rm('lb/'+weekId()+'/'+id),...SOA.flatMap(b=>[rm(soLb(b)+'/'+id),rm(soLb(b,1)+'/'+id)]),remove(ref(lvD(),'presence/'+id)),rm(me+'ct'),...['st','eq','prefs','xr','w/e','w/s'].map(k=>rm(me+k)),...Object.keys(INV).map(k=>rm(me+'inv/'+k)),...Object.keys(USD).map(k=>rm(me+'usd/'+k))]);
     await Promise.all(['public','private','meta'].map(k=>rm(me+k)));
     try{await deleteUser(u)}catch(e){if(!u.isAnonymous)throw e;await signOut(auth)}
     toast(T2('تم حذف حسابك','Your account was deleted'))
@@ -2218,7 +2239,7 @@ const acH=()=>isReg()?'':`<div class="lnks"><button type="button" data-acl>${T2(
 async function goOld(to){const id=UID;LGM='';if(to!==undefined)GRET=to;if(!id){shut();return nav('login')}let g=0;try{g=(await get(ref(db,'users/'+id+'/st/g'))).val()||0}catch(e){}
   if(g>0&&!confirm(T2('أنت ضيف: إذا خرجت ستفقد هذا اللاعب. هل أنت متأكد؟','You are a guest: signing out loses this player. Are you sure?')))return;
   shut();tension(false);try{sessionStorage.setItem('ggs_esw',ESCW||'');history[SCR==='reg'?'replaceState':'pushState']({k:'login'},'',location.pathname+location.search)}catch(e){}
-  try{await remove(ref(db,'presence/'+id))}catch(e){}await signOut(auth)}
+  try{await remove(ref(lvD(),'presence/'+id))}catch(e){}await signOut(auth)}
 // ===== التسجيل للضيف =====
 function regScreen(){
   if(!isG())return nav('home',1);clearSubs();const u=auth.currentUser,to=GRET,done=m=>{GRET='';toast(m||T2('تم التسجيل','You’re signed up'));setTimeout(()=>{if(!to)return location.replace(location.pathname);try{history.replaceState(null,'',location.pathname+to)}catch(e){}location.reload()},700)};
@@ -2226,7 +2247,7 @@ function regScreen(){
   if(to)$('#app .back').onclick=e=>{e.stopPropagation();history.back()};
   const out=e=>{const o=$('#rer');if(o)o.textContent=e?authMsg(e):''};
   // البريد إله حساب سابق: بيدخل عليه مباشرة بدل ما يوقف عند رسالة خطأ
-  const wb=()=>done(T2('أهلاً بعودتك','Welcome back')),off=()=>remove(ref(db,'presence/'+u.uid)).catch(()=>{});
+  const wb=()=>done(T2('أهلاً بعودتك','Welcome back')),off=()=>remove(ref(lvD(),'presence/'+u.uid)).catch(()=>{});
   $('#rgg').onclick=async()=>{out();try{await linkWithPopup(u,new GoogleAuthProvider());done()}catch(e){if(!e||e.code!=='auth/credential-already-in-use')return out(e);
     const b=$('#rgg');if(!b)return;$('#rer').textContent=T2('لديك حساب سابق بهذا البريد. اضغط الزر للدخول إليه.','You already have an account with this email. Tap the button to open it.');b.textContent=T2('الدخول إلى حسابي السابق','Open my existing account');b.onclick=async()=>{out();off();try{await signInWithPopup(auth,new GoogleAuthProvider());wb()}catch(x){out(x)}}}};
   $('#rgf').onsubmit=async ev=>{ev.preventDefault();out();const e=$('#rem').value.trim(),p=$('#rpw').value,s=$('#rsb');if(!e||!p){$('#rer').textContent=tr('اكتب البريد وكلمة المرور.');return}s.disabled=true;try{await linkWithCredential(u,EmailAuthProvider.credential(e,p));done()}catch(x){if(x&&x.code==='auth/email-already-in-use')try{off();await signInWithEmailAndPassword(auth,e,p);return wb()}catch(y){if(y&&/invalid-credential|wrong-password|user-not-found/.test(y.code||'')){$('#rer').textContent=T2('لهذا البريد حساب سابق، لكن كلمة المرور غير صحيحة. إذا سجّلت بحساب Google فاستخدم زر Google.','This email already has an account, but the password is wrong. If you signed up with Google, use the Google button.');$('#rfg').hidden=false;s.disabled=false;return}x=y}out(x);s.disabled=false}};
@@ -2284,7 +2305,7 @@ history.pushState=(s,t,u)=>HPS(Object.assign({},s,{d:hDp()+1}),t,u);history.repl
 function hRoot(){try{const d=hDp();if(d){BKH=Date.now();history.go(-d)}else history.replaceState({k:'home'},'',location.pathname+location.search)}catch(e){}}
 // وين الواحد جوّا غرفة الأسئلة: الرجوع بيسكّر النافذة المفتوحة، أو بيسأل قبل الخروج
 function qBack(){const id=R.id,st=R.meta.state;if($('#sh.xon'))shut();else if(SCR==='new'&&$('#mkx'))$('#mkx').onclick();else if(st==='finished'){clearSubs();home();return}else leaveSheet();try{history.pushState({k:'room'},'',location.pathname+'#room-'+id)}catch(e){}}
-function nav(k,rep,ok){if(!PAGES[k]||(!UID&&!OPEN.includes(k)))k=UID?'home':'login';
+function nav(k,rep,ok){if(!PAGES[k]||(!UID&&!OPEN.includes(k)))k=UID?'home':'login';if(LZ&&lzS&&UID&&['home','store','friends','coins','me'].includes(k)&&Date.now()-lzA>18e4)lzUp();
   if(!ok&&/^(new-maf|new-esc|new-out|new-jak|pass|pass-out|pass-jak|solo)$/.test(k)&&SCR!==k&&!isReg()){if(!SCR){rep=0;try{history.replaceState({k:UID?'home':'login'},'',location.pathname+location.search)}catch(e){}UID?home():loginScreen()}return gGate(()=>nav(k,rep,1),'#'+k)}
   if(ok!==2&&/^(pass|pass-out|pass-jak|solo)$/.test(k)&&SCR!==k&&UID&&rmDue(10)&&!RMO){if(!SCR){rep=0;try{history.replaceState({k:'home'},'',location.pathname+location.search)}catch(e){}home()}return rmSh(()=>nav(k,rep,2))}
   const u=k==='home'||k==='login'?location.pathname+location.search:'#'+k;try{if(rep||(SCR===k&&k!=='store'))history.replaceState({k},'',u);else history.pushState({k},'',u)}catch(e){}PAGES[k]()}
@@ -2474,8 +2495,8 @@ function inviteSheet(o){
   const qb=$('.qrb');qrGo().then(()=>{const q=qrImg(o.link);if(!qb.isConnected)return;if(q)$('#qrb').append(q);else qb.remove()});
   $('#iv1').onclick=()=>shareO(o);
   const b=$('#ivl'),ids=isReg()&&PROFILE?Object.keys(FR.fr):[];if(!ids.length)return;
-  Promise.all(ids.slice(0,60).map(async id=>({id,on:(await get(ref(db,'presence/'+id))).val()===true,p:(await get(ref(db,'users/'+id+'/public'))).val()||{}}))).then(a=>{const L=a.filter(x=>x.on&&!o.has(x.id));if(!b.isConnected||!L.length)return;b.innerHTML=`<p class="xmu">${T2('أصدقاؤك المتصلون الآن','Friends online now')}</p>`+L.map(x=>`<div class="inv">${avH(x.p.e,x.p.name)}<b>${esc(cleanNm(x.p.name)||T2('لاعب','Player'))}</b><button data-iv="${esc(x.id)}">${T2('ادعُ','Invite')}</button></div>`).join('');
-    b.onclick=async e=>{const b=e.target.closest('[data-iv]');if(!b)return;b.disabled=true;try{await set(ref(db,'invites/'+b.dataset.iv+'/'+UID),{r:o.id,n:String(o.n).slice(0,30),f:PROFILE.name,t:serverTimestamp()});b.textContent=T2('تم الإرسال','Sent')}catch(e){b.disabled=false;toast(T2('لم تُرسل الدعوة','Invite not sent'))}}}).catch(()=>{})}
+  Promise.all(ids.slice(0,60).map(async id=>({id,on:(await get(ref(lvD(),'presence/'+id)).catch(()=>({val:()=>false}))).val()===true,p:(await get(ref(db,'users/'+id+'/public'))).val()||{}}))).then(a=>{const L=a.filter(x=>x.on&&!o.has(x.id));if(!b.isConnected||!L.length)return;b.innerHTML=`<p class="xmu">${T2('أصدقاؤك المتصلون الآن','Friends online now')}</p>`+L.map(x=>`<div class="inv">${avH(x.p.e,x.p.name)}<b>${esc(cleanNm(x.p.name)||T2('لاعب','Player'))}</b><button data-iv="${esc(x.id)}">${T2('ادعُ','Invite')}</button></div>`).join('');
+    b.onclick=async e=>{const b=e.target.closest('[data-iv]');if(!b)return;b.disabled=true;try{await set(ref(db,'invites/'+b.dataset.iv+'/'+UID),{r:o.id,n:String(o.n).slice(0,30),f:PROFILE.name,t:serverTimestamp()});png(b.dataset.iv);b.textContent=T2('تم الإرسال','Sent')}catch(e){b.disabled=false;toast(T2('لم تُرسل الدعوة','Invite not sent'))}}}).catch(()=>{})}
 function showInvites(){
   let b=$('#inv');if(!b)return;const L=R.view&&R.view!=='lobby'&&R.view!=='final'?[]:Object.entries(FR.inv).filter(([f,v])=>{if(!v||!v.r)return false;if(sNow()-(v.t||0)>6e5){remove(ref(db,'invites/'+UID+'/'+f)).catch(()=>{});return false}return true});
   b.innerHTML=L.map(([f,v])=>`<div class="ivt"><p><b>${esc(cleanNm(v.f)||T2('صديقك','A friend'))}</b> ${T2('يدعوك إلى','invited you to')} ${esc(v.n||T2('غرفة','a room'))}</p><button class="cta" data-ij="${esc(f)}">${T2('دخول','Join')}</button><button class="mre" data-ix="${esc(f)}" aria-label="${T2('ليس الآن','Not now')}">${ic('no')}</button></div>`).join('');
@@ -2880,7 +2901,7 @@ async function payOk(){const c=payC(),t=c.env!=='live',id=(t?c.idt:c.id)||{},tk=
 const payJs=()=>PAYP=PAYP||new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdn.paddle.com/paddle/v2/paddle.js';x.onload=()=>window.Paddle?ok(window.Paddle):no(new Error('paddle'));x.onerror=()=>no(new Error('paddle'));document.head.append(x)}).catch(e=>{PAYP=null;throw e});
 async function payGo(k,b,out){const o=await payOk(),u=UID;if(!o||!o.id[k])return;b.disabled=true;out.textContent='';try{const P=await payJs();if(UID!==u)return;
   if(!PAYS){if(o.test)P.Environment.set('sandbox');P.Initialize({token:o.tk,eventCallback:e=>{if(e&&e.name==='checkout.completed'){const id=(e.data||{}).transaction_id||'';if(PAYW)PAYW.id=id;try{P.Checkout.close()}catch(x){}payWait(id)}}});PAYS=1}
-  PAYW={u,p:WAL.p||0,t:Date.now()};try{localStorage.setItem('gg_pp_'+u,PAYW.p)}catch(x){}
+  lzUp(9e5);PAYW={u,p:WAL.p||0,t:Date.now()};try{localStorage.setItem('gg_pp_'+u,PAYW.p)}catch(x){}
   shut();P.Checkout.open({items:[{priceId:o.id[k],quantity:1}],customData:{uid:u},settings:{displayMode:'overlay',theme:'dark',locale:LANG==='en'?'en':'ar'}})}catch(e){console.error('pay',e);if(b.isConnected){b.disabled=false;out.textContent=T2('لم تفتح نافذة الدفع. تأكد من الإنترنت وحاول مرة أخرى.','The payment window didn’t open. Check your connection and try again.')}}}
 function payWait(id){if(PAYW&&PAYW.ok)return;sheet(`<h2>${T2('وصلنا الدفع','Payment received')}</h2><p class="xmu">${T2('تنزل العملات في رصيدك خلال لحظات. يمكنك متابعة اللعب، وسنخبرك عند وصولها.','Your coins will arrive in a moment. Keep playing, we’ll let you know.')}</p>${id?`<p class="xmu pyid">${T2('رقم العملية','Order number')}: <bdi dir="ltr">${esc(id)}</bdi></p>`:''}<button class="cta" data-shut>${T2('حسناً','OK')}</button>`);const w=PAYW;setTimeout(()=>{if(w&&w===PAYW&&!w.ok&&UID===w.u)toast(T2('تأخرت العملات قليلاً. إذا لم تصل خلال ساعة، راسلنا من «الشكاوى والدعم».','Your coins are a bit late. If they’re not here in an hour, write to us from Support.'))},9e4)}
 // بتنادى مع كل تغيير بالمحفظة: عملات مشتراة وصلت (حتى لو اللاعب سكّر الصفحة ورجع)
@@ -3198,7 +3219,7 @@ function plSheet(u,p,rm,xb){if(!u||u===UID||!p)return;try{document.activeElement
 function plPaint(){const f=$('#plf'),c=PLC;if(!f||!c)return;const {u,p}=c,note=(t,x='')=>`<p class="xmu pln">${t}</p>${x}`,lob=!!$('#sg,#mzl,#ezl,#ozl,#jzl');
   f.innerHTML=!isReg()?note(T2('إضافة الأصدقاء للحسابات المسجّلة.','You need an account to add friends.'),lob?`<button class="cta" id="pl0">${T2('تسجيل حسابي مجاناً','Create my free account')}</button>`:''):!PROFILE?note(T2('أنشئ ملفك الشخصي أولاً من «حسابي».','Create your profile first, under Account.')):!p.rg?note(T2('يلعب كضيف. يمكنك إضافته بعد أن يسجّل حسابه.','Playing as a guest. You can add them once they sign up.')):FR.fr[u]?`<p class="plk">${ic('ok')}${T2('أنتما صديقان','You are friends')}</p>`:FR.reqs[u]?note(T2('أرسل لك طلب صداقة.','Sent you a friend request.'),`<button class="cta" id="pl2">${T2('قبول الطلب','Accept')}</button><button class="cta alt" id="pl3">${T2('رفض الطلب','Decline')}</button>`):c.sent?`<p class="plk">${ic('ok')}${T2('تم إرسال الطلب','Request sent')}</p><button class="cta alt" id="pl4">${T2('إلغاء الطلب','Cancel the request')}</button>`:`<button class="cta" id="pl1" ${c.sent===null?'disabled':''}>${ic('plus')} ${T2('إضافة صديق','Add friend')}</button>`;
   const on=(s,g)=>{const b=$(s);if(b)b.onclick=guard(async()=>{b.disabled=true;try{await g()}finally{if(b.isConnected)b.disabled=false}if(PLC===c)plPaint()})},R_=ref(db,'friendReq/'+u+'/'+UID);
-  on('#pl0',async()=>{GRET='#room-'+c.rm;shut();LGM='';nav('reg')});on('#pl1',async()=>{await set(R_,{n:PROFILE.name,e:selfAv()[0],t:serverTimestamp()});c.sent=true;sfx('ping')});on('#pl2',()=>acceptReq(u));on('#pl3',()=>declineReq(u));on('#pl4',async()=>{await remove(R_);c.sent=false})}
+  on('#pl0',async()=>{GRET='#room-'+c.rm;shut();LGM='';nav('reg')});on('#pl1',async()=>{await set(R_,{n:PROFILE.name,e:selfAv()[0],t:serverTimestamp()});png(u);c.sent=true;sfx('ping')});on('#pl2',()=>acceptReq(u));on('#pl3',()=>declineReq(u));on('#pl4',async()=>{await remove(R_);c.sent=false})}
 // صراع الإجابات: صور غرفة الانتظار والسؤال والنتيجة والنهاية
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#app :is(#sg .st,#qz .pp,#qz .brw,.res .pod>div,.res .rkl li)[data-u]');if(!t||!['lobby','play','final'].includes(SCR)||!R.players||!R.players[t.dataset.u])return;plSheet(t.dataset.u,R.players[t.dataset.u],R.id)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-u][role="button"]')){e.preventDefault();e.target.click()}});
@@ -3455,8 +3476,8 @@ function soPick(){const B=SO.B;for(let g=0;g<400;g++){let L=B[SODP[SO.pi%SODP.le
     const lw=SOK.k==='l'?ltW(d):'';if(SOK.k==='l'&&!lw)continue;SO.pi++;SO.lc=k;const m=/^Q:([0-9a-f-]+)$/.exec(String(d.img||''));if(m)new Image().src='qi/'+m[1]+'.webp';return {o,d,op,lw,pic:m?m[1]:''}}return null}
 // ---------- للوحة التحكم: الجولة الجارية solo/{uid} (تُمسح عند النهاية أو الانقطاع)، وسجل الجولات stats/so ----------
 let SOL='';
-const soLive=()=>{if(!SO.on||!UID)return;const r=ref(db,'solo/'+UID),q=SO.q;SOL=UID;onDisconnect(r).remove().catch(()=>{});set(r,{n:(myN()||'لاعب').slice(0,14),e:String(selfAv()[0]||'').slice(0,8),b:SO.b,t:SO.ls0,l:serverTimestamp(),s:SO.s,o:SO.old||0,m:SO.miss.length,q:q?String(qText(q.d)||'').slice(0,200):'',i:q&&q.pic?String(q.pic).slice(0,30):''}).catch(()=>{})},
- soDead=()=>{if(!SOL)return;const r=ref(db,'solo/'+SOL);SOL='';onDisconnect(r).cancel().catch(()=>{});remove(r).catch(()=>{})},
+const soLive=()=>{if(!SO.on||!UID)return;const r=ref(lvD(),'solo/'+UID),q=SO.q;SOL=UID;onDisconnect(r).remove().catch(()=>{});set(r,{n:(myN()||'لاعب').slice(0,14),e:String(selfAv()[0]||'').slice(0,8),b:SO.b,t:SO.ls0,l:serverTimestamp(),s:SO.s,o:SO.old||0,m:SO.miss.length,q:q?String(qText(q.d)||'').slice(0,200):'',i:q&&q.pic?String(q.pic).slice(0,30):''}).catch(()=>{})},
+ soDead=()=>{if(!SOL)return;const r=ref(lvD(),'solo/'+SOL);SOL='';onDisconnect(r).cancel().catch(()=>{});remove(r).catch(()=>{})},
  soLog=(b,s,o,L)=>{if(!UID||!L)return;const d='stats/daily/'+dayKey()+'/',u={['stats/so/'+push(ref(db,'stats/so')).key]:{t:serverTimestamp(),u:UID,b,s,o:o||0,m:L.m,d:L.d,f:L.f,g:!isReg(),...(L.x?{x:true}:{})},[d+'so']:increment(1),'stats/totals/so':increment(1)};if(s>(o||0))u[d+'sor']=increment(1);update(ref(db),u).catch(()=>{})};
 // ---------- اللعب ----------
 const soStop=()=>{SO.on=false;SO.id++;soDead();clearInterval(SO.tk);tension(false);document.querySelectorAll('#ov .cd').forEach(x=>x.remove())};
@@ -3532,7 +3553,7 @@ async function soRank(o){const b=RKB+RKK;
   onValue(ref(db,'.info/serverTimeOffset'),s=>{OFF=s.val()||0});
   onAuthStateChanged(auth,async u=>{
     if(!u){
-      if(presOff){presOff();presOff=null}stopFriends();UID=null;PROFILE=null;
+      if(presOff){presOff();presOff=null}stopFriends();UID=null;PROFILE=null;if(RDB)rtOn(0);
       await wait();
       if(/^#room-[a-z0-9]{6}$/.test(location.hash)&&!gBlk()){try{await signInAnonymously(auth)}catch(e){hideSplash();loginScreen()}return}hideSplash();
       if(WOFF){WOFF();WOFF=null}WAL={};updCoins();{const k=location.hash.slice(1);OPEN.includes(k)?nav(k,1):loginScreen()}return
