@@ -94,7 +94,7 @@ function onGame(o,g){if(!g)return;const key=g.gid+g.k+g.ph+(g.si||0)+(g.sp||'');
   if(ph!=='deal')L$('#ov .ozv').forEach(x=>x.remove());
   if(ph==='end'){A.lobEnd();if(!first||sNow()-(g.t1||0)<15e3){SFX.win();if(!calm()&&(g.rk||[])[0]&&g.rk[0][0]===UID)A.win()}if(g.resId)tryClaim(g);
     // عدّادات الحساب والأوسمة (مرة وحدة لكل لعبة): og ألعاب، ow المركز الأول، ov كشف اللي برّا، ob نجا وهو برّا، oc عرف الكلمة وهو برّا، ho استضافة
-    const me=(g.rk||[]).find(x=>x[0]===UID);if(ISREG&&me&&g.dn&&sNow()-(g.t1||0)<6e5&&A.once('o'+R.id+g.gid)){const c=cntG(g);A.ms({og:1,ow:me[2]?0:1,ov:c.v,ob:c.b,oc:c.c,ho:R.meta.owner===UID?1:0},null,null,4200)}}}
+    const me=(g.rk||[]).find(x=>x[0]===UID);if(ISREG&&me&&g.dn&&sNow()-(g.t1||0)<6e5&&A.once('o'+R.id+g.gid)){const c=cntG(g);A.sn(!me[2]);A.ms({og:1,ow:me[2]?0:1,ov:c.v,ob:c.b,oc:c.c,ho:R.meta.owner===UID?1:0},null,null,4200)}}}
 
 // ====== المضيف: إدارة الجولات ======
 async function startGame(){const ids=Object.keys(R.players).filter(on1);if(ids.length<MIN){toast(T2(`يلزم ${MIN} لاعبين على الأقل`,`You need at least ${MIN} players`));return}
