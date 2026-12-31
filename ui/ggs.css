@@ -1239,7 +1239,7 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .pg .join .jt{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:4px 6px 0;font-weight:700;font-size:18px;line-height:1.4}.pg .join .jt svg{width:24px;height:24px;color:var(--co)}.pg .join input{box-shadow:inset 0 0 0 1.5px rgb(var(--i)/.22);font-weight:700}.pg .join input:focus{outline:0;box-shadow:inset 0 0 0 2.5px var(--co)}.pg .join .cta{background:var(--co);color:var(--on)}@media(min-width:900px){.pg .join .jt{font-size:21px;margin-bottom:6px}}
 .pg .cin input{box-shadow:inset 0 0 0 2px var(--co),0 0 26px color-mix(in srgb,var(--co) 38%,transparent)}
 /* الخصومات والمميّز */
-.pg .it .stg{position:absolute;top:33px;inset-inline-end:7px;z-index:3;padding:1px 8px;border-radius:9px;background:var(--co);color:var(--on);font-style:normal;font-weight:800;font-size:13px;line-height:1.6}.pg .it .stg.ft{background:#ffd36a;color:#3a1d00}.it small s,.buy .cta s,#sh .cta s{opacity:.62;font-weight:500;font-size:.84em}.tabs .tsl{margin-inline-start:6px;padding:0 6px;border-radius:7px;background:var(--co);color:var(--on);font-style:normal;font-weight:800;font-size:12px}.pg .stn.sale{background:color-mix(in srgb,var(--co) 24%,var(--up));font-size:15px}.stn.sale b{display:block;font-size:17px}
+.pg .it .stg{position:absolute;top:7px;inset-inline-end:7px;z-index:3;padding:1px 8px;border-radius:9px;background:var(--co);color:var(--on);font-style:normal;font-weight:800;font-size:13px;line-height:1.6}.pg .it .stg.ft{background:#ffd36a;color:#3a1d00}.it small s,.buy .cta s,#sh .cta s{opacity:.62;font-weight:500;font-size:.84em}.tabs .tsl{margin-inline-start:6px;padding:0 6px;border-radius:7px;background:var(--co);color:var(--on);font-style:normal;font-weight:800;font-size:12px}.pg .stn.sale{background:color-mix(in srgb,var(--co) 24%,var(--up));font-size:15px}.stn.sale b{display:block;font-size:17px}
 /* نافذة البريميوم */
 .prq{display:grid;justify-items:center;gap:10px;margin-bottom:14px}.prq>img{width:100%;aspect-ratio:12/5;object-fit:cover;border-radius:18px;-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}.prq .sn-cr{margin-top:-48px;position:relative;width:56px;height:56px}.prq h2{text-align:center;font-size:23px}.prq ul{display:grid;gap:7px;width:100%;margin:0;padding:0;list-style:none}.prq li{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:13px;background:rgb(var(--i)/.08);font-size:16px;line-height:1.45;text-align:start}.prq li svg{flex:none;width:20px;height:20px;color:#eeb53c}#sh .prn{margin:10px 0 0;text-align:center;font-size:14px}@media(max-height:640px){.prq>img{aspect-ratio:4/1}.prq li{padding:5px 11px;font-size:15px}.prq{gap:7px}.prq ul{gap:5px}}
 /* إعلان ملء الشاشة */
@@ -1248,16 +1248,18 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .pg .tabs button .tsl{display:inline-block;margin:0 7px}.pg>.pmr:first-child,.pg>#adr:not(:empty):first-child{padding-top:calc(84px + var(--st));margin-top:0}.pg>.pmr:first-child~.xshop,.pg>#adr:not(:empty)~.xshop{padding-top:14px}@media(min-width:900px){.pg>.pmr:first-child,.pg>#adr:not(:empty):first-child{padding-top:112px}.pg>.pmr:first-child~.xshop,.pg>#adr:not(:empty)~.xshop{padding-top:24px}}
 @media(max-height:640px){.prq>img{display:none}.prq .sn-cr{margin-top:0;width:44px;height:44px}.prq h2{font-size:20px}#sh .prn{display:none}}
 
-/* فئات المتجر: لون ثابت لكل فئة بكل مجموعات الألوان، خلفية وإطار واسم */
-.pg .it,.pg .buy,.pg .stage{--t1:#3c424d;--t2:#23272f;--tb:#8d97a8;--tp:#cfd8e6;--tk:#1b2028}
-.pg .rare:is(.it,.buy,.stage){--t1:#1d5fc4;--t2:#0d2c63;--tb:#4c94ff;--tp:#6eabff;--tk:#04132e}
-.pg .epic:is(.it,.buy,.stage){--t1:#8a2fd6;--t2:#3a0d66;--tb:#bd6bff;--tp:#d299ff;--tk:#22053f}
-.pg .leg:is(.it,.buy,.stage){--t1:#c98412;--t2:#5a3303;--tb:#ffc93d;--tp:#ffd65c;--tk:#2e1800}
-.pg .it{padding-top:34px;overflow:hidden;background:radial-gradient(ellipse 90% 62% at 50% 40%,var(--t1),var(--t2) 100%);box-shadow:inset 0 0 0 2px var(--tb);color:#fff}
+/* فئات المتجر: شريطة معدنية على الزاوية (برونز نادرة، فضة ملحمية، ذهب أسطورية) والمنتج نفسه على خلفيته الهادية */
+.pg .rare:is(.it,.buy),.tmr.rare{--r1:#f3b98a;--r2:#b8692f;--r3:#7c3f16;--rx:#3a1a05;--g:#eba773}
+.pg .epic:is(.it,.buy),.tmr.epic{--r1:#ffffff;--r2:#b4bfcd;--r3:#7b8797;--rx:#1f2833;--g:#d5dde7}
+.pg .leg:is(.it,.buy),.tmr.leg{--r1:#fff3b8;--r2:#f0b429;--r3:#a86a06;--rx:#3d2400;--g:#ffd25e}
 .pg .it::before{display:none}
-.pg .it .tier{position:absolute;top:0;inset-inline-start:0;z-index:2;padding:2px 11px 3px;border-start-start-radius:20px;border-end-end-radius:13px;background:var(--tp);color:var(--tk);font-style:normal;font-weight:800;font-size:13px;line-height:1.6}
-.pg .it small{color:#fff}.pg .it small.own{color:#b6ffce}.pg .it span i{color:#ffffffd9}
-.pg .it.xsel{box-shadow:inset 0 0 0 2px var(--tb),0 0 0 3px rgb(var(--b)),0 0 0 6px #fff}
-.pg .it.wide{padding-top:38px}.pg .it .pks i{background:#0000004d;color:#fff}.pg .it.wide.xsel .pks i{background:#fff;color:#1b1b1f}
-.pg .stage{background-image:radial-gradient(ellipse 74% 60% at 50% 42%,var(--t1),#0000 74%)}
-.pg .buy>div>span{color:var(--tp)}
+.tmr{display:grid;align-content:start;justify-items:center;width:22px;height:34px;padding-top:4px;box-sizing:border-box;color:var(--rx)!important;background:linear-gradient(100deg,var(--r3),var(--r1) 38%,var(--r2) 62%,var(--r3));clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.tmr svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.pg .it .tmr{margin:0}
+.pg .it .tmw{position:absolute;top:0;inset-inline-end:auto;width:22px!important;display:block;inset-inline-start:9px;max-width:none;overflow:visible;z-index:2;filter:drop-shadow(0 2px 3px rgb(0 0 0/.55))}
+.pg .it.wide>span:not(.tmw){margin-inline-start:30px}
+.tml{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 2px;padding:0;list-style:none;font-size:14px;color:var(--i2)}
+.tml li{display:flex;align-items:center;gap:7px}
+.tml .tmr{width:15px;height:21px;padding-top:2px}.tml .tmr svg{width:10px;height:10px}
+@media(max-width:899px){.pg .it .tmw{width:19px!important}.pg .it .tmw .tmr{width:19px;height:29px}.pg .it .tmw svg{width:12px;height:12px}}
+[dir=rtl] .pg .it .stg{left:7px;right:auto}
