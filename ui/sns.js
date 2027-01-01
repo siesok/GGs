@@ -8,7 +8,17 @@ const TS=[60,120,180],L0=4,UP=[3,2,1,1],DN=[2,2,1,1],DF={'':1,m:4,h:7},SC=['v','
 let K={m:'f',t:60,d:'',e:1,c:0};const S={on:0,id:0};
 export function init(a,eng){A=a;E=eng;const v=P('gg_sns');K={m:/^[fts]$/.test(v.m)?v.m:'f',t:TS.includes(v.t)?v.t:60,d:v.d in DF?v.d:'',e:v.e===0?0:1,c:v.c?1:0};E.init({T2:(a,b)=>A.T2(a,b),ac:A.ac,calm:A.calm,muted:A.muted,tick:()=>A.sfx('tick')})}
 export const on=()=>S.on?'play':'';
-export function leave(){if(!S.on&&!S.cur)return;S.on=0;S.id++;if(S.cur)S.cur.stop();S.cur=null;A.so.dead()}
+// ---------- الجولة محفوظة على الجهاز: تحديث الصفحة بالغلط بيرجّع لنفس المكان (طلب محمد) ----------
+const KR='gg_snr',SF=['b','s','pt','lv','qa','rd','sb','ms','bag','lk','qi','Q','rem','old','t0','f','x','dn'],clr=()=>{try{sessionStorage.removeItem(KR)}catch(e){}};
+// z السؤال الذي يرجع إليه، go بدأ فعلاً، ov الجولة انتهت ولم تظهر النتيجة بعد
+const kp=(z,go,ov)=>{if(!S.on)return;const o={};SF.forEach(k=>o[k]=S[k]);try{sessionStorage.setItem(KR,JSON.stringify({v:A.v,u:A.uid()||'',at:Date.now(),K,S:o,z:z&&{k:z.k,l:z.l,i:z.i},go:go?1:0,ov:ov||!z?1:0,n:S.n||0}))}catch(e){}},
+ tk=()=>{let D=null;try{D=JSON.parse(sessionStorage.getItem(KR)||'null')}catch(e){}clr();return D&&D.v===A.v&&D.u===(A.uid()||'')&&Date.now()-D.at<18e5&&(!D.z||E.T[D.z.k])?D:null};
+function resume(D){K={...K,...D.K};const id=++S.id;Object.assign(S,D.S,{on:1,P:pool(),ah:0,err:0,cur:null,nx:null,qn:null,n:D.n+(D.go?1:0)});stage();
+  if(D.ov||S.s<0)return done();const z=S.nx=mk1(D.z.k,D.z.l,D.z.i);
+  // أكثر من 3 مرات بنص سؤال بادئ: السؤال محسوب خطأ، حتى ما يصير التحديث طريقة للهروب من السؤال الصعب
+  if(D.go&&S.n>3){S.qn=z;S.nx=null;S.ah=1;S.nx=mkQ();S.ah=0;return end(z,{ok:false,acc:0,left:0,ms:0})}
+  A.toast(T2('رجعت إلى جولتك من حيث توقفت','You’re back where you left off'));if(S.id===id)next()}
+export function leave(){if(!S.on&&!S.cur)return;S.on=0;S.id++;if(S.cur)S.cur.stop();S.cur=null;A.so.dead();clr()}
 export function back(){if($('#sh.xon'))A.shut();else ask()}
 const ears=()=>K.e&&!A.muted(),bd=(o=K)=>o.m==='f'?'nfu':(o.m==='s'?'nsk':'n'+o.t)+o.d,dn=d=>({'':T2('سهل','Easy'),m:T2('وسط','Medium'),h:T2('صعب','Hard')})[d],
  mn=t=>({60:T2('دقيقة','1 min'),120:T2('دقيقتان','2 min'),180:T2('3 دقائق','3 min')})[t],md=m=>m==='f'?T2('الاختبار الكامل','The full test'):m==='t'?T2('ضد الوقت','Beat the clock'):T2('أطول سلسلة','Longest streak'),
@@ -17,7 +27,7 @@ const ears=()=>K.e&&!A.muted(),bd=(o=K)=>o.m==='f'?'nfu':(o.m==='s'?'nsk':'n'+o.
 const pool=(m=K.m)=>{const x=A.so.cfg().x;return E.KEYS.filter(k=>{const t=E.T[k];return !x.includes(k)&&!(t.s==='a'&&!ears())&&!(t.cb&&K.c)&&!(m==='t'&&t.z)})},
  shf=L=>{L=L.slice();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}return L};
 // ---------- شاشة الاختيار ----------
-export function setup(m){if(m)K.m=m;leave();
+export function setup(m){if(!m&&!S.on){const D=tk();if(D)return resume(D)}if(m)K.m=m;leave();
   const tile=(m,i)=>`<button data-sm="${m}" role="radio" class="sq-${m}">${im(i)}<span><b>${md(m)}</b><small></small></span></button>`,tg=(k,l,d)=>`<button type="button" class="sqt1" data-sg1="${k}" role="switch"><span><b>${l}</b><small>${d}</small></span><i></i></button>`;
   A.pg('sns',`<section class="so0 sq0"><div class="soh">${im('ui/img/m_sns.webp')}${A.backB()}${A.rwP('sns')}<div class="sox"><h1>${T2('اختبر حواسك','Test Your Senses')}</h1><p>${T2('نظرك وسمعك وذاكرتك وتقديرك في جولة واحدة','Sight, hearing, memory and judgement in one round')}</p></div></div>
 <div class="sow"><div class="som sqm" role="radiogroup" aria-label="${T2('نمط اللعب','Mode')}">${tile('f','ui/img/g_sns.webp')}${tile('t','ui/img/so_t.webp')}${tile('s','ui/img/so_s.webp')}</div>
@@ -40,43 +50,46 @@ function plan(){const L=pool();if(K.m!=='f')return null;const G=SC.map(s=>shf(L.
 // جولة جديدة: نوع من كل حاسة بالدور (كيس لكل حاسة حتى تمرق كل الأنواع)، والمستوى أعلى بواحد
 function rnd(){const l=Math.min(10,DF[K.d]+S.rd++);let R=shf(SC.filter(s=>S.P.some(k=>E.T[k].s===s)));if(R.length>1&&R[0]===S.lk)R.push(R.shift());S.lk=R[R.length-1];return R.map(s=>{const b=S.sb[s]=S.sb[s]&&S.sb[s].length?S.sb[s]:shf(S.P.filter(k=>E.T[k].s===s));return {k:b.shift(),l}})}
 function mkQ(){let k,l,i=0;if(S.Q){const q=S.Q[S.qi+S.ah];if(!q)return null;({k,i}=q);l=Math.max(1,Math.min(10,S.lv[q.s]))}else{if(!S.bag.length)S.bag=rnd();({k,l}=S.bag.shift())}
-  const t=E.T[k],q=t.mk(l,E.rng(Math.random()*2**32));const z={k,l,i,q,s:t.s};if(t.pre)z.p=Promise.resolve(t.pre(q)).catch(()=>{z.bad=1});return z}
+  return mk1(k,l,i)}
+function mk1(k,l,i){const t=E.T[k],q=t.mk(l,E.rng(Math.random()*2**32));const z={k,l,i,q,s:t.s};if(t.pre)z.p=Promise.resolve(t.pre(q)).catch(()=>{z.bad=1});return z}
 // سطر الجولة: المستوى ورقم اللاعب
 const wl=l=>T2('المستوى ','Level ')+N(l)+(S.old?T2('، رقمك ',', best ')+N(S.old):'');
 async function start(){if(!await A.so.gate())return;leave();const id=++S.id,f=K.m==='f',b=f&&!ears()?'':bd(),P0=pool();if(!P0.length)return;
   const R0=await A.so.recs().catch(()=>({}));if(S.id!==id)return;
-  Object.assign(S,{on:1,b,s:0,pt:{v:0,e:0,a:0,m:0},lv:{v:L0,e:L0,a:L0,m:L0},qa:{v:0,e:0,a:0,m:0},rd:0,sb:{},ms:[],P:P0,bag:[],lk:'',qi:0,ah:0,Q:plan(),rem:K.t*1000,old:b&&R0[b]||0,t0:Date.now(),f:0,x:0,err:0,cur:null,nx:null});S.nx=mkQ();
-  A.pg('sz',`<section class="sqz" id="sqz"><div class="sqh"><button class="back" id="sqx" aria-label="${T2('إنهاء الجولة','End the round')}">${A.ic('no')}</button><div class="sqp">${f?`<div class="sqd">${S.Q.map(q=>`<i style="--c:${SCC[E.T[q.k].s]}"></i>`).join('')}</div>`:`<div class="sqb"><i id="sqb"></i></div>`}<small id="sqw">${f?'':wl(DF[K.d])}</small></div><b class="sqn" id="sqn">${f?'1/'+S.Q.length:N(0)}</b></div>
+  Object.assign(S,{on:1,b,s:0,pt:{v:0,e:0,a:0,m:0},lv:{v:L0,e:L0,a:L0,m:L0},qa:{v:0,e:0,a:0,m:0},rd:0,sb:{},ms:[],P:P0,bag:[],lk:'',qi:0,ah:0,Q:plan(),rem:K.t*1000,old:b&&R0[b]||0,t0:Date.now(),f:0,x:0,err:0,cur:null,nx:null,dn:[],n:0});S.nx=mkQ();kp(S.nx);stage();
+  const L=()=>S.on&&S.id===id,cd=A.ovA('cd','<span>'+N(3)+'</span>');A.sfx('cd');
+  [2,1].forEach((v,i)=>setTimeout(()=>{if(L()){cd.innerHTML=`<span>${N(v)}</span>`;A.sfx('cd')}},(i+1)*700));setTimeout(()=>{cd.remove();if(!L())return;A.sfx('cdgo');S.t0=Date.now();next()},2100)}
+// شاشة اللعب نفسها، للجولة الجديدة وللرجوع بعد تحديث الصفحة
+function stage(){const f=!!S.Q;
+  A.pg('sz',`<section class="sqz" id="sqz"><div class="sqh"><button class="back" id="sqx" aria-label="${T2('إنهاء الجولة','End the round')}">${A.ic('no')}</button><div class="sqp">${f?`<div class="sqd">${S.Q.map((q,i)=>`<i class="${S.dn[i]||''}" style="--c:${SCC[E.T[q.k].s]}"></i>`).join('')}</div>`:`<div class="sqb"><i id="sqb" style="width:${S.old?Math.min(100,S.s/S.old*100):S.s?100:0}%"></i></div>`}<small id="sqw">${f?'':wl(DF[K.d])}</small></div><b class="sqn" id="sqn">${f?N(Math.min(S.Q.length,S.qi+1))+'/'+N(S.Q.length):N(S.s)}</b></div>
 <div class="sqk"><div><h2 id="sqq"></h2><p id="sqe"></p></div><div class="sqc" id="sqc"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle id="sqa" cx="50" cy="50" r="43" stroke-dasharray="270.2"/></svg><b id="sqv"></b></div></div>${K.m==='t'?'<div class="sqy"><i id="sqy"></i></div>':''}
 <div class="sqf"><div id="sqbx"></div></div><div class="sqg" id="sqg0" role="status"></div></section>`,{bare:1,re:()=>setup()});
-  $('#sqx').onclick=ask;const L=()=>S.on&&S.id===id,cd=A.ovA('cd','<span>'+N(3)+'</span>');A.sfx('cd');
-  [2,1].forEach((v,i)=>setTimeout(()=>{if(L()){cd.innerHTML=`<span>${N(v)}</span>`;A.sfx('cd')}},(i+1)*700));setTimeout(()=>{cd.remove();if(!L())return;A.sfx('cdgo');S.t0=Date.now();next()},2100)}
+  $('#sqx').onclick=ask}
 const aft=(ms,f)=>{const id=S.id;setTimeout(()=>{if(S.on&&S.id===id)f()},ms)},say=(x,c='')=>{const e=$('#sqg0');if(e){e.className='sqg '+c;e.textContent=x}},
  clk=(l,t,hot)=>{const s=Math.ceil(l/1000),v=$('#sqv');if(!v)return;v.textContent=s>99?N(Math.floor(s/60))+':'+String(s%60).padStart(2,'0'):N(s);$('#sqa').style.strokeDashoffset=270.2*(1-Math.max(0,Math.min(1,l/t)));$('#sqc').classList.toggle('hot',hot);if(hot&&s!==S.ls&&s>0){S.ls=s;A.sfx(s<=2?'tick2':'tick')}};
-async function next(){const z=S.nx;if(!z)return done();S.qn=z;if(S.Q){document.querySelectorAll('.sqd i').forEach((e,i)=>e.classList.toggle('cu',i===S.qi));$('#sqn').textContent=N(S.qi+1)+'/'+N(S.Q.length);$('#sqw').textContent=T2('المستوى ','Level ')+N(z.l)}else if(!$('#sqz').classList.contains('rec'))$('#sqw').textContent=wl(z.l)
+async function next(){const z=S.nx;if(!z)return done();S.qn=z;kp(z);if(S.Q){document.querySelectorAll('.sqd i').forEach((e,i)=>e.classList.toggle('cu',i===S.qi));$('#sqn').textContent=N(S.qi+1)+'/'+N(S.Q.length);$('#sqw').textContent=T2('المستوى ','Level ')+N(z.l)}else if(!$('#sqz').classList.contains('rec'))$('#sqw').textContent=wl(z.l)
   say('');const t=E.T[z.k],I=E.inf(z.k,z.l),bx=$('#sqbx');$('#sqq').textContent=A.t2(I.n);$('#sqe').textContent=A.t2(I.h);$('#sqz').style.setProperty('--c',SCC[t.s]);if(K.m==='t')clk(S.rem,K.t*1000,false);else clk(t.t(z.l)*1000,t.t(z.l)*1000,false);
-  // أسئلة السمع ما بتبلّش لحالها أبداً: الصوت بيطلع بس لما اللاعب يكبس «اسمع الآن» (طلب محمد)
-  // شرح قبل كل سؤال (طلب محمد): أول مرة بيستنى «فهمت»، وبعدها بيبلّش لحاله حسب طول الشرح أو بالضغط. الساعة ما بتمشي وقته
-  const sn=P('gg_snk'),nw=!sn[I.k],ear=t.s==='a',hx=A.t2(I.h);{await new Promise(r=>{let w=0;bx.className='';bx.innerHTML=`<div class="sq1"><i style="background:${SCC[t.s]}">${T2(...E.SEC[t.s])}</i><h3>${A.esc(A.t2(I.n))}</h3><p>${A.esc(A.t2(I.h))}</p><button class="cta" id="sq1g">${ear?T2('اسمع الآن','Play the sound'):nw?T2('فهمت، ابدأ','Got it'):T2('ابدأ الآن','Start now')}</button></div>`;$('#sq1g').onclick=()=>{clearTimeout(w);A.ac();A.sfx('click');r()};if(!nw&&!ear)w=setTimeout(r,Math.min(4200,1500+hx.length*34))});if(!S.on||S.qn!==z)return;if(nw){sn[I.k]=1;sv('gg_snk',sn)}}
+  // ولا سؤال بيبلّش لحاله: شرح قبل كل سؤال، وبيستنى اللاعب يكبس (طلب محمد). الساعة ما بتمشي وقت الشرح
+  const sn=P('gg_snk'),nw=!sn[I.k],ear=t.s==='a';{await new Promise(r=>{bx.className='';bx.innerHTML=`<div class="sq1"><i style="background:${SCC[t.s]}">${T2(...E.SEC[t.s])}</i><h3>${A.esc(A.t2(I.n))}</h3><p>${A.esc(A.t2(I.h))}</p><button class="cta" id="sq1g">${ear?T2('اسمع الآن','Play the sound'):nw?T2('فهمت، ابدأ','Got it'):T2('ابدأ','Start')}</button></div>`;$('#sq1g').onclick=()=>{A.ac();A.sfx('click');r()}});if(!S.on||S.qn!==z)return;if(nw){sn[I.k]=1;sv('gg_snk',sn)}}
   if(z.p)await z.p;if(!S.on||S.qn!==z)return;
   const bad=()=>{S.cur=null;if(++S.err>8)return quit();const o=S.P.filter(k=>!E.T[k].pic&&(!S.Q||E.T[k].s===z.s)),k=o.length?o[Math.floor(Math.random()*o.length)]:'sum',q=E.T[k].mk(z.l,E.rng(Math.random()*2**32));S.nx={k,l:z.l,i:z.i,q,s:E.T[k].s};next()};if(z.bad)return bad();
   let lt=0;S.ls=-1;live();
-  S.cur=E.play(bx,{k:z.k,l:z.l,q:z.q,onErr:bad,onGo:()=>{lt=performance.now()},onTick:(l,tt)=>{if(!S.on||S.qn!==z)return;if(K.m!=='t')return clk(l,tt,l<4000);const n=performance.now();S.rem-=n-lt;lt=n;const y=$('#sqy');if(y)y.style.transform=`scaleX(${Math.max(0,l/tt)})`;clk(Math.max(0,S.rem),K.t*1000,S.rem<8000);if(S.rem<=0)tout()},onEnd:r=>{if(S.on&&S.qn===z)end(z,r)}});
+  S.cur=E.play(bx,{k:z.k,l:z.l,q:z.q,onErr:bad,onGo:()=>{lt=performance.now();kp(z,1)},onTick:(l,tt)=>{if(!S.on||S.qn!==z)return;if(K.m!=='t')return clk(l,tt,l<4000);const n=performance.now();S.rem-=n-lt;lt=n;if(Math.ceil(S.rem/1000)!==S.ks){S.ks=Math.ceil(S.rem/1000);kp(z,1,S.rem<=0)}const y=$('#sqy');if(y)y.style.transform=`scaleX(${Math.max(0,l/tt)})`;clk(Math.max(0,S.rem),K.t*1000,S.rem<8000);if(S.rem<=0)tout()},onEnd:r=>{if(S.on&&S.qn===z)end(z,r)}});
   S.ah=1;S.nx=mkQ();S.ah=0}
 function tout(){const c=S.cur;S.cur=null;S.rem=0;if(c){c.stop();if(c.r&&c.r.show)try{c.r.show()}catch(e){}}S.qn=null;A.sfx('end');A.vib(250);say(T2('انتهى الوقت','Time’s up'),'r');aft(1200,done)}
 function end(z,r){S.cur=null;const ok=r.ok;if(ok){S.s++;if(!S.f||r.ms<S.f)S.f=r.ms}else S.ms.push(z.k);
-  if(S.Q){S.lv[z.s]=Math.max(0,Math.min(11,S.lv[z.s]+(ok?UP[z.i]:-DN[z.i])));if(ok)S.qa[z.s]+=Math.max(.7,r.acc)*(.7+.3*r.left)/4;S.pt[z.s]=250*(.88*S.lv[z.s]/11+.12*S.qa[z.s]);const d=document.querySelectorAll('.sqd i')[S.qi];if(d)d.classList.add(ok?'ok':'no')}
+  if(S.Q){S.lv[z.s]=Math.max(0,Math.min(11,S.lv[z.s]+(ok?UP[z.i]:-DN[z.i])));if(ok)S.qa[z.s]+=Math.max(.7,r.acc)*(.7+.3*r.left)/4;S.pt[z.s]=250*(.88*S.lv[z.s]/11+.12*S.qa[z.s]);const d=document.querySelectorAll('.sqd i')[S.qi];if(d)d.classList.add(ok?'ok':'no');S.dn[S.qi]=ok?'ok':'no'}
   else{const c=$('#sqn'),o=S.old;if(ok){c.textContent=N(S.s);c.classList.remove('bmp');void c.offsetWidth;c.classList.add('bmp');$('#sqb').style.width=(o?Math.min(100,S.s/o*100):100)+'%';if(o&&S.s===o+1){$('#sqz').classList.add('rec');$('#sqw').textContent=T2('رقم قياسي جديد!','New record!');A.sfx('win')}}}
   A.sfx(ok?'gain':'bad');A.vib(ok?40:200);let pn=0;if(!ok&&K.m==='t'&&!r.to){pn=A.so.cfg().pn;S.rem-=pn*1000}
   say((ok?T2('صحيح!','Correct!'):r.to?T2('انتهى وقت السؤال','Out of time'):T2('خطأ','Wrong'))+(pn?T2(`، −${N(pn)} ث`,`, −${pn} s`):''),ok?'g':'r');if(r.tx){const e=document.createElement('span');e.innerHTML=r.tx;$('#sqg0').append(' ',e)}
-  if(K.m==='t')clk(Math.max(0,S.rem),K.t*1000,false);if(K.m==='s'&&!ok)return aft(2200,done);if(K.m==='t'&&S.rem<=0)return aft(1500,()=>tout());
-  S.qi++;aft(ok?750:1800,next)}
+  if(K.m==='t')clk(Math.max(0,S.rem),K.t*1000,false);if(K.m==='s'&&!ok||K.m==='t'&&S.rem<=0){kp(null,0,1);return K.m==='s'?aft(2200,done):aft(1500,()=>tout())}
+  S.qi++;kp(S.nx);aft(ok?750:1800,next)}
 const live=()=>{if(S.b&&!A.ofl())A.so.live({b:S.b,t:S.t0,s:S.Q?Math.round(pts()):S.s,o:S.old,m:S.ms.length,q:E.T[S.qn.k].n[0]+'، مستوى '+S.qn.l})},pts=()=>SC.reduce((a,k)=>a+S.pt[k],0);
 function ask(){if(!S.on)return;const f=!!S.Q;A.sheet(`<h2>${T2('إنهاء الجولة؟','End the round?')}</h2><p class="xmu">${f?T2('إذا خرجت الآن لا تُحسب نتيجة الاختبار.','Leave now and this test won’t be scored.'):T2(`إذا أنهيت الآن تُحسب لك إجاباتك حتى هنا: ${N(S.s)}.`,`End now and you keep your ${S.s} so far.`)}</p><button class="cta" data-shut>${T2('متابعة اللعب','Keep playing')}</button><button class="cta alt" id="sqz1">${T2('إنهاء الجولة','End the round')}</button>`);$('#sqz1').onclick=()=>{A.shut();if(!S.on)return;if(f)return quit();S.x=1;if(S.cur)S.cur.stop();done()}}
 const quit=()=>{leave();setup()};
 // ---------- النتيجة ----------
 function done(){if(!S.on)return;const Q=S.Q,b=S.b,s=Q?Math.min(1000,Math.round(pts()*4/new Set(Q.map(q=>E.T[q.k].s)).size)):S.s,L={m:S.ms.length,q:S.s,f:Math.round(S.f),x:S.x,d:Math.max(0,Math.min(86400,Math.round((Date.now()-S.t0)/1000)))},pf=Q?SC.filter(k=>Q.some(q=>E.T[q.k].s===k)).map(k=>[k,Math.round(S.pt[k]/2.5)]):null,o0=S.old,ms=[...new Set(S.ms)];
-  S.on=0;S.cur=null;S.id++;A.so.dead();A.so.ad();endPg(b,s,o0,L,pf,ms)}
+  S.on=0;S.cur=null;S.id++;clr();A.so.dead();A.so.ad();endPg(b,s,o0,L,pf,ms)}
 const RK=s=>s>=850?T2('حواس خارقة','Superhuman senses'):s>=700?T2('حواس حادّة','Razor-sharp senses'):s>=550?T2('حواس قوية','Strong senses'):s>=400?T2('حواس يقظة','Alert senses'):T2('حواس تحتاج تدريباً','Senses in training'),
  BT={v:['عين الصقر','Hawk eye'],e:['ميزان دقيق','Perfect judge'],a:['أذن موسيقية','Musical ear'],m:['ذاكرة حديدية','Iron memory']};
 function endPg(b,s,o0,L,pf,ms){const g=!A.reg(),K0={...K},best=pf&&pf.slice().sort((a,b)=>b[1]-a[1])[0];
