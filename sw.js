@@ -1,6 +1,6 @@
 // اللعب بلا إنترنت. بيتسجّل بس عند اللاعب اللي كبس «تجهيز» (ofFill بـindex.html).
 // القاعدة: الموقع أولاً دايماً، والمحفوظ بس إذا الموقع ما ردّ. ممنوع نعطي ملف محفوظ والنت شغّال، حتى ما تعلق نسخة قديمة.
-const OFC='ggs-off-',P=/^(|index\.html|ui\/(ggs|maf|esc|jak|out)\.css|ui\/js\/fb-[\d.]+\.js|ui\/jak\.js|ui\/jak\/\w+\.(js|webp)|ui\/(img|cat)\/\w+\.webp|ui\/app\/icon-192\.png|bank\/\w+\.json|av\/\w+\.webp)$/,OFF=new Set();
+const OFC='ggs-off-',P=/^(|index\.html|ui\/(ggs|maf|esc|jak|out|sns)\.css|ui\/js\/fb-[\d.]+\.js|ui\/(jak|sns)\.js|ui\/sns\/eng\.js|ui\/sns\/(odd|pic)\/\w+\.webp|ui\/jak\/\w+\.(js|webp)|ui\/(img|cat)\/\w+\.webp|ui\/app\/icon-192\.png|bank\/\w+\.json|av\/\w+\.webp)$/,OFF=new Set();
 addEventListener('install',()=>self.skipWaiting());
 addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 const hit=async u=>{for(const k of (await caches.keys()).filter(k=>k.startsWith(OFC))){const r=await (await caches.open(k)).match(u);if(r)return r}return null};
