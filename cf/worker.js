@@ -38,12 +38,12 @@ async function bought(env,d,test){
   const u=(d.custom_data||{}).uid;if(!ID(d.id))return say({e:'id'},400);
   if(!/^[A-Za-z0-9]{10,64}$/.test(u||'')){console.error('دفعة بدون لاعب',d.id);return say({e:'uid'},422)}
   let cf={};try{cf=JSON.parse(await val(env,'config/pay')||'{}')}catch(e){if(!(e instanceof SyntaxError))throw e}
-  const ids=(test?cf.idt:cf.id)||{};let c=0;const k=[];
-  for(const it of d.items||[]){const p=PACKS.find(x=>ids[x.k]&&ids[x.k]===((it.price||{}).id||it.price_id)),q=Number(it.quantity);if(!p||!(q>=1&&q<=10&&q%1===0)){console.error('سعر غير معروف',d.id);return say({e:'price'},422)}c+=p.c*q;k.push(p.k+(q>1?q:''))}
+  const ids=(test?cf.idt:cf.id)||{};let c=0,i=0;const k=[],pk={};
+  for(const it of d.items||[]){const p=PACKS.find(x=>ids[x.k]&&ids[x.k]===((it.price||{}).id||it.price_id)),q=Number(it.quantity);if(!p||!(q>=1&&q<=10&&q%1===0)){console.error('سعر غير معروف',d.id);return say({e:'price'},422)}c+=p.c*q;{const o=(cf.ps||{})[p.k]||[p.g,p.h],g=Math.min(10000,(Number(o[0])||0)*q),h=(Number(o[1])||0)*q;if(g||h)pk['users/'+u+'/pk/'+d.id+(i?'_'+i:'')]={n:g||-1,z:h?Date.now()+h*36e5:0,t:{'.sv':'timestamp'}};i++}k.push(p.k+(q>1?q:''))}
   if(!c)return say({e:'empty'},422);
   const tt=((d.details||{}).totals)||{},rec={u,c,k:k.join(',').slice(0,20),m:Number(tt.total)||0,cu:String(d.currency_code||tt.currency_code||'USD').slice(0,3),t:{'.sv':'timestamp'}};if(test)rec.x=true;
   // كتابة وحدة: سجل العملية مع العملات. القاعدة بترفض نفس العملية مرة ثانية، فالإشعار المكرر ما بيزيد شي
-  const r=await db(env,'','PATCH',{['pays/'+d.id]:rec,['users/'+u+'/w/p']:{'.sv':{increment:c}}});
+  const r=await db(env,'','PATCH',{['pays/'+d.id]:rec,['users/'+u+'/w/p']:{'.sv':{increment:c}},...pk});
   if(r.ok)return say({ok:1,c});
   const o=await val(env,'pays/'+d.id);if(o)return say({ok:1,dup:1});
   console.error('ما انحفظت الدفعة',d.id,r.status);return say({e:'save'},500)}
@@ -52,7 +52,9 @@ async function adjusted(env,a){
   const o=await val(env,'pays/'+a.transaction_id);if(!o)return say({e:'later'},409); // الإرجاع وصل قبل الشراء: Paddle بيعيد
   const L=Object.values(o.a||{}).reduce((x,y)=>x+y,0),left=o.c+L,amt=Number((a.totals||{}).total)||0,part=o.m>0&&amt>0?Math.min(1,amt/o.m):1,n=back?Math.min(Math.round(o.c*part),-L):-Math.min(Math.round(o.c*part),left);
   if((o.a||{})[a.id]!=null)return say({ok:1,dup:1});if(!n)return say({ok:1,skip:1});
-  const r=await db(env,'','PATCH',{['pays/'+a.transaction_id+'/a/'+a.id]:n,['users/'+o.u+'/w/p']:{'.sv':{increment:n}}});
+  // إرجاع كامل: ميزات الباقة بتوقف مع العملات
+  const pk={};if(!back&&part===1)for(let i=0;i<9;i++)pk['users/'+o.u+'/pk/'+a.transaction_id+(i?'_'+i:'')]=null;
+  const r=await db(env,'','PATCH',{...pk,['pays/'+a.transaction_id+'/a/'+a.id]:n,['users/'+o.u+'/w/p']:{'.sv':{increment:n}}});
   if(r.ok)return say({ok:1,c:n});if((await val(env,'pays/'+a.transaction_id+'/a/'+a.id))!=null)return say({ok:1,dup:1});
   console.error('ما انحفظ الإرجاع',a.id,r.status);return say({e:'save'},500)}
 async function hook(req,env){
