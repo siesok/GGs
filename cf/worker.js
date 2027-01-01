@@ -39,7 +39,7 @@ async function bought(env,d,test){
   if(!/^[A-Za-z0-9]{10,64}$/.test(u||'')){console.error('دفعة بدون لاعب',d.id);return say({e:'uid'},422)}
   let cf={};try{cf=JSON.parse(await val(env,'config/pay')||'{}')}catch(e){if(!(e instanceof SyntaxError))throw e}
   const ids=(test?cf.idt:cf.id)||{};let c=0,i=0;const k=[],pk={};
-  for(const it of d.items||[]){const p=PACKS.find(x=>ids[x.k]&&ids[x.k]===((it.price||{}).id||it.price_id)),q=Number(it.quantity);if(!p||!(q>=1&&q<=10&&q%1===0)){console.error('سعر غير معروف',d.id);return say({e:'price'},422)}c+=p.c*q;{const o=(cf.ps||{})[p.k]||[p.g,p.h],g=Math.min(10000,(Number(o[0])||0)*q),h=(Number(o[1])||0)*q;if(g||h)pk['users/'+u+'/pk/'+d.id+(i?'_'+i:'')]={n:g||-1,z:h?Date.now()+h*36e5:0,t:{'.sv':'timestamp'}};i++}k.push(p.k+(q>1?q:''))}
+  for(const it of d.items||[]){const p=PACKS.find(x=>ids[x.k]&&ids[x.k]===((it.price||{}).id||it.price_id)),q=Number(it.quantity);if(!p||!(q>=1&&q<=10&&q%1===0)){console.error('سعر غير معروف',d.id);return say({e:'price'},422)}c+=p.c*q;{const o=(cf.ps||{})[p.k]||[p.g,p.h],g=Math.min(10000,(Number(o[0])||0)*q),h=(Number(o[1])||0)*q;if(g||h)pk['users/'+u+'/pk/'+d.id+(i?'_'+i:'')]={n:g||-1,o:g,z:h?Date.now()+h*36e5:0,t:{'.sv':'timestamp'}};i++}k.push(p.k+(q>1?q:''))}
   if(!c)return say({e:'empty'},422);
   const tt=((d.details||{}).totals)||{},rec={u,c,k:k.join(',').slice(0,20),m:Number(tt.total)||0,cu:String(d.currency_code||tt.currency_code||'USD').slice(0,3),t:{'.sv':'timestamp'}};if(test)rec.x=true;
   // كتابة وحدة: سجل العملية مع العملات. القاعدة بترفض نفس العملية مرة ثانية، فالإشعار المكرر ما بيزيد شي

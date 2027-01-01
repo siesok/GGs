@@ -972,7 +972,10 @@
           ".read": "auth != null && (auth.uid === $u || auth.uid === 'gg-pay')",
           "$t": {
             ".write": "auth != null && (auth.uid === 'gg-pay' || (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/us').val() === 'w'))",
-            ".validate": "$t.matches(/^[A-Za-z0-9_-]{3,60}$/) && newData.hasChildren(['n','z','t'])",
+            ".validate": "$t.matches(/^[A-Za-z0-9_-]{3,60}$/) && newData.hasChildren(['n','z','t']) && ($t !== 'own' || root.child('admins').child(auth.uid).val() === true)",
+            "o": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000"
+            },
             "n": {
               ".write": "auth != null && auth.uid === $u && data.exists() && data.val() > 0 && newData.val() === data.val() - 1",
               ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 10000"
@@ -998,7 +1001,7 @@
         },
         "prem": {
           ".read": "auth != null && auth.uid === $u",
-          ".validate": "newData.isNumber() && newData.val() >= 0"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && (newData.val() <= now + 63072000000 || root.child('admins').child(auth.uid).val() === true)"
         },
         "ad": {
           ".read": "auth != null && auth.uid === $u",
