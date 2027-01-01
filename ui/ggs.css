@@ -1324,3 +1324,5 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .pg .post span{padding-top:34px;background:linear-gradient(rgb(var(--b)/0),rgb(var(--b)/.9) 46px)}
 .pg .post small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4}
 .pg .post b{text-wrap:balance}
+/* جوّا اللعب: سحب الشاشة لتحت ما بيعمل تحديث للصفحة */
+html.ingm,html.ingm body{overscroll-behavior-y:none}
