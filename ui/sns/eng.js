@@ -18,6 +18,10 @@ const note=(f,t,d,v=.3,w='sine')=>{const c=H.ac();if(!c)return;const n=c.current
 const knock=(t,v=.5)=>{const c=H.ac();if(!c)return;const n=c.currentTime+t,l=Math.floor(c.sampleRate*.05),b=c.createBuffer(1,l,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/l,7)*.5+Math.sin(i/c.sampleRate*2*Math.PI*820)*Math.pow(1-i/l,5);const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=v;s.connect(g);g.connect(c.destination);s.start(n)};
 const PN=[261.63,329.63,392,523.25,659.25,783.99],hz=(b,s)=>b*2**(s/12);
 // ---------- الصور ----------
+// «الجزء الغريب»: كل ورقة 6 خانات لنفس الشي (ui/sns/odd/{اسم}.webp، 900×600)، والرقم = كم الفرق بيّن بهالخانة (0 مثل الأصل، 3 واضح)
+const ODS={pencil:'310101',cactus:'330021',teapot:'300310',bike:'022112',watch:'003213',camel:'013212',fish:'232013',lamp:'033113',castle:'021302',duck:'012221',helmet:'330322',cake:'022113',owl:'033223',car:'000330',robot:'022122'};
+// طلب محمد: الأصل مكرر 5 مرات ومعه واحد مختلف، فكل ورقة بتعطي لحد 5 أسئلة. b = خانة الأصل (أول خانة رقمها 0)
+const ODP=[[],[],[]];for(const k in ODS)[...ODS[k]].forEach((v,j)=>{if(+v)ODP[v-1].push([k,ODS[k].indexOf('0'),j])});
 export const PICS=['ui/img/m_solo.webp','ui/img/so_t.webp','ui/img/so_s.webp','ui/img/m_jaks.webp','ui/img/m_classic.webp','ui/img/m_war.webp','ui/img/g_jak.webp','ui/img/g_out.webp','ui/img/s_gd.webp','ui/img/s_pt.webp','ui/img/s_mf.webp','ui/img/s_hr.webp'];
 export const ITEMS='PFD PAN PTL PSP CAR CIV RCK SPC INV CHM PHY MAP FBL FOD MOV APP CUR ELC MSR GEO ART BRD ENG NUR'.split(' ').map(x=>'ui/cat/'+x+'.webp');
 const IM={};export const load=u=>IM[u]=IM[u]||new Promise((r,j)=>{const i=new Image();i.decoding='async';i.onload=()=>r(i);i.onerror=()=>{delete IM[u];j(new Error('img '+u))};i.src=H.base+u});
@@ -55,11 +59,10 @@ mir:{s:'v',n:['الانعكاس','Mirror image'],h:['أي صورة هي انعك
  mk(l,R){const n=lv([3,3,3,4,4,4,4,5,5,5],l),f=lv([4,4,5,6,7,8,8,10,11,12],l),hm=P=>P.map(r=>r.slice().reverse()),vm=P=>P.slice().reverse().map(r=>r.slice()),id=P=>P.join('/');for(;;){const c=sh(R,rg(n*n)).slice(0,f),P=rg(n).map(y=>rg(n).map(x=>c.includes(y*n+x)?ri(R,1,l<4?1:2):0)),M=hm(P);if(id(M)===id(P))continue;const near=()=>{const Z=M.map(r=>r.slice()),on=sh(R,rg(n*n)).filter(i=>Z[i/n|0][i%n]),of=sh(R,rg(n*n)).filter(i=>!Z[i/n|0][i%n]);const a=on[0],b=of[0];Z[b/n|0][b%n]=Z[a/n|0][a%n];Z[a/n|0][a%n]=0;return Z};
    const W0=l<4?[P,vm(P),vm(M),near()]:l<7?[P,vm(M),near(),near()]:[P,near(),near(),near()],O=[M];for(const w of sh(R,W0))if(O.length<4&&!O.some(x=>id(x)===id(w)))O.push(w);if(O.length<4)continue;const o=sh(R,rg(4));return {n,P,O:o.map(i=>O[i]),a:o.indexOf(0)}}},
  run(el,q,api){const d=P=>`<svg viewBox="0 0 ${q.n} ${q.n}">${P.map((r,y)=>r.map((c,x)=>`<rect x="${x+.05}" y="${y+.05}" width=".9" height=".9" rx=".2" fill="${c?PC[c-1]:'currentColor'}" ${c?'':'opacity=".1"'}/>`).join('')).join('')}</svg>`,w=E(el,'ztw');E(w,'zfg zmr',d(q.P));const r=pick(E(w,'o4'),q,api,q.O.map(d));api.go();return r}},
-odd:{s:'v',n:['الجزء الغريب','The wrong piece'],h:['قطعة واحدة ليست في مكانها. اضغطها','One piece doesn’t belong. Tap it'],t:l=>12+l*.6,pic:1,
- mk(l,R){const n=lv([3,3,3,4,4,4,5,5,5,6],l),p=sh(R,rg(PICS.length));return {n,p:p[0],p2:p[1],m:l<4?0:l<7?1:2,o:sh(R,rg(n*n)),f:sh(R,rg(n*n))}},
- pre:q=>Promise.all([load(PICS[q.p]),load(PICS[q.p2])]),
- async run(el,q,api){const A=await sqr(PICS[q.p]),B0=await sqr(PICS[q.p2]),n=q.n,w=SZ/n,at=(c,i,m)=>crop(c,i%n*w,(i/n|0)*w,w,m);let best=null;for(let j=0;j<q.o.length;j++){const i=q.o[j],x=q.m?at(A,i,q.m):at(B0,q.f[j],0),d=dif(at(A,i),x);if(!best||d>best.d)best={d,i,x};if(d>lv([60,60,60,48,48,48,40,34,30],9))break}
-  q.a=best.i;if(!api.live())return;const g=E(el,'gr ph');g.style.setProperty('--n',n);const r=pick(g,q,api,rg(n*n).map(()=>''));r.bs.forEach((b,i)=>b.append(i===q.a?best.x:at(A,i)));api.go();return r}},
+odd:{s:'v',n:['الجزء الغريب','The odd one'],h:['واحدة فقط تختلف عن الباقي بشيء صغير. اضغطها','Only one has a small difference. Tap it'],t:l=>lv([12,12,12,13,13,13,14,13,12,11],l),pic:1,
+ mk(l,R){const [k,x,y]=pk(R,ODP[l<4?2:l<7?1:0]);return {k,x,y,m:R()<.5?1:0,c:6,a:ri(R,0,5)}},
+ pre:q=>load('ui/sns/odd/'+q.k+'.webp'),
+ async run(el,q,api){const I=await load('ui/sns/odd/'+q.k+'.webp'),at=i=>{const k=document.createElement('canvas'),g=k.getContext('2d');k.width=k.height=300;if(q.m){g.translate(300,0);g.scale(-1,1)}g.drawImage(I,i%3*300,(i/3|0)*300,300,300,0,0,300,300);return k};if(!api.live())return;const g=E(el,'gr ph zsp zod');g.style.setProperty('--n',3);const r=pick(g,q,api,rg(q.c).map(()=>''));r.bs.forEach((b,i)=>b.append(at(i===q.a?q.y:q.x)));api.go();return r}},
 jig:{s:'v',z:1,n:['رتّب الصورة','Fix the picture'],h:['اضغط قطعتين لتبديل مكانهما حتى تكتمل الصورة','Tap two pieces to swap them until the picture is whole'],t:l=>l<3?16:l<6?45:l<9?36:60,pic:1,
  mk(l,R){const n=l<3?2:l<9?3:4;let o;do o=sh(R,rg(n*n));while(o.filter((x,i)=>x===i).length>(l<5?2:0));return {n,p:ri(R,0,PICS.length-1),o}},pre:q=>load(PICS[q.p]),
  async run(el,q,api){const A=await sqr(PICS[q.p]),n=q.n,w=SZ/n,C=rg(n*n).map(i=>crop(A,i%n*w,(i/n|0)*w,w));if(!api.live())return;const O=q.o.slice(),g=E(el,'gr ph jg');g.style.setProperty('--n',n);let on=1,s=-1;

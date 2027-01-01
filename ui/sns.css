@@ -44,3 +44,4 @@
 .sn .zsm{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(var(--w),520px)}.sn .zsm .zop{min-height:min(42vmin,var(--h)*.6,180px);font-size:clamp(23px,7.4vmin,40px);font-weight:700;padding:0 6px!important}
 .sn .zbk0{width:min(54vmin,var(--h)*.42,230px);aspect-ratio:1;border-radius:24px;background:var(--sl);display:grid;place-items:center;overflow:hidden}.sn .zbk0 svg{width:66%;margin-top:12%}
 @media(prefers-reduced-motion:reduce){.sn *{animation:none!important;transition:none!important}}
+.sn .gr.zod{gap:clamp(5px,1.4vmin,9px)}.sn .gr.zod .zop{border-radius:10px;overflow:hidden;background:#fdfdfd}
