@@ -271,6 +271,15 @@
         "hs": {
           ".read": "root.child('rooms/'+$r+'/meta/host').val() === auth.uid"
         },
+        "dw": {
+          ".read": "auth != null",
+          "$k": {
+            "$i": {
+              ".write": "auth != null && !(root.child('bans').child(auth.uid).val() === true || (root.child('bans').child(auth.uid).isNumber() && root.child('bans').child(auth.uid).val() > now)) && root.child('rooms/'+$r+'/players/'+auth.uid).exists() && root.child('rooms/'+$r+'/game/ph').val() === 'draw' && root.child('rooms/'+$r+'/game/k').val() === $k && root.child('rooms/'+$r+'/game/si').val()+'' === $i && root.child('rooms/'+$r+'/game/q/'+$i+'/0').val() === auth.uid",
+              ".validate": "newData.isString() && newData.val().length <= 8000 && newData.val().matches(/^[0-9a-z.]*$/)"
+            }
+          }
+        },
         "hear": {
           ".read": "auth != null",
           "$k": {
