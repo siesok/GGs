@@ -70,3 +70,7 @@
 .jkrl .jlk{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 10px;padding:12px 15px;border-radius:15px;text-align:start;background:rgb(var(--i)/.09);color:var(--ink)}.jkrl .jlk svg{flex:none;width:22px;height:22px;color:#eeb53c}.jkrl .jlk span{display:grid;line-height:1.5}.jkrl .jlk small{color:var(--i2)}
 
 .pg .jnt{display:flex;gap:10px;align-items:center;margin-top:22px;padding:12px 15px;border-radius:16px;background:var(--up);font-size:15px;line-height:1.55}.pg .jnt svg{flex:none;width:24px;height:24px;color:var(--co)}
+
+/* «العبوا على طاولتي وورقي» */
+.jsu .swr{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 15px;margin:16px 0 4px;border-radius:17px;background:var(--up);color:var(--ink);text-align:start;line-height:1.45}.jsu .swr span{flex:1;min-width:0}.jsu .swr b{display:block;font-size:16.5px}.jsu .swr small{display:block;color:var(--mu);font-size:14px}
+.skq{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 14px}.skq .tb{width:132px;height:132px;object-fit:contain}.skq .jb{width:60px;height:85px;border-radius:5px;box-shadow:0 3px 8px #0007;padding:0;min-height:0}.skq .jd{width:96px;height:70px;object-fit:contain}#skq{display:grid;gap:11px}#skq h2,#skq p{text-align:center}
