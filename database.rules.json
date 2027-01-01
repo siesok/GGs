@@ -1462,10 +1462,10 @@
             ".validate": "true"
           },
           "p": {
-            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 6"
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 8"
           },
           "s": {
-            ".validate": "newData.val() === 4 || newData.val() === 6"
+            ".validate": "newData.val() === 4 || newData.val() === 6 || newData.val() === 8"
           },
           "n": {
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 200"

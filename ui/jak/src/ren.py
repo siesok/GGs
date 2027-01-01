@@ -6,12 +6,13 @@ from des import *
 K=sys.argv[1];Q=float(sys.argv[2]) if len(sys.argv)>2 else 1
 # مادة، نص الصندوق (عرض، طول)، هامش الحافة، نص نجمة الوسط، عرض الصورة
 CF={'mjl':dict(m='nat',mg=1.05,cs=0,iw=.5,sr=.62,out=1400),'wrd':dict(m='rse',mg=1.05,cs=1.45,out=1400),'qbh':dict(m='shm',mg=1.12,cs=1.0,out=1400),'qmr':dict(m='nyt',mg=1.0,cs=1.05,out=1400),
- 'dwn':dict(m='nat',mg=1.0,cs=0,iw=.5,sr=.5,out=1500),'dsh':dict(m='zmr',mg=1.05,cs=1.75,out=1500),'shm':dict(m='ptr',mg=1.05,cs=1.12,out=1400,py=1.95)}[K]
+ 'dwn':dict(m='nat',mg=1.0,cs=0,iw=.5,sr=.5,out=1500),'dsh':dict(m='zmr',mg=1.05,cs=1.75,out=1500),'shm':dict(m='ptr',mg=1.05,cs=1.12,out=1400,py=1.95),'njf':dict(m='nyt',mg=2.5,cs=1.0,out=1600),'dmq':dict(m='shm',mg=2.5,cs=1.0,out=1600),'zhr':dict(m='rse',mg=1.05,cs=1.75,out=1600),'thm':dict(m=sys.argv[3] if len(sys.argv)>3 else 'wal',mg=.95,cs=1.75,iw=.46,out=1600)}[K]
 n,f,a0,b0,rt,st,se,sh=DS[K];half,R0=solve(f,a0,b0);D=build(n,half,rot0=np.radians(rt),stash=st);P,H4,S4=D['P'],D['H'],D['S'];N=len(P);MAT=CF['m']
 ex=np.abs(P).max(0);rad=np.hypot(*P.T).max();mg=CF['mg']
 if sh=='sq':poly=np.array([(-1,-1),(1,-1),(1,1),(-1,1)])*(ex.max()+mg);cr=.8
 elif sh=='hex':
     v=(ex[0]+mg)/np.cos(np.pi/6);v=max(v,ex[1]+mg*.9);poly=np.array([(v*np.sin(t),v*np.cos(t)) for t in np.arange(6)*np.pi/3]);cr=.9
+elif sh=='oct':v=(ex[0]+mg)/np.cos(np.pi/8);poly=np.array([(v*np.cos(t),v*np.sin(t)) for t in (np.arange(8)+.5)*np.pi/4]);cr=.7
 elif sh=='cir':poly=np.array([((rad+mg)*np.cos(t),(rad+mg)*np.sin(t)) for t in np.linspace(0,2*np.pi,721)[:-1]]);cr=0
 else:poly=None;cr=0
 if poly is not None:bw,bh=np.abs(poly).max(0)-(cr*(1/np.cos(np.pi/6)-1) if sh=='hex' else 0)*np.array([0,1])
@@ -111,7 +112,7 @@ for p in S4:hole(p,.30,.26)
 # نجمة الوسط: 8 رؤوس للأربعة، و12 للستة
 cs=CF['cs'] or 1e-3;star0=CF['cs']==0;R1=np.hypot(x,y)
 def sqr(a,w):u=np.abs(x*np.cos(a)+y*np.sin(a));v=np.abs(-x*np.sin(a)+y*np.cos(a));return np.maximum(u,v)-w
-AN=[0,np.pi/4] if n==4 else [0,np.pi/6,np.pi/3]
+AN=[0,np.pi/4] if n in(4,8) else [0,np.pi/6,np.pi/3]
 def star(w):
     o=sqr(AN[0],w)
     for a in AN[1:]:o=np.minimum(o,sqr(a,w))
