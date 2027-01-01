@@ -1320,3 +1320,7 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 @media(min-width:760px){.gml{grid-template-columns:1fr 1fr}.gmc{grid-template-columns:repeat(4,1fr)}.ofc{grid-template-columns:auto 1fr auto;align-items:center}.pg .ofc .cta{grid-column:auto;margin:0;width:auto;min-width:150px}}
 @media(min-width:900px){.gmh{padding-top:110px}}
 @media(max-width:359px){#tb[data-n="6"] .tab{font-size:11px}.gmp{grid-template-columns:84px 1fr;gap:11px}.gmp>img{width:84px;height:112px}.pg .gmh .tabs button{flex-direction:column;font-size:13px;gap:2px;min-height:60px;padding:6px 2px}.gmp .gbs{gap:6px}.pg .gbs .cta{padding:0 12px;font-size:14px}}
+/* كلام البطاقات: سطرين كحد أقصى تحت الاسم، والتعتيم على قدّه حتى تضل الصورة مبيّنة */
+.pg .post span{padding-top:34px;background:linear-gradient(rgb(var(--b)/0),rgb(var(--b)/.9) 46px)}
+.pg .post small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.4}
+.pg .post b{text-wrap:balance}
