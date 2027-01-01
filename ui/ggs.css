@@ -1284,3 +1284,17 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 
 :root{--lkm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm3 0h6V8a3 3 0 0 0-6 0z'/%3E%3C/svg%3E")}
 .lkt{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 16px;border-radius:15px;background:color-mix(in srgb,#eeb53c 13%,var(--up));font-size:16px;font-weight:700;color:var(--ink)}.lkt svg{width:21px;height:21px;color:#eeb53c}
+
+/* اشتراكي */
+.plc{display:grid;gap:10px}.pg .plc>:is(.plr,.plh){margin-inline:20px;width:auto}.plw .limb>b{font-size:16px!important;text-align:start}@media(min-width:900px){.pg .plc>:is(.plr,.plh){margin-inline:max(4vw,24px);max-width:620px}}.pg .plr{display:flex;align-items:center;gap:14px;width:100%;padding:13px 15px 13px 13px;border-radius:18px;background:rgb(var(--i)/.07);color:var(--ink);text-align:start}[dir=rtl] .pg .plr,.pg [dir=rtl] .plr{padding:13px 13px 13px 15px}
+.plq{flex:none;display:grid;place-items:center;align-content:center;min-width:74px;min-height:66px;padding:5px 8px;border-radius:15px;background:linear-gradient(150deg,#ffe9a8,#e79a1f);color:#3a1d00;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}.plq small{font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap}.plq>svg{width:34px;height:34px}
+.plr.k .plq{background:linear-gradient(150deg,#d9c8ff,#8a63e8);color:#1d0c47}.plr.no .plq{background:var(--up2);color:#eeb53c}.plr.no>svg{flex:none;width:20px;height:20px;color:var(--mu);transform:scaleX(-1)}[dir=ltr] .plr.no>svg{transform:scaleX(-1)}[dir=rtl] .plr.no>svg{transform:none}
+.plx{flex:1;min-width:0;display:grid;gap:3px}.plx b{display:flex;align-items:center;gap:7px;font-size:17.5px;line-height:1.4}.plx b svg{width:18px;height:18px;color:#eeb53c}.plr.k .plx b svg{color:#a98bff}.plx span{font-size:14.5px;color:var(--i2);line-height:1.5}
+.plr.own{background:linear-gradient(120deg,rgb(238 181 60/.28),rgb(238 181 60/.08));box-shadow:inset 0 0 0 1.5px rgb(238 181 60/.55)}
+.plb{display:block;height:7px;margin-top:6px;border-radius:9px;background:rgb(var(--i)/.13);overflow:hidden}.plb>i{display:block;height:100%;border-radius:inherit;background:#eeb53c;transform:scaleX(var(--p));transform-origin:100% 50%}[dir=ltr] .plb>i{transform-origin:0 50%}.plr.k .plb>i{background:#a98bff}
+.pls1{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;margin-top:6px}.pls1 i{height:7px;border-radius:4px;background:rgb(var(--i)/.13);transition:background .6s,transform .6s}.pls1 .on{background:#a98bff}.pls1 .wgo:not(.on){animation:plg .7s}@keyframes plg{40%{transform:scaleY(2.2);background:#ff6476}}
+.plh{margin:0;font-size:14px;color:var(--mu);line-height:1.6}
+#hd .hv{position:relative}.pcr{position:absolute;inset-block-start:-5px;inset-inline-end:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(150deg,#ffe9a8,#e79a1f);color:#3a1d00;box-shadow:0 0 0 2px var(--bg,#111)}.pcr svg{width:13px;height:13px}
+.plw.win .sn-cr{animation:plc .8s cubic-bezier(.2,1.6,.4,1)}@keyframes plc{0%{transform:scale(.2) rotate(-25deg)}}@media(prefers-reduced-motion:reduce){.plw.win .sn-cr,.pls1 .wgo{animation:none}}
+/* لون الفريق بالحرب على اللي بينط وعلى المحاولات */
+.pg .wr .ava,.pg .qpp.wr .ava{box-shadow:0 0 0 2.5px #f2495c}.pg .wb .ava,.pg .qpp.wb .ava{box-shadow:0 0 0 2.5px #4d8dff}
