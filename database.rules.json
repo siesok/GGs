@@ -2080,6 +2080,72 @@
           }
         }
       }
+    },
+    "escr": {
+      ".read": "auth != null",
+      "$rm": {
+        ".indexOn": [
+          "f"
+        ],
+        "$id": {
+          ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w') && !newData.exists()",
+          "f": {
+            ".write": "auth != null && !data.exists() && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/host').val() === auth.uid && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/xe/w').val() === true",
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 20000 && newData.val() * 1000 >= root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/xe/t').val() - root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/x0').val() - 180000"
+          },
+          "t": {
+            ".write": "auth != null && !data.exists() && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/host').val() === auth.uid && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/xe/w').val() === true",
+            ".validate": "newData.val() === now"
+          },
+          "z": {
+            ".write": "auth != null && !data.exists() && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/host').val() === auth.uid && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/meta/rm').val() === $rm && root.child('rooms/'+root.child('results/'+$id+'/r').val()+'/xe/w').val() === true",
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 12"
+          },
+          "p": {
+            "$u": {
+              ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider !== 'anonymous' && (!newData.exists() || (!data.exists() && root.child('results/'+$id+'/p/'+$u).exists()))",
+              ".validate": "newData.hasChildren(['n','e'])",
+              "n": {
+                ".validate": "newData.isString() && newData.val().length <= 14"
+              },
+              "e": {
+                ".validate": "newData.isString() && newData.val().length <= 8"
+              },
+              "$other": {
+                ".validate": "false"
+              }
+            }
+          },
+          "$other": {
+            ".validate": "false"
+          }
+        }
+      }
+    },
+    "escst": {
+      ".read": "auth != null",
+      "$rm": {
+        ".write": "auth != null && ((root.child('admins').child(auth.uid).val() === true || root.child('editors/'+auth.uid+'/p/es').val() === 'w') || (newData.exists() && newData.child('l').isString() && newData.child('l').val() !== data.child('l').val() && root.child('results/'+newData.child('l').val()+'/r').exists() && root.child('rooms/'+root.child('results/'+newData.child('l').val()+'/r').val()+'/meta/host').val() === auth.uid && root.child('rooms/'+root.child('results/'+newData.child('l').val()+'/r').val()+'/meta/rm').val() === $rm && newData.child('p').val() === (data.child('p').exists() ? data.child('p').val() : 0) + 1 && ((root.child('rooms/'+root.child('results/'+newData.child('l').val()+'/r').val()+'/xe/w').val() === true && newData.child('w').val() === (data.child('w').exists() ? data.child('w').val() : 0) + 1) || newData.child('w').val() === (data.child('w').exists() ? data.child('w').val() : 0)) && newData.child('s').val() === data.child('s').val() && (newData.child('b').val() === data.child('b').val() || (newData.child('b').val() === root.child('escr/'+$rm+'/'+newData.child('l').val()+'/f').val() && (!data.child('b').exists() || newData.child('b').val() < data.child('b').val())))))",
+        ".validate": "newData.hasChildren(['p','w']) && newData.child('p').isNumber() && newData.child('w').isNumber() && newData.child('w').val() >= 0 && newData.child('w').val() <= newData.child('p').val()",
+        "p": {
+          ".validate": "true"
+        },
+        "w": {
+          ".validate": "true"
+        },
+        "b": {
+          ".validate": "newData.isNumber()"
+        },
+        "l": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "s": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": "false"
+        }
+      }
     }
   }
 }
