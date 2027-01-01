@@ -1131,6 +1131,10 @@
           ".write": "auth != null",
           ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
         },
+        "sn": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+        },
         "so": {
           ".write": "auth != null",
           ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
@@ -1217,6 +1221,14 @@
             ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
           },
           "so": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "sn": {
+            ".write": "auth != null",
+            ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
+          },
+          "snr": {
             ".write": "auth != null",
             ".validate": "newData.isNumber() && (data.exists() ? (newData.val() >= data.val() && newData.val() <= data.val() + 60) : newData.val() <= 60)"
           },
@@ -1445,7 +1457,7 @@
             ".validate": "true"
           },
           "b": {
-            ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wclr]$/)"
+            ".validate": "newData.isString() && newData.val().matches(/^((t60|t120|t180|sk)[wclr]|nfu|n60|n120|n180|nsk)$/)"
           },
           "s": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
@@ -1501,7 +1513,7 @@
           ".validate": "newData.isString() && newData.val().length <= 8"
         },
         "b": {
-          ".validate": "newData.isString() && newData.val().matches(/^(t60|t120|t180|sk)[wclr]$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^((t60|t120|t180|sk)[wclr]|nfu|n60|n120|n180|nsk)$/)"
         },
         "t": {
           ".validate": "newData.isNumber() && newData.val() <= now + 60000"
@@ -1576,6 +1588,10 @@
       },
       "prt": {
         ".validate": "newData.isString() && newData.val().length <= 30000"
+      },
+      "sns": {
+        ".validate": "newData.isString() && newData.val().length <= 1000",
+        ".write": "root.child('editors/'+auth.uid+'/p/ct').val() === 'w'"
       },
       "escd": {
         ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 90"
