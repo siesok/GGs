@@ -1298,3 +1298,4 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .plw.win .sn-cr{animation:plc .8s cubic-bezier(.2,1.6,.4,1)}@keyframes plc{0%{transform:scale(.2) rotate(-25deg)}}@media(prefers-reduced-motion:reduce){.plw.win .sn-cr,.pls1 .wgo{animation:none}}
 /* لون الفريق بالحرب على اللي بينط وعلى المحاولات */
 .pg .wr .ava,.pg .qpp.wr .ava{box-shadow:0 0 0 2.5px #f2495c}.pg .wb .ava,.pg .qpp.wb .ava{box-shadow:0 0 0 2.5px #4d8dff}
+.pg .prc s,.gtn s{opacity:.65;font-weight:500}.ext{margin:0;font-size:14px;line-height:1.55;color:var(--i2);text-align:center;text-wrap:balance}.pg .epc .ext{text-align:start}.lob .ext{padding:0 6px}#sh .lims .sn-cr>*{width:38px;height:38px}
