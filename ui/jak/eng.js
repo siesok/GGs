@@ -1,8 +1,8 @@
 // محرّك قوانين «جاكارو»: حساب بس (بدون شاشة ولا نت)، فبيستعمله اللاعب والمضيف ولاعب الكمبيوتر وفحص node بنفس الكود.
-// اللوح 19 خانة لكل لاعب: 76 لأربعة و114 لستة. بيس اللاعب s = s*19، ومدخل بيته قبل البيس بخانتين، والبيت 4 خانات.
+// اللوح 19 خانة لكل لاعب: 76 لأربعة و114 لستة و152 لثمانية. بيس اللاعب s = s*19، ومدخل بيته قبل البيس بخانتين، والبيت 4 خانات.
 // مكان الكرة: -1 مستودع، 0.. على الطريق، 200..203 بالبيت. الكرات m[4×اللاعبين]: كرة i لصاحبها i>>2، فعدد اللاعبين دايماً من طول m.
-// الشريك دايماً مقابلك، وكل فريق لاعبين (8 كرات): أربعة = فريقين، وستة = 3 فرق. عدد اللاعبين جزء من القوانين R.np.
-export const PER=19,HOME=200,NPS=[4,6];
+// الشريك دايماً مقابلك، وكل فريق لاعبين (8 كرات): أربعة = فريقين، وستة = 3 فرق، وثمانية = 4 فرق. عدد اللاعبين جزء من القوانين R.np.
+export const PER=19,HOME=200,NPS=[4,6,8];
 const cnt=m=>m.length>>2,len=m=>cnt(m)*PER;
 export const RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K','JK'],SU=['s','h','d','c'];
 export const own=i=>i>>2,baseOf=s=>s*PER,rel=(s,p,N)=>(p-s*PER+N)%N,mate=(s,np)=>(s+np/2)%np,team=(s,np)=>s%(np/2),inHome=p=>p>=HOME,onTrk=p=>p>=0&&p<HOME;
@@ -12,24 +12,24 @@ export const own=i=>i>>2,baseOf=s=>s*PER,rel=(s,p,N)=>(p-s*PER+N)%N,mate=(s,np)=
 const blank=()=>({o:0,f:[],b:0,sp:0,any:0,eat:0,sw:0,sa:0,bn:0,bp:0,cl:0,w:0});
 export const DEF=()=>{const C={};RK.forEach(k=>C[k]=blank());for(let n=2;n<=10;n++)C[n].f=[n];C[4].f=[];C[4].b=4;C[5].any=1;C[7].sp=2;C[10].bn=1;C[10].bp=1;
   Object.assign(C.A,{o:1,f:[1,11]});Object.assign(C.J,{f:[11],sw:1});Object.assign(C.Q,{f:[12],bn:2});Object.assign(C.K,{o:1,f:[13],eat:1});C.JK.w=1;return C};
-// قوانين الطاولة: dl التوزيع (0 = قول محمد: أربعة لاعبين 4 ثم 4 ثم 5، وستة 4 ثم 5، وبعدها بتنخلط الرزمة كاملة من جديد)، wl الجدار (0 آخر كرة بس، 1 بتتخطى وحدة وبتاكل اللي بعدها)، kw اللي بياكل طريقه بيكسر الجدار، mt أكل كرات الشريك، lp لفّة ثانية، dr كرة غيرك على باب بيتك (1 بتسكّره دايماً، 2 كرة الشريك بتنمرق، 0 ما بتمنع)، وكرتك انت بتسكّره بكل الأحوال،
+// قوانين الطاولة: dl التوزيع (0 = قول محمد: أربعة وثمانية لاعبين 4 ثم 4 ثم 5، وستة 4 ثم 5، وبعدها بتنخلط الرزمة كاملة من جديد)، wl الجدار (0 آخر كرة بس، 1 بتتخطى وحدة وبتاكل اللي بعدها)، kw اللي بياكل طريقه بيكسر الجدار، mt أكل كرات الشريك، lp لفّة ثانية، dr كرة غيرك على باب بيتك (1 بتسكّره دايماً، 2 كرة الشريك بتنمرق، 0 ما بتمنع)، وكرتك انت بتسكّره بكل الأحوال،
 // pb تحريك كرة خصم عن بيسها، st بلا حركة (0 ورقة، 1 كل الورق)، hp مساعدة الشريك بعد ما تخلص، s1 كرة على البيس من البداية، bh الرجوع من البيس لباب البيت
 export const TDEF={dl:0,wl:0,kw:1,mt:1,lp:0,dr:1,pb:0,st:1,s1:0};
 export const TOPT={dl:[0,1,2],wl:[0,1],kw:[0,1],mt:[0,1],lp:[0,1],dr:[0,1,2],pb:[0,1],st:[0,1],s1:[0,1]};
-export const dls=(R)=>R.t.dl===1?[4]:R.t.dl===2?[5]:R.np>4?[4,5]:[4,4,5];
+export const dls=(R)=>R.t.dl===1?[4]:R.t.dl===2?[5]:R.np===6?[4,5]:[4,4,5];
 const it=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
 export function clean(r){const D=DEF(),C={},T={};r=r&&typeof r==='object'?r:{};const rc=r.c||{},rt=r.t||{};
   RK.forEach(k=>{const x=rc[k];if(!x||typeof x!=='object'){C[k]=D[k];return}const f=[...new Set((Array.isArray(x.f)?x.f:[]).map(n=>it(n,1,18,0)).filter(Boolean))].slice(0,2);
     const c={o:x.o?1:0,f,b:it(x.b,0,18,0),sp:it(x.sp,0,4,0),any:x.any?1:0,eat:x.eat?1:0,sw:x.sw?1:0,sa:x.sw&&x.sa?1:0,bn:it(x.bn,0,2,0),bp:x.bn&&x.bp?1:0,cl:k==='JK'?0:it(x.cl,0,2,0),w:k==='JK'&&x.w?1:0};if(c.sp===1)c.sp=0;if(!(c.sw||c.bn||c.any||c.eat||c.sp)||!(c.f.length||c.o||c.b))c.cl=0;
     C[k]=c.o||c.f.length||c.b||c.sw||c.bn||c.w?c:D[k]});
   Object.keys(TDEF).forEach(k=>T[k]=TOPT[k].includes(+rt[k])?+rt[k]:TDEF[k]);
-  if(!RK.some(k=>C[k].o))C.A.o=1;return {c:C,t:T,np:+r.np===6?6:4}}
+  if(!RK.some(k=>C[k].o))C.A.o=1;return {c:C,t:T,np:NPS.includes(+r.np)?+r.np:4}}
 // بينحفظ بس اللي تغيّر عن الأصل
 export function pack(r){r=clean(r);const D=DEF(),o={c:{},t:{}};RK.forEach(k=>{if(JSON.stringify(r.c[k])!==JSON.stringify(D[k]))o.c[k]=r.c[k]});Object.keys(TDEF).forEach(k=>{if(r.t[k]!==TDEF[k])o.t[k]=r.t[k]});if(r.np!==4)o.np=r.np;return Object.keys(o.c).length||Object.keys(o.t).length||o.np?JSON.stringify(o):''}
 export const unpack=s=>{try{return clean(s?JSON.parse(s):{})}catch(e){return clean({})}};
 // ===== الورق =====
-// أربعة: 52 ورقة بدون جوكر (13 لكل واحد: 4+4+5). ستة: 52 + 2 جوكر = 54 (9 لكل واحد: 4+5)
-export function deck(rnd=Math.random,np=4){const d=[];SU.forEach(s=>RK.forEach(k=>{if(k!=='JK')d.push(k+s)}));if(np>4)d.push('JKb','JKr');for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+// أربعة: 52 ورقة بدون جوكر (13 لكل واحد: 4+4+5). ستة: 52 + 2 جوكر = 54 (9 لكل واحد: 4+5). ثمانية: رزمتين كاملتين بدون جوكر = 104 (13 لكل واحد: 4+4+5)، فنفس الورقة ممكن تيجي مرتين
+export function deck(rnd=Math.random,np=4){const d=[];for(let r=0;r<(np>6?2:1);r++)SU.forEach(s=>RK.forEach(k=>{if(k!=='JK')d.push(k+s)}));if(np===6)d.push('JKb','JKr');for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 export const rk=c=>c.slice(0,2)==='JK'?'JK':c.slice(0,-1),su=c=>c.slice(-1);
 // ===== الحركة =====
 export const start=(T,np=4)=>{const m=Array(np*4).fill(-1);if(T.s1)for(let s=0;s<np;s++)m[s*4]=baseOf(s);return m};
