@@ -281594,7 +281594,7 @@
   "category": "أبناء وبيوت الحيوان",
   "difficulty": "easy",
   "question": {
-   "ar": "أين يعيش الدب القطبي؟",
+   "ar": "أين يعيش الدب الأبيض؟",
    "en": "Where does the polar bear live?"
   },
   "answers": {
@@ -400271,8 +400271,8 @@
   "category": "أكل عربي",
   "difficulty": "easy",
   "question": {
-   "ar": "ما المكوّن الأساسي في الحمّص والفلافل؟",
-   "en": "What is the main ingredient in hummus and falafel?"
+   "ar": "من أي حبوب تُصنع الفلافل الشامية؟",
+   "en": "Which legume is Levantine falafel made from?"
   },
   "answers": {
    "ar": [
