@@ -7,6 +7,6 @@ const hit=async u=>{for(const k of (await caches.keys()).filter(k=>k.startsWith(
 addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url),b=new URL(self.registration.scope);if(q.method!=='GET'||u.origin!==b.origin||!u.pathname.startsWith(b.pathname))return;const p=u.pathname.slice(b.pathname.length);if(!P.test(p))return;const nv=q.mode==='navigate';
   if(nv){if(p!==''&&p!=='index.html')return;
     e.respondWith((async()=>{const pg=async()=>{const r=await hit(b.href);if(!r)return null;OFF.add(e.resultingClientId);return new Response((await r.text()).replace('<html ','<html data-ofl="1" '),{headers:{'content-type':'text/html; charset=utf-8'}})};
-      const net=fetch(q);net.catch(()=>{});let t;const late=new Promise(r=>{t=setTimeout(r,12000,0)});try{const r=await Promise.race([net,late]);if(r)return r}catch(x){const o=await pg();if(o)return o;throw x}finally{clearTimeout(t)}return await pg()||net})());return}
+      const net=fetch(q);net.catch(()=>{});let t;const late=new Promise(r=>{t=setTimeout(r,7000,0)});try{const r=await Promise.race([net,late]);if(r)return r}catch(x){const o=await pg();if(o)return o;throw x}finally{clearTimeout(t)}return await pg()||net})());return}
   const h=u.href.split('#')[0];
-  e.respondWith((async()=>{if(OFF.has(e.clientId)){const r=await hit(h);if(r)return r}try{return await fetch(q)}catch(x){const r=await hit(h);if(r)return r;throw x}})())});
+  e.respondWith((async()=>{if(OFF.has(e.clientId)){const r=await hit(h);if(r)return r}const net=fetch(q);net.catch(()=>{});let t;const late=new Promise(r=>{t=setTimeout(r,6000,0)});try{const r=await Promise.race([net,late]);if(r)return r}catch(x){const r=await hit(h);if(r)return r;throw x}finally{clearTimeout(t)}return await hit(h)||net})())});
