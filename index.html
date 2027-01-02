@@ -977,13 +977,15 @@ const shNew=(id,V)=>isCF(id)?set(shR(id),{meta:V.meta,players:{[UID]:shMe(V.play
 const rr=p=>ref(rdb(R.id),'rooms/'+R.id+(p?'/'+p:''));
 // الظل على Firebase: كل لاعب بيكتب حضوره، والمضيف بيكتب حالة الغرفة
 const shR=(id,p)=>ref(db,'rooms/'+id+(p?'/'+p:'')),shMe=p=>{const o={};for(const k of ['name','e','c','j','on','rg','fr'])if(p[k]!==undefined)o[k]=p[k];if(LZ)o.on=false;return {...o,score:0}}; // بالوضع الخفيف الظل ما بيعرف مين انقطع، فـon دايماً false حتى يقدر المضيف الجديد يستلم الظل ويحفظ النتيجة
+// مدة اللعبة بالثواني بعد ما تخلص (meta/du بالظل)، حتى تبيّن بقائمة الغرف بلوحة التحكم
+const duR=X=>{const m=X.meta||{},g=X.game||{};if(!['done','finished','end'].includes(m.state))return null;const e=X.xe||{},a=m.game==='escape'?m.x0:g.t0||(!m.game&&g.gid?parseInt(String(g.gid).split('r')[0],36):0),z=m.game==='escape'?e.t:g.t1||(m.game==='mafia'?g.end:g.resAt),d=Math.round((z-a)/1000);return a&&z&&d>0&&d<86400?d:null};
 function shSync(){const X=AR,id=X.id,m=X.meta,me=(X.players||{})[UID];if(!isCF(id)||!m||!me)return;const S=X.shd&&X.shd.id===id?X.shd:X.shd={id,hb:Date.now()-296e3};
   if((LZ?m.host===UID:X!==R)&&!m.cz&&Date.now()-S.hb>(LZ?9e5:3e5)){S.hb=Date.now();set(shR(id,'meta/hb'),serverTimestamp()).catch(()=>{})}
   if(!S.me&&LZ){S.me=1;const o=shR(id,'players/'+UID);get(o).then(x=>X.id!==id?0:x.exists()?x.val().on===false||set(shR(id,'players/'+UID+'/on'),false):set(o,shMe(me))).catch(()=>{S.me=0})}
   if(!S.me){S.me=1;const o=shR(id,'players/'+UID+'/on');S.off=onValue(ref(db,'.info/connected'),s=>{if(!s.val()||X.id!==id)return;get(o).then(x=>x.exists()?set(o,true):set(shR(id,'players/'+UID),shMe(me))).then(()=>{if(X.id===id)return onDisconnect(o).set(false)}).catch(()=>{})})}
   if(m.host!==UID){S.h=0;return}
   if(!S.h){if(Date.now()-(S.ht||0)<3000)return;S.ht=Date.now();set(shR(id,'meta/host'),UID).then(()=>{S.h=1;S.sg='';shSync()}).catch(()=>{});return}
-  const {cz,hb,host,...q}=m,sg=JSON.stringify([q,!!cz,Object.keys(X.players).sort()]);if(sg===S.sg)return;S.sg=sg;
+  const {cz,hb,host,...q}=m;q.du=duR(X);const sg=JSON.stringify([q,!!cz,Object.keys(X.players).sort()]);if(sg===S.sg)return;S.sg=sg;
   const u={};for(const k in q)if(!['owner','createdAt'].includes(k)&&!(m.game==='escape'&&['vr','xt','rp'].includes(k)))u['meta/'+k]=q[k];if(m.game==='escape'){u['meta/solo']=m.solo||null;if(m.state!=='end')u.xe=null}(S.pl||[]).forEach(x=>{if(!X.players[x])u['players/'+x]=null});S.pl=Object.keys(X.players);if(cz)u['meta/cz']={t:serverTimestamp(),r:cz.r};update(shR(id),u).catch(()=>{S.sg=''})}
 const shOut=(id,all)=>{const S=AR.shd;AR.shd=null;if(!isCF(id))return;if(S&&S.off)S.off();if(!LZ)onDisconnect(shR(id,'players/'+UID+'/on')).cancel().catch(()=>{});(all===1?remove(shR(id)):all===2?remove(shR(id,'players/'+UID)):set(shR(id,'players/'+UID+'/on'),false)).catch(()=>{})};
 const rnd=n=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let s='';for(let i=0;i<n;i++)s+=A[Math.floor(Math.random()*A.length)];return s};

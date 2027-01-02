@@ -6,8 +6,8 @@ from des import *
 K=sys.argv[1];Q=float(sys.argv[2]) if len(sys.argv)>2 else 1
 # مادة، نص الصندوق (عرض، طول)، هامش الحافة، نص نجمة الوسط، عرض الصورة
 CF={'mjl':dict(m='nat',mg=1.05,cs=0,iw=.5,sr=.62,out=1400),'wrd':dict(m='rse',mg=1.05,cs=1.45,out=1400),'qbh':dict(m='shm',mg=1.12,cs=1.0,out=1400),'qmr':dict(m='nyt',mg=1.0,cs=1.05,out=1400),
- 'dwn':dict(m='nat',mg=1.0,cs=0,iw=.5,sr=.5,out=1500),'dsh':dict(m='zmr',mg=1.05,cs=1.75,out=1500),'shm':dict(m='ptr',mg=1.05,cs=1.12,out=1400,py=1.95),'njf':dict(m='nyt',mg=2.5,cs=1.0,out=1600),'dmq':dict(m='shm',mg=2.5,cs=1.0,out=1600),'zhr':dict(m='rse',mg=1.05,cs=1.75,out=1600),'thm':dict(m=sys.argv[3] if len(sys.argv)>3 else 'wal',mg=.95,cs=1.75,iw=.46,out=1600)}[K]
-n,f,a0,b0,rt,st,se,sh=DS[K];half,R0=solve(f,a0,b0);D=build(n,half,rot0=np.radians(rt),stash=st);P,H4,S4=D['P'],D['H'],D['S'];N=len(P);MAT=CF['m']
+ 'dwn':dict(m='nat',mg=1.0,cs=0,iw=.5,sr=.5,out=1500),'dsh':dict(m='zmr',mg=1.05,cs=1.75,out=1500),'shm':dict(m='ptr',mg=1.05,cs=1.12,out=1400,py=1.95),'njf':dict(m='nyt',mg=2.5,cs=1.0,out=1600),'dmq':dict(m='shm',mg=2.5,cs=1.0,out=1600),'zhr':dict(m='rse',mg=2.1,cs=1.75,out=1600),'thm':dict(m=sys.argv[3] if len(sys.argv)>3 else 'wal',mg=2.1,cs=1.75,iw=.46,out=1600)}[K]
+n,f,a0,b0,rt,st,se,sh=DS[K];half,R0=solve(f,a0,b0,n);D=build(n,half,rot0=np.radians(rt),stash=st);P,H4,S4=D['P'],D['H'],D['S'];N=len(P);MAT=CF['m']
 ex=np.abs(P).max(0);rad=np.hypot(*P.T).max();mg=CF['mg']
 if sh=='sq':poly=np.array([(-1,-1),(1,-1),(1,1),(-1,1)])*(ex.max()+mg);cr=.8
 elif sh=='hex':
@@ -129,5 +129,5 @@ al=al*(1-brass[...,None])+br*brass[...,None]*(1+.08*nz(60,60,2)[...,None])
 c=al*((.30+.86*df)*ao*pool)[...,None];c+=(sp**38*26*SPK*(1-brass)*(1-cloth)+sp**26*150*brass)[...,None]*np.array([1,.86,.62] if MAT!='nyt' else [.86,.92,1])*pool[...,None]
 c=255*(1-np.exp(-np.clip(c,0,None)/255*1.55))/(1-np.exp(-1.55));a=(1-sm(-.012,.006,edge))*255
 im=Image.fromarray(np.dstack([np.clip(c,0,255),a]).astype(np.uint8),'RGBA');ow=CF['out'] if Q==1 else int(CF['out']*Q);im=im.resize((ow,int(round(ow*BH/BW))),Image.LANCZOS);im.save(f'{K}.png')
-json.dump(dict(n=n,W=round(2*BW,3),H=round(2*BH,3),P=D['P'][:19].round(3).tolist(),h=D['H'][:4].round(3).tolist(),s=D['S'][:4].round(3).tolist(),hx=[round(bw,3),round(bh,3)]),open(f'{K}.json','w'))
+json.dump(dict(n=n,W=round(2*BW,3),H=round(2*BH,3),P=D['P'][:PR[n]].round(3).tolist(),h=D['H'][:4].round(3).tolist(),s=D['S'][:4].round(3).tolist(),hx=[round(bw,3),round(bh,3)]),open(f'{K}.json','w'))
 print(K,im.size,round(BW,2),round(BH,2),'U',round(U,1))

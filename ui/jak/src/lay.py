@@ -1,5 +1,6 @@
-# ترتيبات المسار: كل لاعب 19 خانة (بيس + 18)، والباب قبل البيس بخانتين. نص القطاع من الباب للمنصّف = 9.5 خطوة، والباقي مراية ولفّ
+# ترتيبات المسار: خانات كل لاعب PR (بيس + اللي بينه وبين البيس الجاي): 19 لأربعة، 17 لستة، 15 لثمانية (قول محمد). الباب قبل البيس بخانتين. نص القطاع من الباب للمنصّف = PR/2 خطوة، والباقي مراية ولفّ
 import numpy as np
+PR={4:19,6:17,8:15}
 def rnd_poly(P,R):# مضلّع بزوايا مدوّرة ← نقاط كثيفة
     P=[np.array(p,float) for p in P];o=[P[0]]
     for i in range(1,len(P)-1):
@@ -13,16 +14,16 @@ def rnd_poly(P,R):# مضلّع بزوايا مدوّرة ← نقاط كثيفة
 def dens(C,m=1500):
     d=np.r_[0,np.cumsum(np.hypot(*np.diff(C,axis=0).T))];s=np.linspace(0,d[-1],m);return np.c_[np.interp(s,d,C[:,0]),np.interp(s,d,C[:,1])],d[-1]
 def build(n,half,home=1.2,hs=1.02,stash=None,rot0=0):
-    h=np.pi/n;C,L=dens(half);k=9.5/L if abs(9.5/L-1)<.25 else None;assert k,('طول',L)
+    h=np.pi/n;pr=PR[n];hl=pr/2;C,L=dens(half);k=hl/L if abs(hl/L-1)<.25 else None;assert k,('طول',L)
     C=C*k;C,L=dens(C)
     # المنصّف: نتأكد إن آخر نقطة عليه
     e=C[-1];assert abs(e[0]*np.cos(h)-e[1]*np.sin(h))<.03,('منصّف',e,h)
-    s=np.arange(0,9.5,1.);ix=lambda t:np.c_[np.interp(t,np.linspace(0,L,len(C)),C[:,0]),np.interp(t,np.linspace(0,L,len(C)),C[:,1])]
+    s=np.arange(0,hl,1.);ix=lambda t:np.c_[np.interp(t,np.linspace(0,L,len(C)),C[:,0]),np.interp(t,np.linspace(0,L,len(C)),C[:,1])]
     R=lambda a:np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
     mir=lambda P:P*np.array([-1,1])
     # الاتجاه: من الباب لليسار (−x) زي لوحنا (مع عقارب الساعة على الشاشة لما y لتحت)
     A=mir(ix(s));B=ix(s)                                   # بعد الباب، وقبل الباب
-    Rm=R(2*h);P=[A[t] if t<=9 else Rm@B[19-t] if t<=19 else Rm@A[1] for t in range(2,21)]
+    Rm=R(2*h);P=[A[t] if t<=pr//2 else Rm@B[pr-t] if t<=pr else Rm@A[1] for t in range(2,pr+2)]
     P=np.array(P);al=np.vstack([(R(2*h*s_)@P.T).T for s_ in range(n)])
     y0=C[0,1];H=np.array([[0,y0-home-hs*i] for i in range(4)]);S=np.array(stash if stash is not None else [[0,0]]*4,float)
     sc=lambda Q:np.vstack([(R(2*h*s_)@Q.T).T for s_ in range(n)])
