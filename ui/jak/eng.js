@@ -5,7 +5,9 @@
 export const pr=np=>np===8?15:np===6?17:19,HOME=200,NPS=[4,6,8];
 const cnt=m=>m.length>>2,len=m=>cnt(m)*pr(cnt(m)),PL={76:19,102:17,120:15};
 export const RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K','JK'],SU=['s','h','d','c'];
-export const own=i=>i>>2,baseOf=(s,np)=>s*pr(np),rel=(s,p,N)=>(p-s*PL[N]+N)%N,mate=(s,np)=>(s+np/2)%np,team=(s,np)=>s%(np/2),inHome=p=>p>=HOME,onTrk=p=>p>=0&&p<HOME;
+// «ضد الكل» (R.sl، بالفردي بس): بدون شركاء، وكل لاعب فريق لحاله، وR.sl = كم كرة بيته لازم تدخل حتى يفوز (2 أو 3 أو 4). العلم بينحط من القوانين قبل أي حساب (rule)
+let SL=0;export const rule=R=>{SL=R&&R.sl||0};
+export const own=i=>i>>2,baseOf=(s,np)=>s*pr(np),rel=(s,p,N)=>(p-s*PL[N]+N)%N,mate=(s,np)=>SL?-1:(s+np/2)%np,team=(s,np)=>SL?s:s%(np/2),inHome=p=>p>=HOME,onTrk=p=>p>=0&&p<HOME;
 // ===== القوانين =====
 // كل ورقة: o تنزيل كرة، f خطوات لقدّام (لحد 2)، b خطوات لورا، sp تنقسم على كم كرة، any أي كرة على اللوح، eat بتاكل كل اللي بطريقها، sw تبديل، bn حرق ورقة ومنع من الدور (1 اللي بعدك، 2 خصم بتختاره)، w أي ورقة
 // cl لون القدرة الخاصة (تبديل، حرق، أي كرة، أكل الطريق، تقسيم): 0 كل الألوان، 1 الأحمر بس، 2 الأسود بس. sa التبديل: 0 كرتي مع غيري، 1 أي كرتين
@@ -23,9 +25,9 @@ export function clean(r){const D=DEF(),C={},T={};r=r&&typeof r==='object'?r:{};c
     const c={o:x.o?1:0,f,b:it(x.b,0,18,0),sp:it(x.sp,0,4,0),any:x.any?1:0,eat:x.eat?1:0,sw:x.sw?1:0,sa:x.sw&&x.sa?1:0,bn:it(x.bn,0,2,0),bp:x.bn&&x.bp?1:0,cl:k==='JK'?0:it(x.cl,0,2,0),w:k==='JK'&&x.w?1:0};if(c.sp===1)c.sp=0;if(!(c.sw||c.bn||c.any||c.eat||c.sp)||!(c.f.length||c.o||c.b))c.cl=0;
     C[k]=c.o||c.f.length||c.b||c.sw||c.bn||c.w?c:D[k]});
   Object.keys(TDEF).forEach(k=>T[k]=TOPT[k].includes(+rt[k])?+rt[k]:TDEF[k]);
-  if(!RK.some(k=>C[k].o))C.A.o=1;return {c:C,t:T,np:NPS.includes(+r.np)?+r.np:4}}
+  if(!RK.some(k=>C[k].o))C.A.o=1;if(r.sl&&T.dr===2)T.dr=1;return {c:C,t:T,np:NPS.includes(+r.np)?+r.np:4,...(r.sl?{sl:it(r.sl,2,4,2)}:{})}}
 // بينحفظ بس اللي تغيّر عن الأصل
-export function pack(r){r=clean(r);const D=DEF(),o={c:{},t:{}};RK.forEach(k=>{if(JSON.stringify(r.c[k])!==JSON.stringify(D[k]))o.c[k]=r.c[k]});Object.keys(TDEF).forEach(k=>{if(r.t[k]!==TDEF[k])o.t[k]=r.t[k]});if(r.np!==4)o.np=r.np;return Object.keys(o.c).length||Object.keys(o.t).length||o.np?JSON.stringify(o):''}
+export function pack(r){r=clean(r);const D=DEF(),o={c:{},t:{}};RK.forEach(k=>{if(JSON.stringify(r.c[k])!==JSON.stringify(D[k]))o.c[k]=r.c[k]});Object.keys(TDEF).forEach(k=>{if(r.t[k]!==TDEF[k])o.t[k]=r.t[k]});if(r.np!==4)o.np=r.np;if(r.sl)o.sl=r.sl;return Object.keys(o.c).length||Object.keys(o.t).length||o.np||o.sl?JSON.stringify(o):''}
 export const unpack=s=>{try{return clean(s?JSON.parse(s):{})}catch(e){return clean({})}};
 // ===== الورق =====
 // أربعة: 52 ورقة بدون جوكر (13 لكل واحد: 4+4+5). ستة: 52 + 2 جوكر = 54 (9 لكل واحد: 4+5). ثمانية: رزمتين كاملتين بدون جوكر = 104 (13 لكل واحد: 4+4+5)، فنفس الورقة ممكن تيجي مرتين
@@ -37,9 +39,9 @@ const at=(m,p)=>{for(let i=0;i<m.length;i++)if(m[i]===p)return i;return -1};
 export const safe=(m,i)=>m[i]===baseOf(own(i),cnt(m));
 const freeOut=(m,s)=>{let r=-1;for(let i=s*4;i<s*4+4;i++)if(m[i]===-1){r=i;break}return r};
 export const homeN=(m,s)=>{let n=0;for(let i=s*4;i<s*4+4;i++)if(m[i]>=HOME)n++;return n};
-export const won=m=>{const h=cnt(m)/2;for(let t=0;t<h;t++)if(homeN(m,t)+homeN(m,t+h)===8)return t;return -1};
+export const won=m=>{const h=cnt(m)/2;if(SL){for(let s=0;s<h*2;s++)if(homeN(m,s)>=SL)return s;return -1}for(let t=0;t<h;t++)if(homeN(m,t)+homeN(m,t+h)===8)return t;return -1};
 // مين بيلعب عنه: إذا كراته الأربعة بالبيت بيكمّل بكرات شريكه
-export const plays=(m,s)=>homeN(m,s)===4?mate(s,cnt(m)):s;
+export const plays=(m,s)=>!SL&&homeN(m,s)===4?mate(s,cnt(m)):s;
 const at4=(m,s,j)=>{for(let i=s*4;i<s*4+4;i++)if(m[i]===HOME+j)return i;return -1};
 // كرة بالخانة q جزء من جدار بالنسبة للكرة i الماشية (الماشية نفسها ما بتنحسب)
 const wallAt=(m,q,i,N=len(m))=>[at(m,(q+1)%N),at(m,(q-1+N)%N)].some(x=>x>=0&&x!==i);
@@ -66,7 +68,7 @@ export function apply(m,x){m=m.slice();if(x.k==='o'){const p=baseOf(own(x.i),cnt
 export const red=c=>/[hdr]$/.test(c);
 // قدرات الورقة حسب لونها: إذا القدرة للون واحد، الثاني بيمشي عادي بس
 export const pow=(R,card)=>{const c=R.c[rk(card)];return c.cl&&red(card)!==(c.cl===1)?{...c,sw:0,bn:0,any:0,eat:0,sp:0}:c};
-export function movesOf(R,m,s,card,ctx={}){const c=pow(R,card),np=cnt(m),mb=m.length,tm=x=>team(x,np),out=[],seen={};const add=x=>{const y=key(x);if(!seen[y]){seen[y]=1;out.push(x)}};
+export function movesOf(R,m,s,card,ctx={}){rule(R);const c=pow(R,card),np=cnt(m),mb=m.length,tm=x=>team(x,np),out=[],seen={};const add=x=>{const y=key(x);if(!seen[y]){seen[y]=1;out.push(x)}};
   const one=(c,as)=>{const T=R.t,me=plays(m,s),wr=as?{as}:{};
     if(c.o){const i=freeOut(m,me),y=at(m,baseOf(me,cnt(m)));if(i>=0&&!(y>=0&&(own(y)===me||tm(own(y))===tm(me)&&!T.mt)))add({k:'o',i,eat:y>=0?[y]:[],...wr})}
     const L=[];for(let i=0;i<mb;i++)if(own(i)===me||c.any&&onTrk(m[i]))L.push(i);
@@ -91,7 +93,7 @@ export const ctxOf=(g,s)=>{const hc=g.hd.map(h=>h.length);return {hc,sk:g.sk,nx:
 export function next(g,from=g.tn){const np=g.hd.length;for(let k=1;k<=np;k++){const s=(from+k)%np;if(g.hd[s].length)return s}return -1}
 // خطوة لعب كاملة: a = {x حركة (فيها h رقم الورقة)} أو {d رقم ورقة للرمي} أو {all:1} رمي كل الورق.
 // بتغيّر g وبترجّع وصف اللي صار للعرض: s مين، c ورقة، k (o,m,s,b حركة، d رمى، f حرقها هو باختياره، a رمى كل ورقه)، sp اللي راح دورهم، dl توزيعة جديدة
-export function step(R,g,a,rnd=Math.random){const s=g.tn,h=g.hd[s];let L={s};
+export function step(R,g,a,rnd=Math.random){rule(R);const s=g.tn,h=g.hd[s];let L={s};
   if(a.x){const {h:hi,...x}=a.x,c=h.splice(hi,1)[0];L={s,c,...x};g.m=apply(g.m,x);g.pl=c;if(x.k==='b'){if(x.bp)g.sk[x.t]=2;else{const v=g.hd[x.t];L.bc=v.splice(x.pi>=0&&x.pi<v.length?x.pi:Math.floor(rnd()*v.length),1)[0];g.sk[x.t]=1}}}
   else if(a.all){L={s,k:'a',n:h.length};h.length=0}else{const c=h.splice(a.d,1)[0];L={s,c,k:g.sk[s]===2?'f':'d'};g.pl=c}
   if(g.sk[s]===2)g.sk[s]=0;g.w=won(g.m);if(g.w>=0)return L;
@@ -107,12 +109,12 @@ export const enc=(c,as,i,pi)=>i===undefined?c+':d':c+':'+(as||'-')+':'+i+(pi===u
 export function dec(R,g,str){const s=g.tn,[c,as,i,pi]=String(str||'').split(':'),h=g.hd[s].indexOf(c);if(h<0)return null;const w=must(R,g);if(as==='d')return w==='play'?null:w==='all'?{all:1}:{d:h};if(w!=='play')return null;
   const L=movesOf(R,g.m,s,c,{...ctxOf(g,s),as:as==='-'?undefined:as}),x=L[+i];return x?{x:{...x,h,...(x.k==='b'&&!x.bp&&/^\d$/.test(pi||'')?{pi:+pi}:{})}}:null}
 // ===== لاعب الكمبيوتر =====
-const prog=(m,i)=>{const p=m[i],s=own(i);return p===-1?0:p>=HOME?92+(p-HOME)*2:p===baseOf(s,cnt(m))?14:10+rel(s,p,len(m))*76/len(m)};
+export const prog=(m,i)=>{const p=m[i],s=own(i);return p===-1?0:p>=HOME?92+(p-HOME)*2:p===baseOf(s,cnt(m))?14:10+rel(s,p,len(m))*76/len(m)};
 function risk(m,i){// كم خصم وراها بمسافة قريبة
   const p=m[i],s=own(i),N=len(m),np=cnt(m);if(!onTrk(p)||safe(m,i))return 0;let r=0;for(let j=0;j<m.length;j++)if(team(own(j),np)!==team(s,np)&&onTrk(m[j])){const d=(p-m[j]+N)%N;if(d>0&&d<=13)r+=d===4?.5:1;if((m[j]-p+N)%N===4)r+=.7}
   for(let t=0;t<np;t++)if(team(t,np)!==team(s,np)&&p===baseOf(t,np)&&freeOut(m,t)>=0)r+=2;return r}
 export function score(m,s){const np=cnt(m),fo=np>4?.5:.8;let v=0;for(let i=0;i<m.length;i++){const f=team(own(i),np)===team(s,np),x=prog(m,i),w=own(i)===s?1:.92;v+=f?x*w:-x*fo;if(f)v-=risk(m,i)*x*.09;if(m[i]>=HOME)v+=f?14:-10}return v}
-export function bot(R,g,s,lvl=1){const h=g.hd[s],c=ctxOf(g,s),L=moves(R,g.m,s,h,c);if(!L.length)return null;const base=score(g.m,s),me=plays(g.m,s),np=cnt(g.m);let best=null,bv=-1e9;
+export function bot(R,g,s,lvl=1){rule(R);const h=g.hd[s],c=ctxOf(g,s),L=moves(R,g.m,s,h,c);if(!L.length)return null;const base=score(g.m,s),me=plays(g.m,s),np=cnt(g.m);let best=null,bv=-1e9;
   L.forEach(x=>{const m=apply(g.m,x);let v=score(m,s)-base;const cr=pow(R,h[x.h]);if(won(m)===team(s,np))v+=1e4;if(x.k==='b')v+=5+(team(x.t,np)!==team(s,np)?3:-14);
     // الأوراق الغالية بتنوفّر لوقتها
     v-=(cr.w?16:0)+(cr.o&&x.k!=='o'?freeOut(g.m,me)>=0?12:3:0)+(cr.sw&&x.k!=='s'?2:0);if(x.k==='o')v+=6;v+=Math.random()*(lvl?2:14);if(v>bv){bv=v;best=x}});return best}
