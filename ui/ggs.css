@@ -1326,3 +1326,10 @@ html[data-fz] .pg .slide h1{font-size:calc(clamp(38px,11vw,60px)*var(--fz))}html
 .pg .post b{text-wrap:balance}
 /* جوّا اللعب: سحب الشاشة لتحت ما بيعمل تحديث للصفحة */
 html.ingm,html.ingm body{overscroll-behavior-y:none}
+/* شارات بوستر الغرفة: صف بيلف لحاله، فما بتركب شارة فوق شارة مهما طال الكلام */
+.pg .post .pbg{position:absolute;inset:8px 8px auto;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:5px;font-style:normal}
+.pg .post .pbg>*{position:static;inset:auto;max-width:100%;white-space:nowrap}
+.pg .post .pbg .frt{margin-inline-end:auto}
+@media(max-width:419px){.pg .gmh .tabs button{flex-direction:column;gap:3px;min-height:62px;padding:7px 2px;font-size:14px}.pg .gbs .cta{padding:0 12px;font-size:14px}.gmp .gbs{gap:6px}
+ .gmp{grid-template-rows:auto 1fr;row-gap:0}.gmp>img{grid-row:1/3}.gmp>div{display:contents}.gmp .gbs,.pg .gmp .ghw{grid-column:1/-1}.gmp .gbs{margin-top:10px}.pg .gbs .cta{flex:1 1 auto}.pg .gmp .ghw{justify-self:center}}
+@media(max-width:350px){.pg .gmh .tabs button{font-size:12.5px}.pg .post .pbg{gap:3px}.pg .post .pbg>*{font-size:11px;padding:0 6px}.pg .post .pbg .frt svg{display:none}}

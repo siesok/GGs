@@ -1,11 +1,11 @@
 // محرّك قوانين «جاكارو»: حساب بس (بدون شاشة ولا نت)، فبيستعمله اللاعب والمضيف ولاعب الكمبيوتر وفحص node بنفس الكود.
-// اللوح 19 خانة لكل لاعب: 76 لأربعة و114 لستة و152 لثمانية. بيس اللاعب s = s*19، ومدخل بيته قبل البيس بخانتين، والبيت 4 خانات.
+// خانات كل لاعب على الطريق (بيسه + النقاط لحد البيس الجاي، قول محمد): أربعة 19 (18 نقطة)، ستة 17 (16)، ثمانية 15 (14)، يعني 76 و102 و120. بيس اللاعب s = s*pr(np)، ومدخل بيته قبل البيس بخانتين، والبيت 4 خانات.
 // مكان الكرة: -1 مستودع، 0.. على الطريق، 200..203 بالبيت. الكرات m[4×اللاعبين]: كرة i لصاحبها i>>2، فعدد اللاعبين دايماً من طول m.
 // الشريك دايماً مقابلك، وكل فريق لاعبين (8 كرات): أربعة = فريقين، وستة = 3 فرق، وثمانية = 4 فرق. عدد اللاعبين جزء من القوانين R.np.
-export const PER=19,HOME=200,NPS=[4,6,8];
-const cnt=m=>m.length>>2,len=m=>cnt(m)*PER;
+export const pr=np=>np===8?15:np===6?17:19,HOME=200,NPS=[4,6,8];
+const cnt=m=>m.length>>2,len=m=>cnt(m)*pr(cnt(m)),PL={76:19,102:17,120:15};
 export const RK=['A','2','3','4','5','6','7','8','9','10','J','Q','K','JK'],SU=['s','h','d','c'];
-export const own=i=>i>>2,baseOf=s=>s*PER,rel=(s,p,N)=>(p-s*PER+N)%N,mate=(s,np)=>(s+np/2)%np,team=(s,np)=>s%(np/2),inHome=p=>p>=HOME,onTrk=p=>p>=0&&p<HOME;
+export const own=i=>i>>2,baseOf=(s,np)=>s*pr(np),rel=(s,p,N)=>(p-s*PL[N]+N)%N,mate=(s,np)=>(s+np/2)%np,team=(s,np)=>s%(np/2),inHome=p=>p>=HOME,onTrk=p=>p>=0&&p<HOME;
 // ===== القوانين =====
 // كل ورقة: o تنزيل كرة، f خطوات لقدّام (لحد 2)، b خطوات لورا، sp تنقسم على كم كرة، any أي كرة على اللوح، eat بتاكل كل اللي بطريقها، sw تبديل، bn حرق ورقة ومنع من الدور (1 اللي بعدك، 2 خصم بتختاره)، w أي ورقة
 // cl لون القدرة الخاصة (تبديل، حرق، أي كرة، أكل الطريق، تقسيم): 0 كل الألوان، 1 الأحمر بس، 2 الأسود بس. sa التبديل: 0 كرتي مع غيري، 1 أي كرتين
@@ -32,9 +32,9 @@ export const unpack=s=>{try{return clean(s?JSON.parse(s):{})}catch(e){return cle
 export function deck(rnd=Math.random,np=4){const d=[];for(let r=0;r<(np>6?2:1);r++)SU.forEach(s=>RK.forEach(k=>{if(k!=='JK')d.push(k+s)}));if(np===6)d.push('JKb','JKr');for(let i=d.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
 export const rk=c=>c.slice(0,2)==='JK'?'JK':c.slice(0,-1),su=c=>c.slice(-1);
 // ===== الحركة =====
-export const start=(T,np=4)=>{const m=Array(np*4).fill(-1);if(T.s1)for(let s=0;s<np;s++)m[s*4]=baseOf(s);return m};
+export const start=(T,np=4)=>{const m=Array(np*4).fill(-1);if(T.s1)for(let s=0;s<np;s++)m[s*4]=baseOf(s,np);return m};
 const at=(m,p)=>{for(let i=0;i<m.length;i++)if(m[i]===p)return i;return -1};
-export const safe=(m,i)=>m[i]===baseOf(own(i));
+export const safe=(m,i)=>m[i]===baseOf(own(i),cnt(m));
 const freeOut=(m,s)=>{let r=-1;for(let i=s*4;i<s*4+4;i++)if(m[i]===-1){r=i;break}return r};
 export const homeN=(m,s)=>{let n=0;for(let i=s*4;i<s*4+4;i++)if(m[i]>=HOME)n++;return n};
 export const won=m=>{const h=cnt(m)/2;for(let t=0;t<h;t++)if(homeN(m,t)+homeN(m,t+h)===8)return t;return -1};
@@ -56,19 +56,19 @@ function walk(m,i,n,{T,eat,me,back}){const N=len(m),tm=x=>team(x,cnt(m)),ENT=N-2
       if(o===s)return null;// ثابت: ما حدا بيقفز عن كرته (ولا جوّا بيته)
       if(wallAt(m,q,i)&&!(T.wl&&end&&run===1&&k+1===lim))return null}
     return {path,E}};
-  if(!back&&!foe){const d=ENT-rel(s,p,N);if(d>=0&&n>d){const k=n-d-1,x=at(m,(s*PER+ENT)%N),shut=T.dr&&!eat&&d>0&&x>=0&&(T.dr===1||tm(own(x))!==tm(me));if(k<=3&&!shut){const a=go(d,false);if(a){let ok=true;for(let j=0;j<=k&&ok;j++){if(at4(m,s,j)>=0)ok=false;a.path.push(HOME+j)}if(ok)R.push({to:HOME+k,path:a.path,eat:a.E})}}
+  if(!back&&!foe){const d=ENT-rel(s,p,N);if(d>=0&&n>d){const k=n-d-1,x=at(m,(s*PL[N]+ENT)%N),shut=T.dr&&!eat&&d>0&&x>=0&&(T.dr===1||tm(own(x))!==tm(me));if(k<=3&&!shut){const a=go(d,false);if(a){let ok=true;for(let j=0;j<=k&&ok;j++){if(at4(m,s,j)>=0)ok=false;a.path.push(HOME+j)}if(ok)R.push({to:HOME+k,path:a.path,eat:a.E})}}
       if(!T.lp)return R}}
   const a=go(n,true);if(a)R.push({to:a.path[n-1],path:a.path,eat:a.E});return R}
 const kill=(m,L)=>L.forEach(x=>m[x]=-1);
 // تنفيذ حركة على نسخة: x = {k,...}. بيرجّع اللوح الجديد
-export function apply(m,x){m=m.slice();if(x.k==='o'){const p=baseOf(own(x.i));const y=at(m,p);if(y>=0)m[y]=-1;m[x.i]=p}else if(x.k==='s'){const t=m[x.i];m[x.i]=m[x.j];m[x.j]=t}else if(x.k==='m')x.p.forEach(q=>{kill(m,q.eat);m[q.i]=q.to});return m}
+export function apply(m,x){m=m.slice();if(x.k==='o'){const p=baseOf(own(x.i),cnt(m));const y=at(m,p);if(y>=0)m[y]=-1;m[x.i]=p}else if(x.k==='s'){const t=m[x.i];m[x.i]=m[x.j];m[x.j]=t}else if(x.k==='m')x.p.forEach(q=>{kill(m,q.eat);m[q.i]=q.to});return m}
 // كل حركات ورقة وحدة للاعب s. k: o تنزيل، m مشي (جزء أو أكثر)، s تبديل، b حرق
 export const red=c=>/[hdr]$/.test(c);
 // قدرات الورقة حسب لونها: إذا القدرة للون واحد، الثاني بيمشي عادي بس
 export const pow=(R,card)=>{const c=R.c[rk(card)];return c.cl&&red(card)!==(c.cl===1)?{...c,sw:0,bn:0,any:0,eat:0,sp:0}:c};
 export function movesOf(R,m,s,card,ctx={}){const c=pow(R,card),np=cnt(m),mb=m.length,tm=x=>team(x,np),out=[],seen={};const add=x=>{const y=key(x);if(!seen[y]){seen[y]=1;out.push(x)}};
   const one=(c,as)=>{const T=R.t,me=plays(m,s),wr=as?{as}:{};
-    if(c.o){const i=freeOut(m,me),y=at(m,baseOf(me));if(i>=0&&!(y>=0&&(own(y)===me||tm(own(y))===tm(me)&&!T.mt)))add({k:'o',i,eat:y>=0?[y]:[],...wr})}
+    if(c.o){const i=freeOut(m,me),y=at(m,baseOf(me,cnt(m)));if(i>=0&&!(y>=0&&(own(y)===me||tm(own(y))===tm(me)&&!T.mt)))add({k:'o',i,eat:y>=0?[y]:[],...wr})}
     const L=[];for(let i=0;i<mb;i++)if(own(i)===me||c.any&&onTrk(m[i]))L.push(i);
     const st=(i,n,back,eat)=>own(i)!==me&&safe(m,i)&&!T.pb?[]:walk(m,i,n,{T,eat,me,back});
     c.f.forEach(n=>{L.forEach(i=>st(i,n,false,c.eat).forEach(r=>add({k:'m',n,p:[{i,...r}],...wr})));if(c.sp>1)split(n,c.sp,me,c,T).forEach(x=>add({...x,...wr}))});
@@ -107,10 +107,10 @@ export const enc=(c,as,i,pi)=>i===undefined?c+':d':c+':'+(as||'-')+':'+i+(pi===u
 export function dec(R,g,str){const s=g.tn,[c,as,i,pi]=String(str||'').split(':'),h=g.hd[s].indexOf(c);if(h<0)return null;const w=must(R,g);if(as==='d')return w==='play'?null:w==='all'?{all:1}:{d:h};if(w!=='play')return null;
   const L=movesOf(R,g.m,s,c,{...ctxOf(g,s),as:as==='-'?undefined:as}),x=L[+i];return x?{x:{...x,h,...(x.k==='b'&&!x.bp&&/^\d$/.test(pi||'')?{pi:+pi}:{})}}:null}
 // ===== لاعب الكمبيوتر =====
-const prog=(m,i)=>{const p=m[i],s=own(i);return p===-1?0:p>=HOME?92+(p-HOME)*2:p===baseOf(s)?14:10+rel(s,p,len(m))*76/len(m)};
+const prog=(m,i)=>{const p=m[i],s=own(i);return p===-1?0:p>=HOME?92+(p-HOME)*2:p===baseOf(s,cnt(m))?14:10+rel(s,p,len(m))*76/len(m)};
 function risk(m,i){// كم خصم وراها بمسافة قريبة
   const p=m[i],s=own(i),N=len(m),np=cnt(m);if(!onTrk(p)||safe(m,i))return 0;let r=0;for(let j=0;j<m.length;j++)if(team(own(j),np)!==team(s,np)&&onTrk(m[j])){const d=(p-m[j]+N)%N;if(d>0&&d<=13)r+=d===4?.5:1;if((m[j]-p+N)%N===4)r+=.7}
-  for(let t=0;t<np;t++)if(team(t,np)!==team(s,np)&&p===baseOf(t)&&freeOut(m,t)>=0)r+=2;return r}
+  for(let t=0;t<np;t++)if(team(t,np)!==team(s,np)&&p===baseOf(t,np)&&freeOut(m,t)>=0)r+=2;return r}
 export function score(m,s){const np=cnt(m),fo=np>4?.5:.8;let v=0;for(let i=0;i<m.length;i++){const f=team(own(i),np)===team(s,np),x=prog(m,i),w=own(i)===s?1:.92;v+=f?x*w:-x*fo;if(f)v-=risk(m,i)*x*.09;if(m[i]>=HOME)v+=f?14:-10}return v}
 export function bot(R,g,s,lvl=1){const h=g.hd[s],c=ctxOf(g,s),L=moves(R,g.m,s,h,c);if(!L.length)return null;const base=score(g.m,s),me=plays(g.m,s),np=cnt(g.m);let best=null,bv=-1e9;
   L.forEach(x=>{const m=apply(g.m,x);let v=score(m,s)-base;const cr=pow(R,h[x.h]);if(won(m)===team(s,np))v+=1e4;if(x.k==='b')v+=5+(team(x.t,np)!==team(s,np)?3:-14);

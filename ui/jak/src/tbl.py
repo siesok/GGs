@@ -14,13 +14,13 @@ def seats(k,j):# لكل اتجاه: x,y المركز، العرض، الطول،
     q=lambda x,y,w,h:(x*(W-w/2),y*(H-h/2),w,h,'c')
     if k=='mjl':w,h,m=3.5,3.1,.72;z=lambda x,y:(x*(W-m-w/2),y*(H-m-h/2),w,h,'c');return [z(1,1),z(-1,1),z(-1,-1),z(1,-1)],1.9
     if k in('qbh','qmr'):w,h=(2.7,2.75);return [q(-1,1,w,h),q(-1,-1,w,h),q(1,-1,w,h),q(1,1,w,h)],1.6
-    if k=='dwn':w,h=4.2,4.0;s=(W-1.5,0,2.9,3.6,'c',1.75);return [q(-1,1,w,h),(-s[0],)+s[1:],q(-1,-1,w,h),q(1,-1,w,h),s,q(1,1,w,h)],2.1
+    if k=='dwn':w,h=4.2,4.0;s=(W-1.45,0,2.9,3.6,'c',1.7);return [q(-1,1,w,h),(-s[0],)+s[1:],q(-1,-1,w,h),q(1,-1,w,h),s,q(1,1,w,h)],2.1
     if k=='dsh':w,h=3.7,3.7;s=(W-1.35,0,2.7,4,'c');return [q(-1,1,w,h),(-s[0],)+s[1:],q(-1,-1,w,h),q(1,-1,w,h),s,q(1,1,w,h)],2
     if k=='shm':w,h=3.2,3.3;return [(0,H-.98,5.4,1.9,'r'),q(-1,1,w,h),q(-1,-1,w,h),(0,-H+.98,5.4,1.9,'r'),q(1,-1,w,h),q(1,1,w,h)],1.8
     if k in('njf','dmq'):
         x0,y0,w,h=4.65,H-1.38,3.5,2.75;X=W-w/2-.03;return [(-x0,y0,w,h,'c'),(-X,4.55,w,h,'c'),(-X,-4.55,w,h,'c'),(-x0,-y0,w,h,'c'),(x0,-y0,w,h,'c'),(X,-4.55,w,h,'c'),(X,4.55,w,h,'c'),(x0,y0,w,h,'c')],1.7
-    if k=='zhr':return [rot((-4.95,12.1),i,8)+(4.1,3.9,'c') for i in range(8)],2.15
-    if k=='thm':return [rot((-4.95,11.95),i,8)+(4.1,3.9,'c') for i in range(8)],2.15
+    if k=='zhr':return [rot((-4.65,11.2),i,8)+(4.6,3.5,'c') for i in range(8)],1.95
+    if k=='thm':return [rot((-4.6,11.1),i,8)+(4.6,3.3,'c') for i in range(8)],1.9
 L=[]
 CZ=dict(thm=2.9,zhr=2.9,njf=1.95,dmq=1.95,mjl=2.9,wal=1.72,wrd=2.2,qbh=1.6,qmr=1.7,dwn=3.6,dsh=2.9,shm=1.95)
 for k in ['mjl','wal','wrd','qbh','qmr','dwn','dsh','shm','thm','zhr','njf','dmq']:
